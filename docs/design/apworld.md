@@ -140,7 +140,7 @@ Menu
   | `voidling` | Kill the Voidling and go through the Deep Void portal | `DLC1Content.GameEndings.VoidEnding` | SotV |
   | `false_son` | Kill the False Son and rebirth | `DLC2Content.GameEndings.RebirthEndingDef` | SotS |
   | `solus_heart` | Accept the Solus Heart's offer | `DLC3Content.GameEndings.DecompileEnding` | AC |
-  | `nkuhana_sacrifice` | Sacrifice yourself to N'kuhana after killing the Anima Harvester | `DLC4Content.GameEndings.CRSacrificeEndingGood` *or* `…Bad`, **to verify in game** | HC |
+  | `nkuhana_sacrifice` | Sacrifice yourself to N'kuhana after killing the Anima Harvester | `DLC4Content.GameEndings.CRSacrificeEndingGood` (the dump confirms it is the winning variant; `CRSacrificeEndingBad` is a loss) | HC |
 
   Default: all of them (within enabled DLCs). Each one becomes an `Ending: <name>` event with
   its own route logic.

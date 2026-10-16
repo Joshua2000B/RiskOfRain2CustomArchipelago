@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <AssemblyName>ROR2Challenges</AssemblyName>
+    <RootNamespace>ROR2Challenges</RootNamespace>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+    <!-- r2modman profile the build is deployed into. Override with -p:R2ProfileDir=... -->
+    <R2ProfileDir Condition="'$(R2ProfileDir)' == ''">$(AppData)\r2modmanPlus-local\RiskOfRain2\profiles\ROR2Challenges-Dev</R2ProfileDir>
+    <PluginDeployDir>$(R2ProfileDir)\BepInEx\plugins\ROR2Challenges</PluginDeployDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.0.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" IncludeAssets="compile" />
+    <PackageReference Include="RiskOfRain2.GameLibs" Version="1.5.0-r.1" />
+    <PackageReference Include="MMHOOK.RoR2" Version="2026.10.8" NoWarn="NU1701" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- Game assemblies that RiskOfRain2.GameLibs does not provide; compile-only, the game ships them. -->
+  <PropertyGroup>
+    <RoR2ManagedDir Condition="'$(RoR2ManagedDir)' == ''">D:\SteamLibrary\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed</RoR2ManagedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Zio">
+      <HintPath>$(RoR2ManagedDir)\Zio.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Deploy to the dev profile. Only our own assembly and libraries the game doesn't ship are copied. -->
+  <Target Name="DeployToProfile" AfterTargets="Build" Condition="Exists('$(R2ProfileDir)')">
+    <MakeDir Directories="$(PluginDeployDir)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb;$(TargetDir)Newtonsoft.Json.dll"
+          DestinationFolder="$(PluginDeployDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Deployed $(TargetName) to $(PluginDeployDir)" />
+  </Target>
+</Project>

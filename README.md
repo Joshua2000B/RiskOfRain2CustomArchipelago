@@ -22,7 +22,7 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Design phase. No code yet.
+Milestone M1 (client spike) in progress. The client mod builds and ships its profile-safety layer and the `ap_dump` data export.
 
 ## Documentation
 
@@ -36,6 +36,7 @@ Design phase. No code yet.
 | [Design: client mod](docs/design/client-mod.md) | The BepInEx plugin: profile strategy, hooks, checks, unlocks, stage gating, sync |
 | [Design: data pipeline](docs/design/data-pipeline.md) | Generating item and location tables from the game itself |
 | [Roadmap](docs/roadmap.md) | Milestones, future ideas, risks, decisions log |
+| [Development guide](docs/development.md) | Building, deploying, launching, dumping game data, and running Archipelago locally |
 
 The challenge catalog in [`data/achievements_snapshot.csv`](data/achievements_snapshot.csv) was
 extracted from the installed game (`RoR2.dll`, 2026-10-15): 205 challenges with their unlock

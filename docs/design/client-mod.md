@@ -236,9 +236,12 @@ means non-host players would also need to be on profiles named `Archipelago`.
 2. Can item unlocks be applied mid-run safely (`RefreshUnlockAvailability` and `BuildDropTable`)?
 3. Does the `AddAchievement` + `OnGranted` interception pass every server-tracked achievement
    through the same path (`HandleServerAchievementCompleted` → `Grant` → `Update`)?
-4. **Profile safety:** does the game log into the last-used profile *before* BepInEx plugins
-   load? If so, the backup and the Steam guard must be in place before then. Also locate the
-   profile folder through the game's save system, and confirm that a hooked `HasAchievement`
-   is enough to stop trackers from being recreated.
-5. Which endings, boss bodies and scenes exist for DLC3/DLC4 (from `ap_dump`), and which of
-   `CRSacrificeEndingGood`/`Bad` is the N'kuhana sacrifice win.
+4. **Profile safety:** partly answered (2026-10-15). Plugins load (and back up profiles) well
+   before the game loads profiles (`SaveSystem.LoadUserProfiles`) and long before it signs one
+   in, so the backup and the Steam guard are in place in time. Profiles live in
+   `Steam/userdata/<id>/632360/remote/UserProfiles`. The second-phase check against the game's
+   own loaded profiles found nothing missed. **Still open:** confirm that a hooked
+   `HasAchievement` is enough to stop trackers from being recreated.
+5. ~~Which endings, boss bodies and scenes exist for DLC3/DLC4, and which N'kuhana ending
+   wins~~. Answered by the first dump (`data/dump/game_dump.json`): `CRSacrificeEndingGood` is
+   the win.

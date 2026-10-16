@@ -5,14 +5,14 @@ end-to-end, then iterate.
 
 ## M0: Environment setup
 
-- [ ] Archipelago checked out from source (Python 3.11.9–3.13 venv,
+- [x] Archipelago checked out from source (Python 3.11.9–3.13 venv,
       `pip install -r requirements.txt`). Link `apworld/ror2_challenges` into its `worlds/`
       folder.
-- [ ] A new r2modman **dev profile** (for example `ROR2Challenges-Dev`), separate from your
+- [x] A new r2modman **dev profile** (for example `ROR2Challenges-Dev`), separate from your
       existing r2modman `Archipelago` profile, because our mod is incompatible with the existing
       Archipelago mod. Note that this r2modman *mod profile* is a different thing from the
       in-game *player profile* named `Archipelago` that the mod requires.
-- [ ] Client project scaffold (`netstandard2.1`, the NuGet packages in the
+- [x] Client project scaffold (`netstandard2.1`, the NuGet packages in the
       [client design](design/client-mod.md#basics)), with a post-build copy into the dev
       profile's `BepInEx/plugins/`.
 
@@ -20,16 +20,16 @@ end-to-end, then iterate.
 
 Prove each mechanism with hard-coded IDs and no Archipelago connection:
 
-- [ ] **Profile safety first:** name gate, timestamped startup backup of every profile, Steam
-      achievement guard. Verify by playing on a non-`Archipelago` profile and confirming the mod
-      does nothing.
+- [x] **Profile safety first:** name gate, timestamped startup backup of every profile, Steam
+      achievement guard. *Implemented. Backups and the name gate are verified in game. Still to
+      verify: playing on a non-`Archipelago` profile, and seeing the Steam guard block a call.*
 - [ ] Detect an achievement grant on a fresh profile, store it in the sidecar, and suppress its
       unlock reward.
 - [ ] Grant an unlockable at runtime: a survivor in the lobby, a skill, and an item mid-run.
       Confirm they show up in character select and in drops.
 - [ ] Detect a boss kill and a winning ending with the survivor used, for all 7 win types.
 - [ ] Block one environment from stage selection.
-- [ ] `ap_dump` writes `game_dump.json`.
+- [x] `ap_dump` writes `game_dump.json` (first dump committed: 205 challenges, 623 unlockables, 21 survivors, 76 scenes).
 
 ## M2: Trivial end-to-end
 

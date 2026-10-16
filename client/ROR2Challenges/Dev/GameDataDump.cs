@@ -1,0 +1,334 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Path = System.IO.Path;
+using System.Linq;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using RoR2;
+using RoR2.ExpansionManagement;
+using UnityEngine;
+
+namespace ROR2Challenges.Dev
+{
+    /// <summary>
+    /// Developer tool: exports the game's catalogs (achievements, unlockables, survivors, scenes, bosses,
+    /// endings) to JSON for the data pipeline. Reads static game catalogs only; never reads or writes
+    /// any user profile.
+    /// </summary>
+    internal static class GameDataDump
+    {
+        internal const int FormatVersion = 1;
+
+        private static JArray _problems;
+
+        /// <summary>The catalogs fill in asynchronously after RoR2Application.onLoadFinished.</summary>
+        internal static bool CatalogsReady()
+        {
+            try
+            {
+                return AchievementManager.achievementCount > 0
+                       && UnlockableCatalog.unlockableCount > 0
+                       && BodyCatalog.bodyCount > 0
+                       && SurvivorCatalog.survivorCount > 0
+                       && GameEndingCatalog.endingCount > 0
+                       && ExpansionCatalog.expansionCount > 0;
+            }
+            catch (NullReferenceException)
+            {
+                // Catalog arrays are null until their initializers have run.
+                return false;
+            }
+        }
+
+        /// <summary>Writes the dump and returns how many entries had to be skipped because of errors.</summary>
+        internal static int Write(string outputPath)
+        {
+            _problems = new JArray();
+            var root = new JObject
+            {
+                ["meta"] = new JObject
+                {
+                    ["format_version"] = FormatVersion,
+                    ["game_build"] = RoR2Application.GetBuildId(),
+                    ["unity_version"] = Application.unityVersion,
+                    ["mod_version"] = ROR2ChallengesPlugin.PluginVersion,
+                    ["dumped_at"] = DateTime.UtcNow.ToString("O"),
+                    ["language"] = "en",
+                },
+                ["expansions"] = Section("expansions", DumpExpansions),
+                ["achievements"] = Section("achievements", DumpAchievements),
+                ["unlockables"] = Section("unlockables", DumpUnlockables),
+                ["survivors"] = Section("survivors", DumpSurvivors),
+                ["scenes"] = Section("scenes", DumpScenes),
+                ["bodies"] = Section("bodies", DumpNotableBodies),
+                ["endings"] = Section("endings", DumpEndings),
+            };
+            root["meta"]["problems"] = _problems;
+
+            Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
+            File.WriteAllText(outputPath, root.ToString(Formatting.Indented));
+            return _problems.Count;
+        }
+
+        private static JArray Section(string name, Func<JArray> build)
+        {
+            try
+            {
+                return build();
+            }
+            catch (Exception e)
+            {
+                Problem($"section {name}", e);
+                return new JArray();
+            }
+        }
+
+        private static void Problem(string what, Exception e)
+        {
+            Log.Warning($"Dump: skipped {what}: {e}");
+            _problems.Add($"{what}: {e.GetType().Name}: {e.Message}");
+        }
+
+        private static string En(string token) =>
+            string.IsNullOrEmpty(token) ? null : Language.GetString(token, "en");
+
+        private static string ExpansionName(ExpansionDef def) => def ? ((ScriptableObject)def).name : null;
+
+        private static string BodyExpansion(GameObject bodyPrefab)
+        {
+            if (!bodyPrefab) return null;
+            var requirement = bodyPrefab.GetComponent<ExpansionRequirementComponent>();
+            return requirement ? ExpansionName(requirement.requiredExpansion) : null;
+        }
+
+        private static JArray DumpExpansions()
+        {
+            var result = new JArray();
+            foreach (var def in ExpansionCatalog.expansionDefs)
+            {
+                result.Add(new JObject
+                {
+                    ["name"] = ExpansionName(def),
+                    ["display_name"] = En(def.nameToken),
+                });
+            }
+            return result;
+        }
+
+        private static JArray DumpAchievements()
+        {
+            var result = new JArray();
+            foreach (var id in AchievementManager.readOnlyAchievementIdentifiers)
+            {
+                var def = AchievementManager.GetAchievementDef(id);
+                if (def == null) continue;
+                var reward = string.IsNullOrEmpty(def.unlockableRewardIdentifier)
+                    ? null
+                    : UnlockableCatalog.GetUnlockableDef(def.unlockableRewardIdentifier);
+                result.Add(new JObject
+                {
+                    ["identifier"] = def.identifier,
+                    ["name"] = En(def.nameToken),
+                    ["description"] = En(def.descriptionToken),
+                    ["unlockable"] = def.unlockableRewardIdentifier,
+                    ["unlockable_expansion"] = reward ? ExpansionName(UnlockableCatalog.GetExpansionDefForUnlockable(reward.index)) : null,
+                    ["prerequisite"] = def.prerequisiteAchievementIdentifier,
+                    ["lunar_coin_reward"] = def.lunarCoinReward,
+                    ["silent"] = def.silent,
+                    ["tracker_type"] = def.type?.FullName,
+                    ["server_tracker_type"] = def.serverTrackerType?.FullName,
+                });
+            }
+            return result;
+        }
+
+        private static JArray DumpUnlockables()
+        {
+            var links = BuildUnlockableLinks();
+            var result = new JArray();
+            for (var i = 0; i < UnlockableCatalog.unlockableCount; i++)
+            {
+                var def = UnlockableCatalog.GetUnlockableDef((UnlockableIndex)i);
+                if (!def) continue;
+                var entry = new JObject
+                {
+                    ["name"] = def.cachedName,
+                    ["display_name"] = En(def.nameToken),
+                    ["hidden"] = def.hidden,
+                    ["expansion"] = ExpansionName(UnlockableCatalog.GetExpansionDefForUnlockable(def.index)),
+                    ["achievement"] = AchievementManager.GetAchievementDefFromUnlockable(def.cachedName)?.identifier,
+                };
+                if (links.TryGetValue(def, out var link))
+                    entry["links"] = link;
+                result.Add(entry);
+            }
+            return result;
+        }
+
+        /// <summary>What each unlockable actually unlocks: survivors, skills, skins, items, equipment, artifacts.</summary>
+        private static Dictionary<UnlockableDef, JArray> BuildUnlockableLinks()
+        {
+            var links = new Dictionary<UnlockableDef, JArray>();
+            void Add(UnlockableDef def, JObject link)
+            {
+                if (!def) return;
+                if (!links.TryGetValue(def, out var list)) links[def] = list = new JArray();
+                list.Add(link);
+            }
+
+            foreach (var survivor in SurvivorCatalog.allSurvivorDefs)
+                Add(survivor.unlockableDef, new JObject { ["kind"] = "survivor", ["survivor"] = survivor.cachedName, ["body"] = survivor.bodyPrefab ? survivor.bodyPrefab.name : null });
+
+            foreach (var item in ItemCatalog.allItemDefs)
+                Add(item.unlockableDef, new JObject { ["kind"] = "item", ["item"] = item.name, ["display_name"] = En(item.nameToken), ["tier"] = item.tier.ToString() });
+
+            for (var i = 0; i < EquipmentCatalog.equipmentCount; i++)
+            {
+                var equipment = EquipmentCatalog.GetEquipmentDef((EquipmentIndex)i);
+                if (equipment) Add(equipment.unlockableDef, new JObject { ["kind"] = "equipment", ["equipment"] = equipment.name, ["display_name"] = En(equipment.nameToken), ["is_lunar"] = equipment.isLunar });
+            }
+
+            for (var i = 0; i < ArtifactCatalog.artifactCount; i++)
+            {
+                var artifact = ArtifactCatalog.GetArtifactDef((ArtifactIndex)i);
+                if (artifact) Add(artifact.unlockableDef, new JObject { ["kind"] = "artifact", ["artifact"] = artifact.cachedName, ["display_name"] = En(artifact.nameToken) });
+            }
+
+            for (var i = 0; i < BodyCatalog.bodyCount; i++)
+            {
+                var bodyIndex = (BodyIndex)i;
+                var body = BodyCatalog.GetBodyPrefabBodyComponent(bodyIndex);
+                if (!body) continue;
+                try
+                {
+                    foreach (var genericSkill in body.GetComponents<GenericSkill>())
+                    {
+                        var family = genericSkill ? genericSkill.skillFamily : null;
+                        if (!family || family.variants == null) continue;
+                        foreach (var variant in family.variants)
+                        {
+                            if (!variant.unlockableDef || !variant.skillDef) continue;
+                            Add(variant.unlockableDef, new JObject
+                            {
+                                ["kind"] = "skill",
+                                ["body"] = body.name,
+                                ["slot"] = genericSkill.skillName,
+                                ["skill"] = variant.skillDef.skillName,
+                                ["display_name"] = En(variant.skillDef.skillNameToken),
+                            });
+                        }
+                    }
+
+                    foreach (var skin in SkinCatalog.GetBodySkinDefs(bodyIndex) ?? Array.Empty<SkinDef>())
+                    {
+                        if (skin && skin.unlockableDef)
+                            Add(skin.unlockableDef, new JObject { ["kind"] = "skin", ["body"] = body.name, ["skin"] = skin.name, ["display_name"] = En(skin.nameToken) });
+                    }
+                }
+                catch (Exception e)
+                {
+                    Problem($"unlockable links for body {body.name}", e);
+                }
+            }
+            return links;
+        }
+
+        private static JArray DumpSurvivors()
+        {
+            var result = new JArray();
+            foreach (var survivor in SurvivorCatalog.allSurvivorDefs)
+            {
+                result.Add(new JObject
+                {
+                    ["name"] = survivor.cachedName,
+                    ["display_name"] = En(survivor.displayNameToken),
+                    ["body"] = survivor.bodyPrefab ? survivor.bodyPrefab.name : null,
+                    ["unlockable"] = survivor.unlockableDef ? survivor.unlockableDef.cachedName : null,
+                    ["hidden"] = survivor.hidden,
+                    ["expansion"] = BodyExpansion(survivor.bodyPrefab),
+                });
+            }
+            return result;
+        }
+
+        private static JArray SceneEntries(SceneCollection collection)
+        {
+            var result = new JArray();
+            if (!collection) return result;
+            foreach (var entry in collection.sceneEntries)
+            {
+                result.Add(new JObject
+                {
+                    ["scene"] = entry.sceneDef ? entry.sceneDef.cachedName : null,
+                    ["fallback"] = entry.fallbackSceneDef ? entry.fallbackSceneDef.cachedName : null,
+                    ["weight"] = entry.weight,
+                });
+            }
+            return result;
+        }
+
+        private static JArray DumpScenes()
+        {
+            var result = new JArray();
+            foreach (var scene in SceneCatalog.allSceneDefs)
+            {
+                if (!scene) continue;
+                result.Add(new JObject
+                {
+                    ["name"] = scene.cachedName,
+                    ["base_name"] = scene.baseSceneName,
+                    ["display_name"] = En(scene.nameToken),
+                    ["subtitle"] = En(scene.subtitleToken),
+                    ["scene_type"] = scene.sceneType.ToString(),
+                    ["stage_order"] = scene.stageOrder,
+                    ["offline"] = scene.isOfflineScene,
+                    ["valid_for_random_selection"] = scene.validForRandomSelection,
+                    ["in_logbook"] = scene.shouldIncludeInLogbook,
+                    ["expansion"] = ExpansionName(scene.requiredExpansion),
+                    ["destinations"] = SceneEntries(scene.destinationsGroup),
+                    ["looped_destinations"] = SceneEntries(scene.loopedDestinationsGroup),
+                });
+            }
+            return result;
+        }
+
+        /// <summary>Champions and anything with a boss subtitle; the curated boss list is chosen from these.</summary>
+        private static JArray DumpNotableBodies()
+        {
+            var result = new JArray();
+            for (var i = 0; i < BodyCatalog.bodyCount; i++)
+            {
+                var body = BodyCatalog.GetBodyPrefabBodyComponent((BodyIndex)i);
+                if (!body) continue;
+                if (!body.isChampion && string.IsNullOrEmpty(body.subtitleNameToken)) continue;
+                result.Add(new JObject
+                {
+                    ["name"] = body.name,
+                    ["display_name"] = En(body.baseNameToken),
+                    ["subtitle"] = En(body.subtitleNameToken),
+                    ["is_champion"] = body.isChampion,
+                    ["expansion"] = BodyExpansion(body.gameObject),
+                });
+            }
+            return result;
+        }
+
+        private static JArray DumpEndings()
+        {
+            var result = new JArray();
+            for (var i = 0; i < GameEndingCatalog.endingCount; i++)
+            {
+                var ending = GameEndingCatalog.GetGameEndingDef((GameEndingIndex)i);
+                if (!ending) continue;
+                result.Add(new JObject
+                {
+                    ["name"] = ending.cachedName,
+                    ["is_win"] = ending.isWin,
+                    ["text"] = En(ending.endingTextToken),
+                });
+            }
+            return result;
+        }
+    }
+}
