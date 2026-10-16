@@ -26,3 +26,6 @@ Thumbs.db
 
 # Local game dumps that are too large or machine-specific
 data/dump/*.raw.json
+
+# Locally generated test seeds
+tools/.seeds/

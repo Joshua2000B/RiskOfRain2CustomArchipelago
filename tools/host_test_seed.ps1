@@ -1,0 +1,60 @@
+<#
+.SYNOPSIS
+    Generates a single-player Risk of Rain 2 Challenges seed and hosts it locally.
+
+.EXAMPLE
+    powershell -ExecutionPolicy Bypass -File tools\host_test_seed.ps1 -Slot Player -Goal 2
+
+.EXAMPLE
+    # Host an existing seed again (progress is kept in the .apsave next to the zip)
+    powershell -ExecutionPolicy Bypass -File tools\host_test_seed.ps1 -Seed tools\.seeds\<folder>\output\AP_<seed>.zip
+#>
+param(
+    [string]$Slot = "Player",
+    [ValidateRange(1, 5)][int]$Goal = 2,
+    [int]$Port = 38281,
+    [string]$Seed = "",
+    [switch]$NoHost,
+    [string]$ArchipelagoDir = ""
+)
+$ErrorActionPreference = "Stop"
+
+$Repo = Split-Path -Parent $PSScriptRoot
+if (-not $ArchipelagoDir) { $ArchipelagoDir = Join-Path (Split-Path -Parent $Repo) "Archipelago" }
+$Python = Join-Path $ArchipelagoDir ".venv\Scripts\python.exe"
+if (-not (Test-Path $Python)) { throw "Archipelago source checkout with .venv not found at $ArchipelagoDir" }
+if (-not (Test-Path (Join-Path $ArchipelagoDir "worlds\ror2_challenges"))) {
+    throw "worlds\ror2_challenges is missing in $ArchipelagoDir; see docs/development.md for the junction command"
+}
+
+Push-Location $ArchipelagoDir
+try {
+    if ($Seed) {
+        $zip = Get-Item (Resolve-Path $Seed)
+    }
+    else {
+        $work = Join-Path $Repo ("tools\.seeds\" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+        New-Item -ItemType Directory -Force (Join-Path $work "players"), (Join-Path $work "output") | Out-Null
+        $yaml = "name: $Slot`ngame: Risk of Rain 2 Challenges`nRisk of Rain 2 Challenges:`n  goal_survivor_wins: $Goal`n"
+        [IO.File]::WriteAllText((Join-Path $work "players\$Slot.yaml"), $yaml, (New-Object Text.UTF8Encoding $false))
+
+        & $Python Generate.py --player_files_path (Join-Path $work "players") --outputpath (Join-Path $work "output")
+        if ($LASTEXITCODE -ne 0) { throw "Generation failed" }
+        $zip = Get-ChildItem (Join-Path $work "output\AP_*.zip") | Select-Object -First 1
+        Write-Host ""
+        Write-Host "Seed:    $($zip.FullName)"
+        Write-Host "Spoiler: inside the zip (AP_*_Spoiler.txt), if you want to peek"
+    }
+
+    Write-Host ""
+    Write-Host "In game (profile 'Archipelago'), open the console with Ctrl+Alt+`` and run:"
+    Write-Host "    ap_connect localhost:$Port $Slot"
+    Write-Host ""
+    if ($NoHost) { return }
+    Write-Host "Hosting on port $Port. Leave this window open while playing; Ctrl+C stops the server."
+    Write-Host "To host this seed again later: tools\host_test_seed.ps1 -Seed `"$($zip.FullName)`""
+    & $Python MultiServer.py $zip.FullName --port $Port
+}
+finally {
+    Pop-Location
+}
