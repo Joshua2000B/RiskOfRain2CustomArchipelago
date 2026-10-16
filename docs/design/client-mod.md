@@ -142,13 +142,17 @@ return true when the prerequisite's *reward* is unlocked.
 
 ## Boss first kills (`BossKillTracker`)
 
-`GlobalEventManager.onCharacterDeathGlobal` (host side): if `catalog.bossLocationFor(victimBody.name)`
-exists and the location is still missing, send it. Rules:
+`GlobalEventManager.onCharacterDeathServer` (host side). Rules:
 
+- **A boss location is one encounter, not one body.** Several fights are built from separate
+  bodies per phase. The 2026-10-16 playtest logged three "first kills" for one Mithrix fight:
+  `BrotherBody`, then `BrotherThroneBody`, then `BrotherHurtBody`. Slot data will carry a
+  `boss_bodies` table (`{"BrotherHurtBody": "Mithrix", ...}`) that lists **only the body whose
+  death ends the encounter**. Every other phase body is ignored, and the location key becomes
+  `boss:<BossId>`. The M2 client still records any champion body; this is replaced in M3.
 - Count the kill if any player participated (the run as a whole), not only on the killing blow.
-- Mithrix: the boss location fires on `BrotherHurtBody`'s death. Other multi-phase final bosses
-  need checking against their actual body names in the dump.
 - Umbra and Doppelganger variants and "elite" versions count as the base boss.
+- Never count logbook display bodies, ally versions, or bodies that only exist in the Simulacrum.
 
 ## Survivor wins and goal (`RunOutcomeTracker`)
 

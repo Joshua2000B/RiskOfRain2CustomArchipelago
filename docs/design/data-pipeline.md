@@ -78,6 +78,31 @@ Derived automatically (overrides can still change them):
 A validator fails the build if an override names an unknown identifier, scene, body or item.
 That's how we notice game updates that rename things.
 
+### Boss table: one entry per encounter
+
+The dump's `bodies` section lists every champion **body**, and several bosses span multiple
+bodies. `logic_overrides.yaml` must define each boss as an encounter: its id, its display name,
+the **final** body whose death counts, and where it can appear. The build fails if a champion
+body from the dump is neither counted, nor aliased, nor explicitly ignored, so new DLC phases
+can't slip through. Candidates from the 2026-10-15 dump:
+
+| Boss | Bodies in the dump | Counting body |
+|---|---|---|
+| Mithrix | `BrotherBody`, `BrotherThroneBody`, `BrotherHurtBody`, `BrotherPhantomBody`; `BrotherBodyLogbook` (ignore), `ITBrotherBody` (Simulacrum, ignore) | `BrotherHurtBody` (confirmed by the playtest order) |
+| Voidling | `MiniVoidRaidCrabBodyBase`, `...Phase1`, `...Phase2`, `...Phase3` | `MiniVoidRaidCrabBodyPhase3` (to verify) |
+| False Son | `FalseSonBossBody`, `FalseSonBossBodyLunarShard`, `FalseSonBossBodyBrokenLunarShard` | to verify in game |
+| Echo of Providence | `ProvBody`, `ProvDesperationBody`, `ProvFinalBody`, `ProvStationaryBody` | probably `ProvFinalBody`, to verify |
+| Anima Harvester | `ReaperBody`, `ReaperBossBody`, `ReaperBossMalachiteBody` | to verify |
+| Solus Heart | `SolusHeartBody`, `SolusHeartBody_Offering`; `SolusHeartBody_Logbook` (ignore) | to verify |
+| Solus Wing | `SolusWingBody`; `SolusWingLogbookBody` (ignore) | `SolusWingBody` |
+| Lynx Totem | `TotemBody`, `TotemMergedBody` | to verify |
+| Corroded Wurms | `GildedWurmLaserBody`, `GildedWurmOrbBody` (two worms, one fight?) | to verify: both dead, or either |
+| Twisted Scavenger | `ScavLunar1Body` … `ScavLunar4Body` (one appears per run) | any of the four |
+| Void Devastator | `VoidMegaCrabBody`; `VoidMegaCrabAllyBody` (ally, ignore) | `VoidMegaCrabBody` |
+
+Verify the "to verify" rows by reading each boss's log order in a playtest, the same way the
+Mithrix order was found.
+
 ## 3. `id_registry.json` (append-only)
 
 ```json

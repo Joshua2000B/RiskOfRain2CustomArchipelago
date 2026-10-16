@@ -42,13 +42,16 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
       (live and on reconnect), receives unlocks and lunar coins, and sends the goal.
 - [x] Generated locally, hosted with `MultiServer.py`, and verified end to end (2026-10-15,
       automated): checks sent and items received, the goal completed, and a reconnect after a
-      restart resent progress without duplicating lunar coins. **Still to do: a real
-      playthrough by you.**
+      restart resent progress without duplicating lunar coins. A real playthrough by you
+      (2026-10-16) reached the goal (Commando via Mithrix, Huntress via Obliteration) with no
+      problems except the multi-phase boss issue listed under M3.
 
 ## M3: Full data and logic (base game)
 
 - [ ] `build_catalog.py`, `logic_overrides.yaml`, `id_registry.json`.
 - [ ] All base-game challenges, bosses and survivor wins. Environment regions. Options. Tests.
+- [ ] Bosses as encounters, not bodies: only the final phase body counts (Mithrix fired 3 times
+      in the M2 playtest). See the [boss table](design/data-pipeline.md#boss-table-one-entry-per-encounter).
 - [ ] Profile binding, persistence and offline outbox, resync.
 - [ ] UI: connect panel, chat feedback, challenge-menu reward labels.
 
