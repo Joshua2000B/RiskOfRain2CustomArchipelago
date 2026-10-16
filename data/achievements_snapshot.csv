@@ -1,0 +1,206 @@
+identifier,unlockable_reward,reward_category,prerequisite_achievement,lunar_coins,server_tracked,tracker_base_class,referenced_bodies,referenced_scenes,stat_or_requirement
+AcolyteClearGameMonsoon,Skins.Acolyte.Alt1,Skins,ChampRushRitualCompleted,10,no,BasePerSurvivorClearGameMonsoonAchievement,AcolyteBody,,
+AcolyteClearUltima,Skins.Acolyte.AltSkinHallow,Skins,ChampRushRitualCompleted,5,yes,BasePerSurvivorClearUltimaAchievement,,,
+AcolyteJuggleLemurian,Skills.Acolyte.Javelin,Skills,ChampRushRitualCompleted,3,no,BaseAchievement,AcolyteBody LemurianBruiserBody,,requirement = 11
+AcolyteReaperMultiKill,Skills.Acolyte.SoulJar,Skills,ChampRushRitualCompleted,3,yes,BaseAchievement,,,requirement = 15
+AcolyteUniqueSacrifices,Skills.Acolyte.Backpack,Skills,ChampRushRitualCompleted,3,yes,BaseAchievement,,,requirement = 20
+ActivateChef,Characters.Chef,Characters,,3,yes,BaseAchievement,,,
+AttackSpeed,Items.AttackSpeedOnCrit,Items,,2,no,BaseAchievement,,,requirement = 3
+AutomationActivation,Items.Squid,Items,,2,yes,BaseAchievement,,,requirement = 6 StatDef.totalTurretsPurchased
+Bandit2ClearGameMonsoon,Skins.Bandit2.Alt1,Skins,CompleteThreeStages,10,no,BasePerSurvivorClearGameMonsoonAchievement,Bandit2Body,,
+Bandit2ClearMeridianEvent,Skins.Bandit2.Alt2,Skins,CompleteThreeStages,5,yes,BaseAchievement,Bandit2Body,,
+Bandit2ClearUltima,Skins.Bandit2.AltSkinHallow,Skins,CompleteThreeStages,5,yes,BasePerSurvivorClearUltimaAchievement,,,
+Bandit2ConsecutiveReset,Skills.Bandit2.Rifle,Skills,CompleteThreeStages,3,yes,BaseAchievement,Bandit2Body,,requirement = 15
+Bandit2Decompile,Skins.Bandit2.AltSkinSolus,Skins,CompleteThreeStages,5,no,BasePerSurvivorDecompileAchievement,,,
+Bandit2RevolverFinale,Skills.Bandit2.SkullRevolver,Skills,CompleteThreeStages,3,yes,BaseAchievement,BrotherHurtBody Bandit2Body,,
+Bandit2StackSuperBleed,Skills.Bandit2.SerratedShivs,Skills,CompleteThreeStages,3,yes,BaseAchievement,Bandit2Body,,requirement = 20
+BarbecueQuantityBisonInRun,Skills.Chef.YesChef,Skills,ActivateChef,3,yes,BaseAchievement,ChefBody,,StatDef.chefAlternateSpecialBarbecueBisonAchievementProgress requirement = 10 StatDef.chefAlternateSpecialBarbecueBisonAchievementProgress
+BeatArena,Characters.Croco,Characters,,3,yes,BaseAchievement,,,
+BurnMithrix,Skills.Chef.IceBox,Skills,ActivateChef,3,yes,BaseAchievement,BrotherBody BrotherHurtBody ChefBody,,
+BurnToDeath,Items.Cleanse,Items,,2,no,BaseStatMilestoneAchievement,,,StatDef.totalDeathsWhileBurning statRequirement => 3uL
+CaptainBuyMegaDrone,Skills.Captain.CaptainSupplyDropHacking,Skills,CompleteMainEnding,3,yes,BaseAchievement,CaptainBody,,
+CaptainClearGameMonsoon,Skins.Captain.Alt1,Skins,CompleteMainEnding,10,no,BasePerSurvivorClearGameMonsoonAchievement,CaptainBody,,
+CaptainClearMeridianEvent,Skins.Captain.Alt2,Skins,CompleteMainEnding,5,yes,BaseAchievement,CaptainBody,,
+CaptainClearUltima,Skins.Captain.AltSkinHallow,Skins,CompleteMainEnding,5,yes,BasePerSurvivorClearUltimaAchievement,,,
+CaptainDecompile,Skins.Captain.AltSkinSolus,Skins,CompleteMainEnding,5,no,BasePerSurvivorDecompileAchievement,,,
+CaptainSupplyDropFinale,Skills.Captain.UtilityAlt1,Skills,CompleteMainEnding,3,yes,BaseAchievement,BrotherHurtBody CaptainBody,,
+CaptainVisitSeveralStages,Skills.Captain.CaptainSupplyDropEquipmentRestock,Skills,CompleteMainEnding,3,no,BaseAchievement,CaptainBody,,requirement = 10
+CarryLunarItems,Items.Meteor,Items,,2,no,BaseAchievement,,,requirement = 5
+ChampRushRitualCompleted,Characters.Acolyte,Characters,,3,yes,BaseAchievement,,,
+ChargeTeleporterWhileNearDeath,Items.WarCryOnMultiKill,Items,,2,no,BaseAchievement,,,requirement = 0
+ChefClearChampRush,Skins.Chef.AltSkinLynx,Skins,ActivateChef,5,yes,BasePerSurvivorClearChampRushAchievement,,,
+ChefClearGameMonsoon,Skins.Chef.Alt1,Skins,ActivateChef,10,no,BasePerSurvivorClearGameMonsoonAchievement,ChefBody,,
+CleanupDuty,Items.Recycle,Items,,2,no,BaseStatMilestoneAchievement,,,StatDef.totalMaulingRockKills statRequirement => 20uL
+CommandoBeatBrotherMaxKarma,Skills.Commando.Sabotage,Skills,,10,yes,BasePerSurvivorBeatBrotherMaxKarmaAchievement,,,
+CommandoClearChampRush,Skins.Commando.AltSkinLynx,Skins,,5,yes,BasePerSurvivorClearChampRushAchievement,,,
+CommandoClearGameMonsoon,Skins.Commando.Alt1,Skins,,10,no,BasePerSurvivorClearGameMonsoonAchievement,CommandoBody,,
+CommandoClearMeridianEvent,Skins.Commando.Alt2,Skins,,5,yes,BaseAchievement,CommandoBody,,
+CommandoFastFirstStageClear,Skills.Commando.SlideJet,Skills,,3,no,BaseAchievement,CommandoBody,,
+CommandoKillOverloadingWorm,Skills.Commando.FireShotgunBlast,Skills,,3,yes,BaseAchievement,ElectricWormBody CommandoBody,,
+CommandoNonLunarEndurance,Skills.Commando.ThrowGrenade,Skills,,3,no,BaseAchievement,CommandoBody,,requirement = 20 StatDef.totalCollected StatDef.totalTimeHeld
+CommandoPurge,Skins.Commando.AltSkinVulture,Skins,,5,yes,BasePerSurvivorPurgeAchievement,,,
+Complete20Stages,Items.Clover,Items,,3,no,BaseAchievement,,,requirement = 20 StatDef.highestStagesCompleted
+Complete30StagesCareer,Characters.Engineer,Characters,,3,no,BaseStatMilestoneAchievement,,,StatDef.totalStagesCompleted statRequirement => 30uL
+CompleteMainEnding,Characters.Captain,Characters,,3,no,BaseEndingAchievement,,,
+CompleteMainEndingHard,Items.LunarBadLuck,Items,,10,no,BaseEndingAchievement,,,
+CompleteMultiBossShrine,Items.Lightning,Items,,2,yes,BaseAchievement,,,requirement = 2
+CompletePrismaticTrial,Items.HealOnCrit,Items,,2,no,BaseEndingAchievement,,,
+CompleteTeleporter,Items.BossDamageBonus,Items,,1,yes,BaseAchievement,,,
+CompleteTeleporterWithoutInjury,Items.SecondarySkillMagazine,Items,,1,no,BaseAchievement,,,
+CompleteThreeStages,Characters.Bandit2,Characters,,3,no,BaseAchievement,,,requirement = 3 StatDef.totalDeaths
+CompleteThreeStagesWithoutHealing,Items.IncreaseHealing,Items,,3,yes,BaseAchievement,,,StatDef.highestStagesCompleted StatDef.totalHealthHealed requirement = 2
+CompleteUnknownEnding,Characters.Mercenary,Characters,,3,yes,BaseAchievement,,,
+CompleteVoidEnding,Characters.VoidSurvivor,Characters,,3,yes,BaseEndingAchievement,,,
+CrocoClearChampRush,Skins.Croco.AltSkinLynx,Skins,BeatArena,5,yes,BasePerSurvivorClearChampRushAchievement,,,
+CrocoClearGameMonsoon,Skins.Croco.Alt1,Skins,BeatArena,10,no,BasePerSurvivorClearGameMonsoonAchievement,CrocoBody,,
+CrocoClearGameRestack,Skills.Croco.CloyingBreath,Skills,BeatArena,3,yes,BaseAchievement,CrocoBody,,
+CrocoClearMeridianEvent,Skins.Croco.Alt2,Skins,BeatArena,5,yes,BaseAchievement,CrocoBody,,
+CrocoKillScavenger,Skills.Croco.CrocoBite,Skills,BeatArena,3,yes,BaseAchievement,ScavBody CrocoBody,,
+CrocoKillWeakEnemiesMilestone,Skills.Croco.PassivePoisonLethal,Skills,BeatArena,3,no,BaseStatMilestoneAchievement,,,StatDef.totalCrocoWeakEnemyKills statRequirement => 50uL
+CrocoPurge,Skins.Croco.AltSkinVulture,Skins,BeatArena,5,yes,BasePerSurvivorPurgeAchievement,,,
+CrocoTotalInfectionsMilestone,Skills.Croco.ChainableLeap,Skills,BeatArena,3,no,BaseStatMilestoneAchievement,,,StatDef.totalCrocoInfectionsInflicted statRequirement => 1000uL
+DefeatFalseSon,Items.HealAndRevive,Items,,5,yes,BaseAchievement,,,
+DefeatSuperRoboBallBoss,Characters.Loader,Characters,,3,yes,BaseAchievement,SuperRoboBallBossBody,,
+Die20Times,Items.DeathProjectile,Items,,2,no,BaseStatMilestoneAchievement,,,StatDef.totalDeaths statRequirement => 20uL
+Die5Times,Items.Bear,Items,,1,no,BaseStatMilestoneAchievement,,,StatDef.totalDeaths statRequirement => 5uL
+Discover10UniqueTier1,Items.Crowbar,Items,,1,no,BaseAchievement,,,requirement = 10
+Discover5Equipment,Items.EquipmentMagazine,Items,,2,no,BaseAchievement,,,requirement = 5
+DrifterClearGameMonsoon,Skins.Drifter.Alt1,Skins,FreeDrifter,5,no,BasePerSurvivorClearGameMonsoonAchievement,DrifterBody,,
+DrifterJunkCubeAchievement,Skills.Drifter.JunkCube,Skills,FreeDrifter,3,yes,BaseAchievement,DrifterBody DrifterBody,,
+DrifterTinkerAchievement,Skills.Drifter.Tinker,Skills,FreeDrifter,3,yes,BaseAchievement,DrifterBody DrifterBody,Solutionalhaunt,
+DrifterTornadoSlamAchievement,Skills.Drifter.Tornado,Skills,FreeDrifter,3,yes,BaseAchievement,DrifterBody,,
+DroneTechClearGameMonsoon,Skins.DroneTech.Alt1,Skins,,5,no,BasePerSurvivorClearGameMonsoonAchievement,DroneTechBody,,
+DroneTechDefeatVultureBossWhileAirborne,Skills.DroneTech.ShieldFormation,Skills,,3,yes,BaseAchievement,DroneTechBody,,
+DroneTechJuggleLemurian,Skills.DroneTech.DroneBallShootable,Skills,,3,no,BaseAchievement,DroneTechBody LemurianBruiserBody,,requirement = 10
+DroneTechTrickshot,Skills.DroneTech.CommandHeadbutt,Skills,,3,yes,BaseAchievement,DroneTechBody,,requirement = 4
+DroneTechUniqueDrones,Skills.DroneTech.DroneHauler,Skills,,3,no,BaseAchievement,DroneTechBody DTGunnerDroneBody DTHealingDroneBody,,requirement = 5
+Enforcer2BlockXTeleporter,Skills.Enforcer2.RageGas,Skills,,3,yes,BaseAchievement,Enforcer2Body,,requirement = 12
+Enforcer2ClearChampRush,Skins.Enforcer2.AltSkinLynx,Skins,,5,yes,BasePerSurvivorClearChampRushAchievement,,,
+Enforcer2ClearGameMonsoon,Skins.Enforcer2.Alt1,Skins,,10,no,BasePerSurvivorClearGameMonsoonAchievement,Enforcer2Body,,
+Enforcer2ParryVagrant,Skills.Enforcer2.KineticCharge,Skills,,3,yes,BaseAchievement,VagrantBody Enforcer2Body,,
+Enforcer2RepeatedlyDamageMagmaWorm,Skills.Enforcer2.ClusterGrenade,Skills,,3,no,BaseAchievement,Enforcer2Body MagmaWormBody,,
+Enforcer2TankTitanLaser,Skills.Enforcer2.ShieldLeap,Skills,,3,no,BaseAchievement,Enforcer2Body TitanBody,,
+EngiArmy,Skills.Engi.WalkerTurret,Skills,Complete30StagesCareer,3,no,BaseAchievement,EngiBody,,requirement = 12
+EngiBatteryDrone,Skills.Engi.LaserCutter,Skills,Complete30StagesCareer,3,yes,BaseAchievement,EngiBody,,
+EngiClearGameMonsoon,Skins.Engi.Alt1,Skins,Complete30StagesCareer,10,no,BasePerSurvivorClearGameMonsoonAchievement,EngiBody,,
+EngiClearMeridianEvent,Skins.Engi.Alt2,Skins,Complete30StagesCareer,5,yes,BaseAchievement,EngiBody,,
+EngiClearTeleporterWithZeroMonsters,Skills.Engi.Harpoon,Skills,Complete30StagesCareer,3,no,BaseAchievement,EngiBody,,
+EngiClearUltima,Skins.Engi.AltSkinHallow,Skins,Complete30StagesCareer,5,yes,BasePerSurvivorClearUltimaAchievement,,,
+EngiKillBossQuick,Skills.Engi.SpiderMine,Skills,Complete30StagesCareer,3,yes,BaseAchievement,EngiBody,,requirement = 5
+EngiPurge,Skins.Engi.AltSkinVulture,Skins,Complete30StagesCareer,5,yes,BasePerSurvivorPurgeAchievement,,,
+FailShrineChance,Items.Hoof,Items,,1,yes,BaseAchievement,,,requirement = 3
+FalseSonClearGameHexes,Skins.FalseSon.AltSkinFungal,Skins,UnlockFalseSon,5,no,BasePerSurvivorClearGameHexesAchievement,FalseSonBody,,
+FalseSonClearGameMonsoon,Skins.FalseSon.Alt1,Skins,UnlockFalseSon,10,no,BasePerSurvivorClearGameMonsoonAchievement,FalseSonBody,,
+FalseSonGrowthChallenge,Skills.FalseSon.LunarStake,Skills,UnlockFalseSon,3,yes,BaseAchievement,FalseSonBody,,requirement = 40
+FalseSonKillMithrixWithGoldenGal,Skills.FalseSon.MeridiansWill,Skills,UnlockFalseSon,3,yes,BaseAchievement,BrotherHurtBody FalseSonBody,,
+FalseSonLaserMultiKill,Skills.FalseSon.LaserBurst,Skills,UnlockFalseSon,3,yes,BaseAchievement,FalseSonBody,,requirement = 15
+FindDevilAltar,Items.NovaOnHeal,Items,,3,no,BaseAchievement,,,
+FindTimedChest,Items.BFG,Items,,2,yes,BaseAchievement,,,
+FindUniqueNewtStatues,Items.Talisman,Items,,3,no,BaseAchievement,,,requirement = 8
+FreeDrifter,Characters.Drifter,Characters,,3,yes,BaseAchievement,,,
+FreeMage,Characters.Mage,Characters,,3,yes,BaseAchievement,,,
+HardEliteBossKill,Items.KillEliteFrenzy,Items,,3,yes,BaseAchievement,,,
+HardHitter,Items.ShockNearby,Items,,3,no,BaseAchievement,,,requirement = 5000
+HuntressAllGlaiveBouncesKill,Skills.Huntress.FlurryArrow,Skills,,3,yes,BaseAchievement,HuntressBody,,
+HuntressClearChampRush,Skins.Huntress.AltSkinLynx,Skins,,5,yes,BasePerSurvivorClearChampRushAchievement,,,
+HuntressClearGameMonsoon,Skins.Huntress.Alt1,Skins,,10,no,BasePerSurvivorClearGameMonsoonAchievement,HuntressBody,,
+HuntressClearMeridianEvent,Skins.Huntress.Alt2,Skins,,5,yes,BaseAchievement,HuntressBody,,
+HuntressCollectArtifact,Skills.Huntress.LaserCyclone,Skills,,3,yes,BaseAchievement,HuntressBody,,requirement = 1500
+HuntressCollectCrowbars,Skills.Huntress.MiniBlink,Skills,,3,no,BaseAchievement,HuntressBody,,requirement = 12
+HuntressMaintainFullHealthOnFrozenWall,Skills.Huntress.Snipe,Skills,,3,no,BaseAchievement,HuntressBody,,
+HuntressPurge,Skins.Huntress.AltSkinVulture,Skins,,5,yes,BasePerSurvivorPurgeAchievement,,,
+KillBossQuantityInRun,Items.LunarSkillReplacements,Items,,2,no,BaseAchievement,,,requirement = 15 StatDef.totalTeleporterBossKillsWitnessed
+KillBossQuick,Items.TreasureCache,Items,,1,yes,BaseAchievement,,,requirement = 15
+KillElementalLemurians,Items.ElementalRings,Items,,2,yes,BaseAchievement,,,
+KillEliteMonster,Items.Medkit,Items,,1,yes,BaseAchievement,,,
+KillElitesMilestone,Items.ExecuteLowHealthElite,Items,,2,no,BaseStatMilestoneAchievement,,,StatDef.totalEliteKills statRequirement => 500uL
+KillGoldTitanInOneCycle,Items.Gateway,Items,,2,yes,BaseAchievement,TitanGoldBody,,
+KillTotalEnemies,Items.Infusion,Items,,2,no,BaseStatMilestoneAchievement,,,StatDef.totalKills statRequirement => 3000uL
+LoaderBigSlam,Skills.Loader.ZapFist,Skills,DefeatSuperRoboBallBoss,3,no,BaseAchievement,LoaderBody,,requirement =
+LoaderClearGameHexes,Skins.Loader.AltSkinFungal,Skins,DefeatSuperRoboBallBoss,5,no,BasePerSurvivorClearGameHexesAchievement,LoaderBody,,
+LoaderClearGameMonsoon,Skins.Loader.Alt1,Skins,DefeatSuperRoboBallBoss,10,no,BasePerSurvivorClearGameMonsoonAchievement,LoaderBody,,
+LoaderClearMeridianEvent,Skins.Loader.Alt2,Skins,DefeatSuperRoboBallBoss,5,yes,BaseAchievement,LoaderBody,,
+LoaderDecompile,Skins.Loader.AltSkinSolus,Skins,DefeatSuperRoboBallBoss,5,no,BasePerSurvivorDecompileAchievement,,,
+LoaderKillLoaders,Skills.Loader.Thunderslam,Skills,DefeatSuperRoboBallBoss,3,yes,BaseAchievement,LoaderBody LoaderBody,artifactworld artifactworld01 artifactworld02,requirement = 3
+LoaderSpeedRun,Skills.Loader.YankHook,Skills,DefeatSuperRoboBallBoss,3,no,BaseAchievement,LoaderBody,mysteryspace,requirement = 1500
+LogCollector,Items.Scanner,Items,,2,no,BaseAchievement,,,requirement = 10
+LoopOnce,Items.BounceNearby,Items,,3,no,BaseAchievement,,,
+MageAirborneMultiKill,Skills.Mage.FlyUp,Skills,FreeMage,3,yes,BaseAchievement,MageBody,,requirement = 15
+MageClearGameMonsoon,Skins.Mage.Alt1,Skins,FreeMage,10,no,BasePerSurvivorClearGameMonsoonAchievement,MageBody,,
+MageClearMeridianEvent,Skins.Mage.Alt2,Skins,FreeMage,5,yes,BaseAchievement,MageBody,,
+MageClearUltima,Skins.Mage.AltSkinHallow,Skins,FreeMage,5,yes,BasePerSurvivorClearUltimaAchievement,,,
+MageDecompile,Skins.Mage.AltSkinSolus,Skins,FreeMage,5,no,BasePerSurvivorDecompileAchievement,,,
+MageFastBoss,Skills.Mage.IceBomb,Skills,FreeMage,3,yes,BaseAchievement,MageBody,,
+MageMultiKill,Skills.Mage.LightningBolt,Skills,FreeMage,3,yes,BaseAchievement,MageBody,,requirement = 20
+MagePillarSkip,Skills.Mage.TectonicBlast,Skills,FreeMage,3,no,BaseAchievement,MageBody,,
+MajorMultikill,Items.BurnNearby,Items,,2,yes,BaseAchievement,,,
+MaxHealingShrine,Items.PassiveHealing,Items,,1,yes,BaseAchievement,,,requirement = 2
+MercClearGameHexes,Skins.Merc.AltSkinFungal,Skins,CompleteUnknownEnding,5,no,BasePerSurvivorClearGameHexesAchievement,MercBody,,
+MercClearGameMonsoon,Skins.Merc.Alt1,Skins,CompleteUnknownEnding,10,no,BasePerSurvivorClearGameMonsoonAchievement,MercBody,,
+MercClearMeridianEvent,Skins.Merc.Alt2,Skins,CompleteUnknownEnding,5,yes,BaseAchievement,MercBody,,
+MercCompleteTrialWithFullHealth,Skills.Merc.EvisProjectile,Skills,CompleteUnknownEnding,3,yes,BaseAchievement,MercBody,,
+MercDontTouchGround,Skills.Merc.Uppercut,Skills,CompleteUnknownEnding,3,no,BaseAchievement,MercBody,,requirement = 30
+MercPurge,Skins.Merc.AltSkinVulture,Skins,CompleteUnknownEnding,5,yes,BasePerSurvivorPurgeAchievement,,,
+MercXSkillsInYSeconds,Skills.Merc.FocusedAssault,Skills,CompleteUnknownEnding,3,no,BaseAchievement,MercBody,,
+MoveSpeed,Items.JumpBoost,Items,,2,no,BaseAchievement,,,requirement = 4
+MultiCombatShrine,Items.EnergizedOnEquipmentUse,Items,,2,yes,BaseAchievement,,,requirement = 3
+NeverBackDown,Items.FocusConvergence,Items,,2,yes,BaseAchievement,,,requirement = 4
+NukeSojourn,Skills.Seeker.Reprieve,Skills,,3,yes,BaseAchievement,SeekerBody,,requirement = 5000
+ObtainArtifactBomb,Artifacts.Bomb,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactCommand,Artifacts.Command,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactDelusion,Artifacts.Delusion,Artifacts,,2,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactDevotion,Artifacts.Devotion,Artifacts,,2,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactEliteOnly,Artifacts.EliteOnly,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactEnigma,Artifacts.Enigma,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactFriendlyFire,Artifacts.FriendlyFire,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactGlass,Artifacts.Glass,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactMixEnemy,Artifacts.MixEnemy,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactMonsterTeamGainsItems,Artifacts.MonsterTeamGainsItems,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactPrestige,Artifacts.Prestige,Artifacts,,2,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactRandomSurvivorOnRespawn,Artifacts.RandomSurvivorOnRespawn,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactRebirth,Artifacts.Rebirth,Artifacts,,2,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactSacrifice,Artifacts.Sacrifice,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactShadowClone,Artifacts.ShadowClone,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactSingleMonsterType,Artifacts.SingleMonsterType,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactSwarms,Artifacts.Swarms,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactTeamDeath,Artifacts.TeamDeath,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactWeakAssKnees,Artifacts.WeakAssKnees,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+ObtainArtifactWispOnDeath,Artifacts.WispOnDeath,Artifacts,,3,no,BaseObtainArtifactAchievement,,,
+RailgunnerAirborneMultiKill,Skills.Railgunner.SpecialAlt1,Skills,,3,yes,BaseAchievement,RailgunnerBody,,requirement = 3
+RailgunnerClearGameHexes,Skins.RailGunner.AltSkinFungal,Skins,,5,no,BasePerSurvivorClearGameHexesAchievement,RailgunnerBody,,
+RailgunnerClearGameMonsoon,Skins.RailGunner.Alt1,Skins,,10,no,BasePerSurvivorClearGameMonsoonAchievement,RailgunnerBody,,
+RailgunnerClearMeridianEvent,Skins.RailGunner.Alt2,Skins,,5,yes,BaseAchievement,RailgunnerBody,,
+RailgunnerConsecutiveWeakPoints,Skills.Railgunner.SecondaryAlt1,Skills,,3,no,BaseAchievement,RailgunnerBody,,requirement = 30
+RailgunnerDealMassiveDamage,Skills.Railgunner.UtilityAlt1,Skills,,3,no,BaseAchievement,RailgunnerBody,,
+RepeatFirstTeleporter,Characters.Toolbot,Characters,,3,yes,BaseAchievement,,,StatDef.firstTeleporterCompleted requirement = 5 StatDef.firstTeleporterCompleted
+RepeatedlyDuplicateItems,Items.Firework,Items,,1,yes,BaseAchievement,,,requirement = 7
+RescueTreebot,Characters.Treebot,Characters,,3,yes,BaseAchievement,,,
+RolyPolyHitFiveAirEnemies,Skills.Chef.OilSpill,Skills,ActivateChef,3,yes,BaseAchievement,ChefBody,,requirement = 5
+SeekerAirMultiHit,Skills.Seeker.SoulSearch,Skills,,3,yes,BaseAchievement,SeekerBody,,requirement = 3
+SeekerClearChampRush,Skins.Seeker.AltSkinLynx,Skins,,5,yes,BasePerSurvivorClearChampRushAchievement,,,
+SeekerClearGameMonsoon,Skins.Seeker.Alt1,Skins,,10,no,BasePerSurvivorClearGameMonsoonAchievement,SeekerBody,,
+SeekerPerfect20Meditation,Skills.Seeker.PalmBlast,Skills,,3,no,BaseAchievement,SeekerBody,,requirement = 20
+StayAlive1,Items.ExtraLife,Items,,3,no,BaseAchievement,,,requirement = 1800
+SuicideHermitCrabs,Items.AutoCastEquipment,Items,,2,yes,BaseAchievement,HermitCrabBody,,StatDef.suicideHermitCrabsAchievementProgress requirement = 20 StatDef.suicideHermitCrabsAchievementProgress
+ToolbotBeatArenaLater,Skills.Toolbot.SpecialAlt,Skills,RepeatFirstTeleporter,3,yes,BaseAchievement,ToolbotBody,,StatDef.highestStagesCompleted requirement = 6
+ToolbotClearGameHexes,Skins.Toolbot.AltSkinFungal,Skins,RepeatFirstTeleporter,5,no,BasePerSurvivorClearGameHexesAchievement,ToolbotBody,,
+ToolbotClearGameMonsoon,Skins.Toolbot.Alt1,Skins,RepeatFirstTeleporter,10,no,BasePerSurvivorClearGameMonsoonAchievement,ToolbotBody,,
+ToolbotClearMeridianEvent,Skins.Toolbot.Alt2,Skins,RepeatFirstTeleporter,5,yes,BaseAchievement,ToolbotBody,,
+ToolbotGuardTeleporter,Skills.Toolbot.Grenade,Skills,RepeatFirstTeleporter,3,yes,BaseAchievement,BeetleQueen2Body ToolbotBody,,
+ToolbotKillImpBossWithBfg,Skills.Toolbot.Buzzsaw,Skills,RepeatFirstTeleporter,3,yes,BaseAchievement,ImpBossBody ToolbotBody,,
+ToolbotPurge,Skins.Toolbot.AltSkinVulture,Skins,RepeatFirstTeleporter,5,yes,BasePerSurvivorPurgeAchievement,,,
+TotalDronesRepaired,Items.DroneBackup,Items,,3,no,BaseStatMilestoneAchievement,,,StatDef.totalDronesPurchased statRequirement => 30uL
+TotalMoneyCollected,Items.GoldGat,Items,,2,no,BaseStatMilestoneAchievement,,,StatDef.goldCollected statRequirement => 30480uL
+TreebotBigHeal,Skills.Treebot.SpecialAlt1,Skills,RescueTreebot,3,yes,BaseAchievement,TreebotBody,,requirement = 1000
+TreebotClearGameMonsoon,Skins.Treebot.Alt1,Skins,RescueTreebot,10,no,BasePerSurvivorClearGameMonsoonAchievement,TreebotBody,,
+TreebotClearGameWithLunars,Skills.Treebot.Proliferation,Skills,RescueTreebot,3,no,BaseAchievement,TreebotBody,,requirement = 5
+TreebotClearMeridianEvent,Skins.Treebot.Alt2,Skins,RescueTreebot,5,yes,BaseAchievement,TreebotBody,,
+TreebotClearUltima,Skins.Treebot.AltSkinHallow,Skins,RescueTreebot,5,yes,BasePerSurvivorClearUltimaAchievement,,,
+TreebotDecompile,Skins.Treebot.AltSkinSolus,Skins,RescueTreebot,5,no,BasePerSurvivorDecompileAchievement,,,
+TreebotDunkClayBoss,Skills.Treebot.PlantSonicBoom,Skills,RescueTreebot,3,yes,BaseAchievement,ClayBossBody TreebotBody,goolake,
+TreebotLowHealthTeleporter,Skills.Treebot.Barrage,Skills,RescueTreebot,3,no,BaseAchievement,TreebotBody,,requirement = 0
+UnlockFalseSon,Characters.FalseSon,Characters,,3,yes,BaseAchievement,,,
+UseThreePortals,Items.Tonic,Items,,2,no,BaseAchievement,,,requirement = 3 StatDef.totalTimesVisited StatDef.totalTimesVisited
+VoidSurvivorClearGameHexes,Skins.VoidSurvivor.AltSkinFungal,Skins,CompleteVoidEnding,5,no,BasePerSurvivorClearGameHexesAchievement,VoidSurvivorBody,,
+VoidSurvivorClearGameMonsoon,Skins.VoidSurvivor.Alt1,Skins,CompleteVoidEnding,10,no,BasePerSurvivorClearGameMonsoonAchievement,VoidSurvivorBody,,
+VoidSurvivorClearMeridianEvent,Skins.VoidSurvivor.Alt2,Skins,CompleteVoidEnding,3,yes,BaseAchievement,VoidSurvivorBody,,

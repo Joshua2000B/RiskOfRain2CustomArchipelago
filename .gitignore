@@ -1,0 +1,28 @@
+# C# / .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.nupkg
+packages/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Archipelago build output
+*.apworld
+build/
+
+# Editors / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Local game dumps that are too large or machine-specific
+data/dump/*.raw.json
