@@ -7,9 +7,8 @@ using UnityEngine.Networking;
 namespace ROR2Challenges.Tracking
 {
     /// <summary>
-    /// First kill of each boss (any champion body). Server side; in single player that is us.
-    /// Boss variants (phases, logbook copies) are recorded under their own body names for now; the
-    /// curated boss list in the data pipeline will fold them together.
+    /// First kill of each champion body. Server side; in single player that is us. Which bodies end a
+    /// boss encounter comes from the seed (slot data "boss_bodies"), so multi-phase fights count once.
     /// </summary>
     internal static class BossKillTracker
     {
@@ -30,8 +29,9 @@ namespace ROR2Challenges.Tracking
             if (!store.BossKills.Add(bodyName)) return;
             store.Save();
 
-            var display = report.victimBody ? report.victimBody.GetDisplayName() : bodyName;
-            Notify.Chat($"First kill: <color=#ff7c7c>{display}</color> ({bodyName})");
+            // Only some champion bodies are bosses (phases and copies are not); the connection decides
+            // with the seed's boss table and announces real boss checks.
+            Log.Info($"First kill of champion body {bodyName}.");
             BossKilledFirstTime?.Invoke(bodyName);
         }
     }

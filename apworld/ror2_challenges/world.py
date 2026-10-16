@@ -1,15 +1,39 @@
-from collections.abc import Mapping
+import json
+import pkgutil
+from collections.abc import Callable, Mapping
 from typing import Any
 
-from BaseClasses import CollectionState, Item, ItemClassification, Location, Region, Tutorial
+from BaseClasses import CollectionState, Item, ItemClassification, Location, LocationProgressType, Region, Tutorial
+from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
-from . import data
-from .options import RoR2ChallengesOptions
+from .options import RoR2ChallengesOptions, option_groups, option_presets
 
 GAME = "Risk of Rain 2 Challenges"
-CATALOG_VERSION = "m2-1"
+CATALOG: dict[str, Any] = json.loads(pkgutil.get_data(__package__, "catalog.json").decode("utf-8"))
+
+ITEMS_BY_NAME = {item["name"]: item for item in CATALOG["items"]}
+ITEMS_BY_UNLOCKABLE = {item["key"][len("unlock:"):]: item for item in CATALOG["items"] if item["key"].startswith("unlock:")}
+LOCATIONS_BY_NAME = {location["name"]: location for location in CATALOG["locations"]}
+SURVIVORS = {survivor["name"]: survivor for survivor in CATALOG["survivors"]}
+FILLER_ITEM = "Lunar Coins"
 VICTORY_EVENT = "Survivor Victory"
+LOOP_HUB = "After Stage 5"
+
+EXPANSION_OPTIONS = {
+    "DLC1": "dlc_survivors_of_the_void",
+    "DLC2": "dlc_seekers_of_the_storm",
+    "DLC3": "dlc_alloyed_collective",
+    "DLC4": "dlc_hallowed_concepts",
+}
+
+
+def hub_name(stage: int) -> str:
+    return LOOP_HUB if stage >= 6 else f"Stage {stage}"
+
+
+def env_region_name(env: dict[str, Any]) -> str:
+    return env["item"][len("Environment: "):]
 
 
 class RoR2ChallengesItem(Item):
@@ -22,6 +46,9 @@ class RoR2ChallengesLocation(Location):
 
 class RoR2ChallengesWeb(WebWorld):
     theme = "ice"
+    rich_text_options_doc = True
+    option_groups = option_groups
+    options_presets = option_presets
     tutorials = [Tutorial(
         "Multiworld Setup Guide",
         "A guide to setting up Risk of Rain 2 Challenges for Archipelago.",
@@ -35,75 +62,304 @@ class RoR2ChallengesWeb(WebWorld):
 class RoR2ChallengesWorld(World):
     """
     Risk of Rain 2, randomized around its challenges: completing challenges, killing bosses and winning
-    runs sends checks, and the survivors, skills and items those challenges normally unlock are shuffled
-    into the multiworld. Win runs with enough different survivors to reach your goal.
+    runs sends checks, and the survivors, skills, items and environments those unlock are shuffled into
+    the multiworld. Win runs with enough different survivors to reach your goal.
     """
     game = GAME
     web = RoR2ChallengesWeb()
     options_dataclass = RoR2ChallengesOptions
     options: RoR2ChallengesOptions
 
-    item_name_to_id = {name: item.id for name, item in data.ITEMS.items()}
-    location_name_to_id = {name: location.id for name, location in data.LOCATIONS.items()}
+    item_name_to_id = {item["name"]: item["id"] for item in CATALOG["items"]}
+    location_name_to_id = {location["name"]: location["id"] for location in CATALOG["locations"]}
     item_name_groups = {
-        "Survivors": {name for name in data.ITEMS if name.startswith("Survivor: ")},
-        "Skills": {name for name in data.ITEMS if name.startswith("Skill: ")},
-        "Unlocks": {name for name in data.ITEMS if name.startswith("Unlock: ")},
+        "Survivors": {i["name"] for i in CATALOG["items"] if i["kind"] == "survivor"},
+        "Skills": {i["name"] for i in CATALOG["items"] if i["kind"] == "skill"},
+        "Skins": {i["name"] for i in CATALOG["items"] if i["kind"] == "skin"},
+        "Unlocks": {i["name"] for i in CATALOG["items"] if i["kind"] in ("item", "equipment")},
+        "Artifacts": {i["name"] for i in CATALOG["items"] if i["kind"] == "artifact"},
+        "Environments": {i["name"] for i in CATALOG["items"] if i["kind"] == "environment"},
     }
     location_name_groups = {
-        "Challenges": set(data.CHALLENGES),
-        "Survivor Wins": set(data.SURVIVOR_WINS),
+        "Challenges": {l["name"] for l in CATALOG["locations"] if l["kind"] == "challenge"},
+        "Bosses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "boss"},
+        "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
     }
+
+    # Filled in generate_early.
+    enabled_expansions: set[str]
+    survivors: dict[str, dict[str, Any]]
+    environments: dict[str, dict[str, Any]]  # base scene name -> environment
+    endings: dict[str, dict[str, Any]]
+    accepted_endings: list[str]
+    goal: int
+    included_locations: list[dict[str, Any]]
+    progression_items: set[str]
+    starting_environment: str | None
+
+    # ------------------------------------------------------------------ setup
+
+    def generate_early(self) -> None:
+        self.enabled_expansions = {dlc for dlc, option in EXPANSION_OPTIONS.items() if getattr(self.options, option).value}
+        self.survivors = {name: s for name, s in SURVIVORS.items() if self.expansions_enabled([s["expansion"]])}
+
+        # Environments of enabled expansions whose way in still exists (drop ones only reachable from disabled ones).
+        environments = {env["scenes"][0]: env for env in CATALOG["environments"] if self.expansions_enabled([env["expansion"]])}
+        changed = True
+        while changed:
+            changed = False
+            for scene, env in list(environments.items()):
+                sources = env["entry"].get("from_scenes")
+                if sources and not any(source in environments for source in sources):
+                    del environments[scene]
+                    changed = True
+        self.environments = environments
+
+        self.endings = {e["id"]: e for e in CATALOG["endings"] if e["scene"] in self.environments}
+        self.accepted_endings = [e for e in self.options.accepted_endings.value if e in self.endings]
+        if not self.accepted_endings:
+            raise OptionError(f"{self.player_name}: none of the accepted endings is available with the enabled DLCs.")
+
+        self.goal = min(self.options.goal_survivor_wins.value, len(self.survivors))
+
+        self.included_locations = [l for l in CATALOG["locations"] if self.location_included(l)]
+
+        self.progression_items = {i["name"] for i in CATALOG["items"] if i["kind"] in ("survivor", "environment")}
+        for location in self.included_locations:
+            for unlock in location["rules"].get("items", []):
+                self.progression_items.add(ITEMS_BY_UNLOCKABLE[unlock]["name"])
+        for env in self.environments.values():
+            for unlock in env["items"]:
+                self.progression_items.add(ITEMS_BY_UNLOCKABLE[unlock]["name"])
+
+        self.starting_environment = None
+        if self.options.environment_shuffle:
+            starts = sorted(env["item"] for env in self.environments.values() if env["entry"].get("start"))
+            self.starting_environment = self.random.choice(starts)
+
+    def expansions_enabled(self, expansions: list[str | None]) -> bool:
+        return all(e is None or e in self.enabled_expansions for e in expansions)
+
+    def location_included(self, location: dict[str, Any]) -> bool:
+        if not self.expansions_enabled(location["expansions"]):
+            return False
+        rules = location["rules"]
+        if rules.get("survivor") and rules["survivor"] not in self.survivors:
+            return False
+        if rules.get("scenes") and not any(scene in self.environments for scene in rules["scenes"]):
+            return False
+        for event in rules.get("events", []):
+            if event.startswith("Ending: ") and event[len("Ending: "):] not in self.endings:
+                return False
+        tags = set(location["tags"])
+        if location["kind"] == "challenge":
+            if location["category"] not in self.options.challenge_categories.value:
+                return False
+            if tags & self.options.excluded_challenge_tags.value:
+                return False
+            if "grind" in tags and self.options.grind_challenges == self.options.grind_challenges.option_remove:
+                return False
+        elif location["kind"] == "boss":
+            if not self.options.boss_checks:
+                return False
+        return True
+
+    # ------------------------------------------------------------------ regions and locations
 
     def create_regions(self) -> None:
         menu = Region("Menu", self.player, self.multiworld)
-        petrichor = Region("Petrichor V", self.player, self.multiworld)
-        self.multiworld.regions += [menu, petrichor]
-        menu.connect(petrichor, "Start a run")
+        hubs = {n: Region(hub_name(n), self.player, self.multiworld) for n in range(1, 7)}
+        env_regions = {scene: Region(env_region_name(env), self.player, self.multiworld) for scene, env in self.environments.items()}
+        self.multiworld.regions += [menu, *hubs.values(), *env_regions.values()]
+        menu.connect(hubs[1], "Start a run")
 
-        for name, location in data.LOCATIONS.items():
-            petrichor.locations.append(RoR2ChallengesLocation(self.player, name, location.id, petrichor))
+        for scene, env in self.environments.items():
+            region = env_regions[scene]
+            rule = self.environment_entry_rule(env)
+            entry = env["entry"]
+            if entry.get("start"):
+                hubs[1].connect(region, f"Stage 1 -> {region.name}", rule)
+            if "from_tier" in entry:
+                hub = hubs[entry["from_tier"] + 1]
+                hub.connect(region, f"{hub.name} -> {region.name}", rule)
+            for source in entry.get("from_scenes", []):
+                if source in env_regions:
+                    env_regions[source].connect(region, f"{env_regions[source].name} -> {region.name}", rule)
+            if env["tier"]:
+                region.connect(hubs[env["tier"] + 1], f"{region.name} -> {hub_name(env['tier'] + 1)}")
 
-        # One event per survivor; the goal counts them.
-        for survivor in data.SURVIVORS:
-            event = RoR2ChallengesLocation(self.player, f"Victory as {survivor.display_name}", None, petrichor)
+        for n in range(2, 6):
+            self.add_event(hubs[n], f"Reached Stage {n}")
+        self.add_event(hubs[6], "Can Loop")
+        for ending_id, ending in self.endings.items():
+            self.add_event(env_regions[ending["scene"]], f"Ending: {ending_id}")
+
+        for location in self.included_locations:
+            loc = RoR2ChallengesLocation(self.player, location["name"], location["id"], menu)
+            if "grind" in location["tags"] and self.options.grind_challenges == self.options.grind_challenges.option_no_progression:
+                loc.progress_type = LocationProgressType.EXCLUDED
+            menu.locations.append(loc)
+
+        for survivor in self.survivors.values():
+            event = RoR2ChallengesLocation(self.player, f"Victory as {survivor['display']}", None, menu)
             event.place_locked_item(RoR2ChallengesItem(VICTORY_EVENT, ItemClassification.progression, None, self.player))
-            petrichor.locations.append(event)
+            menu.locations.append(event)
 
-    def create_item(self, name: str) -> RoR2ChallengesItem:
-        item = data.ITEMS[name]
-        return RoR2ChallengesItem(name, item.classification, item.id, self.player)
+    def add_event(self, region: Region, name: str) -> None:
+        location = RoR2ChallengesLocation(self.player, name, None, region)
+        location.place_locked_item(RoR2ChallengesItem(name, ItemClassification.progression, None, self.player))
+        region.locations.append(location)
 
-    def get_filler_item_name(self) -> str:
-        return data.FILLER_ITEM
+    def environment_entry_rule(self, env: dict[str, Any]) -> Callable[[CollectionState], bool]:
+        needed = [env["item"]] if self.options.environment_shuffle else []
+        needed += env["entry"].get("events", [])
+        needed += [ITEMS_BY_UNLOCKABLE[unlock]["name"] for unlock in env["items"]]
+        if not needed:
+            return lambda state: True
+        return lambda state: state.has_all(needed, self.player)
 
-    def create_items(self) -> None:
-        pool = [self.create_item(name) for name in data.ITEMS if name != data.FILLER_ITEM]
-        location_count = len(data.LOCATIONS)
-        pool += [self.create_filler() for _ in range(location_count - len(pool))]
-        self.multiworld.itempool += pool
+    # ------------------------------------------------------------------ rules
 
     def can_play(self, state: CollectionState, survivor_name: str) -> bool:
-        survivor = data.SURVIVOR_BY_NAME[survivor_name]
-        return survivor.item is None or state.has(survivor.item, self.player)
+        unlockable = self.survivors[survivor_name]["unlockable"]
+        return unlockable is None or state.has(ITEMS_BY_UNLOCKABLE[unlockable]["name"], self.player)
+
+    def location_rule(self, rules: dict[str, Any]) -> Callable[[CollectionState], bool]:
+        player = self.player
+        survivor = rules.get("survivor")
+        items = [ITEMS_BY_UNLOCKABLE[unlock]["name"] for unlock in rules.get("items", [])]
+        all_endings = [f"Ending: {e}" for e in self.endings]
+        events, any_ending = [], False
+        for event in rules.get("events", []):
+            if event == "Any Ending":
+                any_ending = True
+            else:
+                events.append(event)
+        scene_regions = [env_region_name(self.environments[s]) for s in rules.get("scenes", []) if s in self.environments]
+        min_realms = rules.get("min_realms", 0)
+        realm_regions = [env_region_name(env) for scene, env in self.environments.items() if not env["tier"] and scene != "moon2"]
+
+        def rule(state: CollectionState) -> bool:
+            if survivor and not self.can_play(state, survivor):
+                return False
+            if items and not state.has_all(items, player):
+                return False
+            if events and not state.has_all(events, player):
+                return False
+            if any_ending and not state.has_any(all_endings, player):
+                return False
+            if scene_regions and not any(state.can_reach_region(r, player) for r in scene_regions):
+                return False
+            if min_realms and sum(state.can_reach_region(r, player) for r in realm_regions) < min_realms:
+                return False
+            return True
+
+        return rule
 
     def set_rules(self) -> None:
-        for name, location in data.LOCATIONS.items():
-            if location.survivor:
-                self.get_location(name).access_rule = \
-                    lambda state, survivor=location.survivor: self.can_play(state, survivor)
-        for survivor in data.SURVIVORS:
-            self.get_location(f"Victory as {survivor.display_name}").access_rule = \
-                lambda state, survivor=survivor.name: self.can_play(state, survivor)
+        for location in self.included_locations:
+            rules = dict(location["rules"])
+            if location["kind"] == "win":
+                rules["events"] = rules.get("events", [])
+            self.get_location(location["name"]).access_rule = self.win_rule(rules) if location["kind"] == "win" else self.location_rule(rules)
+        for survivor in self.survivors.values():
+            self.get_location(f"Victory as {survivor['display']}").access_rule = self.win_rule({"survivor": survivor["name"]})
+        self.multiworld.completion_condition[self.player] = lambda state: state.has(VICTORY_EVENT, self.player, self.goal)
 
-        goal = self.options.goal_survivor_wins.value
-        self.multiworld.completion_condition[self.player] = lambda state: state.has(VICTORY_EVENT, self.player, goal)
+    def win_rule(self, rules: dict[str, Any]) -> Callable[[CollectionState], bool]:
+        base = self.location_rule(rules)
+        accepted = [f"Ending: {e}" for e in self.accepted_endings]
+        return lambda state: base(state) and state.has_any(accepted, self.player)
+
+    # ------------------------------------------------------------------ items
+
+    def create_item(self, name: str) -> RoR2ChallengesItem:
+        item = ITEMS_BY_NAME[name]
+        progression = getattr(self, "progression_items", None)
+        if item["kind"] in ("survivor", "environment") or (progression is not None and name in progression):
+            classification = ItemClassification.progression
+        elif item["kind"] in ("skill", "item", "equipment", "artifact"):
+            classification = ItemClassification.useful
+        else:
+            classification = ItemClassification.filler
+        return RoR2ChallengesItem(name, classification, item["id"], self.player)
+
+    def get_filler_item_name(self) -> str:
+        return FILLER_ITEM
+
+    def available_items(self, kind: str) -> list[str]:
+        result = []
+        for item in CATALOG["items"]:
+            if item["kind"] != kind or not self.expansions_enabled(item["expansions"]):
+                continue
+            if item["survivor"] and item["survivor"] not in self.survivors:
+                continue
+            if kind == "environment" and (not self.options.environment_shuffle or item["key"][len("env:"):] not in self.environments):
+                continue
+            result.append(item["name"])
+        return result
+
+    def create_items(self) -> None:
+        location_count = len(self.included_locations)
+        precollect: list[str] = []
+
+        environments = self.available_items("environment")
+        if self.starting_environment:
+            environments.remove(self.starting_environment)
+            precollect.append(self.starting_environment)
+
+        core = self.available_items("survivor") + environments
+        optional = {kind: self.available_items(kind) for kind in ("item", "equipment", "skill", "artifact")}
+        for kind in optional:
+            self.random.shuffle(optional[kind])
+        core_optional = [name for kind in ("item", "equipment", "skill", "artifact") for name in optional[kind]]
+        pool = core + core_optional
+
+        # Excluded locations (grind challenges without progression) may only hold filler, so non-filler
+        # items must fit in the remaining locations. Move the least important to the starting inventory.
+        excluded = sum(1 for l in self.included_locations if "grind" in l["tags"])             if self.options.grind_challenges == self.options.grind_challenges.option_no_progression else 0
+        capacity = location_count - excluded
+        for kind in ("artifact", "skill", "item", "equipment"):
+            for name in optional[kind]:
+                if len(pool) <= capacity:
+                    break
+                if name not in self.progression_items:
+                    pool.remove(name)
+                    precollect.append(name)
+        if len(pool) > capacity:
+            raise OptionError(f"{self.player_name}: only {location_count} locations for {len(pool)} required items. "
+                              "Enable more challenge categories or boss checks.")
+
+        skins = self.available_items("skin")
+        self.random.shuffle(skins)
+        if self.options.skins == self.options.skins.option_fill:
+            room = location_count - len(pool)
+            pool += skins[:room]
+            precollect += skins[room:]
+        else:
+            precollect += skins
+
+        pool += [FILLER_ITEM] * (location_count - len(pool))
+        self.multiworld.itempool += [self.create_item(name) for name in pool]
+        for name in precollect:
+            self.multiworld.push_precollected(self.create_item(name))
+
+    # ------------------------------------------------------------------ output
 
     def fill_slot_data(self) -> Mapping[str, Any]:
+        ending_defs = {e["id"]: e["ending"] for e in CATALOG["endings"]}
+        included_bosses = {l["key"] for l in self.included_locations if l["kind"] == "boss"}
+        gated_scenes = sorted(scene for env in CATALOG["environments"] for scene in env["scenes"]) \
+            if self.options.environment_shuffle else []
         return {
-            "catalog_version": CATALOG_VERSION,
-            "goal_survivor_wins": self.options.goal_survivor_wins.value,
-            # The client maps game events to locations and items to effects with these tables.
-            "locations": {location.key: location.id for location in data.LOCATIONS.values()},
-            "items": {str(item.id): item.payload for item in data.ITEMS.values()},
+            "catalog_version": CATALOG["version"],
+            "goal_survivor_wins": self.goal,
+            "accepted_endings": [ending_defs[e] for e in self.accepted_endings],
+            "environment_shuffle": bool(self.options.environment_shuffle),
+            "challenge_lunar_coins": bool(self.options.challenge_lunar_coins),
+            "gated_scenes": gated_scenes,
+            "locations": {l["key"]: l["id"] for l in self.included_locations},
+            "items": {str(i["id"]): i["payload"] for i in CATALOG["items"]},
+            "boss_bodies": {body: f"boss:{boss}" for body, boss in CATALOG["boss_bodies"].items()
+                            if f"boss:{boss}" in included_bosses},
         }

@@ -23,12 +23,14 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal const string SupportedCatalogPrefix = "m2-";
+        internal const string SupportedCatalogPrefix = "m3-";
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
         private static Dictionary<long, string> _itemPayloads = new Dictionary<long, string>();
         private static int _goalSurvivorWins = int.MaxValue;
+        private static HashSet<string> _acceptedEndings = new HashSet<string>();
+        private static Dictionary<string, string> _bossBodies = new Dictionary<string, string>();
         private static bool _goalSent;
 
         /// <summary>Allows binding a profile that already has gameplay stats. Dev testing only.</summary>
@@ -47,10 +49,21 @@ namespace ROR2Challenges.Connection
             ChallengeInterceptor.ChallengeCompleted += id => SendLocations("ach:" + id);
             RunOutcomeTracker.SurvivorWon += (survivor, ending) =>
             {
+                if (!IsConnected) return; // Sent on the next connect if the ending counts.
+                if (!_acceptedEndings.Contains(ending))
+                {
+                    Notify.Chat($"{ending} is not one of this seed's accepted endings, so this win does not count.");
+                    return;
+                }
                 SendLocations("win:" + survivor);
                 EvaluateGoal();
             };
-            BossKillTracker.BossKilledFirstTime += body => SendLocations("boss:" + body);
+            BossKillTracker.BossKilledFirstTime += body =>
+            {
+                if (!IsConnected || !_bossBodies.TryGetValue(body, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
+                SendLocations(key);
+                Notify.Chat($"Boss check: <color=#ff7c7c>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
+            };
             ProfileGuard.Deactivated += profile => Disconnect("the Archipelago profile is no longer active");
         }
 
@@ -182,6 +195,10 @@ namespace ROR2Challenges.Connection
                     return false;
                 }
                 _goalSurvivorWins = Convert.ToInt32(slotData["goal_survivor_wins"]);
+                _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
+                _bossBodies = ((JObject)slotData["boss_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
+                ChallengeInterceptor.AwardLunarCoins = Convert.ToBoolean(slotData["challenge_lunar_coins"]);
+                Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
                 _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());
                 _itemPayloads = ((JObject)slotData["items"]).Properties().ToDictionary(p => long.Parse(p.Name), p => p.Value.Value<string>());
                 Log.Info($"Slot data: catalog {catalog}, goal {_goalSurvivorWins} survivor win(s), {_locationIds.Count} locations, {_itemPayloads.Count} item types.");
@@ -209,8 +226,8 @@ namespace ROR2Challenges.Connection
         {
             var store = ProgressStore.For(profile);
             var keys = store.CompletedChallenges.Select(id => "ach:" + id)
-                .Concat(store.BossKills.Select(body => "boss:" + body))
-                .Concat(store.SurvivorWins.Select(win => "win:" + win.Survivor))
+                .Concat(store.BossKills.Where(_bossBodies.ContainsKey).Select(body => _bossBodies[body]))
+                .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))
                 .Distinct()
                 .ToArray();
             SendLocations(keys);
@@ -262,6 +279,11 @@ namespace ROR2Challenges.Connection
                     if (!UnlockGate.Grant(unlockable, announce: false))
                         Log.Warning($"Could not grant unlockable {unlockable}.");
                     else if (!had)
+                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                }
+                else if (payload.StartsWith("env:"))
+                {
+                    if (Stages.EnvironmentGate.Unlock(payload.Substring("env:".Length).Split(',')))
                         Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
                 }
                 else if (payload.StartsWith("coins:") && isNew)

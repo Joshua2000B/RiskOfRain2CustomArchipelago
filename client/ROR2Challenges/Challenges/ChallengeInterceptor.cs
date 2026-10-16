@@ -19,6 +19,9 @@ namespace ROR2Challenges.Challenges
         /// <summary>Raised once per newly completed challenge (achievement identifier).</summary>
         internal static event Action<string> ChallengeCompleted;
 
+        /// <summary>Whether completing a challenge still gives its vanilla lunar coins (seed option).</summary>
+        internal static bool AwardLunarCoins = true;
+
         internal static void Install()
         {
             On.RoR2.UserProfile.HasAchievement += UserProfile_HasAchievement;
@@ -83,7 +86,7 @@ namespace ROR2Challenges.Challenges
             // Keep the lunar coin reward the challenge normally gives.
             var def = self.achievementDef;
             var networkUser = owner.localUser?.currentNetworkUser;
-            if (def != null && def.lunarCoinReward != 0 && networkUser)
+            if (AwardLunarCoins && def != null && def.lunarCoinReward != 0 && networkUser)
                 networkUser.CallCmdAwardLunarCoins(def.lunarCoinReward);
             Log.Debug($"Suppressed vanilla reward \"{def?.unlockableRewardIdentifier}\" for {def?.identifier}.");
         }

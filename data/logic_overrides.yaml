@@ -1,0 +1,195 @@
+# Hand-curated logic layered on top of data/dump/game_dump.json by tools/build_catalog.py.
+#
+# Rule vocabulary (all optional, combined with AND):
+#   survivor: <SurvivorDef name>      the challenge must be done as this survivor
+#   scenes:   [scene, ...]            ANY of these environments must be reachable
+#   events:   [event, ...]            ALL of these must be reachable. Events:
+#                                       "Reached Stage N" (N = 2..5), "Can Loop",
+#                                       "Ending: <ending id>", "Any Ending"
+#   items:    [unlockable, ...]       ALL of these Archipelago unlocks are needed (e.g. Items.Crowbar)
+#   min_realms: N                     at least N hidden realms reachable
+#   tags:     [online|monsoon|grind|long_run|luck|experimental|verify]
+#
+# "experimental" marks logic for Alloyed Collective / Hallowed Concepts content whose access paths
+# are guessed and must be verified in M4. "verify" marks base-game facts not yet confirmed.
+
+display_name_fixes:
+  # Raw English strings from the game that contain decorative glyphs.
+  "「V??oid Fiend』": "Void Fiend"
+  "「Voidling」": "Voidling"
+
+ignored_survivors: [Heretic]
+
+# Variant scenes share one Environment item with their base scene.
+scene_variants:
+  golemplains2: golemplains
+  blackbeach2: blackbeach
+  lakesnight: lakes
+  villagenight: village
+  habitatfall: habitat
+  ironalluvium2: ironalluvium
+  artifactworld01: artifactworld
+  artifactworld02: artifactworld
+  artifactworld03: artifactworld
+
+# Scenes that never become Environment items (tests, trials whose access is unknown, Simulacrum).
+ungated_scenes: [artreview, testotherbrother, soul_perftest, sad1, soul1, surv2]
+
+# Ordered stages (stage_order 1-5) come from the dump. Stages that are only reachable through an
+# alternate path (not chosen at random) attach to their parent scene instead of the stage hub.
+alternate_path_stages:
+  habitat: {from_scenes: [lemuriantemple]}            # Colossus path (SotS)
+  helminthroost: {from_tier: 4}                        # follows the existing Explore-mode graph
+  conduitcanyon: {from_scenes: [computationalexchange], tags: [experimental]}
+
+# Hidden realms and special stages: where they are entered from.
+#   from_tier: N   reachable once any stage-N environment is reachable (portal after that stage)
+#   from_scenes:   reachable from any of these environments
+#   events:        extra requirements
+#   items:         Archipelago unlocks needed to use the way in
+realms:
+  bazaar: {from_tier: 1}
+  arena: {from_scenes: [bazaar]}                       # Void Fields, via the Null Portal
+  goldshores: {from_tier: 3, tags: [verify]}           # Gilded Coast gold portal
+  mysteryspace: {from_tier: 5, events: ["Can Loop"]}   # A Moment, Fractured (Celestial Portal)
+  # A Moment, Whole: Celestial Portal while holding Beads of Fealty, which only drops once Mercenary
+  # is unlocked (Characters.Mercenary also unlocks Beads of Fealty).
+  limbo: {from_tier: 5, events: ["Can Loop"], items: [Characters.Mercenary]}
+  artifactworld: {from_scenes: [skymeadow]}            # Bulwark's Ambry (artifact code)
+  moon2: {from_tier: 5}                                # Commencement
+  voidstage: {from_scenes: [arena]}                    # Void Locus
+  voidraid: {from_scenes: [voidstage, moon2]}          # The Planetarium
+  meridian: {from_scenes: [habitat]}                   # Prime Meridian
+  computationalexchange: {from_tier: 1, tags: [experimental]}
+  solutionalhaunt: {from_scenes: [conduitcanyon], tags: [experimental]}
+  solusweb: {from_scenes: [solutionalhaunt], tags: [experimental]}
+  champrush: {from_tier: 1, tags: [experimental]}      # Soulbound Threshold
+  ultima: {from_scenes: [champrush], tags: [experimental]}
+
+endings:
+  mithrix: {ending: MainEnding, scene: moon2}
+  obliteration: {ending: ObliterationEnding, scene: mysteryspace}
+  twisted_scavenger: {ending: LimboEnding, scene: limbo}
+  voidling: {ending: VoidEnding, scene: voidraid}
+  false_son: {ending: RebirthEndingDef, scene: meridian}
+  solus_heart: {ending: DecompileEnding, scene: solusweb, tags: [experimental]}
+  nkuhana: {ending: CRSacrificeEndingGood, scene: champrush, tags: [experimental]}
+
+# Bosses are encounters, not bodies: only the body whose death ends the fight counts.
+bosses:
+  BeetleQueen: {name: Beetle Queen, bodies: [BeetleQueen2Body], events: ["Reached Stage 2"]}
+  ClayDunestrider: {name: Clay Dunestrider, bodies: [ClayBossBody], events: ["Reached Stage 2"]}
+  StoneTitan: {name: Stone Titan, bodies: [TitanBody]}
+  WanderingVagrant: {name: Wandering Vagrant, bodies: [VagrantBody]}
+  MagmaWorm: {name: Magma Worm, bodies: [MagmaWormBody], events: ["Reached Stage 3"]}
+  ImpOverlord: {name: Imp Overlord, bodies: [ImpBossBody], events: ["Reached Stage 3"]}
+  Grovetender: {name: Grovetender, bodies: [GravekeeperBody], events: ["Reached Stage 3"]}
+  SolusControlUnit: {name: Solus Control Unit, bodies: [RoboBallBossBody], events: ["Reached Stage 3"]}
+  Grandparent: {name: Grandparent, bodies: [GrandParentBody], events: ["Reached Stage 5"]}
+  OverloadingWorm: {name: Overloading Worm, bodies: [ElectricWormBody], events: ["Can Loop"]}
+  Scavenger: {name: Scavenger, bodies: [ScavBody], events: ["Can Loop"]}
+  AlloyWorshipUnit: {name: Alloy Worship Unit, bodies: [SuperRoboBallBossBody], scenes: [shipgraveyard]}
+  Aurelionite: {name: Aurelionite, bodies: [TitanGoldBody], scenes: [goldshores]}
+  Mithrix: {name: Mithrix, bodies: [BrotherHurtBody], scenes: [moon2]}
+  TwistedScavenger: {name: Twisted Scavenger, bodies: [ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body], scenes: [limbo]}
+  XiConstruct: {name: Xi Construct, bodies: [MegaConstructBody], events: ["Reached Stage 3"]}
+  VoidDevastator: {name: Void Devastator, bodies: [VoidMegaCrabBody], events: ["Can Loop"], tags: [verify]}
+  Voidling: {name: Voidling, bodies: [MiniVoidRaidCrabBodyPhase3], scenes: [voidraid], tags: [verify]}
+  FalseSon: {name: False Son, bodies: [FalseSonBossBodyBrokenLunarShard], scenes: [meridian], tags: [verify]}
+  AlloyHunter: {name: Alloy Hunter, bodies: [VultureHunterBody], scenes: [conduitcanyon], tags: [experimental]}
+  SolusWing: {name: Solus Wing, bodies: [SolusWingBody], events: ["Reached Stage 3"], tags: [experimental]}
+  SolusAmalgamator: {name: Solus Amalgamator, bodies: [SolusAmalgamatorBody], events: ["Reached Stage 3"], tags: [experimental]}
+  SolusHeart: {name: Solus Heart, bodies: [SolusHeartBody], scenes: [solusweb], tags: [experimental]}
+  Shruum: {name: Shruum, bodies: [BigMushBody], events: ["Reached Stage 3"], tags: [experimental]}
+  CorrodedWurms: {name: Corroded Wurms, bodies: [GildedWurmLaserBody, GildedWurmOrbBody], events: ["Reached Stage 3"], tags: [experimental]}
+  LynxTotem: {name: Lynx Totem, bodies: [TotemBody], events: ["Reached Stage 3"], tags: [experimental]}
+  AnimaHarvester: {name: Anima Harvester, bodies: [ReaperBossBody], scenes: [champrush], tags: [experimental]}
+  EchoOfProvidence: {name: Echo of Providence, bodies: [ProvFinalBody], scenes: [champrush], tags: [experimental]}
+
+# Champion bodies from the dump that are deliberately not bosses (phases, logbook copies, allies).
+ignored_bodies: [BrotherBody, BrotherThroneBody, BrotherPhantomBody, BrotherBodyLogbook, ITBrotherBody,
+  MiniVoidRaidCrabBodyBase, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2,
+  FalseSonBossBody, FalseSonBossBodyLunarShard, SolusHeartBody_Logbook, SolusHeartBody_Offering,
+  SolusWingLogbookBody, VoidMegaCrabAllyBody, PlayerSpiritForm, ScavSanctum1Body, ScavSanctum2Body,
+  ScavSanctum3Body, TotemMergedBody, ReaperBody, ReaperBossMalachiteBody, ProvBody, ProvDesperationBody,
+  ProvStationaryBody]
+
+# Rules derived from the tracker's base class (see data/achievements_snapshot.csv).
+base_class_rules:
+  BaseStatMilestoneAchievement: {tags: [grind]}
+  BasePerSurvivorClearGameMonsoonAchievement: {events: ["Any Ending"], tags: [monsoon]}
+  BasePerSurvivorClearGameHexesAchievement: {events: ["Any Ending"], tags: [luck], }
+  BasePerSurvivorBeatBrotherMaxKarmaAchievement: {events: ["Ending: mithrix"], tags: [long_run]}
+  BasePerSurvivorPurgeAchievement: {scenes: [solusweb], tags: [experimental]}
+  BasePerSurvivorDecompileAchievement: {events: ["Ending: solus_heart"], tags: [experimental]}
+  BasePerSurvivorClearChampRushAchievement: {scenes: [champrush], tags: [experimental]}
+  BasePerSurvivorClearUltimaAchievement: {scenes: [ultima], tags: [experimental]}
+  BaseObtainArtifactAchievement: {scenes: [artifactworld]}
+
+# Rules matched by identifier suffix (applied after base-class rules).
+suffix_rules:
+  ClearMeridianEvent: {scenes: [meridian]}
+
+achievements:
+  # --- general / item unlocks ---
+  CarryLunarItems: {tags: [long_run]}
+  CleanupDuty: {scenes: [skymeadow]}
+  Complete20Stages: {events: ["Can Loop"], tags: [long_run]}
+  CompleteMainEnding: {events: ["Ending: mithrix"]}
+  CompleteMainEndingHard: {events: ["Ending: mithrix"], tags: [monsoon]}
+  CompleteMultiBossShrine: {tags: [luck]}
+  CompletePrismaticTrial: {tags: [online]}
+  CompleteThreeStages: {events: ["Reached Stage 4"]}
+  CompleteThreeStagesWithoutHealing: {events: ["Reached Stage 4"]}
+  CompleteUnknownEnding: {events: ["Ending: obliteration"]}
+  CompleteVoidEnding: {events: ["Ending: voidling"]}
+  DefeatFalseSon: {scenes: [meridian]}
+  DefeatSuperRoboBallBoss: {scenes: [shipgraveyard]}
+  FailShrineChance: {tags: [luck]}
+  FindDevilAltar: {tags: [verify]}
+  FindTimedChest: {scenes: [frozenwall]}
+  FindUniqueNewtStatues: {events: ["Reached Stage 5"], tags: [long_run]}
+  FreeDrifter: {scenes: [solutionalhaunt], tags: [experimental]}
+  FreeMage: {tags: [verify]}
+  HardEliteBossKill: {tags: [monsoon]}
+  KillBossQuantityInRun: {events: ["Can Loop"], tags: [long_run]}
+  KillElementalLemurians: {scenes: [goolake]}
+  KillGoldTitanInOneCycle: {scenes: [goldshores]}
+  LoopOnce: {events: ["Can Loop"]}
+  MultiCombatShrine: {tags: [luck]}
+  NeverBackDown: {events: ["Reached Stage 5"]}
+  RepeatedlyDuplicateItems: {tags: [luck]}
+  RescueTreebot: {tags: [verify]}
+  StayAlive1: {events: ["Reached Stage 4"], tags: [long_run]}
+  SuicideHermitCrabs: {tags: [long_run]}
+  UseThreePortals: {min_realms: 3}
+  UnlockFalseSon: {scenes: [meridian], tags: [verify]}
+  ActivateChef: {scenes: [lemuriantemple]}
+  ChampRushRitualCompleted: {scenes: [champrush], tags: [experimental]}
+  BeatArena: {scenes: [arena]}
+  ObtainArtifactRebirth: {scenes: [], tags: [verify]}    # Shrine of Rebirth, not Bulwark's Ambry
+  # --- survivor-specific ---
+  Bandit2RevolverFinale: {events: ["Ending: mithrix"]}
+  BurnMithrix: {scenes: [moon2]}
+  CaptainSupplyDropFinale: {events: ["Ending: mithrix"]}
+  CaptainVisitSeveralStages: {events: ["Can Loop"], tags: [long_run]}
+  CommandoKillOverloadingWorm: {events: ["Can Loop"]}
+  CommandoNonLunarEndurance: {events: ["Can Loop"], tags: [long_run]}
+  CrocoClearGameRestack: {events: ["Any Ending"]}
+  CrocoKillScavenger: {events: ["Can Loop"]}
+  DrifterTinkerAchievement: {scenes: [solutionalhaunt], tags: [experimental]}
+  DroneTechDefeatVultureBossWhileAirborne: {scenes: [conduitcanyon], tags: [experimental]}
+  Enforcer2RepeatedlyDamageMagmaWorm: {events: ["Reached Stage 3"]}
+  FalseSonKillMithrixWithGoldenGal: {scenes: [moon2]}
+  HuntressCollectArtifact: {scenes: [artifactworld]}
+  HuntressCollectCrowbars: {items: [Items.Crowbar]}
+  HuntressMaintainFullHealthOnFrozenWall: {scenes: [frozenwall, wispgraveyard]}
+  LoaderKillLoaders: {scenes: [artifactworld]}
+  LoaderSpeedRun: {scenes: [mysteryspace]}
+  MagePillarSkip: {scenes: [moon2]}
+  MercCompleteTrialWithFullHealth: {tags: [online]}
+  ToolbotBeatArenaLater: {scenes: [arena], events: ["Can Loop"]}
+  ToolbotGuardTeleporter: {events: ["Reached Stage 2"]}
+  ToolbotKillImpBossWithBfg: {items: [Items.BFG], events: ["Reached Stage 3"]}
+  TreebotClearGameWithLunars: {events: ["Any Ending"]}
+  TreebotDunkClayBoss: {scenes: [goolake]}

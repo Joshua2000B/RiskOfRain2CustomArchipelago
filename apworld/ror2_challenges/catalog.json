@@ -1,0 +1,7162 @@
+{
+ "version": "m3-1",
+ "game_build": "1.5.0",
+ "expansions": {
+  "DLC1": "Survivors of the Void",
+  "DLC2": "Seekers of the Storm",
+  "DLC3": "Alloyed Collective",
+  "DLC4": "Hallowed Concepts"
+ },
+ "survivors": [
+  {
+   "name": "Acolyte",
+   "display": "Acolyte",
+   "body": "AcolyteBody",
+   "unlockable": "Characters.Acolyte",
+   "expansion": "DLC4"
+  },
+  {
+   "name": "Bandit2",
+   "display": "Bandit",
+   "body": "Bandit2Body",
+   "unlockable": "Characters.Bandit2",
+   "expansion": null
+  },
+  {
+   "name": "Captain",
+   "display": "Captain",
+   "body": "CaptainBody",
+   "unlockable": "Characters.Captain",
+   "expansion": null
+  },
+  {
+   "name": "Chef",
+   "display": "CHEF",
+   "body": "ChefBody",
+   "unlockable": "Characters.Chef",
+   "expansion": "DLC2"
+  },
+  {
+   "name": "Commando",
+   "display": "Commando",
+   "body": "CommandoBody",
+   "unlockable": null,
+   "expansion": null
+  },
+  {
+   "name": "Croco",
+   "display": "Acrid",
+   "body": "CrocoBody",
+   "unlockable": "Characters.Croco",
+   "expansion": null
+  },
+  {
+   "name": "Drifter",
+   "display": "Drifter",
+   "body": "DrifterBody",
+   "unlockable": "Characters.Drifter",
+   "expansion": "DLC3"
+  },
+  {
+   "name": "DroneTech",
+   "display": "Operator",
+   "body": "DroneTechBody",
+   "unlockable": null,
+   "expansion": "DLC3"
+  },
+  {
+   "name": "Enforcer2",
+   "display": "Enforcer",
+   "body": "Enforcer2Body",
+   "unlockable": null,
+   "expansion": "DLC4"
+  },
+  {
+   "name": "Engi",
+   "display": "Engineer",
+   "body": "EngiBody",
+   "unlockable": "Characters.Engineer",
+   "expansion": null
+  },
+  {
+   "name": "FalseSon",
+   "display": "False Son",
+   "body": "FalseSonBody",
+   "unlockable": "Characters.FalseSon",
+   "expansion": "DLC2"
+  },
+  {
+   "name": "Huntress",
+   "display": "Huntress",
+   "body": "HuntressBody",
+   "unlockable": null,
+   "expansion": null
+  },
+  {
+   "name": "Loader",
+   "display": "Loader",
+   "body": "LoaderBody",
+   "unlockable": "Characters.Loader",
+   "expansion": null
+  },
+  {
+   "name": "Mage",
+   "display": "Artificer",
+   "body": "MageBody",
+   "unlockable": "Characters.Mage",
+   "expansion": null
+  },
+  {
+   "name": "Merc",
+   "display": "Mercenary",
+   "body": "MercBody",
+   "unlockable": "Characters.Mercenary",
+   "expansion": null
+  },
+  {
+   "name": "Railgunner",
+   "display": "Railgunner",
+   "body": "RailgunnerBody",
+   "unlockable": null,
+   "expansion": "DLC1"
+  },
+  {
+   "name": "Seeker",
+   "display": "Seeker",
+   "body": "SeekerBody",
+   "unlockable": null,
+   "expansion": "DLC2"
+  },
+  {
+   "name": "Toolbot",
+   "display": "MUL-T",
+   "body": "ToolbotBody",
+   "unlockable": "Characters.Toolbot",
+   "expansion": null
+  },
+  {
+   "name": "Treebot",
+   "display": "REX",
+   "body": "TreebotBody",
+   "unlockable": "Characters.Treebot",
+   "expansion": null
+  },
+  {
+   "name": "VoidSurvivor",
+   "display": "Void Fiend",
+   "body": "VoidSurvivorBody",
+   "unlockable": "Characters.VoidSurvivor",
+   "expansion": "DLC1"
+  }
+ ],
+ "environments": [
+  {
+   "key": "env:ancientloft",
+   "item": "Environment: Aphelian Sanctuary",
+   "scenes": [
+    "ancientloft"
+   ],
+   "tier": 2,
+   "expansion": "DLC1",
+   "variant_expansions": [
+    "DLC1"
+   ],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:arena",
+   "item": "Environment: Void Fields",
+   "scenes": [
+    "arena"
+   ],
+   "tier": null,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_scenes": [
+     "bazaar"
+    ]
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:artifactworld",
+   "item": "Environment: Bulwark's Ambry",
+   "scenes": [
+    "artifactworld",
+    "artifactworld01",
+    "artifactworld02",
+    "artifactworld03"
+   ],
+   "tier": null,
+   "expansion": null,
+   "variant_expansions": [
+    "DLC2"
+   ],
+   "entry": {
+    "from_scenes": [
+     "skymeadow"
+    ]
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:bazaar",
+   "item": "Environment: Bazaar Between Time",
+   "scenes": [
+    "bazaar"
+   ],
+   "tier": null,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:blackbeach",
+   "item": "Environment: Distant Roost",
+   "scenes": [
+    "blackbeach",
+    "blackbeach2"
+   ],
+   "tier": 1,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "start": true
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:champrush",
+   "item": "Environment: Soulbound Threshold",
+   "scenes": [
+    "champrush"
+   ],
+   "tier": null,
+   "expansion": "DLC4",
+   "variant_expansions": [
+    "DLC4"
+   ],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "env:computationalexchange",
+   "item": "Environment: Computational Exchange",
+   "scenes": [
+    "computationalexchange"
+   ],
+   "tier": null,
+   "expansion": "DLC3",
+   "variant_expansions": [
+    "DLC3"
+   ],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "env:conduitcanyon",
+   "item": "Environment: Conduit Canyon",
+   "scenes": [
+    "conduitcanyon"
+   ],
+   "tier": 4,
+   "expansion": "DLC3",
+   "variant_expansions": [
+    "DLC3"
+   ],
+   "entry": {
+    "from_scenes": [
+     "computationalexchange"
+    ]
+   },
+   "items": [],
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "env:dampcavesimple",
+   "item": "Environment: Abyssal Depths",
+   "scenes": [
+    "dampcavesimple"
+   ],
+   "tier": 4,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 3
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:foggyswamp",
+   "item": "Environment: Wetland Aspect",
+   "scenes": [
+    "foggyswamp"
+   ],
+   "tier": 2,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:frozenwall",
+   "item": "Environment: Rallypoint Delta",
+   "scenes": [
+    "frozenwall"
+   ],
+   "tier": 3,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 2
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:fungal",
+   "item": "Environment: Damp Caverns",
+   "scenes": [
+    "fungal"
+   ],
+   "tier": 3,
+   "expansion": "DLC4",
+   "variant_expansions": [
+    "DLC4"
+   ],
+   "entry": {
+    "from_tier": 2
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:goldshores",
+   "item": "Environment: Gilded Coast",
+   "scenes": [
+    "goldshores"
+   ],
+   "tier": null,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 3
+   },
+   "items": [],
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "env:golemplains",
+   "item": "Environment: Titanic Plains",
+   "scenes": [
+    "golemplains",
+    "golemplains2"
+   ],
+   "tier": 1,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "start": true
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:goolake",
+   "item": "Environment: Abandoned Aqueduct",
+   "scenes": [
+    "goolake"
+   ],
+   "tier": 2,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:habitat",
+   "item": "Environment: Treeborn Colony",
+   "scenes": [
+    "habitat",
+    "habitatfall"
+   ],
+   "tier": 3,
+   "expansion": "DLC2",
+   "variant_expansions": [
+    "DLC2"
+   ],
+   "entry": {
+    "from_scenes": [
+     "lemuriantemple"
+    ]
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:helminthroost",
+   "item": "Environment: Helminth Hatchery",
+   "scenes": [
+    "helminthroost"
+   ],
+   "tier": 5,
+   "expansion": "DLC2",
+   "variant_expansions": [
+    "DLC2"
+   ],
+   "entry": {
+    "from_tier": 4
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:ironalluvium",
+   "item": "Environment: Iron Alluvium",
+   "scenes": [
+    "ironalluvium",
+    "ironalluvium2"
+   ],
+   "tier": 3,
+   "expansion": "DLC3",
+   "variant_expansions": [
+    "DLC3"
+   ],
+   "entry": {
+    "from_tier": 2
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:lakes",
+   "item": "Environment: Verdant Falls",
+   "scenes": [
+    "lakes",
+    "lakesnight"
+   ],
+   "tier": 1,
+   "expansion": null,
+   "variant_expansions": [
+    "DLC2"
+   ],
+   "entry": {
+    "start": true
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:lemuriantemple",
+   "item": "Environment: Reformed Altar",
+   "scenes": [
+    "lemuriantemple"
+   ],
+   "tier": 2,
+   "expansion": "DLC2",
+   "variant_expansions": [
+    "DLC2"
+   ],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:limbo",
+   "item": "Environment: A Moment, Whole",
+   "scenes": [
+    "limbo"
+   ],
+   "tier": null,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 5,
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "items": [
+    "Characters.Mercenary"
+   ],
+   "tags": []
+  },
+  {
+   "key": "env:meridian",
+   "item": "Environment: Prime Meridian",
+   "scenes": [
+    "meridian"
+   ],
+   "tier": null,
+   "expansion": "DLC2",
+   "variant_expansions": [
+    "DLC2"
+   ],
+   "entry": {
+    "from_scenes": [
+     "habitat"
+    ]
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:mire",
+   "item": "Environment: Tenebrous Quagmire",
+   "scenes": [
+    "mire"
+   ],
+   "tier": 3,
+   "expansion": "DLC4",
+   "variant_expansions": [
+    "DLC4"
+   ],
+   "entry": {
+    "from_tier": 2
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:moon2",
+   "item": "Environment: Commencement",
+   "scenes": [
+    "moon2"
+   ],
+   "tier": null,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 5
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:mysteryspace",
+   "item": "Environment: A Moment, Fractured",
+   "scenes": [
+    "mysteryspace"
+   ],
+   "tier": null,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 5,
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:nest",
+   "item": "Environment: Pretender's Precipice",
+   "scenes": [
+    "nest"
+   ],
+   "tier": 2,
+   "expansion": "DLC3",
+   "variant_expansions": [
+    "DLC3"
+   ],
+   "entry": {
+    "from_tier": 1
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:repurposedcrater",
+   "item": "Environment: Repurposed Crater",
+   "scenes": [
+    "repurposedcrater"
+   ],
+   "tier": 4,
+   "expansion": "DLC3",
+   "variant_expansions": [
+    "DLC3"
+   ],
+   "entry": {
+    "from_tier": 3
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:rootjungle",
+   "item": "Environment: Sundered Grove",
+   "scenes": [
+    "rootjungle"
+   ],
+   "tier": 4,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 3
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:sanctum",
+   "item": "Environment: Lurid Basilica",
+   "scenes": [
+    "sanctum"
+   ],
+   "tier": 4,
+   "expansion": "DLC4",
+   "variant_expansions": [
+    "DLC4"
+   ],
+   "entry": {
+    "from_tier": 3
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:shipgraveyard",
+   "item": "Environment: Siren's Call",
+   "scenes": [
+    "shipgraveyard"
+   ],
+   "tier": 4,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 3
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:skymeadow",
+   "item": "Environment: Sky Meadow",
+   "scenes": [
+    "skymeadow"
+   ],
+   "tier": 5,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 4
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:snowyforest",
+   "item": "Environment: Siphoned Forest",
+   "scenes": [
+    "snowyforest"
+   ],
+   "tier": 1,
+   "expansion": "DLC1",
+   "variant_expansions": [
+    "DLC1"
+   ],
+   "entry": {
+    "start": true
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:solusweb",
+   "item": "Environment: Neural Sanctum",
+   "scenes": [
+    "solusweb"
+   ],
+   "tier": null,
+   "expansion": "DLC3",
+   "variant_expansions": [
+    "DLC3"
+   ],
+   "entry": {
+    "from_scenes": [
+     "solutionalhaunt"
+    ]
+   },
+   "items": [],
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "env:solutionalhaunt",
+   "item": "Environment: Solutional Haunt",
+   "scenes": [
+    "solutionalhaunt"
+   ],
+   "tier": null,
+   "expansion": "DLC3",
+   "variant_expansions": [
+    "DLC3"
+   ],
+   "entry": {
+    "from_scenes": [
+     "conduitcanyon"
+    ]
+   },
+   "items": [],
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "env:sulfurpools",
+   "item": "Environment: Sulfur Pools",
+   "scenes": [
+    "sulfurpools"
+   ],
+   "tier": 3,
+   "expansion": "DLC1",
+   "variant_expansions": [
+    "DLC1"
+   ],
+   "entry": {
+    "from_tier": 2
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:ultima",
+   "item": "Environment: Terminal Lucidity",
+   "scenes": [
+    "ultima"
+   ],
+   "tier": null,
+   "expansion": "DLC4",
+   "variant_expansions": [
+    "DLC4"
+   ],
+   "entry": {
+    "from_scenes": [
+     "champrush"
+    ]
+   },
+   "items": [],
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "env:village",
+   "item": "Environment: Shattered Abodes",
+   "scenes": [
+    "village",
+    "villagenight"
+   ],
+   "tier": 1,
+   "expansion": "DLC2",
+   "variant_expansions": [
+    "DLC2"
+   ],
+   "entry": {
+    "start": true
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:voidraid",
+   "item": "Environment: The Planetarium",
+   "scenes": [
+    "voidraid"
+   ],
+   "tier": null,
+   "expansion": "DLC1",
+   "variant_expansions": [
+    "DLC1"
+   ],
+   "entry": {
+    "from_scenes": [
+     "voidstage",
+     "moon2"
+    ]
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:voidstage",
+   "item": "Environment: Void Locus",
+   "scenes": [
+    "voidstage"
+   ],
+   "tier": null,
+   "expansion": "DLC1",
+   "variant_expansions": [
+    "DLC1"
+   ],
+   "entry": {
+    "from_scenes": [
+     "arena"
+    ]
+   },
+   "items": [],
+   "tags": []
+  },
+  {
+   "key": "env:wispgraveyard",
+   "item": "Environment: Scorched Acres",
+   "scenes": [
+    "wispgraveyard"
+   ],
+   "tier": 3,
+   "expansion": null,
+   "variant_expansions": [],
+   "entry": {
+    "from_tier": 2
+   },
+   "items": [],
+   "tags": []
+  }
+ ],
+ "endings": [
+  {
+   "id": "mithrix",
+   "ending": "MainEnding",
+   "scene": "moon2",
+   "expansion": null,
+   "tags": []
+  },
+  {
+   "id": "obliteration",
+   "ending": "ObliterationEnding",
+   "scene": "mysteryspace",
+   "expansion": null,
+   "tags": []
+  },
+  {
+   "id": "twisted_scavenger",
+   "ending": "LimboEnding",
+   "scene": "limbo",
+   "expansion": null,
+   "tags": []
+  },
+  {
+   "id": "voidling",
+   "ending": "VoidEnding",
+   "scene": "voidraid",
+   "expansion": "DLC1",
+   "tags": []
+  },
+  {
+   "id": "false_son",
+   "ending": "RebirthEndingDef",
+   "scene": "meridian",
+   "expansion": "DLC2",
+   "tags": []
+  },
+  {
+   "id": "solus_heart",
+   "ending": "DecompileEnding",
+   "scene": "solusweb",
+   "expansion": "DLC3",
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "id": "nkuhana",
+   "ending": "CRSacrificeEndingGood",
+   "scene": "champrush",
+   "expansion": "DLC4",
+   "tags": [
+    "experimental"
+   ]
+  }
+ ],
+ "boss_bodies": {
+  "BeetleQueen2Body": "BeetleQueen",
+  "BigMushBody": "Shruum",
+  "BrotherHurtBody": "Mithrix",
+  "ClayBossBody": "ClayDunestrider",
+  "ElectricWormBody": "OverloadingWorm",
+  "FalseSonBossBodyBrokenLunarShard": "FalseSon",
+  "GildedWurmLaserBody": "CorrodedWurms",
+  "GildedWurmOrbBody": "CorrodedWurms",
+  "GrandParentBody": "Grandparent",
+  "GravekeeperBody": "Grovetender",
+  "ImpBossBody": "ImpOverlord",
+  "MagmaWormBody": "MagmaWorm",
+  "MegaConstructBody": "XiConstruct",
+  "MiniVoidRaidCrabBodyPhase3": "Voidling",
+  "ProvFinalBody": "EchoOfProvidence",
+  "ReaperBossBody": "AnimaHarvester",
+  "RoboBallBossBody": "SolusControlUnit",
+  "ScavBody": "Scavenger",
+  "ScavLunar1Body": "TwistedScavenger",
+  "ScavLunar2Body": "TwistedScavenger",
+  "ScavLunar3Body": "TwistedScavenger",
+  "ScavLunar4Body": "TwistedScavenger",
+  "SolusAmalgamatorBody": "SolusAmalgamator",
+  "SolusHeartBody": "SolusHeart",
+  "SolusWingBody": "SolusWing",
+  "SuperRoboBallBossBody": "AlloyWorshipUnit",
+  "TitanBody": "StoneTitan",
+  "TitanGoldBody": "Aurelionite",
+  "TotemBody": "LynxTotem",
+  "VagrantBody": "WanderingVagrant",
+  "VoidMegaCrabBody": "VoidDevastator",
+  "VultureHunterBody": "AlloyHunter"
+ },
+ "items": [
+  {
+   "key": "unlock:Characters.Mage",
+   "name": "Survivor: Artificer",
+   "id": 1000,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Mage",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.Toolbot",
+   "name": "Survivor: MUL-T",
+   "id": 1001,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Toolbot",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.Bandit2",
+   "name": "Survivor: Bandit",
+   "id": 1002,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Bandit2",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.Acolyte",
+   "name": "Survivor: Acolyte",
+   "id": 1003,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Acolyte",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Characters.Captain",
+   "name": "Survivor: Captain",
+   "id": 1004,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Captain",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.Chef",
+   "name": "Survivor: CHEF",
+   "id": 1005,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Chef",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Characters.Croco",
+   "name": "Survivor: Acrid",
+   "id": 1006,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Croco",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.Drifter",
+   "name": "Survivor: Drifter",
+   "id": 1007,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Drifter",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Characters.Engineer",
+   "name": "Survivor: Engineer",
+   "id": 1008,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Engineer",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.FalseSon",
+   "name": "Survivor: False Son",
+   "id": 1009,
+   "kind": "survivor",
+   "payload": "unlock:Characters.FalseSon",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Characters.Loader",
+   "name": "Survivor: Loader",
+   "id": 1010,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Loader",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.Mercenary",
+   "name": "Survivor: Mercenary",
+   "id": 1011,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Mercenary",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.Treebot",
+   "name": "Survivor: REX",
+   "id": 1012,
+   "kind": "survivor",
+   "payload": "unlock:Characters.Treebot",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Characters.VoidSurvivor",
+   "name": "Survivor: Void Fiend",
+   "id": 1013,
+   "kind": "survivor",
+   "payload": "unlock:Characters.VoidSurvivor",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Commando.SlideJet",
+   "name": "Skill: Commando - Tactical Slide",
+   "id": 1100,
+   "kind": "skill",
+   "payload": "unlock:Skills.Commando.SlideJet",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Huntress.Snipe",
+   "name": "Skill: Huntress - Ballista",
+   "id": 1101,
+   "kind": "skill",
+   "payload": "unlock:Skills.Huntress.Snipe",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Acolyte.Backpack",
+   "name": "Skill: Acolyte - Anima Echo",
+   "id": 1102,
+   "kind": "skill",
+   "payload": "unlock:Skills.Acolyte.Backpack",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Acolyte.Javelin",
+   "name": "Skill: Acolyte - Javelin",
+   "id": 1103,
+   "kind": "skill",
+   "payload": "unlock:Skills.Acolyte.Javelin",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Acolyte.SoulJar",
+   "name": "Skill: Acolyte - Soul Jar",
+   "id": 1104,
+   "kind": "skill",
+   "payload": "unlock:Skills.Acolyte.SoulJar",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Bandit2.Rifle",
+   "name": "Skill: Bandit - Blast",
+   "id": 1105,
+   "kind": "skill",
+   "payload": "unlock:Skills.Bandit2.Rifle",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Bandit2.SerratedShivs",
+   "name": "Skill: Bandit - Serrated Shiv",
+   "id": 1106,
+   "kind": "skill",
+   "payload": "unlock:Skills.Bandit2.SerratedShivs",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Bandit2.SkullRevolver",
+   "name": "Skill: Bandit - Desperado",
+   "id": 1107,
+   "kind": "skill",
+   "payload": "unlock:Skills.Bandit2.SkullRevolver",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Captain.CaptainSupplyDropEquipmentRestock",
+   "name": "Skill: Captain - Beacon: Resupply",
+   "id": 1108,
+   "kind": "skill",
+   "payload": "unlock:Skills.Captain.CaptainSupplyDropEquipmentRestock",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Captain.CaptainSupplyDropHacking",
+   "name": "Skill: Captain - Beacon: Hacking",
+   "id": 1109,
+   "kind": "skill",
+   "payload": "unlock:Skills.Captain.CaptainSupplyDropHacking",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Captain.UtilityAlt1",
+   "name": "Skill: Captain - OGM-72 'DIABLO' Strike",
+   "id": 1110,
+   "kind": "skill",
+   "payload": "unlock:Skills.Captain.UtilityAlt1",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Chef.IceBox",
+   "name": "Skill: CHEF - Ice Box",
+   "id": 1111,
+   "kind": "skill",
+   "payload": "unlock:Skills.Chef.IceBox",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Chef.OilSpill",
+   "name": "Skill: CHEF - Oil Spill",
+   "id": 1112,
+   "kind": "skill",
+   "payload": "unlock:Skills.Chef.OilSpill",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Chef.YesChef",
+   "name": "Skill: CHEF - Yes, CHEF!",
+   "id": 1113,
+   "kind": "skill",
+   "payload": "unlock:Skills.Chef.YesChef",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Commando.FireShotgunBlast",
+   "name": "Skill: Commando - Phase Blast",
+   "id": 1114,
+   "kind": "skill",
+   "payload": "unlock:Skills.Commando.FireShotgunBlast",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Commando.Sabotage",
+   "name": "Skill: Commando - Sabotage",
+   "id": 1115,
+   "kind": "skill",
+   "payload": "unlock:Skills.Commando.Sabotage",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Commando.ThrowGrenade",
+   "name": "Skill: Commando - Frag Grenade",
+   "id": 1116,
+   "kind": "skill",
+   "payload": "unlock:Skills.Commando.ThrowGrenade",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Croco.ChainableLeap",
+   "name": "Skill: Acrid - Frenzied Leap",
+   "id": 1117,
+   "kind": "skill",
+   "payload": "unlock:Skills.Croco.ChainableLeap",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Croco.CloyingBreath",
+   "name": "Skill: Acrid - Cloying Breath",
+   "id": 1118,
+   "kind": "skill",
+   "payload": "unlock:Skills.Croco.CloyingBreath",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Croco.CrocoBite",
+   "name": "Skill: Acrid - Ravenous Bite",
+   "id": 1119,
+   "kind": "skill",
+   "payload": "unlock:Skills.Croco.CrocoBite",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Croco.PassivePoisonLethal",
+   "name": "Skill: Acrid - Blight",
+   "id": 1120,
+   "kind": "skill",
+   "payload": "unlock:Skills.Croco.PassivePoisonLethal",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Drifter.JunkCube",
+   "name": "Skill: Drifter - Junk Cube",
+   "id": 1121,
+   "kind": "skill",
+   "payload": "unlock:Skills.Drifter.JunkCube",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Drifter.Tinker",
+   "name": "Skill: Drifter - Tinker",
+   "id": 1122,
+   "kind": "skill",
+   "payload": "unlock:Skills.Drifter.Tinker",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Drifter.Tornado",
+   "name": "Skill: Drifter - Tornado Slam",
+   "id": 1123,
+   "kind": "skill",
+   "payload": "unlock:Skills.Drifter.Tornado",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skills.DroneTech.CommandHeadbutt",
+   "name": "Skill: Operator - CMD-SWARM",
+   "id": 1124,
+   "kind": "skill",
+   "payload": "unlock:Skills.DroneTech.CommandHeadbutt",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skills.DroneTech.DroneBallShootable",
+   "name": "Skill: Operator - Amp Core",
+   "id": 1125,
+   "kind": "skill",
+   "payload": "unlock:Skills.DroneTech.DroneBallShootable",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skills.DroneTech.DroneHauler",
+   "name": "Skill: Operator - Transport Drone Mk 2",
+   "id": 1126,
+   "kind": "skill",
+   "payload": "unlock:Skills.DroneTech.DroneHauler",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skills.DroneTech.ShieldFormation",
+   "name": "Skill: Operator - FIREWALL",
+   "id": 1127,
+   "kind": "skill",
+   "payload": "unlock:Skills.DroneTech.ShieldFormation",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Enforcer2.ClusterGrenade",
+   "name": "Skill: Enforcer - Shrapnel Grenade",
+   "id": 1128,
+   "kind": "skill",
+   "payload": "unlock:Skills.Enforcer2.ClusterGrenade",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Enforcer2.KineticCharge",
+   "name": "Skill: Enforcer - Surge Protection",
+   "id": 1129,
+   "kind": "skill",
+   "payload": "unlock:Skills.Enforcer2.KineticCharge",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Enforcer2.RageGas",
+   "name": "Skill: Enforcer - Ripcord",
+   "id": 1130,
+   "kind": "skill",
+   "payload": "unlock:Skills.Enforcer2.RageGas",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Enforcer2.ShieldLeap",
+   "name": "Skill: Enforcer - Crash Point",
+   "id": 1131,
+   "kind": "skill",
+   "payload": "unlock:Skills.Enforcer2.ShieldLeap",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Engi.Harpoon",
+   "name": "Skill: Engineer - Thermal Harpoons",
+   "id": 1132,
+   "kind": "skill",
+   "payload": "unlock:Skills.Engi.Harpoon",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Engi.LaserCutter",
+   "name": "Skill: Engineer - Laser Cutter",
+   "id": 1133,
+   "kind": "skill",
+   "payload": "unlock:Skills.Engi.LaserCutter",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Engi.SpiderMine",
+   "name": "Skill: Engineer - Spider Mines",
+   "id": 1134,
+   "kind": "skill",
+   "payload": "unlock:Skills.Engi.SpiderMine",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Engi.WalkerTurret",
+   "name": "Skill: Engineer - TR58 Carbonizer Turret",
+   "id": 1135,
+   "kind": "skill",
+   "payload": "unlock:Skills.Engi.WalkerTurret",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.FalseSon.LaserBurst",
+   "name": "Skill: False Son - Laser Burst",
+   "id": 1136,
+   "kind": "skill",
+   "payload": "unlock:Skills.FalseSon.LaserBurst",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.FalseSon.LunarStake",
+   "name": "Skill: False Son - Lunar Stakes",
+   "id": 1137,
+   "kind": "skill",
+   "payload": "unlock:Skills.FalseSon.LunarStake",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.FalseSon.MeridiansWill",
+   "name": "Skill: False Son - Meridian's Will",
+   "id": 1138,
+   "kind": "skill",
+   "payload": "unlock:Skills.FalseSon.MeridiansWill",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Huntress.FlurryArrow",
+   "name": "Skill: Huntress - Flurry",
+   "id": 1139,
+   "kind": "skill",
+   "payload": "unlock:Skills.Huntress.FlurryArrow",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Huntress.LaserCyclone",
+   "name": "Skill: Huntress - Laser Cyclone",
+   "id": 1140,
+   "kind": "skill",
+   "payload": "unlock:Skills.Huntress.LaserCyclone",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Huntress.MiniBlink",
+   "name": "Skill: Huntress - Phase Blink",
+   "id": 1141,
+   "kind": "skill",
+   "payload": "unlock:Skills.Huntress.MiniBlink",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Loader.Thunderslam",
+   "name": "Skill: Loader - Thunderslam",
+   "id": 1142,
+   "kind": "skill",
+   "payload": "unlock:Skills.Loader.Thunderslam",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Loader.YankHook",
+   "name": "Skill: Loader - Spiked Fist",
+   "id": 1143,
+   "kind": "skill",
+   "payload": "unlock:Skills.Loader.YankHook",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Loader.ZapFist",
+   "name": "Skill: Loader - Thunder Gauntlet",
+   "id": 1144,
+   "kind": "skill",
+   "payload": "unlock:Skills.Loader.ZapFist",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Mage.FlyUp",
+   "name": "Skill: Artificer - Ion Surge",
+   "id": 1145,
+   "kind": "skill",
+   "payload": "unlock:Skills.Mage.FlyUp",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Mage.IceBomb",
+   "name": "Skill: Artificer - Cast Nano-Spear",
+   "id": 1146,
+   "kind": "skill",
+   "payload": "unlock:Skills.Mage.IceBomb",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Mage.LightningBolt",
+   "name": "Skill: Artificer - Plasma Bolt",
+   "id": 1147,
+   "kind": "skill",
+   "payload": "unlock:Skills.Mage.LightningBolt",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Mage.TectonicBlast",
+   "name": "Skill: Artificer - Tectonic Blast",
+   "id": 1148,
+   "kind": "skill",
+   "payload": "unlock:Skills.Mage.TectonicBlast",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Merc.EvisProjectile",
+   "name": "Skill: Mercenary - Slicing Winds",
+   "id": 1149,
+   "kind": "skill",
+   "payload": "unlock:Skills.Merc.EvisProjectile",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Merc.FocusedAssault",
+   "name": "Skill: Mercenary - Focused Assault",
+   "id": 1150,
+   "kind": "skill",
+   "payload": "unlock:Skills.Merc.FocusedAssault",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Merc.Uppercut",
+   "name": "Skill: Mercenary - Rising Thunder",
+   "id": 1151,
+   "kind": "skill",
+   "payload": "unlock:Skills.Merc.Uppercut",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Railgunner.SecondaryAlt1",
+   "name": "Skill: Railgunner - HH44 Marksman",
+   "id": 1152,
+   "kind": "skill",
+   "payload": "unlock:Skills.Railgunner.SecondaryAlt1",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Railgunner.SpecialAlt1",
+   "name": "Skill: Railgunner - Cryocharge",
+   "id": 1153,
+   "kind": "skill",
+   "payload": "unlock:Skills.Railgunner.SpecialAlt1",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Railgunner.UtilityAlt1",
+   "name": "Skill: Railgunner - Polar Field Device",
+   "id": 1154,
+   "kind": "skill",
+   "payload": "unlock:Skills.Railgunner.UtilityAlt1",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Seeker.PalmBlast",
+   "name": "Skill: Seeker - Palm Blast",
+   "id": 1155,
+   "kind": "skill",
+   "payload": "unlock:Skills.Seeker.PalmBlast",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Seeker.Reprieve",
+   "name": "Skill: Seeker - Reprieve",
+   "id": 1156,
+   "kind": "skill",
+   "payload": "unlock:Skills.Seeker.Reprieve",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Seeker.SoulSearch",
+   "name": "Skill: Seeker - Soul Spiral",
+   "id": 1157,
+   "kind": "skill",
+   "payload": "unlock:Skills.Seeker.SoulSearch",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skills.Toolbot.Buzzsaw",
+   "name": "Skill: MUL-T - Power-Saw",
+   "id": 1158,
+   "kind": "skill",
+   "payload": "unlock:Skills.Toolbot.Buzzsaw",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Toolbot.Grenade",
+   "name": "Skill: MUL-T - Scrap Launcher",
+   "id": 1159,
+   "kind": "skill",
+   "payload": "unlock:Skills.Toolbot.Grenade",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Toolbot.SpecialAlt",
+   "name": "Skill: MUL-T - Power Mode",
+   "id": 1160,
+   "kind": "skill",
+   "payload": "unlock:Skills.Toolbot.SpecialAlt",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Treebot.Barrage",
+   "name": "Skill: REX - DIRECTIVE: Drill",
+   "id": 1161,
+   "kind": "skill",
+   "payload": "unlock:Skills.Treebot.Barrage",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Treebot.PlantSonicBoom",
+   "name": "Skill: REX - Bramble Volley",
+   "id": 1162,
+   "kind": "skill",
+   "payload": "unlock:Skills.Treebot.PlantSonicBoom",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Treebot.Proliferation",
+   "name": "Skill: REX - Proliferation",
+   "id": 1163,
+   "kind": "skill",
+   "payload": "unlock:Skills.Treebot.Proliferation",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skills.Treebot.SpecialAlt1",
+   "name": "Skill: REX - DIRECTIVE: Harvest",
+   "id": 1164,
+   "kind": "skill",
+   "payload": "unlock:Skills.Treebot.SpecialAlt1",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Acolyte.Alt1",
+   "name": "Skin: Acolyte - Twilight",
+   "id": 1500,
+   "kind": "skin",
+   "payload": "unlock:Skins.Acolyte.Alt1",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Acolyte.AltSkinHallow",
+   "name": "Skin: Acolyte - Vessel",
+   "id": 1501,
+   "kind": "skin",
+   "payload": "unlock:Skins.Acolyte.AltSkinHallow",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Bandit2.Alt1",
+   "name": "Skin: Bandit - Chilly",
+   "id": 1502,
+   "kind": "skin",
+   "payload": "unlock:Skins.Bandit2.Alt1",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Bandit2.Alt2",
+   "name": "Skin: Bandit - Outlaw",
+   "id": 1503,
+   "kind": "skin",
+   "payload": "unlock:Skins.Bandit2.Alt2",
+   "survivor": "Bandit2",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Bandit2.AltSkinHallow",
+   "name": "Skin: Bandit - Plagued",
+   "id": 1504,
+   "kind": "skin",
+   "payload": "unlock:Skins.Bandit2.AltSkinHallow",
+   "survivor": "Bandit2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Bandit2.AltSkinSolus",
+   "name": "Skin: Bandit - Pirated",
+   "id": 1505,
+   "kind": "skin",
+   "payload": "unlock:Skins.Bandit2.AltSkinSolus",
+   "survivor": "Bandit2",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Captain.Alt1",
+   "name": "Skin: Captain - Admiral",
+   "id": 1506,
+   "kind": "skin",
+   "payload": "unlock:Skins.Captain.Alt1",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Captain.Alt2",
+   "name": "Skin: Captain - Colonel",
+   "id": 1507,
+   "kind": "skin",
+   "payload": "unlock:Skins.Captain.Alt2",
+   "survivor": "Captain",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Captain.AltSkinHallow",
+   "name": "Skin: Captain - Adrift",
+   "id": 1508,
+   "kind": "skin",
+   "payload": "unlock:Skins.Captain.AltSkinHallow",
+   "survivor": "Captain",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Captain.AltSkinSolus",
+   "name": "Skin: Captain - Private",
+   "id": 1509,
+   "kind": "skin",
+   "payload": "unlock:Skins.Captain.AltSkinSolus",
+   "survivor": "Captain",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Chef.Alt1",
+   "name": "Skin: CHEF - PRES-10",
+   "id": 1510,
+   "kind": "skin",
+   "payload": "unlock:Skins.Chef.Alt1",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Chef.AltSkinLynx",
+   "name": "Skin: CHEF - KIL-N",
+   "id": 1511,
+   "kind": "skin",
+   "payload": "unlock:Skins.Chef.AltSkinLynx",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2",
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Commando.Alt1",
+   "name": "Skin: Commando - Hornet",
+   "id": 1512,
+   "kind": "skin",
+   "payload": "unlock:Skins.Commando.Alt1",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Commando.Alt2",
+   "name": "Skin: Commando - Helot",
+   "id": 1513,
+   "kind": "skin",
+   "payload": "unlock:Skins.Commando.Alt2",
+   "survivor": "Commando",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Commando.AltSkinLynx",
+   "name": "Skin: Commando - Lacerated",
+   "id": 1514,
+   "kind": "skin",
+   "payload": "unlock:Skins.Commando.AltSkinLynx",
+   "survivor": "Commando",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Commando.AltSkinVulture",
+   "name": "Skin: Commando - Commandeered",
+   "id": 1515,
+   "kind": "skin",
+   "payload": "unlock:Skins.Commando.AltSkinVulture",
+   "survivor": "Commando",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Croco.Alt1",
+   "name": "Skin: Acrid - Albino",
+   "id": 1516,
+   "kind": "skin",
+   "payload": "unlock:Skins.Croco.Alt1",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Croco.Alt2",
+   "name": "Skin: Acrid - Iguania",
+   "id": 1517,
+   "kind": "skin",
+   "payload": "unlock:Skins.Croco.Alt2",
+   "survivor": "Croco",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Croco.AltSkinLynx",
+   "name": "Skin: Acrid - Primal",
+   "id": 1518,
+   "kind": "skin",
+   "payload": "unlock:Skins.Croco.AltSkinLynx",
+   "survivor": "Croco",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Croco.AltSkinVulture",
+   "name": "Skin: Acrid - Rewild",
+   "id": 1519,
+   "kind": "skin",
+   "payload": "unlock:Skins.Croco.AltSkinVulture",
+   "survivor": "Croco",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Drifter.Alt1",
+   "name": "Skin: Drifter - Collector",
+   "id": 1520,
+   "kind": "skin",
+   "payload": "unlock:Skins.Drifter.Alt1",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.DroneTech.Alt1",
+   "name": "Skin: Operator - Drone Division",
+   "id": 1521,
+   "kind": "skin",
+   "payload": "unlock:Skins.DroneTech.Alt1",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Enforcer2.Alt1",
+   "name": "Skin: Enforcer - Palisade",
+   "id": 1522,
+   "kind": "skin",
+   "payload": "unlock:Skins.Enforcer2.Alt1",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Enforcer2.AltSkinLynx",
+   "name": "Skin: Enforcer - Impasse",
+   "id": 1523,
+   "kind": "skin",
+   "payload": "unlock:Skins.Enforcer2.AltSkinLynx",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Engi.Alt1",
+   "name": "Skin: Engineer - EOD Tech",
+   "id": 1524,
+   "kind": "skin",
+   "payload": "unlock:Skins.Engi.Alt1",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Engi.Alt2",
+   "name": "Skin: Engineer - HC Tech",
+   "id": 1525,
+   "kind": "skin",
+   "payload": "unlock:Skins.Engi.Alt2",
+   "survivor": "Engi",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Engi.AltSkinHallow",
+   "name": "Skin: Engineer - Nautilus",
+   "id": 1526,
+   "kind": "skin",
+   "payload": "unlock:Skins.Engi.AltSkinHallow",
+   "survivor": "Engi",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Engi.AltSkinVulture",
+   "name": "Skin: Engineer - Salvaged",
+   "id": 1527,
+   "kind": "skin",
+   "payload": "unlock:Skins.Engi.AltSkinVulture",
+   "survivor": "Engi",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.FalseSon.Alt1",
+   "name": "Skin: False Son - Unchained",
+   "id": 1528,
+   "kind": "skin",
+   "payload": "unlock:Skins.FalseSon.Alt1",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.FalseSon.AltSkinFungal",
+   "name": "Skin: False Son - Envoy",
+   "id": 1529,
+   "kind": "skin",
+   "payload": "unlock:Skins.FalseSon.AltSkinFungal",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2",
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Huntress.Alt1",
+   "name": "Skin: Huntress - Arctic",
+   "id": 1530,
+   "kind": "skin",
+   "payload": "unlock:Skins.Huntress.Alt1",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Huntress.Alt2",
+   "name": "Skin: Huntress - Woodland",
+   "id": 1531,
+   "kind": "skin",
+   "payload": "unlock:Skins.Huntress.Alt2",
+   "survivor": "Huntress",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Huntress.AltSkinLynx",
+   "name": "Skin: Huntress - Vesper",
+   "id": 1532,
+   "kind": "skin",
+   "payload": "unlock:Skins.Huntress.AltSkinLynx",
+   "survivor": "Huntress",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Huntress.AltSkinVulture",
+   "name": "Skin: Huntress - Predator",
+   "id": 1533,
+   "kind": "skin",
+   "payload": "unlock:Skins.Huntress.AltSkinVulture",
+   "survivor": "Huntress",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Loader.Alt1",
+   "name": "Skin: Loader - Classic",
+   "id": 1534,
+   "kind": "skin",
+   "payload": "unlock:Skins.Loader.Alt1",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Loader.Alt2",
+   "name": "Skin: Loader - Neoteric",
+   "id": 1535,
+   "kind": "skin",
+   "payload": "unlock:Skins.Loader.Alt2",
+   "survivor": "Loader",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Loader.AltSkinFungal",
+   "name": "Skin: Loader - Truffle",
+   "id": 1536,
+   "kind": "skin",
+   "payload": "unlock:Skins.Loader.AltSkinFungal",
+   "survivor": "Loader",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Loader.AltSkinSolus",
+   "name": "Skin: Loader - Unloaded",
+   "id": 1537,
+   "kind": "skin",
+   "payload": "unlock:Skins.Loader.AltSkinSolus",
+   "survivor": "Loader",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Mage.Alt1",
+   "name": "Skin: Artificer - Chrome",
+   "id": 1538,
+   "kind": "skin",
+   "payload": "unlock:Skins.Mage.Alt1",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Mage.Alt2",
+   "name": "Skin: Artificer - Meridian",
+   "id": 1539,
+   "kind": "skin",
+   "payload": "unlock:Skins.Mage.Alt2",
+   "survivor": "Mage",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Mage.AltSkinHallow",
+   "name": "Skin: Artificer - Andradite",
+   "id": 1540,
+   "kind": "skin",
+   "payload": "unlock:Skins.Mage.AltSkinHallow",
+   "survivor": "Mage",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Mage.AltSkinSolus",
+   "name": "Skin: Artificer - Struct",
+   "id": 1541,
+   "kind": "skin",
+   "payload": "unlock:Skins.Mage.AltSkinSolus",
+   "survivor": "Mage",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Merc.Alt1",
+   "name": "Skin: Mercenary - Oni",
+   "id": 1542,
+   "kind": "skin",
+   "payload": "unlock:Skins.Merc.Alt1",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Merc.Alt2",
+   "name": "Skin: Mercenary - Frail",
+   "id": 1543,
+   "kind": "skin",
+   "payload": "unlock:Skins.Merc.Alt2",
+   "survivor": "Merc",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Merc.AltSkinFungal",
+   "name": "Skin: Mercenary - Rhizine",
+   "id": 1544,
+   "kind": "skin",
+   "payload": "unlock:Skins.Merc.AltSkinFungal",
+   "survivor": "Merc",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Merc.AltSkinVulture",
+   "name": "Skin: Mercenary - Murder",
+   "id": 1545,
+   "kind": "skin",
+   "payload": "unlock:Skins.Merc.AltSkinVulture",
+   "survivor": "Merc",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.RailGunner.Alt1",
+   "name": "Skin: Railgunner - Marksman",
+   "id": 1546,
+   "kind": "skin",
+   "payload": "unlock:Skins.RailGunner.Alt1",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "unlock:Skins.RailGunner.Alt2",
+   "name": "Skin: Railgunner - Deadeye",
+   "id": 1547,
+   "kind": "skin",
+   "payload": "unlock:Skins.RailGunner.Alt2",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1",
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.RailGunner.AltSkinFungal",
+   "name": "Skin: Railgunner - Crypsis",
+   "id": 1548,
+   "kind": "skin",
+   "payload": "unlock:Skins.RailGunner.AltSkinFungal",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1",
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Seeker.Alt1",
+   "name": "Skin: Seeker - Beyond",
+   "id": 1549,
+   "kind": "skin",
+   "payload": "unlock:Skins.Seeker.Alt1",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Seeker.AltSkinLynx",
+   "name": "Skin: Seeker - Vengeance",
+   "id": 1550,
+   "kind": "skin",
+   "payload": "unlock:Skins.Seeker.AltSkinLynx",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2",
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Toolbot.Alt1",
+   "name": "Skin: MUL-T - Janitor",
+   "id": 1551,
+   "kind": "skin",
+   "payload": "unlock:Skins.Toolbot.Alt1",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Toolbot.Alt2",
+   "name": "Skin: MUL-T - Sentry",
+   "id": 1552,
+   "kind": "skin",
+   "payload": "unlock:Skins.Toolbot.Alt2",
+   "survivor": "Toolbot",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Toolbot.AltSkinFungal",
+   "name": "Skin: MUL-T - Yellowcap",
+   "id": 1553,
+   "kind": "skin",
+   "payload": "unlock:Skins.Toolbot.AltSkinFungal",
+   "survivor": "Toolbot",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Toolbot.AltSkinVulture",
+   "name": "Skin: MUL-T - Birdhouse",
+   "id": 1554,
+   "kind": "skin",
+   "payload": "unlock:Skins.Toolbot.AltSkinVulture",
+   "survivor": "Toolbot",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Treebot.Alt1",
+   "name": "Skin: REX - Smoothie",
+   "id": 1555,
+   "kind": "skin",
+   "payload": "unlock:Skins.Treebot.Alt1",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "unlock:Skins.Treebot.Alt2",
+   "name": "Skin: REX - Verdant",
+   "id": 1556,
+   "kind": "skin",
+   "payload": "unlock:Skins.Treebot.Alt2",
+   "survivor": "Treebot",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Treebot.AltSkinHallow",
+   "name": "Skin: REX - Indurate",
+   "id": 1557,
+   "kind": "skin",
+   "payload": "unlock:Skins.Treebot.AltSkinHallow",
+   "survivor": "Treebot",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Skins.Treebot.AltSkinSolus",
+   "name": "Skin: REX - Merge Branch",
+   "id": 1558,
+   "kind": "skin",
+   "payload": "unlock:Skins.Treebot.AltSkinSolus",
+   "survivor": "Treebot",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Skins.VoidSurvivor.Alt1",
+   "name": "Skin: Void Fiend - Purified",
+   "id": 1559,
+   "kind": "skin",
+   "payload": "unlock:Skins.VoidSurvivor.Alt1",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "unlock:Skins.VoidSurvivor.Alt2",
+   "name": "Skin: Void Fiend - Sanctified",
+   "id": 1560,
+   "kind": "skin",
+   "payload": "unlock:Skins.VoidSurvivor.Alt2",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1",
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Skins.VoidSurvivor.AltSkinFungal",
+   "name": "Skin: Void Fiend - Justified",
+   "id": 1561,
+   "kind": "skin",
+   "payload": "unlock:Skins.VoidSurvivor.AltSkinFungal",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1",
+    "DLC4"
+   ]
+  },
+  {
+   "key": "unlock:Items.Medkit",
+   "name": "Unlock: Medkit",
+   "id": 2000,
+   "kind": "item",
+   "payload": "unlock:Items.Medkit",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.BossDamageBonus",
+   "name": "Unlock: Armor-Piercing Rounds",
+   "id": 2001,
+   "kind": "item",
+   "payload": "unlock:Items.BossDamageBonus",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.SecondarySkillMagazine",
+   "name": "Unlock: Backup Magazine",
+   "id": 2002,
+   "kind": "item",
+   "payload": "unlock:Items.SecondarySkillMagazine",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Bear",
+   "name": "Unlock: Tougher Times",
+   "id": 2003,
+   "kind": "item",
+   "payload": "unlock:Items.Bear",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Crowbar",
+   "name": "Unlock: Crowbar",
+   "id": 2004,
+   "kind": "item",
+   "payload": "unlock:Items.Crowbar",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.AttackSpeedOnCrit",
+   "name": "Unlock: Predatory Instincts",
+   "id": 2005,
+   "kind": "item",
+   "payload": "unlock:Items.AttackSpeedOnCrit",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.AutoCastEquipment",
+   "name": "Unlock: Gesture of the Drowned",
+   "id": 2006,
+   "kind": "item",
+   "payload": "unlock:Items.AutoCastEquipment",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.BFG",
+   "name": "Unlock: Preon Accumulator",
+   "id": 2007,
+   "kind": "equipment",
+   "payload": "unlock:Items.BFG",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.BounceNearby",
+   "name": "Unlock: Sentient Meat Hook",
+   "id": 2008,
+   "kind": "item",
+   "payload": "unlock:Items.BounceNearby",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.BurnNearby",
+   "name": "Unlock: Helfire Tincture",
+   "id": 2009,
+   "kind": "equipment",
+   "payload": "unlock:Items.BurnNearby",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Cleanse",
+   "name": "Unlock: Blast Shower",
+   "id": 2010,
+   "kind": "equipment",
+   "payload": "unlock:Items.Cleanse",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Clover",
+   "name": "Unlock: 57 Leaf Clover",
+   "id": 2011,
+   "kind": "item",
+   "payload": "unlock:Items.Clover",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.DeathProjectile",
+   "name": "Unlock: Forgive Me Please",
+   "id": 2012,
+   "kind": "equipment",
+   "payload": "unlock:Items.DeathProjectile",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.DroneBackup",
+   "name": "Unlock: The Back-up",
+   "id": 2013,
+   "kind": "equipment",
+   "payload": "unlock:Items.DroneBackup",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.ElementalRings",
+   "name": "Unlock: Kjaro's Band & Runald's Band",
+   "id": 2014,
+   "kind": "item",
+   "payload": "unlock:Items.ElementalRings",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.EnergizedOnEquipmentUse",
+   "name": "Unlock: War Horn",
+   "id": 2015,
+   "kind": "item",
+   "payload": "unlock:Items.EnergizedOnEquipmentUse",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.EquipmentMagazine",
+   "name": "Unlock: Fuel Cell",
+   "id": 2016,
+   "kind": "item",
+   "payload": "unlock:Items.EquipmentMagazine",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.ExecuteLowHealthElite",
+   "name": "Unlock: Old Guillotine",
+   "id": 2017,
+   "kind": "item",
+   "payload": "unlock:Items.ExecuteLowHealthElite",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.ExtraLife",
+   "name": "Unlock: Dio's Best Friend",
+   "id": 2018,
+   "kind": "item",
+   "payload": "unlock:Items.ExtraLife",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Firework",
+   "name": "Unlock: Bundle of Fireworks",
+   "id": 2019,
+   "kind": "item",
+   "payload": "unlock:Items.Firework",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.FocusConvergence",
+   "name": "Unlock: Focused Convergence",
+   "id": 2020,
+   "kind": "item",
+   "payload": "unlock:Items.FocusConvergence",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Gateway",
+   "name": "Unlock: Eccentric Vase",
+   "id": 2021,
+   "kind": "equipment",
+   "payload": "unlock:Items.Gateway",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.GoldGat",
+   "name": "Unlock: The Crowdfunder",
+   "id": 2022,
+   "kind": "equipment",
+   "payload": "unlock:Items.GoldGat",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.HealAndRevive",
+   "name": "Unlock: Seed of Life",
+   "id": 2023,
+   "kind": "equipment",
+   "payload": "unlock:Items.HealAndRevive",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Items.HealOnCrit",
+   "name": "Unlock: Harvester's Scythe",
+   "id": 2024,
+   "kind": "item",
+   "payload": "unlock:Items.HealOnCrit",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Hoof",
+   "name": "Unlock: Paul's Goat Hoof",
+   "id": 2025,
+   "kind": "item",
+   "payload": "unlock:Items.Hoof",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.IncreaseHealing",
+   "name": "Unlock: Rejuvenation Rack",
+   "id": 2026,
+   "kind": "item",
+   "payload": "unlock:Items.IncreaseHealing",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Infusion",
+   "name": "Unlock: Infusion",
+   "id": 2027,
+   "kind": "item",
+   "payload": "unlock:Items.Infusion",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.JumpBoost",
+   "name": "Unlock: Wax Quail",
+   "id": 2028,
+   "kind": "item",
+   "payload": "unlock:Items.JumpBoost",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.KillEliteFrenzy",
+   "name": "Unlock: Brainstalks",
+   "id": 2029,
+   "kind": "item",
+   "payload": "unlock:Items.KillEliteFrenzy",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Lightning",
+   "name": "Unlock: Royal Capacitor",
+   "id": 2030,
+   "kind": "equipment",
+   "payload": "unlock:Items.Lightning",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.LunarBadLuck",
+   "name": "Unlock: Purity",
+   "id": 2031,
+   "kind": "item",
+   "payload": "unlock:Items.LunarBadLuck",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.LunarSkillReplacements",
+   "name": "Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy",
+   "id": 2032,
+   "kind": "item",
+   "payload": "unlock:Items.LunarSkillReplacements",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Meteor",
+   "name": "Unlock: Glowing Meteorite",
+   "id": 2033,
+   "kind": "equipment",
+   "payload": "unlock:Items.Meteor",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.NovaOnHeal",
+   "name": "Unlock: N'kuhana's Opinion",
+   "id": 2034,
+   "kind": "item",
+   "payload": "unlock:Items.NovaOnHeal",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.PassiveHealing",
+   "name": "Unlock: Gnarled Woodsprite",
+   "id": 2035,
+   "kind": "equipment",
+   "payload": "unlock:Items.PassiveHealing",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Recycle",
+   "name": "Unlock: Recycler",
+   "id": 2036,
+   "kind": "equipment",
+   "payload": "unlock:Items.Recycle",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Scanner",
+   "name": "Unlock: Radar Scanner",
+   "id": 2037,
+   "kind": "equipment",
+   "payload": "unlock:Items.Scanner",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.ShockNearby",
+   "name": "Unlock: Unstable Tesla Coil",
+   "id": 2038,
+   "kind": "item",
+   "payload": "unlock:Items.ShockNearby",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Squid",
+   "name": "Unlock: Squid Polyp",
+   "id": 2039,
+   "kind": "item",
+   "payload": "unlock:Items.Squid",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Talisman",
+   "name": "Unlock: Soulbound Catalyst",
+   "id": 2040,
+   "kind": "item",
+   "payload": "unlock:Items.Talisman",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.Tonic",
+   "name": "Unlock: Spinel Tonic",
+   "id": 2041,
+   "kind": "equipment",
+   "payload": "unlock:Items.Tonic",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.TreasureCache",
+   "name": "Unlock: Rusted Key",
+   "id": 2042,
+   "kind": "item",
+   "payload": "unlock:Items.TreasureCache",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Items.WarCryOnMultiKill",
+   "name": "Unlock: Berzerker's Pauldron",
+   "id": 2043,
+   "kind": "item",
+   "payload": "unlock:Items.WarCryOnMultiKill",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Bomb",
+   "name": "Artifact: Spite",
+   "id": 2300,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Bomb",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Command",
+   "name": "Artifact: Command",
+   "id": 2301,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Command",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Delusion",
+   "name": "Artifact: Delusion",
+   "id": 2302,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Delusion",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Devotion",
+   "name": "Artifact: Devotion",
+   "id": 2303,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Devotion",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.EliteOnly",
+   "name": "Artifact: Honor",
+   "id": 2304,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.EliteOnly",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Enigma",
+   "name": "Artifact: Enigma",
+   "id": 2305,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Enigma",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.FriendlyFire",
+   "name": "Artifact: Chaos",
+   "id": 2306,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.FriendlyFire",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Glass",
+   "name": "Artifact: Glass",
+   "id": 2307,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Glass",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.MixEnemy",
+   "name": "Artifact: Dissonance",
+   "id": 2308,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.MixEnemy",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.MonsterTeamGainsItems",
+   "name": "Artifact: Evolution",
+   "id": 2309,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.MonsterTeamGainsItems",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Prestige",
+   "name": "Artifact: Prestige",
+   "id": 2310,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Prestige",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "unlock:Artifacts.RandomSurvivorOnRespawn",
+   "name": "Artifact: Metamorphosis",
+   "id": 2311,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.RandomSurvivorOnRespawn",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Rebirth",
+   "name": "Artifact: Rebirth",
+   "id": 2312,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Rebirth",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "unlock:Artifacts.Sacrifice",
+   "name": "Artifact: Sacrifice",
+   "id": 2313,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Sacrifice",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.ShadowClone",
+   "name": "Artifact: Vengeance",
+   "id": 2314,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.ShadowClone",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.SingleMonsterType",
+   "name": "Artifact: Kin",
+   "id": 2315,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.SingleMonsterType",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.Swarms",
+   "name": "Artifact: Swarms",
+   "id": 2316,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.Swarms",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.TeamDeath",
+   "name": "Artifact: Death",
+   "id": 2317,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.TeamDeath",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.WeakAssKnees",
+   "name": "Artifact: Frailty",
+   "id": 2318,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.WeakAssKnees",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "unlock:Artifacts.WispOnDeath",
+   "name": "Artifact: Soul",
+   "id": 2319,
+   "kind": "artifact",
+   "payload": "unlock:Artifacts.WispOnDeath",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:ancientloft",
+   "name": "Environment: Aphelian Sanctuary",
+   "id": 2400,
+   "kind": "environment",
+   "payload": "env:ancientloft",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "env:arena",
+   "name": "Environment: Void Fields",
+   "id": 2401,
+   "kind": "environment",
+   "payload": "env:arena",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:artifactworld",
+   "name": "Environment: Bulwark's Ambry",
+   "id": 2402,
+   "kind": "environment",
+   "payload": "env:artifactworld,artifactworld01,artifactworld02,artifactworld03",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:bazaar",
+   "name": "Environment: Bazaar Between Time",
+   "id": 2403,
+   "kind": "environment",
+   "payload": "env:bazaar",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:blackbeach",
+   "name": "Environment: Distant Roost",
+   "id": 2404,
+   "kind": "environment",
+   "payload": "env:blackbeach,blackbeach2",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:champrush",
+   "name": "Environment: Soulbound Threshold",
+   "id": 2405,
+   "kind": "environment",
+   "payload": "env:champrush",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "env:computationalexchange",
+   "name": "Environment: Computational Exchange",
+   "id": 2406,
+   "kind": "environment",
+   "payload": "env:computationalexchange",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "env:conduitcanyon",
+   "name": "Environment: Conduit Canyon",
+   "id": 2407,
+   "kind": "environment",
+   "payload": "env:conduitcanyon",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "env:dampcavesimple",
+   "name": "Environment: Abyssal Depths",
+   "id": 2408,
+   "kind": "environment",
+   "payload": "env:dampcavesimple",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:foggyswamp",
+   "name": "Environment: Wetland Aspect",
+   "id": 2409,
+   "kind": "environment",
+   "payload": "env:foggyswamp",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:frozenwall",
+   "name": "Environment: Rallypoint Delta",
+   "id": 2410,
+   "kind": "environment",
+   "payload": "env:frozenwall",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:fungal",
+   "name": "Environment: Damp Caverns",
+   "id": 2411,
+   "kind": "environment",
+   "payload": "env:fungal",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "env:goldshores",
+   "name": "Environment: Gilded Coast",
+   "id": 2412,
+   "kind": "environment",
+   "payload": "env:goldshores",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:golemplains",
+   "name": "Environment: Titanic Plains",
+   "id": 2413,
+   "kind": "environment",
+   "payload": "env:golemplains,golemplains2",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:goolake",
+   "name": "Environment: Abandoned Aqueduct",
+   "id": 2414,
+   "kind": "environment",
+   "payload": "env:goolake",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:habitat",
+   "name": "Environment: Treeborn Colony",
+   "id": 2415,
+   "kind": "environment",
+   "payload": "env:habitat,habitatfall",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "env:helminthroost",
+   "name": "Environment: Helminth Hatchery",
+   "id": 2416,
+   "kind": "environment",
+   "payload": "env:helminthroost",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "env:ironalluvium",
+   "name": "Environment: Iron Alluvium",
+   "id": 2417,
+   "kind": "environment",
+   "payload": "env:ironalluvium,ironalluvium2",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "env:lakes",
+   "name": "Environment: Verdant Falls",
+   "id": 2418,
+   "kind": "environment",
+   "payload": "env:lakes,lakesnight",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:lemuriantemple",
+   "name": "Environment: Reformed Altar",
+   "id": 2419,
+   "kind": "environment",
+   "payload": "env:lemuriantemple",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "env:limbo",
+   "name": "Environment: A Moment, Whole",
+   "id": 2420,
+   "kind": "environment",
+   "payload": "env:limbo",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:meridian",
+   "name": "Environment: Prime Meridian",
+   "id": 2421,
+   "kind": "environment",
+   "payload": "env:meridian",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "env:mire",
+   "name": "Environment: Tenebrous Quagmire",
+   "id": 2422,
+   "kind": "environment",
+   "payload": "env:mire",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "env:moon2",
+   "name": "Environment: Commencement",
+   "id": 2423,
+   "kind": "environment",
+   "payload": "env:moon2",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:mysteryspace",
+   "name": "Environment: A Moment, Fractured",
+   "id": 2424,
+   "kind": "environment",
+   "payload": "env:mysteryspace",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:nest",
+   "name": "Environment: Pretender's Precipice",
+   "id": 2425,
+   "kind": "environment",
+   "payload": "env:nest",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "env:repurposedcrater",
+   "name": "Environment: Repurposed Crater",
+   "id": 2426,
+   "kind": "environment",
+   "payload": "env:repurposedcrater",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "env:rootjungle",
+   "name": "Environment: Sundered Grove",
+   "id": 2427,
+   "kind": "environment",
+   "payload": "env:rootjungle",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:sanctum",
+   "name": "Environment: Lurid Basilica",
+   "id": 2428,
+   "kind": "environment",
+   "payload": "env:sanctum",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "env:shipgraveyard",
+   "name": "Environment: Siren's Call",
+   "id": 2429,
+   "kind": "environment",
+   "payload": "env:shipgraveyard",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:skymeadow",
+   "name": "Environment: Sky Meadow",
+   "id": 2430,
+   "kind": "environment",
+   "payload": "env:skymeadow",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "env:snowyforest",
+   "name": "Environment: Siphoned Forest",
+   "id": 2431,
+   "kind": "environment",
+   "payload": "env:snowyforest",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "env:solusweb",
+   "name": "Environment: Neural Sanctum",
+   "id": 2432,
+   "kind": "environment",
+   "payload": "env:solusweb",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "env:solutionalhaunt",
+   "name": "Environment: Solutional Haunt",
+   "id": 2433,
+   "kind": "environment",
+   "payload": "env:solutionalhaunt",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "env:sulfurpools",
+   "name": "Environment: Sulfur Pools",
+   "id": 2434,
+   "kind": "environment",
+   "payload": "env:sulfurpools",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "env:ultima",
+   "name": "Environment: Terminal Lucidity",
+   "id": 2435,
+   "kind": "environment",
+   "payload": "env:ultima",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "env:village",
+   "name": "Environment: Shattered Abodes",
+   "id": 2436,
+   "kind": "environment",
+   "payload": "env:village,villagenight",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "env:voidraid",
+   "name": "Environment: The Planetarium",
+   "id": 2437,
+   "kind": "environment",
+   "payload": "env:voidraid",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "env:voidstage",
+   "name": "Environment: Void Locus",
+   "id": 2438,
+   "kind": "environment",
+   "payload": "env:voidstage",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "env:wispgraveyard",
+   "name": "Environment: Scorched Acres",
+   "id": 2439,
+   "kind": "environment",
+   "payload": "env:wispgraveyard",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "filler:LunarCoins",
+   "name": "Lunar Coins",
+   "id": 2900,
+   "kind": "filler",
+   "payload": "coins:5",
+   "survivor": null,
+   "expansions": []
+  }
+ ],
+ "locations": [
+  {
+   "key": "ach:KillEliteMonster",
+   "name": "Elite Slayer",
+   "id": 10000,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:CompleteTeleporter",
+   "name": "Advancement",
+   "id": 10001,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:CompleteTeleporterWithoutInjury",
+   "name": "Flawless",
+   "id": 10002,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:CommandoFastFirstStageClear",
+   "name": "Commando: Godspeed",
+   "id": 10003,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:HuntressAllGlaiveBouncesKill",
+   "name": "Huntress: Finishing Touch",
+   "id": 10004,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CompleteThreeStages",
+   "name": "Warrior",
+   "id": 10005,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 4"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:FreeMage",
+   "name": "Pause.",
+   "id": 10006,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "ach:Die5Times",
+   "name": "Learning Process",
+   "id": 10007,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:Discover10UniqueTier1",
+   "name": "The Basics",
+   "id": 10008,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:RepeatFirstTeleporter",
+   "name": "Verified",
+   "id": 10009,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:AcolyteClearGameMonsoon",
+   "name": "Acolyte: Mastery",
+   "id": 10010,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:AcolyteClearUltima",
+   "name": "Acolyte: Memento Mori",
+   "id": 10011,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte",
+    "scenes": [
+     "ultima"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:AcolyteJuggleLemurian",
+   "name": "Acolyte: Not Even Close",
+   "id": 10012,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:AcolyteReaperMultiKill",
+   "name": "Acolyte: Bloodbath",
+   "id": 10013,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:AcolyteUniqueSacrifices",
+   "name": "Acolyte: Hit List",
+   "id": 10014,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ActivateChef",
+   "name": "Order Up!",
+   "id": 10015,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "lemuriantemple"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:AttackSpeed",
+   "name": "Rapidfire",
+   "id": 10016,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:AutomationActivation",
+   "name": "Automation Activation",
+   "id": 10017,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:Bandit2ClearGameMonsoon",
+   "name": "Bandit: Mastery",
+   "id": 10018,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:Bandit2ClearMeridianEvent",
+   "name": "Bandit: Cleared Prime Meridian",
+   "id": 10019,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Bandit2",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Bandit2ClearUltima",
+   "name": "Bandit: Memento Mori",
+   "id": 10020,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Bandit2",
+    "scenes": [
+     "ultima"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:Bandit2ConsecutiveReset",
+   "name": "Bandit: Classic Man",
+   "id": 10021,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Bandit2Decompile",
+   "name": "Bandit: Accept and Decompile",
+   "id": 10022,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Bandit2",
+    "events": [
+     "Ending: solus_heart"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:Bandit2RevolverFinale",
+   "name": "Bandit: B&E",
+   "id": 10023,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2",
+    "events": [
+     "Ending: mithrix"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Bandit2StackSuperBleed",
+   "name": "Bandit: Sadist",
+   "id": 10024,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:BarbecueQuantityBisonInRun",
+   "name": "CHEF: Barbecued Bison Recipe Complete",
+   "id": 10025,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:BeatArena",
+   "name": "...To Be Left Alone",
+   "id": 10026,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "arena"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:BurnMithrix",
+   "name": "CHEF: It's Getting Hot In Here!",
+   "id": 10027,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef",
+    "scenes": [
+     "moon2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:BurnToDeath",
+   "name": "Warm For Life",
+   "id": 10028,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:CaptainBuyMegaDrone",
+   "name": "Captain: Worth Every Penny",
+   "id": 10029,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CaptainClearGameMonsoon",
+   "name": "Captain: Mastery",
+   "id": 10030,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:CaptainClearMeridianEvent",
+   "name": "Captain: Cleared Prime Meridian",
+   "id": 10031,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Captain",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CaptainClearUltima",
+   "name": "Captain: Memento Mori",
+   "id": 10032,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Captain",
+    "scenes": [
+     "ultima"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:CaptainDecompile",
+   "name": "Captain: Accept and Decompile",
+   "id": 10033,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Captain",
+    "events": [
+     "Ending: solus_heart"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:CaptainSupplyDropFinale",
+   "name": "Captain: Smushed",
+   "id": 10034,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain",
+    "events": [
+     "Ending: mithrix"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CaptainVisitSeveralStages",
+   "name": "Captain: Wanderlust",
+   "id": 10035,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain",
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:CarryLunarItems",
+   "name": "Moon Worshipper",
+   "id": 10036,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:ChampRushRitualCompleted",
+   "name": "A Broken Ritual",
+   "id": 10037,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:ChargeTeleporterWhileNearDeath",
+   "name": "Glorious Battle",
+   "id": 10038,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:ChefClearChampRush",
+   "name": "CHEF: Dying to Meet You",
+   "id": 10039,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2",
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Chef",
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:ChefClearGameMonsoon",
+   "name": "CHEF: Mastery",
+   "id": 10040,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:CleanupDuty",
+   "name": "Cleanup Duty",
+   "id": 10041,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "skymeadow"
+    ]
+   },
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:CommandoBeatBrotherMaxKarma",
+   "name": "Commando: Retribution",
+   "id": 10042,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando",
+    "events": [
+     "Ending: mithrix"
+    ]
+   },
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:CommandoClearChampRush",
+   "name": "Commando: Dying to Meet You",
+   "id": 10043,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Commando",
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:CommandoClearGameMonsoon",
+   "name": "Commando: Mastery",
+   "id": 10044,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:CommandoClearMeridianEvent",
+   "name": "Commando: Cleared Prime Meridian",
+   "id": 10045,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Commando",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CommandoKillOverloadingWorm",
+   "name": "Commando: Rolling Thunder",
+   "id": 10046,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando",
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CommandoNonLunarEndurance",
+   "name": "Commando: Incorruptible",
+   "id": 10047,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando",
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:CommandoPurge",
+   "name": "Commando: Purge",
+   "id": 10048,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Commando",
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:Complete20Stages",
+   "name": "The Long Road",
+   "id": 10049,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:Complete30StagesCareer",
+   "name": "Engineering Perfection",
+   "id": 10050,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:CompleteMainEnding",
+   "name": "Washed Away",
+   "id": 10051,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Ending: mithrix"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CompleteMainEndingHard",
+   "name": "The Calm",
+   "id": 10052,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Ending: mithrix"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:CompleteMultiBossShrine",
+   "name": "Ascendant",
+   "id": 10053,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:CompletePrismaticTrial",
+   "name": "Prismatically Aligned",
+   "id": 10054,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "online"
+   ]
+  },
+  {
+   "key": "ach:CompleteThreeStagesWithoutHealing",
+   "name": "Naturopath",
+   "id": 10055,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 4"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CompleteUnknownEnding",
+   "name": "True Respite",
+   "id": 10056,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Ending: obliteration"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CompleteVoidEnding",
+   "name": "Dragged Below",
+   "id": 10057,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "events": [
+     "Ending: voidling"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CrocoClearChampRush",
+   "name": "Acrid: Dying to Meet You",
+   "id": 10058,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Croco",
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:CrocoClearGameMonsoon",
+   "name": "Acrid: Mastery",
+   "id": 10059,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:CrocoClearGameRestack",
+   "name": "Acrid: Miracle",
+   "id": 10060,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CrocoClearMeridianEvent",
+   "name": "Acrid: Cleared Prime Meridian",
+   "id": 10061,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Croco",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CrocoKillScavenger",
+   "name": "Acrid: Bad Medicine",
+   "id": 10062,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco",
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:CrocoKillWeakEnemiesMilestone",
+   "name": "Acrid: Easy Prey",
+   "id": 10063,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco"
+   },
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:CrocoPurge",
+   "name": "Acrid: Purge",
+   "id": 10064,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Croco",
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:CrocoTotalInfectionsMilestone",
+   "name": "Acrid: Pandemic",
+   "id": 10065,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco"
+   },
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:DefeatFalseSon",
+   "name": "King of the Hill",
+   "id": 10066,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:DefeatSuperRoboBallBoss",
+   "name": "Guidance Offline",
+   "id": 10067,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "shipgraveyard"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Die20Times",
+   "name": "I Love Dying!",
+   "id": 10068,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:Discover5Equipment",
+   "name": "Experimenting",
+   "id": 10069,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:DrifterClearGameMonsoon",
+   "name": "Drifter: Mastery",
+   "id": 10070,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:DrifterJunkCubeAchievement",
+   "name": "Drifter: Trash Compactor",
+   "id": 10071,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:DrifterTinkerAchievement",
+   "name": "Drifter: Leave No Trace",
+   "id": 10072,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter",
+    "scenes": [
+     "solutionalhaunt"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:DrifterTornadoSlamAchievement",
+   "name": "Drifter: In The Bag",
+   "id": 10073,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:DroneTechClearGameMonsoon",
+   "name": "Operator: Mastery",
+   "id": 10074,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:DroneTechDefeatVultureBossWhileAirborne",
+   "name": "Operator: Not So Different",
+   "id": 10075,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech",
+    "scenes": [
+     "conduitcanyon"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:DroneTechJuggleLemurian",
+   "name": "Operator: That Just Happened",
+   "id": 10076,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:DroneTechTrickshot",
+   "name": "Operator: That All You Got?",
+   "id": 10077,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:DroneTechUniqueDrones",
+   "name": "Operator: Putting Together a Team",
+   "id": 10078,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Enforcer2BlockXTeleporter",
+   "name": "Enforcer: Safe and Sound",
+   "id": 10079,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Enforcer2ClearChampRush",
+   "name": "Enforcer: Dying to Meet You",
+   "id": 10080,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2",
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:Enforcer2ClearGameMonsoon",
+   "name": "Enforcer: Mastery",
+   "id": 10081,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:Enforcer2ParryVagrant",
+   "name": "Enforcer: +PARRY",
+   "id": 10082,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Enforcer2RepeatedlyDamageMagmaWorm",
+   "name": "Enforcer: Burning Lead",
+   "id": 10083,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2",
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:Enforcer2TankTitanLaser",
+   "name": "Enforcer: Indomitable",
+   "id": 10084,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:EngiArmy",
+   "name": "Engineer: Better With Friends",
+   "id": 10085,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:EngiBatteryDrone",
+   "name": "Engineer: Mad Scientist",
+   "id": 10086,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:EngiClearGameMonsoon",
+   "name": "Engineer: Mastery",
+   "id": 10087,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:EngiClearMeridianEvent",
+   "name": "Engineer: Cleared Prime Meridian",
+   "id": 10088,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Engi",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:EngiClearTeleporterWithZeroMonsters",
+   "name": "Engineer: Zero Sum",
+   "id": 10089,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:EngiClearUltima",
+   "name": "Engineer: Memento Mori",
+   "id": 10090,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Engi",
+    "scenes": [
+     "ultima"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:EngiKillBossQuick",
+   "name": "Engineer: 100% Calculated",
+   "id": 10091,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:EngiPurge",
+   "name": "Engineer: Purge",
+   "id": 10092,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Engi",
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:FailShrineChance",
+   "name": "\"Is This Bugged?\"",
+   "id": 10093,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:FalseSonClearGameHexes",
+   "name": "False Son: Against All Odds",
+   "id": 10094,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2",
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "FalseSon",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:FalseSonClearGameMonsoon",
+   "name": "False Son: Mastery",
+   "id": 10095,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:FalseSonGrowthChallenge",
+   "name": "False Son: Protein Heavy Diet",
+   "id": 10096,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:FalseSonKillMithrixWithGoldenGal",
+   "name": "False Son: Family Bonding",
+   "id": 10097,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon",
+    "scenes": [
+     "moon2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:FalseSonLaserMultiKill",
+   "name": "False Son: Stare Them Down",
+   "id": 10098,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:FindDevilAltar",
+   "name": "Her Concepts",
+   "id": 10099,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "ach:FindTimedChest",
+   "name": "[REDACTED]",
+   "id": 10100,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "frozenwall"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:FindUniqueNewtStatues",
+   "name": "Newtist",
+   "id": 10101,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 5"
+    ]
+   },
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:FreeDrifter",
+   "name": "Lost in Transit",
+   "id": 10102,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "solutionalhaunt"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:HardEliteBossKill",
+   "name": "Deicide",
+   "id": 10103,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:HardHitter",
+   "name": "Macho",
+   "id": 10104,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:HuntressClearChampRush",
+   "name": "Huntress: Dying to Meet You",
+   "id": 10105,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Huntress",
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:HuntressClearGameMonsoon",
+   "name": "Huntress: Mastery",
+   "id": 10106,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:HuntressClearMeridianEvent",
+   "name": "Huntress: Cleared Prime Meridian",
+   "id": 10107,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Huntress",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:HuntressCollectArtifact",
+   "name": "Huntress: Tomb Raider",
+   "id": 10108,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress",
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:HuntressCollectCrowbars",
+   "name": "Huntress: One Shot, One Kill",
+   "id": 10109,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress",
+    "items": [
+     "Items.Crowbar"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:HuntressMaintainFullHealthOnFrozenWall",
+   "name": "Huntress: Piercing Wind",
+   "id": 10110,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress",
+    "scenes": [
+     "frozenwall",
+     "wispgraveyard"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:HuntressPurge",
+   "name": "Huntress: Purge",
+   "id": 10111,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Huntress",
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:KillBossQuantityInRun",
+   "name": "Blockade Breaker",
+   "id": 10112,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:KillBossQuick",
+   "name": "Keyed Up",
+   "id": 10113,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:KillElementalLemurians",
+   "name": "Death Do Us Part",
+   "id": 10114,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "goolake"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:KillElitesMilestone",
+   "name": "Cut Down",
+   "id": 10115,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:KillGoldTitanInOneCycle",
+   "name": "Blackout",
+   "id": 10116,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "goldshores"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:KillTotalEnemies",
+   "name": "Slaughter",
+   "id": 10117,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:LoaderBigSlam",
+   "name": "Loader: Earthshatter",
+   "id": 10118,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:LoaderClearGameHexes",
+   "name": "Loader: Against All Odds",
+   "id": 10119,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Loader",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:LoaderClearGameMonsoon",
+   "name": "Loader: Mastery",
+   "id": 10120,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:LoaderClearMeridianEvent",
+   "name": "Loader: Cleared Prime Meridian",
+   "id": 10121,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Loader",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:LoaderDecompile",
+   "name": "Loader: Accept and Decompile",
+   "id": 10122,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Loader",
+    "events": [
+     "Ending: solus_heart"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:LoaderKillLoaders",
+   "name": "Loader: The Thunderdome",
+   "id": 10123,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader",
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:LoaderSpeedRun",
+   "name": "Loader: Swing By",
+   "id": 10124,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader",
+    "scenes": [
+     "mysteryspace"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:LogCollector",
+   "name": "Bookworm",
+   "id": 10125,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:LoopOnce",
+   "name": "Deja Vu?",
+   "id": 10126,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MageAirborneMultiKill",
+   "name": "Artificer: Orbital Bombardment",
+   "id": 10127,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MageClearGameMonsoon",
+   "name": "Artificer: Mastery",
+   "id": 10128,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:MageClearMeridianEvent",
+   "name": "Artificer: Cleared Prime Meridian",
+   "id": 10129,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Mage",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MageClearUltima",
+   "name": "Artificer: Memento Mori",
+   "id": 10130,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Mage",
+    "scenes": [
+     "ultima"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:MageDecompile",
+   "name": "Artificer: Accept and Decompile",
+   "id": 10131,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Mage",
+    "events": [
+     "Ending: solus_heart"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:MageFastBoss",
+   "name": "Artificer: Chunked!",
+   "id": 10132,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MageMultiKill",
+   "name": "Artificer: Massacre",
+   "id": 10133,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MagePillarSkip",
+   "name": "Artificer: One Giant Leap",
+   "id": 10134,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage",
+    "scenes": [
+     "moon2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MajorMultikill",
+   "name": "Multikill!",
+   "id": 10135,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:MaxHealingShrine",
+   "name": "One with the Woods",
+   "id": 10136,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:MercClearGameHexes",
+   "name": "Mercenary: Against All Odds",
+   "id": 10137,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Merc",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:MercClearGameMonsoon",
+   "name": "Mercenary: Mastery",
+   "id": 10138,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:MercClearMeridianEvent",
+   "name": "Mercenary: Cleared Prime Meridian",
+   "id": 10139,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Merc",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MercCompleteTrialWithFullHealth",
+   "name": "Mercenary: Ethereal",
+   "id": 10140,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc"
+   },
+   "tags": [
+    "online"
+   ]
+  },
+  {
+   "key": "ach:MercDontTouchGround",
+   "name": "Mercenary: Demon of the Skies",
+   "id": 10141,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MercPurge",
+   "name": "Mercenary: Purge",
+   "id": 10142,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Merc",
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:MercXSkillsInYSeconds",
+   "name": "Mercenary: Flash of Blades",
+   "id": 10143,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:MoveSpeed",
+   "name": "Going Fast Recommended",
+   "id": 10144,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "ach:MultiCombatShrine",
+   "name": "Warmonger",
+   "id": 10145,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:NeverBackDown",
+   "name": "Never Back Down",
+   "id": 10146,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 5"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:NukeSojourn",
+   "name": "Seeker: Scorched Earth",
+   "id": 10147,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactBomb",
+   "name": "Trial of Spite",
+   "id": 10148,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactCommand",
+   "name": "Trial of Command",
+   "id": 10149,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactDelusion",
+   "name": "Trial of Delusion",
+   "id": 10150,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactDevotion",
+   "name": "Trial of Devotion",
+   "id": 10151,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactEliteOnly",
+   "name": "Trial of Honor",
+   "id": 10152,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactEnigma",
+   "name": "Trial of Enigma",
+   "id": 10153,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactFriendlyFire",
+   "name": "Trial of Chaos",
+   "id": 10154,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactGlass",
+   "name": "Trial of Glass",
+   "id": 10155,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactMixEnemy",
+   "name": "Trial of Dissonance",
+   "id": 10156,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactMonsterTeamGainsItems",
+   "name": "Trial of Evolution",
+   "id": 10157,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactPrestige",
+   "name": "Trial of Prestige",
+   "id": 10158,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactRandomSurvivorOnRespawn",
+   "name": "Trial of Metamorphosis",
+   "id": 10159,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactRebirth",
+   "name": "Experienced Rebirth",
+   "id": 10160,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "ach:ObtainArtifactSacrifice",
+   "name": "Trial of Sacrifice",
+   "id": 10161,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactShadowClone",
+   "name": "Trial of Vengeance",
+   "id": 10162,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactSingleMonsterType",
+   "name": "Trial of Kin",
+   "id": 10163,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactSwarms",
+   "name": "Trial of Swarms",
+   "id": 10164,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactTeamDeath",
+   "name": "Trial of Death",
+   "id": 10165,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactWeakAssKnees",
+   "name": "Trial of Frailty",
+   "id": 10166,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ObtainArtifactWispOnDeath",
+   "name": "Trial of Soul",
+   "id": 10167,
+   "kind": "challenge",
+   "category": "artifacts",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:RailgunnerAirborneMultiKill",
+   "name": "Railgunner: Trickshot",
+   "id": 10168,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:RailgunnerClearGameHexes",
+   "name": "Railgunner: Against All Odds",
+   "id": 10169,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC1",
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Railgunner",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:RailgunnerClearGameMonsoon",
+   "name": "Railgunner: Mastery",
+   "id": 10170,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:RailgunnerClearMeridianEvent",
+   "name": "Railgunner: Cleared Prime Meridian",
+   "id": 10171,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC1",
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Railgunner",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:RailgunnerConsecutiveWeakPoints",
+   "name": "Railgunner: Marksman",
+   "id": 10172,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:RailgunnerDealMassiveDamage",
+   "name": "Railgunner: Annihilator",
+   "id": 10173,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:RepeatedlyDuplicateItems",
+   "name": "...Maybe One More.",
+   "id": 10174,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:RescueTreebot",
+   "name": "Power Plant",
+   "id": 10175,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "ach:RolyPolyHitFiveAirEnemies",
+   "name": "CHEF: You've Always Been Crazy",
+   "id": 10176,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:SeekerAirMultiHit",
+   "name": "Seeker: Airborne Souls",
+   "id": 10177,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:SeekerClearChampRush",
+   "name": "Seeker: Dying to Meet You",
+   "id": 10178,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2",
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Seeker",
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:SeekerClearGameMonsoon",
+   "name": "Seeker: Mastery",
+   "id": 10179,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:SeekerPerfect20Meditation",
+   "name": "Seeker: Clear Mind",
+   "id": 10180,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:StayAlive1",
+   "name": "The Lone Survivor",
+   "id": 10181,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 4"
+    ]
+   },
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:SuicideHermitCrabs",
+   "name": "The Demons And The Crabs",
+   "id": 10182,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "long_run"
+   ]
+  },
+  {
+   "key": "ach:ToolbotBeatArenaLater",
+   "name": "MUL-T: Seventh Day",
+   "id": 10183,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot",
+    "scenes": [
+     "arena"
+    ],
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ToolbotClearGameHexes",
+   "name": "MUL-T: Against All Odds",
+   "id": 10184,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Toolbot",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:ToolbotClearGameMonsoon",
+   "name": "MUL-T: Mastery",
+   "id": 10185,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:ToolbotClearMeridianEvent",
+   "name": "MUL-T: Cleared Prime Meridian",
+   "id": 10186,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Toolbot",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ToolbotGuardTeleporter",
+   "name": "MUL-T: Pest Control",
+   "id": 10187,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot",
+    "events": [
+     "Reached Stage 2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ToolbotKillImpBossWithBfg",
+   "name": "MUL-T: Gotcha!",
+   "id": 10188,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot",
+    "events": [
+     "Reached Stage 3"
+    ],
+    "items": [
+     "Items.BFG"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:ToolbotPurge",
+   "name": "MUL-T: Purge",
+   "id": 10189,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Toolbot",
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:TotalDronesRepaired",
+   "name": "Mechanic",
+   "id": 10190,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:TotalMoneyCollected",
+   "name": "Funded!",
+   "id": 10191,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "grind"
+   ]
+  },
+  {
+   "key": "ach:TreebotBigHeal",
+   "name": "REX: Full of Life",
+   "id": 10192,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:TreebotClearGameMonsoon",
+   "name": "REX: Mastery",
+   "id": 10193,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:TreebotClearGameWithLunars",
+   "name": "REX: Invasive Growth",
+   "id": 10194,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:TreebotClearMeridianEvent",
+   "name": "REX: Cleared Prime Meridian",
+   "id": 10195,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Treebot",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:TreebotClearUltima",
+   "name": "REX: Memento Mori",
+   "id": 10196,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Treebot",
+    "scenes": [
+     "ultima"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:TreebotDecompile",
+   "name": "REX: Accept and Decompile",
+   "id": 10197,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Treebot",
+    "events": [
+     "Ending: solus_heart"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "ach:TreebotDunkClayBoss",
+   "name": "REX: Dunked",
+   "id": 10198,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot",
+    "scenes": [
+     "goolake"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:TreebotLowHealthTeleporter",
+   "name": "REX: Bushwhacked",
+   "id": 10199,
+   "kind": "challenge",
+   "category": "skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot"
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:UnlockFalseSon",
+   "name": "Purified Freedom",
+   "id": 10200,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "ach:UseThreePortals",
+   "name": "Cosmic Explorer",
+   "id": 10201,
+   "kind": "challenge",
+   "category": "general",
+   "expansions": [],
+   "rules": {
+    "min_realms": 3
+   },
+   "tags": []
+  },
+  {
+   "key": "ach:VoidSurvivorClearGameHexes",
+   "name": "Void Fiend: Against All Odds",
+   "id": 10202,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC1",
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "VoidSurvivor",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "luck"
+   ]
+  },
+  {
+   "key": "ach:VoidSurvivorClearGameMonsoon",
+   "name": "Void Fiend: Mastery",
+   "id": 10203,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "VoidSurvivor",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "monsoon"
+   ]
+  },
+  {
+   "key": "ach:VoidSurvivorClearMeridianEvent",
+   "name": "Void Fiend: Cleared Prime Meridian",
+   "id": 10204,
+   "kind": "challenge",
+   "category": "skins",
+   "expansions": [
+    "DLC1",
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "VoidSurvivor",
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:BeetleQueen",
+   "name": "Defeat Beetle Queen",
+   "id": 11000,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:ClayDunestrider",
+   "name": "Defeat Clay Dunestrider",
+   "id": 11001,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:StoneTitan",
+   "name": "Defeat Stone Titan",
+   "id": 11002,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "boss:WanderingVagrant",
+   "name": "Defeat Wandering Vagrant",
+   "id": 11003,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "boss:MagmaWorm",
+   "name": "Defeat Magma Worm",
+   "id": 11004,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:ImpOverlord",
+   "name": "Defeat Imp Overlord",
+   "id": 11005,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:Grovetender",
+   "name": "Defeat Grovetender",
+   "id": 11006,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:SolusControlUnit",
+   "name": "Defeat Solus Control Unit",
+   "id": 11007,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:Grandparent",
+   "name": "Defeat Grandparent",
+   "id": 11008,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 5"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:OverloadingWorm",
+   "name": "Defeat Overloading Worm",
+   "id": 11009,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:Scavenger",
+   "name": "Defeat Scavenger",
+   "id": 11010,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:AlloyWorshipUnit",
+   "name": "Defeat Alloy Worship Unit",
+   "id": 11011,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "shipgraveyard"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:Aurelionite",
+   "name": "Defeat Aurelionite",
+   "id": 11012,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "goldshores"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:Mithrix",
+   "name": "Defeat Mithrix",
+   "id": 11013,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "moon2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:TwistedScavenger",
+   "name": "Defeat Twisted Scavenger",
+   "id": 11014,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "limbo"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:XiConstruct",
+   "name": "Defeat Xi Construct",
+   "id": 11015,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "boss:VoidDevastator",
+   "name": "Defeat Void Devastator",
+   "id": 11016,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "boss:Voidling",
+   "name": "Defeat Voidling",
+   "id": 11017,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "voidraid"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "boss:FalseSon",
+   "name": "Defeat False Son",
+   "id": 11018,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "boss:AlloyHunter",
+   "name": "Defeat Alloy Hunter",
+   "id": 11019,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "conduitcanyon"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:SolusWing",
+   "name": "Defeat Solus Wing",
+   "id": 11020,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:SolusAmalgamator",
+   "name": "Defeat Solus Amalgamator",
+   "id": 11021,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:SolusHeart",
+   "name": "Defeat Solus Heart",
+   "id": 11022,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:Shruum",
+   "name": "Defeat Shruum",
+   "id": 11023,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:CorrodedWurms",
+   "name": "Defeat Corroded Wurms",
+   "id": 11024,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:LynxTotem",
+   "name": "Defeat Lynx Totem",
+   "id": 11025,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:AnimaHarvester",
+   "name": "Defeat Anima Harvester",
+   "id": 11026,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "boss:EchoOfProvidence",
+   "name": "Defeat Echo of Providence",
+   "id": 11027,
+   "kind": "boss",
+   "category": "bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "win:Commando",
+   "name": "Win as Commando",
+   "id": 11200,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Huntress",
+   "name": "Win as Huntress",
+   "id": 11201,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Mage",
+   "name": "Win as Artificer",
+   "id": 11202,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Toolbot",
+   "name": "Win as MUL-T",
+   "id": 11203,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Bandit2",
+   "name": "Win as Bandit",
+   "id": 11204,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Captain",
+   "name": "Win as Captain",
+   "id": 11205,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Croco",
+   "name": "Win as Acrid",
+   "id": 11206,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Engi",
+   "name": "Win as Engineer",
+   "id": 11207,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Loader",
+   "name": "Win as Loader",
+   "id": 11208,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Merc",
+   "name": "Win as Mercenary",
+   "id": 11209,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Treebot",
+   "name": "Win as REX",
+   "id": 11210,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Railgunner",
+   "name": "Win as Railgunner",
+   "id": 11211,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:VoidSurvivor",
+   "name": "Win as Void Fiend",
+   "id": 11212,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "VoidSurvivor"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Chef",
+   "name": "Win as CHEF",
+   "id": 11213,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:FalseSon",
+   "name": "Win as False Son",
+   "id": 11214,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Seeker",
+   "name": "Win as Seeker",
+   "id": 11215,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Drifter",
+   "name": "Win as Drifter",
+   "id": 11216,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:DroneTech",
+   "name": "Win as Operator",
+   "id": 11217,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Acolyte",
+   "name": "Win as Acolyte",
+   "id": 11218,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte"
+   },
+   "tags": []
+  },
+  {
+   "key": "win:Enforcer2",
+   "name": "Win as Enforcer",
+   "id": 11219,
+   "kind": "win",
+   "category": "wins",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": []
+  }
+ ]
+}

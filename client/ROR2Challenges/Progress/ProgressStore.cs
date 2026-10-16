@@ -28,6 +28,10 @@ namespace ROR2Challenges.Progress
         public HashSet<string> BossKills = new HashSet<string>(StringComparer.Ordinal);
         public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
 
+        /// <summary>Scenes this seed gates (environment shuffle) and the ones received so far.</summary>
+        public HashSet<string> GatedScenes = new HashSet<string>(StringComparer.Ordinal);
+        public HashSet<string> UnlockedScenes = new HashSet<string>(StringComparer.Ordinal);
+
         /// <summary>Dev-only stage blocklist used to test environment gating before Archipelago items exist.</summary>
         public HashSet<string> DevBlockedScenes = new HashSet<string>(StringComparer.Ordinal);
 
@@ -90,6 +94,8 @@ namespace ROR2Challenges.Progress
             BossKills.Clear();
             SurvivorWins.Clear();
             DevBlockedScenes.Clear();
+            GatedScenes.Clear();
+            UnlockedScenes.Clear();
             Save();
         }
 

@@ -150,27 +150,48 @@ Menu
   can work that out from the server's checked-location list after every win and on connect,
   so no extra stored state is needed. Then it sends `StatusUpdate(ClientGoal)`.
 
-## Options summary (draft)
+## Options (implemented in M3)
 
 | Option | Type | Default |
 |---|---|---|
-| `dlc_survivors_of_the_void` / `dlc_seekers_of_the_storm` / `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle | off |
-| `goal_survivor_wins` | Range 1–20 | 3 |
-| `accepted_endings` | OptionSet | all 7 win types (within enabled DLCs) |
-| `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
+| `dlc_survivors_of_the_void` / `dlc_seekers_of_the_storm` | Toggle | off |
+| `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (logic experimental until M4) | off |
+| `goal_survivor_wins` | Range 1–21, capped at the survivors available | 3 |
+| `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
-| `stage_variants` | Toggle | off |
-| `challenge_categories` | OptionSet | all except `skins` |
-| `excluded_challenge_tags` | OptionSet | `{online}` |
-| `grind_challenge_handling` | Choice | `no_progression` |
+| `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
+| `excluded_challenge_tags` | OptionSet `online`, `monsoon`, `long_run`, `luck` | `{online}` |
+| `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
 | `boss_checks` | DefaultOnToggle | on |
-| `skins_in_pool` | Choice `fill` / `all` / `none` | `fill` |
-| `logic_difficulty` | Choice `relaxed` / `normal` / `strict` | `normal` |
-| `challenge_lunar_coins` | DefaultOnToggle | on (keep the coin rewards challenges normally give) |
-| `death_link` | Toggle | off |
+| `skins` | Choice `fill` / `start_with_all` | `fill` |
+| `challenge_lunar_coins` | DefaultOnToggle | on |
 | Standard: `start_inventory`, `exclude_locations`, `priority_locations`, `local_items`, … | | |
 
-Presets: **Quick** (goal 1, no grind, no skins), **Standard**, **Completionist** (everything).
+Presets: **Quick** (goal 1, no grind challenges, no boss checks), **Standard**, **Long** (goal 8,
+grind challenges hold progression). The web presets can't contain OptionSet values.
+
+Changed from the draft:
+- Stage variants (Titanic Plains 2, Viscous Falls, …) share their base environment's item, so
+  there's no `stage_variants` option.
+- `starting_survivors` moves to M4, together with the custom survivor challenges.
+- `logic_difficulty` and `death_link` are deferred.
+
+### Logic as built
+
+- **Regions:** hubs `Stage 1`…`Stage 5` and `After Stage 5`, plus one region per environment.
+  An ordered environment of stage *t* is entered from hub *t* with its Environment item and
+  leads to hub *t+1*. Hidden realms are entered from a hub (`from_tier`) or from specific
+  environments (`from_scenes`), as listed in `data/logic_overrides.yaml`.
+- **Events:** `Reached Stage 2..5`, `Can Loop`, and `Ending: <id>` for every ending whose
+  environment exists.
+- **Locations** all sit in `Menu` with composed rules: survivor, Archipelago unlocks, events,
+  any-of environments (`can_reach_region`), and a minimum number of hidden realms for "Cosmic
+  Explorer".
+- **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are
+  moved to the starting inventory when there isn't room, so they never crowd out progression or
+  the filler that excluded locations need. Skins and Lunar Coins fill the rest. One random
+  stage-1 environment is precollected.
+- A default base-game seed has 133 checks.
 
 ## Slot data
 

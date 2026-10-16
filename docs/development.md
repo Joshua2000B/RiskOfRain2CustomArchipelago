@@ -65,6 +65,7 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_block <scene> [...]` / `ap_dev_unblock <scene>\|all` | Dev environment blocklist (scene names like `golemplains`) |
 | `ap_dev_reset confirm` | Revoke every managed unlock and clear progress on the Archipelago profile, then restart the game |
 | `ap_dump` | Write the game data dump |
+| `ap_envs` | List unlocked and locked environments |
 | `ap_connect <host:port> <slot> [password]` | Connect to an Archipelago server (binds a blank profile to the seed on first connect) |
 | `ap_reconnect [password]` / `ap_disconnect` | Reconnect to the last server with the bound slot / disconnect |
 | `ap_dev_complete <achievement id> [...]` | Dev: mark challenges complete as if earned (e.g. `KillEliteMonster`); sends their checks |
@@ -93,6 +94,14 @@ Then launch the game. It waits for the game catalogs, writes the dump, waits unt
 is up with settings loaded, and quits. `CommandsOnSignIn = cmd1; cmd2` runs console commands
 once the Archipelago profile is active, which is useful for unattended tests. **Set both flags back to `false` afterwards**, or the game will keep
 quitting on its own.
+
+## Rebuilding the catalog
+
+After changing `data/logic_overrides.yaml` or regenerating the game dump:
+
+```bash
+../Archipelago/.venv/Scripts/python.exe tools/build_catalog.py
+```
 
 ## Archipelago (generation, hosting, tests)
 

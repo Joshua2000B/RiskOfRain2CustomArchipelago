@@ -26,12 +26,39 @@ namespace ROR2Challenges.Dev
             if (!RequireActive()) return;
             var profile = ProfileGuard.ActiveProfile;
             var store = ProgressStore.For(profile);
+            var environments = store.GatedScenes.Count == 0
+                ? "not shuffled"
+                : $"{store.UnlockedScenes.Count} of {store.GatedScenes.Count} scenes unlocked (ap_envs lists them)";
+            var wins = string.Join(", ", store.SurvivorWins.Select(w => $"{w.Survivor} ({w.Ending})"));
             Debug.Log($"[AP] Active profile {profile.name} ({profile.fileName}). Backup: {ProfileBackup.CurrentBackupDir}\n" +
+                      $"  archipelago: {Connection.ApConnection.Describe()}; bound to seed {store.BoundSeed ?? "(none)"}, slot {store.BoundSlot ?? "(none)"}\n" +
                       $"  challenges completed: {store.CompletedChallenges.Count}\n" +
                       $"  managed unlocks held: {UnlockGate.ManagedUnlocksOn(profile).Count}\n" +
-                      $"  first boss kills: {store.BossKills.Count}\n" +
-                      $"  wins: {string.Join(", ", store.SurvivorWins.Select(w => $"{w.Survivor} ({w.Ending})"))}\n" +
+                      $"  first champion kills: {store.BossKills.Count}\n" +
+                      $"  wins: {wins}\n" +
+                      $"  environments: {environments}\n" +
                       $"  dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");
+        }
+
+        [ConCommand(commandName = "ap_envs", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list unlocked and locked environments.")]
+        private static void CCEnvs(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            if (store.GatedScenes.Count == 0)
+            {
+                Debug.Log("[AP] Environments are not shuffled in this seed (or you have not connected yet).");
+                return;
+            }
+            string Describe(string scene)
+            {
+                var def = SceneCatalog.FindSceneDef(scene);
+                return def ? $"{Language.GetString(def.nameToken)} ({scene}, stage {def.stageOrder})" : scene;
+            }
+            var unlocked = store.GatedScenes.Where(store.UnlockedScenes.Contains).OrderBy(s => s).Select(Describe);
+            var locked = store.GatedScenes.Where(s => !store.UnlockedScenes.Contains(s)).OrderBy(s => s).Select(Describe);
+            Debug.Log("[AP] Unlocked environments:\n  " + string.Join("\n  ", unlocked) +
+                      "\n[AP] Locked:\n  " + string.Join("\n  ", locked));
         }
 
         [ConCommand(commandName = "ap_challenges", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list completed challenges.")]

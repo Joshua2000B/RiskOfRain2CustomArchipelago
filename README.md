@@ -22,10 +22,12 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Milestone M2 (trivial end-to-end) done. A minimal apworld (`apworld/ror2_challenges`) and the client
-mod work together against a local Archipelago server: challenges, wins and boss kills send checks,
-received items unlock survivors, skills and items, and the goal is reported. Next is M3: the full
-generated catalog, environment logic and options.
+Milestone M3 (full catalog) done, pending playtest. The apworld is generated from the game
+itself: 205 challenges, 28 boss encounters and 20 survivor wins as locations; survivors, skills,
+item unlocks, artifacts, skins and 40 environments as items. Environment shuffle, the boss
+encounter table and the options are in place. The mod gates environments and portals. Next:
+playtest (see `docs/testing/m3-playtest.md`), then M4 (DLC verification, random starting
+survivor).
 
 ## Documentation
 

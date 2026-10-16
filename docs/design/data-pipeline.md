@@ -122,19 +122,37 @@ must not shift existing ones. Keying by the game's stable string identifiers (ac
 identifier, unlockable name, scene `cachedName`, body name), plus the append-only registry,
 guarantees that.
 
-## 4. `build_catalog.py` (Python, stdlib only)
+## 4. `build_catalog.py`
 
-Inputs: the game dump, the overrides and the registry. Outputs:
+Run it with the Archipelago venv's Python, which has PyYAML for the overrides file:
 
-- `catalog.json`: one entry per item and location with `id`, `name` (unique English display
-  name), `kind`, `expansion`, `tags`, `rules` (survivor, scenes, items, events), `classification`.
-- An updated `id_registry.json`.
-- A report of new or retired entries and name collisions.
+```bash
+../Archipelago/.venv/Scripts/python.exe tools/build_catalog.py          # rebuild
+../Archipelago/.venv/Scripts/python.exe tools/build_catalog.py --check  # fail if outputs are stale
+```
 
-The apworld loads `catalog.json` with `pkgutil.get_data(__name__, "data/catalog.json")`, which
-works inside a zipped `.apworld`. It builds `item_name_to_id` and `location_name_to_id` from
-every entry, then filters by options during generation. The client embeds the same file as a
-resource.
+Inputs: the game dump, `data/achievements_snapshot.csv` (tracker base classes and referenced
+scenes), the overrides, and the registry. Outputs:
+
+- `apworld/ror2_challenges/catalog.json`: survivors, environments (scenes, stage tier, way in),
+  endings, the boss body table, items (`key`, `name`, `id`, `kind`, `payload`, `survivor`,
+  `expansions`) and locations (`key`, `name`, `id`, `kind`, `category`, `expansions`, `rules`,
+  `tags`).
+- An updated `data/id_registry.json`, which keeps the M2 IDs.
+
+Derived automatically: survivor requirements (from skill/skin rewards, or from a
+survivor-unlock prerequisite), category (from the reward), expansions (reward, survivor,
+scenes), and rules from tracker base classes and identifier suffixes. The build fails on unknown
+scenes, endings, survivors or items in the overrides, on duplicate names, and on any champion
+body that is neither part of a boss nor explicitly ignored.
+
+The apworld reads `catalog.json` with `pkgutil.get_data`, which works inside a zipped
+`.apworld`. **The client does not embed the catalog**: it receives the tables it needs in slot
+data (see the apworld design).
+
+Current output (2026-10-16): items are 14 survivors, 65 skills, 62 skins, 44 item/equipment
+unlocks, 20 artifacts, 40 environments and Lunar Coins; locations are 205 challenges, 28
+bosses and 20 survivor wins.
 
 ## 5. Keeping it fresh
 

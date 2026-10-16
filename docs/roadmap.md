@@ -48,11 +48,16 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
 
 ## M3: Full data and logic (base game)
 
-- [ ] `build_catalog.py`, `logic_overrides.yaml`, `id_registry.json`.
-- [ ] All base-game challenges, bosses and survivor wins. Environment regions. Options. Tests.
-- [ ] Bosses as encounters, not bodies: only the final phase body counts (Mithrix fired 3 times
+- [x] `build_catalog.py`, `logic_overrides.yaml`, `id_registry.json`.
+- [x] All challenges, bosses and survivor wins (all DLCs in the catalog; DLC3/DLC4 logic is
+      experimental). Environment regions. Options. Tests. Generation fuzzed with 20 random-option
+      seeds.
+- [x] Bosses as encounters, not bodies: only the final phase body counts (Mithrix fired 3 times
       in the M2 playtest). See the [boss table](design/data-pipeline.md#boss-table-one-entry-per-encounter).
-- [ ] Profile binding, persistence and offline outbox, resync.
+- [x] Profile binding, persistence and offline outbox, resync (done in M2).
+- [x] Client environment gate: stage selection, a fallback loop when nothing is unlocked, locked
+      portals refuse to open, teleporter redirect, Bazaar seers, and a stage-advance safety net.
+      **Not yet tested in game.**
 - [ ] UI: connect panel, chat feedback, challenge-menu reward labels.
 
 ## M4: DLCs and starters
