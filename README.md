@@ -1,7 +1,9 @@
 # Risk of Rain 2 — Challenge Randomizer for Archipelago
 
-> Working title. The Archipelago game name is still undecided; see
-> [open questions](docs/roadmap.md#open-questions).
+> apworld: `ror2_challenges`. See the [decisions log](docs/roadmap.md#decisions-log).
+>
+> **Safety:** the mod only ever acts on an in-game profile named `Archipelago`. It never grants
+> Steam achievements, and it backs up all profiles at startup.
 
 A custom [Archipelago](https://archipelago.gg) integration for Risk of Rain 2. It
 focuses on the game's **challenges** (achievements) instead of chest drops:
@@ -33,7 +35,7 @@ Design phase. No code yet.
 | [Design: apworld](docs/design/apworld.md) | Items, locations, logic, options, goal, slot data, IDs |
 | [Design: client mod](docs/design/client-mod.md) | The BepInEx plugin: profile strategy, hooks, checks, unlocks, stage gating, sync |
 | [Design: data pipeline](docs/design/data-pipeline.md) | Generating item and location tables from the game itself |
-| [Roadmap](docs/roadmap.md) | Milestones, MVP scope, risks, open questions |
+| [Roadmap](docs/roadmap.md) | Milestones, future ideas, risks, decisions log |
 
 The challenge catalog in [`data/achievements_snapshot.csv`](data/achievements_snapshot.csv) was
 extracted from the installed game (`RoR2.dll`, 2026-10-15): 205 challenges with their unlock

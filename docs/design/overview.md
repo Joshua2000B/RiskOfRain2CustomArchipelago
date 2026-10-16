@@ -21,8 +21,8 @@ reachable (new survivors, new environments, new items that enable specific chall
 
 1. Create a YAML: DLCs owned, goal = 3 survivors, environment shuffle on, skins in the pool, and
    so on.
-2. Start RoR2 with the mod and pick the "Archipelago" profile the mod creates for this slot. It
-   starts blank: only Commando and Huntress, default skills, a starting set of items, and one
+2. Start RoR2 with the mod, create a new profile named `Archipelago`, and select it. (The mod
+   does nothing on any other profile.) It starts blank: only Commando and Huntress, default skills, a starting set of items, and one
    stage-1 environment.
 3. Connect in the lobby. Play. Your first teleporter clears "Advancement" (check sent!) and you
    receive "Environment: Abandoned Aqueduct" from someone else. Dying 5 times over a few runs
@@ -65,15 +65,17 @@ reachable (new survivors, new environments, new items that enable specific chall
 
 | # | Decision | Choice | Why |
 |---|---|---|---|
-| D1 | New game vs new mode in the existing world | **New game**, separate apworld and plugin | No shared items or locations with Classic/Explore. Avoids coordinating with upstream. Independent release cycle. The mods conflict, so the new plugin is marked incompatible with the existing one. |
-| D2 | Where AP unlock state lives in-game | **A dedicated, fresh RoR2 user profile per AP slot** | Lifetime stats, discovered items, newt statues and logs all start at zero. Achievement trackers run naturally. Every downstream unlock check works without per-call hooks. The player's real profile is never touched. See [client design](client-mod.md#profile-strategy). |
+| D1 | New game vs new mode in the existing world | **New game `ror2_challenges`**, separate apworld and plugin | No shared items or locations with Classic/Explore. Avoids coordinating with upstream. Independent release cycle. The mods conflict, so the new plugin is marked incompatible with the existing one. |
+| D2 | Where AP unlock state lives in-game | **A dedicated, fresh RoR2 user profile, which must be named `Archipelago`** | Lifetime stats, discovered items, newt statues and logs all start at zero. Achievement trackers run naturally. Every downstream unlock check works without per-call hooks. See [client design](client-mod.md#profile-strategy). |
+| D2a | Profile safety (hard rule) | The mod is **inert on any profile not named `Archipelago`**, and backs up **every** installed profile with a timestamp on each startup | Your other profiles must never be affected. The backups are a safety net in case something goes wrong anyway. See [profile safety](client-mod.md#profile-safety-hard-rules). |
 | D3 | How a challenge becomes a check | Hook achievement *granting*: record the achievement in the AP profile and send the location, but **don't** apply its original unlock reward | Reuses the game's own ~200 trackers, so we don't reimplement any challenge logic. |
 | D4 | How an AP unlock item is applied | `UserProfile.GrantUnlockable` on the AP profile, then refresh network and run state | That's the game's own unlock path, so the UI, lobby rules, drop tables and loadouts all follow. |
 | D5 | Environment gating | Optional (default **on**), modeled on Explore mode, keyed by scene `cachedName` | Matches what you asked for and gives progression structure. Scene names are stable across patches; indexes aren't. |
-| D6 | Goal | Win a run with **N distinct survivors**. Which endings count is configurable. | Matches what you asked for. "Win as X" locations double as the progress tracker, so no extra state is needed. |
+| D6 | Goal | Win a run with **N distinct survivors**, using any of the 7 win types (configurable): Mithrix escape, Obliteration, Twisted Scavenger, Voidling + Deep Void portal, False Son rebirth, accepting the Solus Heart's offer, and sacrificing to N'kuhana after the Anima Harvester | Matches what you asked for. "Win as X" locations double as the progress tracker, so no extra state is needed. A boss-count goal (and a "both" mode) is planned for later. |
+| D6a | Starting survivors | Default: every survivor without an unlock challenge starts unlocked. Option: **random single starter**, with custom unlock challenges added for the challenge-less survivors. | See [apworld: starting state](apworld.md#starting-state). |
 | D7 | Data source | **Generated from the game** by a dump command, plus a hand-curated logic overlay | 205 challenges across 4 DLCs, and patches keep adding more. Hand-copying would rot. |
-| D8 | Multiplayer | Single player first. Co-op later: host connects, clients relay their challenge completions. | Keeps the first version small. The architecture leaves room for co-op. |
-| D9 | Steam achievements | Not granted by default while in AP mode | Avoids side effects on your real Steam account. Could become an option. |
+| D8 | Multiplayer | **Single player only.** Co-op isn't planned; it's best-effort if it ever happens. | Not a goal for you. We just avoid needless single-player-only shortcuts. |
+| D9 | Steam achievements | **Never granted** by this mod | Hard rule. No option to turn it on. |
 
 ## Scope boundaries
 
@@ -81,9 +83,9 @@ reachable (new survivors, new environments, new items that enable specific chall
 boss first-kills, survivor wins, environment gating, the N-survivors goal, single player,
 DeathLink (cheap to add).
 
-**Later:** co-op, traps, a challenge-tracker UI overlay, in-game hint display, PopTracker pack,
-Eclipse-level checks, more custom checks (first visit to each environment, loop counts,
-Simulacrum waves).
+**Later:** see the [future ideas](../roadmap.md#future-ideas) in the roadmap: next-stage choice
+modes, a boss-count goal, interactable/music/stage-tier randomization, traps, and more. Co-op is
+best-effort only.
 
 **Out of scope:** randomizing in-run item drops (that's what Classic/Explore already do), and
 modded survivors (possible later, since the data pipeline would pick up their achievements, but
@@ -94,4 +96,4 @@ not a goal).
 - [apworld design](apworld.md): items, locations, logic, options, goal
 - [client mod design](client-mod.md): how the plugin works
 - [data pipeline](data-pipeline.md): how tables are generated and IDs kept stable
-- [roadmap](../roadmap.md): milestones, risks, open questions
+- [roadmap](../roadmap.md): milestones, future ideas, risks, decisions

@@ -106,6 +106,9 @@ Acolyte, Enforcer, the "ChampRush" and "Ultima" challenges).
    `userProfile.AddAchievement(id, isExternal: true)` (which also pushes the **platform/Steam
    achievement**), then `OnGranted()`, `OnUninstall()`, and `CmdReportAchievement` (the chat
    announcement).
+   **Also, `UserProfile.OnLogin()` pushes every entry in `achievementsList` to the platform
+   achievement system each time a profile logs in.** Those two calls are the only places that
+   call `PlatformSystems.achievementSystem.AddAchievement`.
 5. **`BaseAchievement.OnGranted()`** calls `CmdReportUnlock` to the server, then
    `userProfile.AddUnlockToken(rewardId)` (**this is the actual unlock**), then
    `CmdAwardLunarCoins`. Only one subclass overrides `OnGranted`

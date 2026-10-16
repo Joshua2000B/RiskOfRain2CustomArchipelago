@@ -31,10 +31,16 @@ pipeline doc):
 
 ### Starting state
 
-- **Survivors** with no unlock challenge are available from the start: Commando and Huntress,
-  plus DLC defaults Railgunner (SotV), Seeker (SotS), Operator (AC), Enforcer (HC). The
-  `starting_survivors` stretch option could lock these too and hand out one random starter.
-  That needs an extra client hook because these survivors have no `UnlockableDef`.
+- **Survivors**, controlled by the `starting_survivors` option:
+  - `vanilla` (default): survivors without an unlock challenge start unlocked. That's Commando
+    and Huntress, plus the DLC defaults Railgunner (SotV), Seeker (SotS), Operator (AC) and
+    Enforcer (HC).
+  - `random_single`: **every** survivor becomes an item, and one random survivor is
+    precollected as the starter. Each challenge-less survivor gets a **custom unlock challenge**
+    designed by us, so every survivor has a location and the pool stays balanced. The client
+    must also hook `UserProfile.HasSurvivorUnlocked` (or the character select screen) because
+    these survivors have no `UnlockableDef`. The custom challenges themselves are TBD; they
+    could be themed after each survivor's lore or kit.
 - **Environments:** one random stage-1 environment is precollected, as in Explore mode.
 - **Items:** every item without an unlock challenge (most of the game's items) can drop from the
   start. Only the 44 unlock-gated items and equipment are Archipelago items.
@@ -123,9 +129,21 @@ Menu
 
 - Option `goal_survivor_wins` (Range 1–20, default 3). `generate_early` caps or rejects it
   against the number of survivors available in this seed.
-- Option `accepted_endings` (OptionSet) controls which endings count as a win: Mithrix,
-  Twisted Scavenger, Voidling, False Son, plus the DLC3/DLC4 endings once confirmed. Obliteration
-  stays out by default. The client gets this through slot data.
+- Option `accepted_endings` (OptionSet) controls which win types count. The client gets this
+  through slot data. Each win type is only offered when its DLC is enabled:
+
+  | Option value | Win type | `GameEndingDef` (from the decompile) | DLC |
+  |---|---|---|---|
+  | `mithrix` | Kill Mithrix and escape the moon | `RoR2Content.GameEndings.MainEnding` | base |
+  | `obliteration` | Obliterate yourself at the Obelisk | `RoR2Content.GameEndings.ObliterationEnding` | base |
+  | `twisted_scavenger` | Kill the Twisted Scavenger (A Moment, Whole) | `RoR2Content.GameEndings.LimboEnding` | base |
+  | `voidling` | Kill the Voidling and go through the Deep Void portal | `DLC1Content.GameEndings.VoidEnding` | SotV |
+  | `false_son` | Kill the False Son and rebirth | `DLC2Content.GameEndings.RebirthEndingDef` | SotS |
+  | `solus_heart` | Accept the Solus Heart's offer | `DLC3Content.GameEndings.DecompileEnding` | AC |
+  | `nkuhana_sacrifice` | Sacrifice yourself to N'kuhana after killing the Anima Harvester | `DLC4Content.GameEndings.CRSacrificeEndingGood` *or* `…Bad`, **to verify in game** | HC |
+
+  Default: all of them (within enabled DLCs). Each one becomes an `Ending: <name>` event with
+  its own route logic.
 - `completion_condition`: the number of collected `Victory as X` event items must be at least N.
   Each `Victory as X` event location requires the survivor and `Any Accepted Ending`.
 - **In game:** the goal is done when *N* distinct "Win as X" locations are checked. The client
@@ -138,7 +156,8 @@ Menu
 |---|---|---|
 | `dlc_survivors_of_the_void` / `dlc_seekers_of_the_storm` / `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle | off |
 | `goal_survivor_wins` | Range 1–20 | 3 |
-| `accepted_endings` | OptionSet | all non-obliteration endings in enabled DLCs |
+| `accepted_endings` | OptionSet | all 7 win types (within enabled DLCs) |
+| `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `environment_shuffle` | DefaultOnToggle | on |
 | `stage_variants` | Toggle | off |
 | `challenge_categories` | OptionSet | all except `skins` |
@@ -159,7 +178,7 @@ Presets: **Quick** (goal 1, no grind, no skins), **Standard**, **Completionist**
 {
   "catalog_version": "2026.10.15-1",
   "goal_survivor_wins": 3,
-  "accepted_endings": ["MainEnding", "VoidEnding", "RebirthEndingDef", "LimboEnding"],
+  "accepted_endings": ["mithrix", "obliteration", "twisted_scavenger", "voidling", "false_son"],
   "environment_shuffle": true,
   "dlcs": ["DLC1", "DLC2"],
   "boss_checks": true,

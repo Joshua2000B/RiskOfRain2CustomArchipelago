@@ -26,7 +26,7 @@ Plugin
  ├─ BossKillTracker      first kill per boss body → location
  ├─ RunOutcomeTracker    accepted ending + survivor → "Win as X" location → goal evaluation
  ├─ EnvironmentGate      blocks travel to environments not yet received
- ├─ Relay                R2API net messages for co-op (phase 2)
+ ├─ ProfileGuard         name gate ("Archipelago" only), startup profile backups, Steam achievement guard
  └─ UI                   connect panel, status chat lines, challenge reward labels, environment list
 ```
 
@@ -37,26 +37,59 @@ active `UserProfile`. A real, well-played profile already has most achievements,
 trackers never get created (`UserAchievementManager.OnInstall` skips owned ones). It also has
 lifetime stats that would instantly complete the milestone challenges.
 
-**Solution:** each AP slot gets its own fresh profile.
+**Solution:** play on a dedicated fresh profile named `Archipelago`.
 
-1. **Binding.** The mod keeps `BepInEx/config/ror2challenges/bindings.json`, which maps
-   `profileFileName → { seedName, slotName, server }`. The seed name comes from `RoomInfo`.
-2. **MVP flow (manual).** The player makes a new profile through the game's own profile screen
-   and connects while it's active. If the profile is unbound and **blank** (no achievements,
-   zero stages completed), the mod binds it. If it's bound to a *different* seed, or isn't
-   blank, the mod refuses and explains why.
-3. **Later flow (automatic).** A "Create AP profile" button calls
-   `PlatformSystems.saveSystem.CreateProfile(fileSystem, "AP – <slot>")` and logs the user into
-   it.
-4. **While bound,** the profile *is* the AP save:
-   - Completed challenges are in `achievementsList`. Lifetime stats count only this multiworld's
-     play.
-   - Unlockables are exactly the Archipelago items received (plus vanilla non-AP unlockables like
-     logs and newt statues, which accumulate normally).
-5. **Real profile safety:** we never write to any profile that isn't bound.
+### Profile safety (hard rules)
 
-Side effect: profiles can sync through Steam Cloud. That's fine, and it means the save follows
-the player between machines.
+These are non-negotiable and come before any feature:
+
+1. **Name gate.** Every component is inert unless the logged-in profile's name is exactly
+   `Archipelago`. That means no hooks doing work, no connection UI, no reads or writes. There's a
+   single `ProfileGuard.IsArchipelagoProfile(UserProfile)` check, and every hook calls it first.
+   If the active profile changes away from `Archipelago`, the session disconnects and every
+   hook is removed.
+2. **Startup backup.** In `Awake`, before anything else and whatever profile is active, the mod
+   copies **every** profile file (`UserProfiles/*.xml`) into
+   `BepInEx/config/ror2challenges/profile_backups/<yyyy-MM-dd_HH-mm-ss>/`. It keeps the newest 30
+   backups and deletes older ones; only its own backup folders are ever deleted. On this
+   machine, profiles live at `Steam/userdata/<steamid>/632360/remote/UserProfiles/` (Steam
+   Cloud). The mod should locate them through the game's own save file system and fall back to
+   scanning `Steam/userdata`. If the backup fails, the mod logs an error and **stays disabled**
+   for that session.
+3. **Never touch Steam achievements.** The game pushes achievements to Steam in two places:
+   `UserProfile.AddAchievement(…, isExternal: true)` and **`UserProfile.OnLogin()`, which
+   re-pushes every entry in the profile's `achievementsList` each time it logs in**. So:
+   - Archipelago completions are **never** written to the vanilla `achievementsList`. They live
+     in a sidecar store (below). The `Archipelago` profile's own list stays empty, so even
+     logging into it *without* the mod pushes nothing.
+   - As a second safeguard, while the active profile is `Archipelago`, a hook on
+     `AchievementSystem.AddAchievement` drops the call and logs a warning. Other profiles aren't
+     affected.
+4. **No other profile is ever written**, and the Archipelago profile is only changed through
+   the specific hooks listed in this doc.
+
+### How the Archipelago profile is used
+
+1. **Binding.** The first time you connect on a blank `Archipelago` profile (no completions,
+   zero stages completed), the mod binds it to that seed and slot. The binding is stored in
+   `BepInEx/config/ror2challenges/bindings.json` as
+   `profileFileName → { seedName, slotName, server }`, with the seed name from `RoomInfo`.
+   Connecting to a different seed on a bound profile is refused with an explanation (delete
+   or rename the profile and create a new `Archipelago` one). Supporting several seeds at once,
+   for example via `Archipelago <suffix>` names, is a possible later relaxation.
+2. **Completion store.** Completed challenges are stored in
+   `BepInEx/config/ror2challenges/progress/<profileFileName>.json`. The AP server's
+   checked-location list is the authority and gets merged back on connect, so a lost sidecar
+   file is recovered automatically.
+3. **Achievement reads.** For the Archipelago profile, `UserProfile.HasAchievement(id)` reads
+   from the completion store. That stops trackers being recreated for completed challenges and
+   makes the challenge menu show them as done.
+4. **Everything else stays on the profile.** Lifetime stats count only this seed's play.
+   Unlockables are exactly the Archipelago items received, plus vanilla non-AP unlockables
+   (logs, newt statues) that accumulate normally.
+
+Profiles sync through Steam Cloud, and that's fine. The sidecar files are local, but the server
+restores them.
 
 ## Challenges → checks (`ChallengeInterceptor`)
 
@@ -64,11 +97,12 @@ The vanilla flow (see [research](../research/ror2-modding.md#runtime-flow-tracki
 `BaseAchievement.Grant()` → `UserAchievementManager.Update()` → `UserProfile.AddAchievement(id, isExternal:true)`
 → `BaseAchievement.OnGranted()` (unlock token, report, lunar coins).
 
-Hooks, active only on the bound profile:
+Hooks, active only on the bound `Archipelago` profile:
 
 | Hook | Behavior |
 |---|---|
-| `On.RoR2.UserProfile.AddAchievement` | Call `orig(id, isExternal: false)` so the achievement is recorded in the AP profile and its tracker isn't recreated, while **no Steam achievement** is pushed (decision D9). Then enqueue `LocationChecks([catalog.LocationFor(id)])`. |
+| `On.RoR2.UserProfile.AddAchievement` | **Don't call `orig`** (so nothing goes to `achievementsList` or Steam; see the profile safety rules). Add the id to the completion store, enqueue `LocationChecks([catalog.LocationFor(id)])`, and raise our own "challenge complete" notification. |
+| `On.RoR2.UserProfile.HasAchievement` / `CanSeeAchievement` | Read from the completion store (see below for prerequisite visibility). |
 | `On.RoR2.Achievements.BaseAchievement.OnGranted` | **Skip `orig`.** Don't call `AddUnlockToken` or `CmdReportUnlock`, since the reward is now an AP item. If `challenge_lunar_coins` is on, still award `lunarCoinReward` through `CallCmdAwardLunarCoins`. Keep the child-activity handling. One subclass overrides `OnGranted` (`DroneTechDefeatVultureBossWhileAirborneAchievement`) and must be reviewed. |
 | Achievement notification / chat | Show "Challenge complete: X → sent *Item* to *Player*" using a cached `LocationScouts` result. |
 
@@ -146,25 +180,27 @@ license note in [research](../research/existing-ror2-archipelago.md)), keyed by
 
 | Data | Stored in | Resync on connect |
 |---|---|---|
-| Completed challenges | AP profile (`achievementsList`) | Send `LocationChecks` for every owned achievement that has a location. Duplicates are harmless. |
+| Completed challenges | Completion store (sidecar JSON) | Send `LocationChecks` for every completed achievement that has a location. Duplicates are harmless. |
 | Boss kills, survivor wins | Server (checked locations). If offline, an `pending_checks.json` outbox next to the binding | Flush the outbox |
 | Received unlocks and environments | Profile unlockables (derived) | Replay all received items (idempotent) |
 | Non-idempotent filler (coins) | AP data storage index | Apply only items past the stored index |
 | Goal | Server | Re-evaluate from checked locations |
 
-**Same-slot co-op or a lost profile:** if the server says a challenge location is checked but the
-profile doesn't have it, call `AddAchievement(id, isExternal:false)` so its tracker isn't
-installed. This keeps profile and server consistent.
+**Lost sidecar or a fresh machine:** if the server says a challenge location is checked but the
+completion store doesn't have it, add it to the store so its tracker isn't installed. This
+keeps the store consistent with the server.
 
 ## Playing offline
 
-You can play without a connection. Challenges are recorded in the profile and boss kills and
+You can play without a connection. Challenges go to the completion store and boss kills and
 wins go to the outbox, so everything is sent on the next connect. Unlocks from other players
 obviously need the connection.
 
 ## Multiplayer
 
-**Phase 2.** Only the host connects to Archipelago (same model as the existing mod).
+**Not planned. Best-effort only.** If it's ever attempted, these notes apply. Only the host
+would connect to Archipelago (same model as the existing mod). Remember that profile rule 1
+means non-host players would also need to be on profiles named `Archipelago`.
 
 - **Unlock state for non-host players:** their profiles hold their *own* unlocks, which would
   leak into `unlockablesUnlockedByAnyUser` and the lobby rules. Fix this on the **host**: hook
@@ -183,8 +219,9 @@ obviously need the connection.
 
 ## UI
 
-- **Lobby:** connect panel (server, port, slot, password), shown only when the active profile is
-  bound or blank.
+- **Lobby:** connect panel (server, port, slot, password), shown only on the `Archipelago`
+  profile. On any other profile, the main menu shows one line: "Archipelago mod inactive:
+  switch to a profile named Archipelago".
 - **Challenge menu:** label each challenge with its AP item via `LocationScouts`
   ("→ *Hookshot* for *Link*"). Show excluded challenges as "not in this seed".
 - **In run:** a chat line for each sent and received item. An objective-panel line such as
@@ -199,5 +236,9 @@ obviously need the connection.
 2. Can item unlocks be applied mid-run safely (`RefreshUnlockAvailability` and `BuildDropTable`)?
 3. Does the `AddAchievement` + `OnGranted` interception pass every server-tracked achievement
    through the same path (`HandleServerAchievementCompleted` → `Grant` → `Update`)?
-4. Profile creation and switching in code, and whether Steam Cloud handles extra profiles well.
-5. Which endings, boss bodies and scenes exist for DLC3/DLC4 (from `ap_dump`).
+4. **Profile safety:** does the game log into the last-used profile *before* BepInEx plugins
+   load? If so, the backup and the Steam guard must be in place before then. Also locate the
+   profile folder through the game's save system, and confirm that a hooked `HasAchievement`
+   is enough to stop trackers from being recreated.
+5. Which endings, boss bodies and scenes exist for DLC3/DLC4 (from `ap_dump`), and which of
+   `CRSacrificeEndingGood`/`Bad` is the N'kuhana sacrifice win.
