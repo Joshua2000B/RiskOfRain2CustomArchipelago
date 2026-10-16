@@ -1,0 +1,22 @@
+# Risk of Rain 2 Challenges
+
+## What does randomization do to this game?
+
+Risk of Rain 2's challenges (achievements) become the checks. Completing a challenge, killing a boss
+for the first time, or winning a run as a survivor sends an item out to the multiworld. What a
+challenge would normally unlock (survivors, skills, items and equipment for the drop pool,
+artifacts, skins) is shuffled into the multiworld instead, and you receive those unlocks from
+other players.
+
+The items you pick up during a run are **not** randomized. They drop normally, but only from
+the items you have unlocked.
+
+## What is the goal?
+
+Win a run with a configurable number of different survivors. Any winning ending counts.
+
+## Which profile is used?
+
+The mod only works on an in-game profile named exactly `Archipelago`, and that profile must be
+blank when you first connect. It never touches your other profiles, never grants Steam
+achievements, and backs up all profiles every time the game starts.

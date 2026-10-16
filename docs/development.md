@@ -65,6 +65,13 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_block <scene> [...]` / `ap_dev_unblock <scene>\|all` | Dev environment blocklist (scene names like `golemplains`) |
 | `ap_dev_reset confirm` | Revoke every managed unlock and clear progress on the Archipelago profile, then restart the game |
 | `ap_dump` | Write the game data dump |
+| `ap_connect <host:port> <slot> [password]` | Connect to an Archipelago server (binds a blank profile to the seed on first connect) |
+| `ap_reconnect [password]` / `ap_disconnect` | Reconnect to the last server with the bound slot / disconnect |
+| `ap_dev_complete <achievement id> [...]` | Dev: mark challenges complete as if earned (e.g. `KillEliteMonster`); sends their checks |
+| `ap_dev_win <survivor> [...]` | Dev: record a win as a survivor (e.g. `Commando`, `Mage`); sends "Win as X" and evaluates the goal |
+
+`Dev.AllowNonBlankProfile = true` in the config lets a seed bind to a profile that already has
+gameplay stats. It's for testing only.
 
 Progress (completed challenges, boss kills, wins, dev blocklist) lives in
 `<profile>\BepInEx\config\ROR2Challenges\progress\<profile file>.json`. The in-game test plan
@@ -87,12 +94,32 @@ is up with settings loaded, and quits. `CommandsOnSignIn = cmd1; cmd2` runs cons
 once the Archipelago profile is active, which is useful for unattended tests. **Set both flags back to `false` afterwards**, or the game will keep
 quitting on its own.
 
-## Archipelago (generation and hosting)
+## Archipelago (generation, hosting, tests)
 
-```bash
-cd /c/Users/Joshu/Desktop/Mods/Archipelago
-./.venv/Scripts/python.exe Generate.py      # uses Players/*.yaml
-./.venv/Scripts/python.exe MultiServer.py   # host the generated output/*.zip
+The apworld lives in `apworld/ror2_challenges` and is linked into the source checkout with a
+directory junction, so edits apply immediately:
+
+```powershell
+New-Item -ItemType Junction -Path C:\Users\Joshu\Desktop\Mods\Archipelago\worlds\ror2_challenges -Target C:\Users\Joshu\Desktop\Mods\RiskOfRainCustomArchipelago\apworld\ror2_challenges
 ```
 
-Once the apworld exists, `apworld/ror2_challenges` will be linked into `Archipelago/worlds/`.
+From `C:\Users\Joshu\Desktop\Mods\Archipelago` (the dev requirements came from
+`pip install -r ci-requirements.txt`):
+
+```bash
+./.venv/Scripts/python.exe -m pytest worlds/ror2_challenges/test -q
+./.venv/Scripts/python.exe -m pytest test/general -q   # all worlds; the Stardew Valley memory test fails on its own
+./.venv/Scripts/python.exe Generate.py --player_files_path <folder with yamls> --outputpath <output folder>
+./.venv/Scripts/python.exe MultiServer.py <output folder>/AP_<seed>.zip --port 38281
+```
+
+A minimal player YAML:
+
+```yaml
+name: Tester
+game: Risk of Rain 2 Challenges
+Risk of Rain 2 Challenges:
+  goal_survivor_wins: 2
+```
+
+In game: `ap_connect localhost:38281 Tester`.

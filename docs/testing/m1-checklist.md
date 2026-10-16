@@ -72,3 +72,18 @@ unlockables are refused by `ap_grant`.
 
 The checkbox results, plus the `Archipelago Challenges` lines and any exceptions from
 `LogOutput.log` (or just tell me to read the log myself).
+
+## Results (2026-10-15, played by the user)
+
+All sections passed, with no crashes or errors.
+
+| # | Result |
+|---|---|
+| 1 | `ap_status` works on the Archipelago profile and reports inactive on the main profile. |
+| 2 | **Survivors unlock live**: Artificer became selectable immediately. **Skills need a reselect**: Ballista appeared after toggling off Huntress and back. |
+| 3 | Elite Slayer (server-tracked), Commando: Godspeed and Advancement all reported. The boss first kill was reported. Vanilla rewards were suppressed: no Commando skill appeared, and `ap_unlocks` listed only the granted items. |
+| 4 | Progress persisted across a relaunch, and completed challenges did not fire again. |
+| 5 | Mid-run `ap_grant` worked and was announced. |
+| 6 | Three runs in a row started on Verdant Falls while blocked; unblocking restored variety. |
+| 7 | Obliteration recorded as a win (`Commando (ObliterationEnding)`), tested with a debug-console mod. |
+| 8 | Reset cleared AP progress and unlocks. **Progressive challenges kept partial progress** (e.g. "The Basics"), because lifetime stats and discoveries belong to the profile, not to the mod. A truly fresh state needs a new blank profile. Binding (M2) therefore requires a blank profile. |

@@ -1,0 +1,304 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.Enums;
+using Archipelago.MultiClient.Net.Helpers;
+using Newtonsoft.Json.Linq;
+using RoR2;
+using RoR2.Stats;
+using ROR2Challenges.Challenges;
+using ROR2Challenges.Progress;
+using ROR2Challenges.Safety;
+using ROR2Challenges.Tracking;
+using ROR2Challenges.Unlocks;
+
+namespace ROR2Challenges.Connection
+{
+    /// <summary>
+    /// The Archipelago session for the active Archipelago profile: binds the profile to a seed, sends
+    /// checks (live and on reconnect), applies received items, and reports the goal.
+    /// All public members run on the main thread.
+    /// </summary>
+    internal static class ApConnection
+    {
+        internal const string GameName = "Risk of Rain 2 Challenges";
+        internal const string SupportedCatalogPrefix = "m2-";
+
+        private static ArchipelagoSession _session;
+        private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
+        private static Dictionary<long, string> _itemPayloads = new Dictionary<long, string>();
+        private static int _goalSurvivorWins = int.MaxValue;
+        private static bool _goalSent;
+
+        /// <summary>Allows binding a profile that already has gameplay stats. Dev testing only.</summary>
+        internal static Func<bool> AllowNonBlankProfile = () => false;
+
+        internal static bool IsConnected => _session != null && _session.Socket.Connected;
+
+        internal static string Describe() =>
+            IsConnected
+                ? $"connected to {ProgressStore.For(ProfileGuard.ActiveProfile).LastServer} as {_session.Players.GetPlayerName(_session.ConnectionInfo.Slot)}" +
+                  $" ({_session.Locations.AllLocationsChecked.Count}/{_session.Locations.AllLocations.Count} checks, {_session.Items.AllItemsReceived.Count} items)"
+                : "not connected";
+
+        internal static void Install()
+        {
+            ChallengeInterceptor.ChallengeCompleted += id => SendLocations("ach:" + id);
+            RunOutcomeTracker.SurvivorWon += (survivor, ending) =>
+            {
+                SendLocations("win:" + survivor);
+                EvaluateGoal();
+            };
+            BossKillTracker.BossKilledFirstTime += body => SendLocations("boss:" + body);
+            ProfileGuard.Deactivated += profile => Disconnect("the Archipelago profile is no longer active");
+        }
+
+        internal static void Connect(string server, string slot, string password)
+        {
+            var profile = ProfileGuard.ActiveProfile;
+            if (profile == null)
+            {
+                Notify.Chat($"Cannot connect: sign in to a profile named \"{ProfileGuard.RequiredProfileName}\" first.");
+                return;
+            }
+            Disconnect(null);
+
+            Notify.Chat($"Connecting to {server} as {slot}...");
+            ArchipelagoSession session;
+            LoginResult result;
+            try
+            {
+                session = ArchipelagoSessionFactory.CreateSession(server);
+                result = session.TryConnectAndLogin(GameName, slot, ItemsHandlingFlags.AllItems, new Version(0, 6, 7),
+                    tags: new string[0], password: string.IsNullOrEmpty(password) ? null : password, requestSlotData: true);
+            }
+            catch (Exception e)
+            {
+                Notify.Chat($"Connection failed: {e.Message}");
+                Log.Error(e);
+                return;
+            }
+
+            if (!(result is LoginSuccessful success))
+            {
+                var failure = (LoginFailure)result;
+                Notify.Chat("Connection refused: " + string.Join("; ", failure.Errors.Concat(failure.ErrorCodes.Select(c => c.ToString()))));
+                TryClose(session);
+                return;
+            }
+
+            if (!BindProfile(profile, session, slot, server))
+            {
+                TryClose(session);
+                return;
+            }
+            if (!ReadSlotData(success.SlotData))
+            {
+                TryClose(session);
+                return;
+            }
+
+            _session = session;
+            _goalSent = false;
+            session.Items.ItemReceived += OnItemReceived;
+            session.Locations.CheckedLocationsUpdated += _ => MainThread.Post(EvaluateGoal);
+            session.Socket.SocketClosed += reason => MainThread.Post(() => OnSocketClosed(session, reason));
+
+            Notify.Chat($"Connected to Archipelago as <color=#ffd34d>{slot}</color>.");
+            ApplyReceivedItems();
+            ResendAllChecks(profile);
+            EvaluateGoal();
+        }
+
+        internal static void Disconnect(string reason)
+        {
+            if (_session == null) return;
+            var session = _session;
+            _session = null;
+            session.Items.ItemReceived -= OnItemReceived;
+            TryClose(session);
+            if (reason != null) Notify.Chat($"Disconnected from Archipelago: {reason}.");
+        }
+
+        private static void TryClose(ArchipelagoSession session)
+        {
+            try
+            {
+                if (session.Socket.Connected) session.Socket.DisconnectAsync();
+            }
+            catch (Exception e)
+            {
+                Log.Debug($"Error while closing the Archipelago socket: {e.Message}");
+            }
+        }
+
+        private static void OnSocketClosed(ArchipelagoSession session, string reason)
+        {
+            if (!ReferenceEquals(session, _session)) return;
+            _session = null;
+            Notify.Chat($"Lost connection to Archipelago ({reason}). Use ap_reconnect to reconnect; progress made meanwhile is sent then.");
+        }
+
+        /// <summary>A profile belongs to exactly one seed and slot, and must be blank when it is first bound.</summary>
+        private static bool BindProfile(UserProfile profile, ArchipelagoSession session, string slot, string server)
+        {
+            var store = ProgressStore.For(profile);
+            var seed = session.RoomState.Seed;
+            if (store.BoundSeed == null)
+            {
+                var stagesCompleted = profile.statSheet.GetStatValueULong(StatDef.totalStagesCompleted);
+                var managedUnlocks = UnlockGate.ManagedUnlocksOn(profile).Count;
+                var blank = store.IsEmpty && stagesCompleted == 0 && managedUnlocks == 0;
+                if (!blank && !AllowNonBlankProfile())
+                {
+                    Notify.Chat($"This profile is not blank ({stagesCompleted} stages completed, {managedUnlocks} unlocks, " +
+                                $"{store.CompletedChallenges.Count} challenges). Create a new profile named \"{ProfileGuard.RequiredProfileName}\" for a new seed.");
+                    return false;
+                }
+                store.BoundSeed = seed;
+                store.BoundSlot = slot;
+                Notify.Chat($"Profile bound to seed {seed}, slot {slot}.");
+            }
+            else if (store.BoundSeed != seed || store.BoundSlot != slot)
+            {
+                Notify.Chat($"This profile belongs to seed {store.BoundSeed}, slot {store.BoundSlot}. " +
+                            $"Create a new profile named \"{ProfileGuard.RequiredProfileName}\" for a different seed or slot.");
+                return false;
+            }
+            store.LastServer = server;
+            store.Save();
+            return true;
+        }
+
+        private static bool ReadSlotData(Dictionary<string, object> slotData)
+        {
+            try
+            {
+                var catalog = slotData.TryGetValue("catalog_version", out var version) ? version?.ToString() : null;
+                if (catalog == null || !catalog.StartsWith(SupportedCatalogPrefix))
+                {
+                    Notify.Chat($"This seed was made with an incompatible apworld (catalog {catalog ?? "missing"}); update the mod or the apworld.");
+                    return false;
+                }
+                _goalSurvivorWins = Convert.ToInt32(slotData["goal_survivor_wins"]);
+                _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());
+                _itemPayloads = ((JObject)slotData["items"]).Properties().ToDictionary(p => long.Parse(p.Name), p => p.Value.Value<string>());
+                Log.Info($"Slot data: catalog {catalog}, goal {_goalSurvivorWins} survivor win(s), {_locationIds.Count} locations, {_itemPayloads.Count} item types.");
+                return true;
+            }
+            catch (Exception e)
+            {
+                Notify.Chat("Could not read the seed's slot data; see the log.");
+                Log.Error(e);
+                return false;
+            }
+        }
+
+        private static void SendLocations(params string[] keys)
+        {
+            if (!IsConnected) return; // Stored in the progress file; sent on the next connect.
+            var ids = keys.Where(_locationIds.ContainsKey).Select(k => _locationIds[k]).ToArray();
+            if (ids.Length == 0) return;
+            _session.Locations.CompleteLocationChecks(ids);
+            Log.Info($"Sent location(s): {string.Join(", ", keys.Where(_locationIds.ContainsKey))}");
+        }
+
+        /// <summary>Everything completed so far, including progress made while disconnected.</summary>
+        private static void ResendAllChecks(UserProfile profile)
+        {
+            var store = ProgressStore.For(profile);
+            var keys = store.CompletedChallenges.Select(id => "ach:" + id)
+                .Concat(store.BossKills.Select(body => "boss:" + body))
+                .Concat(store.SurvivorWins.Select(win => "win:" + win.Survivor))
+                .Distinct()
+                .ToArray();
+            SendLocations(keys);
+
+            // Server knows of checks this profile lacks (lost sidecar file): record them so trackers stay off.
+            var checkedIds = new HashSet<long>(_session.Locations.AllLocationsChecked);
+            var restored = 0;
+            foreach (var pair in _locationIds.Where(p => p.Key.StartsWith("ach:") && checkedIds.Contains(p.Value)))
+            {
+                if (store.CompletedChallenges.Add(pair.Key.Substring(4))) restored++;
+            }
+            if (restored > 0)
+            {
+                store.Save();
+                Log.Info($"Restored {restored} challenge completion(s) from the server.");
+            }
+        }
+
+        private static void OnItemReceived(IReceivedItemsHelper helper)
+        {
+            helper.DequeueItem();
+            MainThread.Post(ApplyReceivedItems);
+        }
+
+        /// <summary>
+        /// Replays the full received list. Unlocks are idempotent; non-repeatable items (lunar coins) are
+        /// applied only past the stored index.
+        /// </summary>
+        private static void ApplyReceivedItems()
+        {
+            if (_session == null || ProfileGuard.ActiveProfile == null) return;
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            var items = _session.Items.AllItemsReceived;
+            for (var index = 0; index < items.Count; index++)
+            {
+                var item = items[index];
+                var isNew = index >= store.ItemsApplied;
+                if (!_itemPayloads.TryGetValue(item.ItemId, out var payload))
+                {
+                    if (isNew) Log.Warning($"Received unknown item id {item.ItemId}.");
+                    continue;
+                }
+
+                var from = item.Player?.Name;
+                if (payload.StartsWith("unlock:"))
+                {
+                    var unlockable = payload.Substring("unlock:".Length);
+                    var had = ProfileGuard.ActiveProfile.HasUnlockable(unlockable);
+                    if (!UnlockGate.Grant(unlockable, announce: false))
+                        Log.Warning($"Could not grant unlockable {unlockable}.");
+                    else if (!had)
+                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                }
+                else if (payload.StartsWith("coins:") && isNew)
+                {
+                    var amount = uint.Parse(payload.Substring("coins:".Length));
+                    AwardLunarCoins(amount);
+                    Notify.Chat($"Received <color=#7cf0ff>{amount} Lunar Coins</color>{(from != null ? $" from {from}" : "")}.");
+                }
+            }
+            if (store.ItemsApplied != items.Count)
+            {
+                store.ItemsApplied = items.Count;
+                store.Save();
+            }
+        }
+
+        private static void AwardLunarCoins(uint amount)
+        {
+            var networkUser = LocalUserManager.GetFirstLocalUser()?.currentNetworkUser;
+            if (networkUser)
+                networkUser.CallCmdAwardLunarCoins(amount);
+            else
+            {
+                ProfileGuard.ActiveProfile.coins += amount;
+                ProfileGuard.ActiveProfile.RequestEventualSave();
+            }
+        }
+
+        private static void EvaluateGoal()
+        {
+            if (!IsConnected || _goalSent) return;
+            var checkedIds = new HashSet<long>(_session.Locations.AllLocationsChecked);
+            var wins = _locationIds.Count(p => p.Key.StartsWith("win:") && checkedIds.Contains(p.Value));
+            if (wins < _goalSurvivorWins) return;
+            _session.SetGoalAchieved();
+            _goalSent = true;
+            Notify.Chat($"<color=#7cff9a>Goal complete!</color> ({wins} survivor wins checked, {_goalSurvivorWins} needed)");
+        }
+    }
+}

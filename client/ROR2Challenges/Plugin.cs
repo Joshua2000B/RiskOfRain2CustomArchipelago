@@ -6,6 +6,7 @@ using BepInEx;
 using BepInEx.Configuration;
 using RoR2;
 using ROR2Challenges.Challenges;
+using ROR2Challenges.Connection;
 using ROR2Challenges.Dev;
 using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
@@ -34,6 +35,7 @@ namespace ROR2Challenges
         private ConfigEntry<bool> _quitAfterDump;
         private ConfigEntry<string> _dumpPath;
         private static ConfigEntry<string> _commandsOnSignIn;
+        private ConfigEntry<bool> _allowNonBlankProfile;
 
         private void Awake()
         {
@@ -52,6 +54,8 @@ namespace ROR2Challenges
             BossKillTracker.Install();
             RunOutcomeTracker.Install();
             EnvironmentGate.Install();
+            ApConnection.Install();
+            ApConnection.AllowNonBlankProfile = () => _allowNonBlankProfile.Value;
             ProfileGuard.Activated += OnArchipelagoProfileActivated;
 
             BindConfig();
@@ -79,12 +83,16 @@ namespace ROR2Challenges
             }
         }
 
+        private void Update() => MainThread.Drain();
+
         private void BindConfig()
         {
             _dumpOnStartup = Config.Bind("Dev", "DumpOnStartup", false,
                 "Write the game data dump (see the ap_dump console command) once the game has finished loading.");
             _quitAfterDump = Config.Bind("Dev", "QuitAfterDump", false,
                 "Quit the game after DumpOnStartup has written the dump.");
+            _allowNonBlankProfile = Config.Bind("Dev", "AllowNonBlankProfile", false,
+                "Allow binding an Archipelago seed to a profile that already has gameplay stats. For testing only.");
             _commandsOnSignIn = Config.Bind("Dev", "CommandsOnSignIn", "",
                 "Console commands (separated by ';') to run once the Archipelago profile is active. For automated testing.");
             _dumpPath = Config.Bind("Dev", "DumpPath", "",

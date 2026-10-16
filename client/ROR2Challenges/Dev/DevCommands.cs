@@ -83,15 +83,35 @@ namespace ROR2Challenges.Dev
             var profile = ProfileGuard.ActiveProfile;
             var revoked = UnlockGate.ManagedUnlocksOn(profile);
             foreach (var def in revoked) profile.RevokeUnlockable(def);
-            var store = ProgressStore.For(profile);
-            store.CompletedChallenges.Clear();
-            store.BossKills.Clear();
-            store.SurvivorWins.Clear();
-            store.DevBlockedScenes.Clear();
-            store.Save();
+            Connection.ApConnection.Disconnect("profile reset");
+            ProgressStore.For(profile).Clear();
             var networkUser = LocalUserManager.GetFirstLocalUser()?.currentNetworkUser;
             if (networkUser) networkUser.SendServerUnlockables();
             Debug.Log($"[AP] Reset: revoked {revoked.Count} unlock(s) and cleared progress. Restart the game so challenge trackers are rebuilt.");
+        }
+
+        [ConCommand(commandName = "ap_dev_complete", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): mark challenges complete as if they were earned, e.g. ap_dev_complete KillEliteMonster")]
+        private static void CCComplete(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            for (var i = 0; i < args.Count; i++)
+            {
+                var id = args.GetArgString(i);
+                if (AchievementManager.GetAchievementDef(id) == null)
+                    Debug.Log($"[AP] Unknown challenge \"{id}\" (use the identifier, e.g. KillEliteMonster).");
+                else
+                    ProfileGuard.ActiveProfile.AddAchievement(id, false);
+            }
+        }
+
+        [ConCommand(commandName = "ap_dev_win", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): record a win as a survivor without playing, e.g. ap_dev_win Commando")]
+        private static void CCWin(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            for (var i = 0; i < args.Count; i++)
+                Tracking.RunOutcomeTracker.RecordWin(args.GetArgString(i), "DevCommand");
         }
 
         [ConCommand(commandName = "ap_dev_block", flags = ConVarFlags.None,

@@ -22,7 +22,10 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Milestone M1 (client spike) in progress. The client mod builds and ships its profile-safety layer and the `ap_dump` data export.
+Milestone M2 (trivial end-to-end) done. A minimal apworld (`apworld/ror2_challenges`) and the client
+mod work together against a local Archipelago server: challenges, wins and boss kills send checks,
+received items unlock survivors, skills and items, and the goal is reported. Next is M3: the full
+generated catalog, environment logic and options.
 
 ## Documentation
 

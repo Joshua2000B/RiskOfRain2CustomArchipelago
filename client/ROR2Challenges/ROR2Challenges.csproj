@@ -22,6 +22,7 @@
     <PackageReference Include="RiskOfRain2.GameLibs" Version="1.5.0-r.1" />
     <PackageReference Include="MMHOOK.RoR2" Version="2026.10.8" NoWarn="NU1701" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
   </ItemGroup>
 
   <!-- Game assemblies that RiskOfRain2.GameLibs does not provide; compile-only, the game ships them. -->
@@ -38,7 +39,7 @@
   <!-- Deploy to the dev profile. Only our own assembly and libraries the game doesn't ship are copied. -->
   <Target Name="DeployToProfile" AfterTargets="Build" Condition="Exists('$(R2ProfileDir)')">
     <MakeDir Directories="$(PluginDeployDir)" />
-    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb;$(TargetDir)Newtonsoft.Json.dll"
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb;$(TargetDir)Newtonsoft.Json.dll;$(TargetDir)Archipelago.MultiClient.Net.dll"
           DestinationFolder="$(PluginDeployDir)" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="Deployed $(TargetName) to $(PluginDeployDir)" />
   </Target>

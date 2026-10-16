@@ -16,6 +16,14 @@ namespace ROR2Challenges.Progress
     internal sealed class ProgressStore
     {
         public string ProfileFileName;
+
+        /// <summary>The Archipelago seed and slot this profile belongs to; null until the first connect.</summary>
+        public string BoundSeed;
+        public string BoundSlot;
+        public string LastServer;
+
+        /// <summary>How many received items have been applied; guards non-repeatable items (lunar coins).</summary>
+        public int ItemsApplied;
         public HashSet<string> CompletedChallenges = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> BossKills = new HashSet<string>(StringComparer.Ordinal);
         public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
@@ -66,6 +74,23 @@ namespace ROR2Challenges.Progress
                 }
             }
             return new ProgressStore { ProfileFileName = profileFileName };
+        }
+
+        internal bool IsEmpty =>
+            BoundSeed == null && CompletedChallenges.Count == 0 && BossKills.Count == 0 && SurvivorWins.Count == 0;
+
+        /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
+        internal void Clear()
+        {
+            BoundSeed = null;
+            BoundSlot = null;
+            LastServer = null;
+            ItemsApplied = 0;
+            CompletedChallenges.Clear();
+            BossKills.Clear();
+            SurvivorWins.Clear();
+            DevBlockedScenes.Clear();
+            Save();
         }
 
         internal void Save()

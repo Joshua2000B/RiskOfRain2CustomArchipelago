@@ -24,20 +24,26 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
       achievement guard. *Implemented. Backups and the name gate are verified in game. Still to
       verify: playing on a non-`Archipelago` profile, and seeing the Steam guard block a call.*
 - [x] Detect an achievement grant on a fresh profile, store it in the sidecar, and suppress its
-      unlock reward. *Implemented (`ChallengeInterceptor`). Awaiting the in-game test: [checklist](testing/m1-checklist.md).*
+      unlock reward. *Implemented (`ChallengeInterceptor`). Passed in game ([results](testing/m1-checklist.md#results-2026-10-15-played-by-the-user)).*
 - [x] Grant an unlockable at runtime: a survivor in the lobby, a skill, and an item mid-run.
       Confirm they show up in character select and in drops. *Implemented (`UnlockGate`, `ap_grant`).
-      Granting is verified from the main menu; character select and drops await the in-game test.*
+      Passed in game: survivors appear immediately, and skills appear after reselecting the survivor.*
 - [x] Detect a boss kill and a winning ending with the survivor used, for all 7 win types.
-      *Implemented (`BossKillTracker`, `RunOutcomeTracker`). Awaiting the in-game test.*
-- [x] Block one environment from stage selection. *Dev blocklist (`ap_dev_block`). Awaiting the in-game test.*
+      *Implemented (`BossKillTracker`, `RunOutcomeTracker`). Boss kills and an Obliteration win passed in game; the other 6 win types are still untested.*
+- [x] Block one environment from stage selection. *Dev blocklist (`ap_dev_block`). Passed in game.*
 - [x] `ap_dump` writes `game_dump.json` (first dump committed: 205 challenges, 623 unlockables, 21 survivors, 76 scenes).
 
 ## M2: Trivial end-to-end
 
-- [ ] apworld with ~10 hand-written challenges, 3 survivors, and the goal "1 survivor win".
-- [ ] Client connects with MultiClient.Net, sends checks, receives unlocks, sends the goal.
-- [ ] Generate locally, host with `MultiServer.py`, play through.
+- [x] apworld with 10 hand-written challenges, 5 survivors (2 free + 3 items) and the goal "N
+      survivor wins" (`apworld/ror2_challenges`). Its own tests pass, and Archipelago's general
+      suite passes for it.
+- [x] Client connects with MultiClient.Net, binds the profile to the seed, sends checks
+      (live and on reconnect), receives unlocks and lunar coins, and sends the goal.
+- [x] Generated locally, hosted with `MultiServer.py`, and verified end to end (2026-10-15,
+      automated): checks sent and items received, the goal completed, and a reconnect after a
+      restart resent progress without duplicating lunar coins. **Still to do: a real
+      playthrough by you.**
 
 ## M3: Full data and logic (base game)
 
@@ -84,6 +90,7 @@ To add after the core works. Each would be an option, off by default unless note
 | Game patches rename or move things | Broken logic or IDs | Key everything by string identifiers. Append-only registry. Validator. |
 | A challenge is effectively impossible in a seed (RNG, online-only) | Stuck seeds | Tags + `excluded_challenge_tags`. Never put progression on `online` challenges. Soft logic. |
 | Long seeds (Monsoon masteries, grind challenges) | Players stall | Skins category off by default. Grind challenges hold no progression by default. Presets. |
+| MultiClient.Net (netstandard2.0 build under Unity Mono) doesn't support compressed websockets; the server warns that this "may stop working in the future" | Future connection failures | The existing RoR2 mod has the same limitation. Watch for a library update. |
 | No license on the existing client repo | Can't copy code from it | Reimplement, or ask Kindasneaki for permission. |
 
 ## Decisions log

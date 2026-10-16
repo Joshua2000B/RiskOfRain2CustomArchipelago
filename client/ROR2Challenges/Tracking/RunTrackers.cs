@@ -56,12 +56,17 @@ namespace ROR2Challenges.Tracking
 
             orig(self, gameEndingDef);
 
-            if (survivor == null) return;
+            if (survivor != null) RecordWin(survivor, gameEndingDef.cachedName);
+        }
+
+        internal static void RecordWin(string survivor, string ending)
+        {
+            if (!ProfileGuard.IsActive) return;
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
-            store.SurvivorWins.Add(new ProgressStore.SurvivorWin { Survivor = survivor, Ending = gameEndingDef.cachedName, At = DateTime.UtcNow });
+            store.SurvivorWins.Add(new ProgressStore.SurvivorWin { Survivor = survivor, Ending = ending, At = DateTime.UtcNow });
             store.Save();
-            Notify.Chat($"Win recorded: <color=#7cff9a>{survivor}</color> via {gameEndingDef.cachedName}");
-            SurvivorWon?.Invoke(survivor, gameEndingDef.cachedName);
+            Notify.Chat($"Win recorded: <color=#7cff9a>{survivor}</color> via {ending}");
+            SurvivorWon?.Invoke(survivor, ending);
         }
 
         /// <summary>The survivor the local player is playing right now (after any Metamorphosis swaps).</summary>

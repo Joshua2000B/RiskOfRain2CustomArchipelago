@@ -187,8 +187,18 @@ Presets: **Quick** (goal 1, no grind, no skins), **Standard**, **Completionist**
 }
 ```
 
-The client already ships the same catalog (identifier ↔ ID), so slot data doesn't need to list
-locations. `catalog_version` lets the client warn when the mod and apworld are out of sync.
+**Implemented in M2 (decision change):** slot data also carries the mapping tables, so the client
+never needs its own copy of the catalog:
+
+```json
+"locations": { "ach:KillEliteMonster": 10000, "win:Commando": 11200, "boss:BrotherHurtBody": 11000 },
+"items":     { "1000": "unlock:Characters.Mage", "2900": "coins:5" }
+```
+
+That's a few KB even with the full catalog. It keeps the mod and apworld loosely coupled: a new
+apworld can add challenges without a mod update, as long as the payload kinds (`unlock:`,
+`coins:`, …) are known. `catalog_version` (`m2-*` today) lets the client refuse seeds it can't
+understand.
 
 ## IDs
 
