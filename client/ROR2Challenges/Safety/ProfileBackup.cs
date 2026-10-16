@@ -51,6 +51,7 @@ namespace ROR2Challenges.Safety
                     }
                 }
 
+                BackupGameSettings();
                 WriteManifest();
                 Prune();
 
@@ -169,6 +170,17 @@ namespace ROR2Challenges.Safety
             var local = Path.Combine(Application.dataPath, "UserProfiles");
             if (Directory.Exists(local) && seen.Add(Path.GetFullPath(local)))
                 yield return ("game_data_folder", local);
+        }
+
+        /// <summary>The game's settings file next to the game data (it also keeps a copy beside the profiles).</summary>
+        private static void BackupGameSettings()
+        {
+            var settings = Path.Combine(Application.dataPath, "Config", "config.cfg");
+            if (!File.Exists(settings)) return;
+            var destination = Path.Combine(CurrentBackupDir, "game_settings");
+            Directory.CreateDirectory(destination);
+            File.Copy(settings, Path.Combine(destination, "config.cfg"));
+            Manifest.AppendLine($"game_settings/config.cfg  <=  {settings}");
         }
 
         private static IEnumerable<string> CandidateSteamRoots()

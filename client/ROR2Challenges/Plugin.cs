@@ -5,8 +5,13 @@ using Path = System.IO.Path;
 using BepInEx;
 using BepInEx.Configuration;
 using RoR2;
+using ROR2Challenges.Challenges;
 using ROR2Challenges.Dev;
+using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
+using ROR2Challenges.Stages;
+using ROR2Challenges.Tracking;
+using ROR2Challenges.Unlocks;
 using UnityEngine;
 
 // Lets the game's console find our [ConCommand] methods.
@@ -28,6 +33,7 @@ namespace ROR2Challenges
         private ConfigEntry<bool> _dumpOnStartup;
         private ConfigEntry<bool> _quitAfterDump;
         private ConfigEntry<string> _dumpPath;
+        private static ConfigEntry<string> _commandsOnSignIn;
 
         private void Awake()
         {
@@ -40,10 +46,37 @@ namespace ROR2Challenges
             ProfileGuard.Init();
             On.RoR2.SaveSystem.LoadUserProfiles += SaveSystem_LoadUserProfiles;
 
+            // Gameplay hooks. Each one checks ProfileGuard itself and passes through on other profiles.
+            ChallengeInterceptor.Install();
+            UnlockGate.Install();
+            BossKillTracker.Install();
+            RunOutcomeTracker.Install();
+            EnvironmentGate.Install();
+            ProfileGuard.Activated += OnArchipelagoProfileActivated;
+
             BindConfig();
             RoR2Application.onLoadFinished += OnLoadFinished;
 
             Log.Info($"{PluginName} {PluginVersion} loaded. Profile backup {(ProfileBackup.Succeeded ? "succeeded" : "FAILED")}.");
+        }
+
+        private static void OnArchipelagoProfileActivated(UserProfile profile)
+        {
+            var store = ProgressStore.For(profile);
+            var managed = UnlockGate.ManagedUnlocksOn(profile);
+            Log.Message($"Progress: {store.CompletedChallenges.Count} challenge(s) completed, {store.BossKills.Count} boss(es) killed, " +
+                        $"{store.SurvivorWins.Count} win(s). Archipelago-managed unlocks on profile: {managed.Count}" +
+                        (managed.Count > 0 ? $" ({string.Join(", ", managed.ConvertAll(d => d.cachedName))})" : ""));
+
+            if (!string.IsNullOrWhiteSpace(_commandsOnSignIn.Value) && RoR2.Console.instance)
+            {
+                foreach (var command in _commandsOnSignIn.Value.Split(';'))
+                {
+                    if (string.IsNullOrWhiteSpace(command)) continue;
+                    Log.Info($"CommandsOnSignIn: {command.Trim()}");
+                    RoR2.Console.instance.SubmitCmd((NetworkUser)null, command.Trim());
+                }
+            }
         }
 
         private void BindConfig()
@@ -52,6 +85,8 @@ namespace ROR2Challenges
                 "Write the game data dump (see the ap_dump console command) once the game has finished loading.");
             _quitAfterDump = Config.Bind("Dev", "QuitAfterDump", false,
                 "Quit the game after DumpOnStartup has written the dump.");
+            _commandsOnSignIn = Config.Bind("Dev", "CommandsOnSignIn", "",
+                "Console commands (separated by ';') to run once the Archipelago profile is active. For automated testing.");
             _dumpPath = Config.Bind("Dev", "DumpPath", "",
                 "Where the dump is written. Empty means BepInEx/config/ROR2Challenges/dump/game_dump.json.");
         }
@@ -95,18 +130,32 @@ namespace ROR2Challenges
             }
 
             if (!_quitAfterDump.Value) yield break;
+
+            // Quitting too early makes the game save an incomplete settings file (config.cfg): it writes
+            // only the settings that are registered at that moment. Wait for the main menu and for the
+            // audio/video settings to exist, then give it extra time.
             waited = 0f;
-            while (LocalUserManager.readOnlyLocalUsersList.Count == 0 && waited < timeout)
+            while (!SafeToQuit() && waited < timeout)
             {
                 waited += Time.unscaledDeltaTime;
                 yield return null;
             }
-            Log.Message(LocalUserManager.readOnlyLocalUsersList.Count > 0
-                ? "QuitAfterDump: a profile signed in; quitting shortly."
-                : "QuitAfterDump: no profile signed in after waiting; quitting.");
-            yield return new WaitForSecondsRealtime(3f);
+            if (!SafeToQuit())
+            {
+                Log.Warning("QuitAfterDump: the game never reached a state where quitting is safe for its settings file; not quitting.");
+                yield break;
+            }
+            Log.Message("QuitAfterDump: main menu is up and settings are loaded; quitting in 15 seconds.");
+            yield return new WaitForSecondsRealtime(15f);
             Application.Quit();
         }
+
+        private static bool SafeToQuit() =>
+            RoR2.UI.MainMenu.MainMenuController.instance
+            && LocalUserManager.readOnlyLocalUsersList.Count > 0
+            && RoR2.Console.instance
+            && RoR2.Console.instance.FindConVar("volume_master") != null
+            && RoR2.Console.instance.FindConVar("resolution") != null;
 
         internal (string path, int problems) WriteDump()
         {

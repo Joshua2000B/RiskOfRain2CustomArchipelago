@@ -30,6 +30,16 @@ namespace ROR2Challenges.Safety
         internal static bool IsActiveProfile(UserProfile profile) =>
             profile != null && ReferenceEquals(profile, ActiveProfile);
 
+        /// <summary>
+        /// Whether profile-level hooks may act on this profile. Unlike <see cref="IsActiveProfile"/>, this
+        /// does not depend on sign-in event order: the game installs achievement trackers in its own
+        /// sign-in handler, which can run before ours.
+        /// </summary>
+        internal static bool ShouldManage(UserProfile profile) =>
+            IsArchipelagoProfile(profile)
+            && ProfileBackup.Succeeded
+            && LocalUserManager.readOnlyLocalUsersList.Count <= 1;
+
         internal static void Init()
         {
             LocalUserManager.onUserSignIn += OnUserSignIn;

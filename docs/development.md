@@ -43,9 +43,32 @@ The log is at `<profile>\BepInEx\LogOutput.log`. Our lines are tagged `[... :Arc
   game actually loaded.
 - `Archipelago profile active (...)`, or `... not named "Archipelago"; the mod stays inert.`
 
+The backup also includes the game's settings file (`Risk of Rain 2_Data\Config\config.cfg`,
+under `game_settings/`). Note that the game rewrites its settings files on every quit. An
+original file with every setting listed twice comes back with each setting once, and that's
+normal.
+
 To restore a profile: quit the game, then copy the `.xml` from a backup folder back into
 `C:\Program Files (x86)\Steam\userdata\<steamid>\632360\remote\UserProfiles\`. Steam Cloud
 may need the game to be launched once to sync.
+
+## Dev console commands
+
+Open the console with Ctrl+Alt+` (backtick). Every command acts only on the active `Archipelago` profile.
+
+| Command | Effect |
+|---|---|
+| `ap_status` | Active profile, backup folder, progress counts |
+| `ap_challenges` | Completed challenges |
+| `ap_unlocks` | Archipelago-managed unlocks the profile holds |
+| `ap_grant <unlockable> [...]` | Simulate receiving Archipelago items, e.g. `ap_grant Characters.Mage Skills.Huntress.Snipe`. Names are in `data/dump/game_dump.json`. |
+| `ap_dev_block <scene> [...]` / `ap_dev_unblock <scene>\|all` | Dev environment blocklist (scene names like `golemplains`) |
+| `ap_dev_reset confirm` | Revoke every managed unlock and clear progress on the Archipelago profile, then restart the game |
+| `ap_dump` | Write the game data dump |
+
+Progress (completed challenges, boss kills, wins, dev blocklist) lives in
+`<profile>\BepInEx\config\ROR2Challenges\progress\<profile file>.json`. The in-game test plan
+is [testing/m1-checklist.md](testing/m1-checklist.md).
 
 ## Regenerating the game data dump
 
@@ -59,8 +82,9 @@ QuitAfterDump = true
 DumpPath = C:/Users/Joshu/Desktop/Mods/RiskOfRainCustomArchipelago/data/dump/game_dump.json
 ```
 
-Then launch the game. It waits for the game catalogs, writes the dump, waits for a profile to
-sign in, and quits. **Set both flags back to `false` afterwards**, or the game will keep
+Then launch the game. It waits for the game catalogs, writes the dump, waits until the main menu
+is up with settings loaded, and quits. `CommandsOnSignIn = cmd1; cmd2` runs console commands
+once the Archipelago profile is active, which is useful for unattended tests. **Set both flags back to `false` afterwards**, or the game will keep
 quitting on its own.
 
 ## Archipelago (generation and hosting)

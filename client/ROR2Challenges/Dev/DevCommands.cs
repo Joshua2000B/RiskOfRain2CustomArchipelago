@@ -1,0 +1,129 @@
+using System.Linq;
+using RoR2;
+using ROR2Challenges.Progress;
+using ROR2Challenges.Safety;
+using ROR2Challenges.Unlocks;
+using UnityEngine;
+
+namespace ROR2Challenges.Dev
+{
+    /// <summary>
+    /// Console commands for testing without an Archipelago server. All of them only act on the active
+    /// Archipelago profile; on any other profile they just report that the mod is inert.
+    /// </summary>
+    internal static class DevCommands
+    {
+        private static bool RequireActive()
+        {
+            if (ProfileGuard.IsActive) return true;
+            Debug.Log($"[AP] Inactive: sign in to a profile named \"{ProfileGuard.RequiredProfileName}\" (backup {(ProfileBackup.Succeeded ? "ok" : "FAILED")}).");
+            return false;
+        }
+
+        [ConCommand(commandName = "ap_status", flags = ConVarFlags.None, helpText = "Archipelago Challenges: show profile and progress status.")]
+        private static void CCStatus(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var profile = ProfileGuard.ActiveProfile;
+            var store = ProgressStore.For(profile);
+            Debug.Log($"[AP] Active profile {profile.name} ({profile.fileName}). Backup: {ProfileBackup.CurrentBackupDir}\n" +
+                      $"  challenges completed: {store.CompletedChallenges.Count}\n" +
+                      $"  managed unlocks held: {UnlockGate.ManagedUnlocksOn(profile).Count}\n" +
+                      $"  first boss kills: {store.BossKills.Count}\n" +
+                      $"  wins: {string.Join(", ", store.SurvivorWins.Select(w => $"{w.Survivor} ({w.Ending})"))}\n" +
+                      $"  dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");
+        }
+
+        [ConCommand(commandName = "ap_challenges", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list completed challenges.")]
+        private static void CCChallenges(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var lines = ProgressStore.For(ProfileGuard.ActiveProfile).CompletedChallenges
+                .OrderBy(id => id)
+                .Select(id => $"  {id}: {Language.GetString(AchievementManager.GetAchievementDef(id)?.nameToken ?? id)}");
+            Debug.Log("[AP] Completed challenges:\n" + string.Join("\n", lines));
+        }
+
+        [ConCommand(commandName = "ap_unlocks", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list Archipelago-managed unlocks on the profile.")]
+        private static void CCUnlocks(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var lines = UnlockGate.ManagedUnlocksOn(ProfileGuard.ActiveProfile)
+                .Select(d => $"  {d.cachedName}: {Language.GetString(d.nameToken)}");
+            Debug.Log("[AP] Managed unlocks held:\n" + string.Join("\n", lines));
+        }
+
+        [ConCommand(commandName = "ap_grant", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): simulate receiving unlock items, e.g. ap_grant Characters.Mage Skills.Huntress.Snipe")]
+        private static void CCGrant(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            for (var i = 0; i < args.Count; i++)
+            {
+                var name = args.GetArgString(i);
+                if (!UnlockableCatalog.GetUnlockableDef(name))
+                    Debug.Log($"[AP] Unknown unlockable \"{name}\" (names are case-sensitive; see data/dump/game_dump.json).");
+                else if (!UnlockGate.IsManaged(UnlockableCatalog.GetUnlockableDef(name)))
+                    Debug.Log($"[AP] \"{name}\" is not a challenge reward, so it is not an Archipelago item; not granted.");
+                else
+                    UnlockGate.Grant(name);
+            }
+        }
+
+        [ConCommand(commandName = "ap_dev_reset", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): wipe this profile's AP progress and revoke all Archipelago-managed unlocks. Requires: ap_dev_reset confirm")]
+        private static void CCReset(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count != 1 || args.GetArgString(0) != "confirm")
+            {
+                Debug.Log("[AP] This wipes Archipelago progress on the active Archipelago profile. Run: ap_dev_reset confirm");
+                return;
+            }
+            var profile = ProfileGuard.ActiveProfile;
+            var revoked = UnlockGate.ManagedUnlocksOn(profile);
+            foreach (var def in revoked) profile.RevokeUnlockable(def);
+            var store = ProgressStore.For(profile);
+            store.CompletedChallenges.Clear();
+            store.BossKills.Clear();
+            store.SurvivorWins.Clear();
+            store.DevBlockedScenes.Clear();
+            store.Save();
+            var networkUser = LocalUserManager.GetFirstLocalUser()?.currentNetworkUser;
+            if (networkUser) networkUser.SendServerUnlockables();
+            Debug.Log($"[AP] Reset: revoked {revoked.Count} unlock(s) and cleared progress. Restart the game so challenge trackers are rebuilt.");
+        }
+
+        [ConCommand(commandName = "ap_dev_block", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): block environments by scene name, e.g. ap_dev_block golemplains blackbeach")]
+        private static void CCBlock(ConCommandArgs args) => EditBlocklist(args, block: true);
+
+        [ConCommand(commandName = "ap_dev_unblock", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): unblock environments by scene name, or 'all'.")]
+        private static void CCUnblock(ConCommandArgs args) => EditBlocklist(args, block: false);
+
+        private static void EditBlocklist(ConCommandArgs args, bool block)
+        {
+            if (!RequireActive()) return;
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            for (var i = 0; i < args.Count; i++)
+            {
+                var name = args.GetArgString(i);
+                if (!block && name == "all")
+                {
+                    store.DevBlockedScenes.Clear();
+                    continue;
+                }
+                if (!SceneCatalog.FindSceneDef(name))
+                {
+                    Debug.Log($"[AP] Unknown scene \"{name}\".");
+                    continue;
+                }
+                if (block) store.DevBlockedScenes.Add(name);
+                else store.DevBlockedScenes.Remove(name);
+            }
+            store.Save();
+            Debug.Log($"[AP] Dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");
+        }
+    }
+}

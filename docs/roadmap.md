@@ -23,12 +23,14 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
 - [x] **Profile safety first:** name gate, timestamped startup backup of every profile, Steam
       achievement guard. *Implemented. Backups and the name gate are verified in game. Still to
       verify: playing on a non-`Archipelago` profile, and seeing the Steam guard block a call.*
-- [ ] Detect an achievement grant on a fresh profile, store it in the sidecar, and suppress its
-      unlock reward.
-- [ ] Grant an unlockable at runtime: a survivor in the lobby, a skill, and an item mid-run.
-      Confirm they show up in character select and in drops.
-- [ ] Detect a boss kill and a winning ending with the survivor used, for all 7 win types.
-- [ ] Block one environment from stage selection.
+- [x] Detect an achievement grant on a fresh profile, store it in the sidecar, and suppress its
+      unlock reward. *Implemented (`ChallengeInterceptor`). Awaiting the in-game test: [checklist](testing/m1-checklist.md).*
+- [x] Grant an unlockable at runtime: a survivor in the lobby, a skill, and an item mid-run.
+      Confirm they show up in character select and in drops. *Implemented (`UnlockGate`, `ap_grant`).
+      Granting is verified from the main menu; character select and drops await the in-game test.*
+- [x] Detect a boss kill and a winning ending with the survivor used, for all 7 win types.
+      *Implemented (`BossKillTracker`, `RunOutcomeTracker`). Awaiting the in-game test.*
+- [x] Block one environment from stage selection. *Dev blocklist (`ap_dev_block`). Awaiting the in-game test.*
 - [x] `ap_dump` writes `game_dump.json` (first dump committed: 205 challenges, 623 unlockables, 21 survivors, 76 scenes).
 
 ## M2: Trivial end-to-end

@@ -1,0 +1,87 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using BepInEx;
+using Newtonsoft.Json;
+using RoR2;
+using Path = System.IO.Path;
+
+namespace ROR2Challenges.Progress
+{
+    /// <summary>
+    /// Sidecar save for one Archipelago profile. Challenge completions live here instead of in the
+    /// profile's achievementsList, because UserProfile.OnLogin re-pushes that list to Steam.
+    /// Once connected to Archipelago, the server becomes the authority and this file is a cache/outbox.
+    /// </summary>
+    internal sealed class ProgressStore
+    {
+        public string ProfileFileName;
+        public HashSet<string> CompletedChallenges = new HashSet<string>(StringComparer.Ordinal);
+        public HashSet<string> BossKills = new HashSet<string>(StringComparer.Ordinal);
+        public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
+
+        /// <summary>Dev-only stage blocklist used to test environment gating before Archipelago items exist.</summary>
+        public HashSet<string> DevBlockedScenes = new HashSet<string>(StringComparer.Ordinal);
+
+        internal sealed class SurvivorWin
+        {
+            public string Survivor;
+            public string Ending;
+            public DateTime At;
+        }
+
+        private static readonly Dictionary<string, ProgressStore> Cache = new Dictionary<string, ProgressStore>(StringComparer.OrdinalIgnoreCase);
+
+        private static string Directory => Path.Combine(Paths.ConfigPath, "ROR2Challenges", "progress");
+        private string FilePath => Path.Combine(Directory, ProfileFileName + ".json");
+
+        internal static ProgressStore For(UserProfile profile)
+        {
+            if (Cache.TryGetValue(profile.fileName, out var store)) return store;
+            store = Load(profile.fileName);
+            Cache[profile.fileName] = store;
+            return store;
+        }
+
+        private static ProgressStore Load(string profileFileName)
+        {
+            var path = Path.Combine(Directory, profileFileName + ".json");
+            if (File.Exists(path))
+            {
+                try
+                {
+                    var loaded = JsonConvert.DeserializeObject<ProgressStore>(File.ReadAllText(path));
+                    if (loaded != null)
+                    {
+                        loaded.ProfileFileName = profileFileName;
+                        return loaded;
+                    }
+                }
+                catch (Exception e)
+                {
+                    // Keep the unreadable file for inspection rather than silently overwriting it.
+                    var aside = path + $".unreadable-{DateTime.Now:yyyyMMdd-HHmmss}";
+                    File.Copy(path, aside);
+                    Log.Error($"Progress file {path} could not be read and was copied to {aside}: {e.Message}");
+                }
+            }
+            return new ProgressStore { ProfileFileName = profileFileName };
+        }
+
+        internal void Save()
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(Directory);
+                var temp = FilePath + ".tmp";
+                File.WriteAllText(temp, JsonConvert.SerializeObject(this, Formatting.Indented));
+                if (File.Exists(FilePath)) File.Delete(FilePath);
+                File.Move(temp, FilePath);
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Could not save progress file {FilePath}: {e}");
+            }
+        }
+    }
+}
