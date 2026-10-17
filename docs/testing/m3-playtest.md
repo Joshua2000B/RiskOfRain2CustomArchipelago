@@ -64,3 +64,32 @@ environment. `ap_envs` lists what's unlocked and what's locked.
 
 Anything odd, especially stuck runs, portals that should or shouldn't open, and wrong boss
 checks. "Read the log" works too.
+
+## Results (2026-10-16, played by the user)
+
+| Finding | Cause | Fixed in M3.1 |
+|---|---|---|
+| 5 checks at the start (artifact trials), plus Distant Roost from one of them | Artifact trials count *owning* the artifact, and precollected artifacts were granted | Trials now count only when the game hands out the artifact |
+| "Looping back to Distant Roost" but went to Titanic Plains | The game picks the next stage several times per stage, and the message came from an early pick | The message fires when leaving, with the real destination |
+| Wetland Aspect received mid-stage, but the teleporter still looped back | The next stage was picked at stage start | Re-picked as soon as an environment arrives |
+| "No stage 3" message right after arriving on stage 2 | Same early pick | Same fix |
+| N'kuhana altar had no skeleton | The game hides challenge objects once their reward is unlocked, and the reward had arrived as an item | Hidden only once the challenge is done |
+| MUL-T: Gotcha! in logic before any stage-3 environment | "Reached Stage 3" meant "finished stage 2", and Imp Overlord spawns from stage 3 | Event meaning fixed, and Gotcha! now depends on an Imp Overlord being meetable |
+| Defeat Grandparent was needed for Sky Meadow | Same event bug | Kill logic now comes from spawn data |
+| Virtual portal said "Solutional Haunt" | That portal really goes there: there are two access-node portal versions | Message was right; recorded for DLC3 logic |
+| Boss kills only from teleporters? | The tracker counted any champion death; logic assumed teleporter bosses | Kill checks count any enemy, anywhere; logic uses all spawn sources |
+
+## Retest after M3.1
+
+Use a **new** seed and the blank `Archipelago` profile (it was reset after automated testing).
+
+- [ ] No checks fire at connect. Receiving `Artifact: X` doesn't complete "Trial of X".
+- [ ] `[AP] Kill check: Defeat <monster>` on the first kill of each monster type, including
+      non-boss enemies and bosses killed away from the teleporter.
+- [ ] Mithrix gives one kill check (after the last phase).
+- [ ] Receive a stage-2 environment mid-stage (use `/send` from the server window). The
+      teleporter goes there instead of looping, with no wrong message.
+- [ ] Loop-back message only when you actually loop, naming the stage you arrive on.
+- [ ] Challenge objects still appear after their reward arrives: Altar to N'kuhana (Her
+      Concepts), Artificer's cell (Pause.), the broken robot (Power Plant).
+- [ ] If you reach Bulwark's Ambry, completing a trial sends "Trial of X".

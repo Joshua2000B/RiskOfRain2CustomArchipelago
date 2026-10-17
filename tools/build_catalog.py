@@ -24,14 +24,14 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m3-1"
+CATALOG_VERSION = "m3-2"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
                "artifact": 2300, "environment": 2400, "filler": 2900}
-LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200}
+LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000}
 BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100,
-              10000: 1000, 11000: 200, 11200: 800}
+              10000: 1000, 11000: 200, 11200: 800, 12000: 500}
 
 # M2 IDs, kept so the registry is a strict superset of what earlier seeds used.
 M2_REGISTRY = {
@@ -48,7 +48,7 @@ M2_REGISTRY = {
                   "win:Bandit2": 11204},
 }
 
-RULE_KEYS = ("survivor", "scenes", "events", "items", "min_realms")
+RULE_KEYS = ("survivor", "scenes", "events", "items", "min_realms", "kills", "spawns")
 
 
 class BuildError(Exception):
@@ -261,8 +261,161 @@ def build(dump, snapshot, ov, registry):
         if rules.get("survivor") and rules["survivor"] not in survivors:
             raise BuildError(f"{context}: unknown survivor {rules['survivor']}")
 
-    # ---------------- challenge locations ----------------
+    # ---------------- kill locations (monsters and bosses) ----------------
     locations = []
+    bodies = {b["name"]: b for b in dump["bodies"]}
+    spawn_cfg = ov.get("spawn_data", {})
+    tables = {t["name"]: t for t in dump["spawn_tables"]}
+    excluded_monsters = set(ov.get("excluded_monsters", []))
+    special = {**{k: dict(v, category="special_monsters") for k, v in ov.get("special_monsters", {}).items()},
+               **{k: dict(v, category="special_bosses") for k, v in ov.get("special_bosses", {}).items()}}
+    special_bodies = {body: sid for sid, data in special.items() for body in data["bodies"]}
+    for body, sid in special_bodies.items():
+        if body not in bodies:
+            raise BuildError(f"Special kill {sid}: body {body} is not in the dump")
+
+    def pool_scene(pool):
+        parts = pool["key"].split("/")
+        folder = parts[-2]
+        if folder in spawn_cfg.get("ignored_pool_folders", []) or any(
+                folder.startswith(p) for p in spawn_cfg.get("ignored_pool_folder_prefixes", [])):
+            return None
+        scene = spawn_cfg.get("pool_name_scenes", {}).get(pool["name"]) or \
+            spawn_cfg.get("pool_scene_aliases", {}).get(folder, folder)
+        base = variants.get(scene, scene)
+        if base not in environments:
+            report.append(f"note: monster pool {pool['key']} maps to no environment; ignored")
+            return None
+        # A variant (e.g. Viscous Falls for Verdant Falls) shares its base's item but needs its own DLC.
+        variant_expansion = scenes[scene]["expansion"] if scene != base and scene in scenes else None
+        return base, variant_expansion
+
+    # body -> list of spawn records {scene, loop, requires, unless}
+    spawns_by_body = {}
+    for pool in dump["spawn_pools"]:
+        if "Monsters" not in pool["name"]:
+            continue
+        mapped = pool_scene(pool)
+        if mapped is None:
+            continue
+        scene, variant_expansion = mapped
+        tier = environments[scene]["tier"]
+        for category in pool["categories"]:
+            if category["name"] not in spawn_cfg.get("pool_categories", ["Standard", ""]):
+                continue
+            conditional_sets = [sorted(e.get("required_expansions", [])) for e in category["if_conditions_met"]]
+            entries = [(e, [], []) for e in category["always"]] + \
+                      [(e, sorted(e.get("required_expansions", [])), []) for e in category["if_conditions_met"]] + \
+                      [(e, [], conditional_sets) for e in category["if_no_conditions_met"]]
+            for entry, requires, unless in entries:
+                table = tables.get(entry["table"])
+                if table is None:
+                    raise BuildError(f"Pool {pool['name']} references unknown spawn table {entry['table']}")
+                for card_category in table["categories"]:
+                    if card_category["name"] in spawn_cfg.get("ignored_card_categories", []):
+                        continue
+                    for card in card_category["cards"]:
+                        body = card["body"]
+                        if not body or body in excluded_monsters:
+                            continue
+                        needed = card["min_stage_completions"]
+                        loop = needed > tier - 1 if tier else needed >= 5
+                        body_exp = bodies.get(body, {}).get("expansion")
+                        record = {"scene": scene, "loop": loop,
+                                  "requires": sorted(set(requires) | {e for e in (body_exp, variant_expansion) if e}),
+                                  "unless": unless}
+                        if record not in spawns_by_body.setdefault(body, []):
+                            spawns_by_body[body].append(record)
+
+    def minimal(spawns):
+        """Drop spawns that need the loop where the same scene works without it under the same conditions."""
+        result = []
+        for s in spawns:
+            if s["loop"] and any(o is not s and not o["loop"] and o["scene"] == s["scene"]
+                                 and o["requires"] == s["requires"] and o["unless"] == s["unless"] for o in spawns):
+                continue
+            result.append(s)
+        return sorted(result, key=lambda s: (s["scene"], s["loop"], s["requires"], str(s["unless"])))
+
+    # Group generated monsters: by logbook entry, else by display name (joining a logged body of that name).
+    def log_id(log):
+        return re.sub(r"\.0$", "", re.sub(r"^Logs?\.", "", log))
+
+    groups = {}
+    unlogged = []
+    for body in sorted(spawns_by_body):
+        if body in special_bodies:
+            continue
+        info = bodies.get(body)
+        if info is None:
+            raise BuildError(f"Spawn tables reference unknown body {body}")
+        if info["log"]:
+            groups.setdefault(log_id(info["log"]), []).append(body)
+        else:
+            unlogged.append(body)
+    for body in unlogged:
+        display = bodies[body]["display_name"]
+        target = next((gid for gid, members in groups.items() if bodies[members[0]]["display_name"] == display), None)
+        groups.setdefault(target or body, []).append(body)
+
+    kill_bodies = {}
+    kill_spawns = {}  # kill key -> spawn list, for spawns_like and the "kills" rule
+
+    def add_kill(kill_id, name, category, member_bodies, spawns, rules, expansion_list, tags):
+        key = f"kill:{kill_id}"
+        for body in member_bodies:
+            kill_bodies[body] = key
+        kill_spawns[key] = spawns
+        merged_rules = dict(rules)
+        if spawns:
+            merged_rules["spawns"] = spawns
+        locations.append({
+            "key": key,
+            "name": f"Defeat {name}",
+            "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["kill"]),
+            "kind": "kill",
+            "category": category,
+            "expansions": sorted(e for e in expansion_list if e),
+            "rules": {k: merged_rules[k] for k in RULE_KEYS if merged_rules.get(k)},
+            "tags": sorted(tags),
+        })
+
+    monster_names = ov.get("monster_names", {})
+    for gid, members in sorted(groups.items()):
+        spawns = minimal([s for b in members for s in spawns_by_body[b]])
+        champion = any(bodies[b]["is_champion"] for b in members)
+        name = monster_names.get(gid) or clean(bodies[members[0]]["display_name"], fixes)
+        if name.endswith("_NAME"):
+            raise BuildError(f"Monster {gid} has no display name; add it to monster_names or excluded_monsters")
+        add_kill(gid, name, "normal_bosses" if champion else "normal_monsters", members, spawns, {}, [], [])
+
+    for sid, data in special.items():
+        rules = {k: data[k] for k in ("scenes", "events", "items") if k in data}
+        validate_rules(rules, f"special kill {sid}")
+        spawns = []
+        for like in data.get("spawns_like", []):
+            if like not in kill_bodies:
+                raise BuildError(f"Special kill {sid}: spawns_like {like} is not a generated monster body")
+            spawns += kill_spawns[kill_bodies[like]]
+        expansion_list = data.get("expansions") or {bodies[b]["expansion"] for b in data["bodies"]}
+        add_kill(sid, data["name"], data["category"], data["bodies"], minimal(spawns), rules, expansion_list,
+                 data.get("tags", []))
+
+    champion_bodies = {b["name"] for b in dump["bodies"] if b["is_champion"]}
+    uncovered = sorted(champion_bodies - set(kill_bodies) - set(ov.get("ignored_bodies", [])) - excluded_monsters)
+    if uncovered:
+        raise BuildError(f"Champion bodies neither counted nor ignored: {uncovered}")
+
+    def resolve_kills(rules, context):
+        if "kills" in rules:
+            keys = []
+            for body in rules["kills"]:
+                if body not in kill_bodies:
+                    raise BuildError(f"{context}: kills {body} is not a monster body with a kill check")
+                keys.append(kill_bodies[body])
+            rules["kills"] = sorted(set(keys))
+
+    # ---------------- challenge locations ----------------
     achievement_overrides = ov.get("achievements", {})
     unknown_overrides = set(achievement_overrides) - {a["identifier"] for a in dump["achievements"]}
     if unknown_overrides:
@@ -290,6 +443,7 @@ def build(dump, snapshot, ov, registry):
         if survivor and "survivor" not in rules:
             rules["survivor"] = survivor
         validate_rules(rules, f"challenge {ident}")
+        resolve_kills(rules, f"challenge {ident}")
 
         category = {"survivor": "survivor_unlocks", "skill": "skills", "skin": "skins",
                     "artifact": "artifacts"}.get(reward_item["kind"], "general")
@@ -309,35 +463,6 @@ def build(dump, snapshot, ov, registry):
             "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
             "tags": sorted(rules.get("tags", [])),
         })
-
-    # ---------------- boss locations ----------------
-    champion_bodies = {b["name"] for b in dump["bodies"] if b["is_champion"]}
-    body_expansion = {b["name"]: b["expansion"] for b in dump["bodies"]}
-    covered = set(ov.get("ignored_bodies", []))
-    boss_bodies = {}
-    for boss_id, data in ov["bosses"].items():
-        for body in data["bodies"]:
-            if body not in champion_bodies:
-                raise BuildError(f"Boss {boss_id}: {body} is not a champion body in the dump")
-            boss_bodies[body] = boss_id
-            covered.add(body)
-        rules = {k: data[k] for k in ("scenes", "events") if k in data}
-        validate_rules(rules, f"boss {boss_id}")
-        expansion_set = {body_expansion[b] for b in data["bodies"] if body_expansion[b]}
-        key = f"boss:{boss_id}"
-        locations.append({
-            "key": key,
-            "name": f"Defeat {data['name']}",
-            "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["boss"]),
-            "kind": "boss",
-            "category": "bosses",
-            "expansions": sorted(expansion_set),
-            "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
-            "tags": sorted(data.get("tags", [])),
-        })
-    uncovered = sorted(champion_bodies - covered)
-    if uncovered:
-        raise BuildError(f"Champion bodies neither counted nor ignored: {uncovered}")
 
     # ---------------- survivor wins ----------------
     for survivor in survivors.values():
@@ -368,7 +493,7 @@ def build(dump, snapshot, ov, registry):
         "survivors": sorted(survivors.values(), key=lambda s: s["name"]),
         "environments": sorted(environments.values(), key=lambda e: e["key"]),
         "endings": endings,
-        "boss_bodies": dict(sorted(boss_bodies.items())),
+        "kill_bodies": dict(sorted(kill_bodies.items())),
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }

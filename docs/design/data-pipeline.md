@@ -28,7 +28,10 @@ Runs after the catalogs load (`RoR2Application.onLoadFinished`) and writes JSON 
 | `unlockables` | cachedName, nameToken→English, expansion, kind (character, skill, skin, item, equipment, artifact, other), linked object (SurvivorDef, SkillDef + family, SkinDef + body, ItemDef, EquipmentDef, ArtifactDef) | `UnlockableCatalog` + reverse lookups from the survivor, skill, skin, item, equipment and artifact catalogs |
 | `survivors` | cachedName, bodyPrefab name, displayName, unlockableDef (or null = default), requiredExpansion, hidden | `SurvivorCatalog` |
 | `scenes` | cachedName, nameToken→English, sceneType, stageOrder, requiredExpansion, validForRandomSelection, destinations, looped destinations | `SceneCatalog` |
-| `bosses` | body name, displayName, isChampion, scenes whose boss spawn pools include it | `BodyCatalog` + `ClassicStageInfo` / `DirectorCardCategorySelection` |
+| `bodies` | every body: name, display name, subtitle, champion, survivor, logbook entry, expansion | `BodyCatalog` + `DeathRewards.logUnlockableDef` |
+| `spawn_pools` | every `DccsPool` asset: categories (Standard / Family / VoidInvasion), entries with required expansions | Addressables |
+| `spawn_tables` | every `DirectorCardCategorySelection`: categories and cards (body, weight, minimum stage completions, unlockable conditions) | Addressables |
+| `portals` | every portal prefab: destination, "use next stage", alternate-path tier destinations | Addressables + `SceneExitController` |
 | `endings` | GameEndingDef cachedName, isWin | `GameEndingCatalog` |
 | `meta` | game build id, mod version, dump time | |
 
@@ -77,6 +80,15 @@ Derived automatically (overrides can still change them):
 
 A validator fails the build if an override names an unknown identifier, scene, body or item.
 That's how we notice game updates that rename things.
+
+### Kill checks from spawn data (M3.1)
+
+Normal monsters and teleporter bosses are **generated**: every body in a stage pool's "Standard"
+category becomes a kill check. Bodies are grouped by logbook entry (or display name) and given
+logic from the scenes they spawn in and their minimum stage completions. Special monsters and
+special bosses are curated in `logic_overrides.yaml` (`special_monsters`, `special_bosses`). The
+current split, 43 / 16 / 14 / 13, matches the in-game breakdown. The table below is kept as the
+reference for multi-phase bosses.
 
 ### Boss table: one entry per encounter
 
@@ -152,7 +164,7 @@ data (see the apworld design).
 
 Current output (2026-10-16): items are 14 survivors, 65 skills, 62 skins, 44 item/equipment
 unlocks, 20 artifacts, 40 environments and Lunar Coins; locations are 205 challenges, 28
-bosses and 20 survivor wins.
+bosses and 20 survivor wins. (M3.1: 86 kill checks replace the 28 boss checks.)
 
 ## 5. Keeping it fresh
 

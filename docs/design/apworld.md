@@ -63,7 +63,7 @@ depending on options. To make them match exactly:
 | Group | Source | Count (all DLC) | Detection (client) |
 |---|---|---|---|
 | **Challenges** | Every `AchievementDef` in enabled DLCs and categories | up to 205 | Achievement grant hook |
-| **Boss first kill** | Curated boss list (teleporter bosses + unique guardians + final bosses) | ~25 | `onCharacterDeathGlobal` + `BodyCatalog` name |
+| **First kills** | Every monster and boss: generated from the stage spawn pools, plus curated special monsters and bosses | 86 | `onCharacterDeathServer` + the seed's `kill_bodies` table |
 | **Win as Survivor** | One per survivor available in this seed | up to 20 | `Run.BeginGameOver` with an accepted ending |
 
 Names: challenges use their in-game English name, prefixed with the survivor for survivor
@@ -162,12 +162,12 @@ Menu
 | `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
 | `excluded_challenge_tags` | OptionSet `online`, `monsoon`, `long_run`, `luck` | `{online}` |
 | `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
-| `boss_checks` | DefaultOnToggle | on |
+| `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses` | all |
 | `skins` | Choice `fill` / `start_with_all` | `fill` |
 | `challenge_lunar_coins` | DefaultOnToggle | on |
 | Standard: `start_inventory`, `exclude_locations`, `priority_locations`, `local_items`, … | | |
 
-Presets: **Quick** (goal 1, no grind challenges, no boss checks), **Standard**, **Long** (goal 8,
+Presets: **Quick** (goal 1, no grind challenges), **Standard**, **Long** (goal 8,
 grind challenges hold progression). The web presets can't contain OptionSet values.
 
 Changed from the draft:
@@ -191,7 +191,16 @@ Changed from the draft:
   moved to the starting inventory when there isn't room, so they never crowd out progression or
   the filler that excluded locations need. Skins and Lunar Coins fill the rest. One random
   stage-1 environment is precollected.
-- A default base-game seed has 133 checks.
+- A default base-game seed has 159 checks (M3.1, with kill checks for base-game monsters).
+- **"Reached Stage N"** means you can stand on a stage-N environment (the event sits in the hub
+  *after* stage N). Before M3.1 it sat one hub earlier, which made "stage 3" content look
+  reachable with only stage-2 environments.
+- **Kill rules:** a monster is in logic if any environment whose spawn pool contains it is
+  reachable. If its spawn card needs more cleared stages than that environment's first visit gives
+  (stage *t* has *t*−1 cleared), the loop is needed too. Spawns from a variant stage (e.g. Viscous
+  Falls) also need that variant's DLC. Family events and void invasions are random, so they
+  aren't used. The `kills` rule lets challenges depend on a monster (MUL-T: Gotcha! needs an Imp
+  Overlord).
 
 ## Slot data
 
@@ -212,7 +221,7 @@ Changed from the draft:
 never needs its own copy of the catalog:
 
 ```json
-"locations": { "ach:KillEliteMonster": 10000, "win:Commando": 11200, "boss:BrotherHurtBody": 11000 },
+"locations": { "ach:KillEliteMonster": 10000, "win:Commando": 11200, "kill:ImpBossBody": 12010 },
 "items":     { "1000": "unlock:Characters.Mage", "2900": "coins:5" }
 ```
 
@@ -230,7 +239,7 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 |
-| Locations: challenges / bosses / survivor wins / future custom | 10000 / 11000 / 11200 / 12000 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills | 10000 / 11000 / 11200 / 12000 |
 
 ## Tests
 

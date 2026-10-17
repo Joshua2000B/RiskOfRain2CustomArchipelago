@@ -34,7 +34,7 @@ namespace ROR2Challenges.Dev
                       $"  archipelago: {Connection.ApConnection.Describe()}; bound to seed {store.BoundSeed ?? "(none)"}, slot {store.BoundSlot ?? "(none)"}\n" +
                       $"  challenges completed: {store.CompletedChallenges.Count}\n" +
                       $"  managed unlocks held: {UnlockGate.ManagedUnlocksOn(profile).Count}\n" +
-                      $"  first champion kills: {store.BossKills.Count}\n" +
+                      $"  first kills (bodies): {store.KilledBodies.Count}\n" +
                       $"  wins: {wins}\n" +
                       $"  environments: {environments}\n" +
                       $"  dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");

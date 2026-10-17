@@ -1,5 +1,5 @@
 {
- "version": "m3-1",
+ "version": "m3-2",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -906,39 +906,104 @@
    ]
   }
  ],
- "boss_bodies": {
-  "BeetleQueen2Body": "BeetleQueen",
-  "BigMushBody": "Shruum",
-  "BrotherHurtBody": "Mithrix",
-  "ClayBossBody": "ClayDunestrider",
-  "ElectricWormBody": "OverloadingWorm",
-  "FalseSonBossBodyBrokenLunarShard": "FalseSon",
-  "GildedWurmLaserBody": "CorrodedWurms",
-  "GildedWurmOrbBody": "CorrodedWurms",
-  "GrandParentBody": "Grandparent",
-  "GravekeeperBody": "Grovetender",
-  "ImpBossBody": "ImpOverlord",
-  "MagmaWormBody": "MagmaWorm",
-  "MegaConstructBody": "XiConstruct",
-  "MiniVoidRaidCrabBodyPhase3": "Voidling",
-  "ProvFinalBody": "EchoOfProvidence",
-  "ReaperBossBody": "AnimaHarvester",
-  "RoboBallBossBody": "SolusControlUnit",
-  "ScavBody": "Scavenger",
-  "ScavLunar1Body": "TwistedScavenger",
-  "ScavLunar2Body": "TwistedScavenger",
-  "ScavLunar3Body": "TwistedScavenger",
-  "ScavLunar4Body": "TwistedScavenger",
-  "SolusAmalgamatorBody": "SolusAmalgamator",
-  "SolusHeartBody": "SolusHeart",
-  "SolusWingBody": "SolusWing",
-  "SuperRoboBallBossBody": "AlloyWorshipUnit",
-  "TitanBody": "StoneTitan",
-  "TitanGoldBody": "Aurelionite",
-  "TotemBody": "LynxTotem",
-  "VagrantBody": "WanderingVagrant",
-  "VoidMegaCrabBody": "VoidDevastator",
-  "VultureHunterBody": "AlloyHunter"
+ "kill_bodies": {
+  "AcidLarvaBody": "kill:AcidLarva",
+  "AffixEarthHealerBody": "kill:HealingCore",
+  "ArtifactShellBody": "kill:ArtifactReliquary",
+  "BasePodBody": "kill:HeatVent",
+  "BasePodBody_NoRevive": "kill:HeatVent",
+  "BeetleBody": "kill:BeetleBody",
+  "BeetleGuardBody": "kill:BeetleGuardBody",
+  "BeetleQueen2Body": "kill:BeetleQueenBody",
+  "BellBody": "kill:BellBody",
+  "BigMushBody": "kill:BigMush",
+  "BisonBody": "kill:BisonBody",
+  "BrotherHurtBody": "kill:Mithrix",
+  "ChildBody": "kill:ChildBody",
+  "ClayBossBody": "kill:ClayBossBody",
+  "ClayBruiserBody": "kill:ClayBruiserBody",
+  "ClayGrenadierBody": "kill:ClayGrenadierBody",
+  "DefectiveUnitBody": "kill:DefectiveUnitBody",
+  "ElectricWormBody": "kill:ElectricWormBody",
+  "ExtractorUnitBody": "kill:ExtractorUnitBody",
+  "FalseSonBossBodyBrokenLunarShard": "kill:FalseSon",
+  "FireExtinguisherPodBody": "kill:CoolantDistributor",
+  "FlyingVerminBody": "kill:FlyingVerminBody",
+  "GeepBody": "kill:GeepBody",
+  "GildedWurmLaserBody": "kill:CorrodedWurms",
+  "GildedWurmOrbBody": "kill:CorrodedWurms",
+  "GipBody": "kill:GipBody",
+  "GolemBody": "kill:GolemBody",
+  "GrandParentBody": "kill:GrandparentBody",
+  "GravekeeperBody": "kill:GravekeeperBody",
+  "GreaterWispBody": "kill:GreaterWispBody",
+  "GupBody": "kill:GupBody",
+  "HalcyoniteBody": "kill:HalcyoniteBody",
+  "HeatSinkPodBody": "kill:HeatVent",
+  "HeaterPodBody": "kill:HeatVent",
+  "HeaterPodBodyNoRespawn": "kill:HeatVent",
+  "HeaterPodBodyNoRespawn_Large": "kill:HeatVent",
+  "HermitCrabBody": "kill:HermitCrabBody",
+  "ImpBody": "kill:ImpBody",
+  "ImpBossBody": "kill:ImpBossBody",
+  "IronHaulerBody": "kill:IronHaulerBody",
+  "JellyfishBody": "kill:JellyfishBody",
+  "LemurianBody": "kill:LemurianBody",
+  "LemurianBruiserBody": "kill:LemurianBruiserBody",
+  "LunarExploderBody": "kill:LunarExploder",
+  "LunarGolemBody": "kill:LunarGolem",
+  "LunarWispBody": "kill:LunarWisp",
+  "Lynx2Body": "kill:Lynx2Body",
+  "LynxAmbusherBody": "kill:LynxAmbusherBody",
+  "LynxArcherBody": "kill:LynxArcherBody",
+  "MagmaWormBody": "kill:MagmaWormBody",
+  "MegaConstructBody": "kill:MegaConstructBody",
+  "MimicBody": "kill:Mimic",
+  "MinePodBody": "kill:MinePodBody",
+  "MiniMushroomBody": "kill:MiniMushroom",
+  "MiniVoidRaidCrabBodyPhase3": "kill:Voidling",
+  "MinorConstructAttachableBody": "kill:MinorConstructBody",
+  "MinorConstructBody": "kill:MinorConstructBody",
+  "NullifierBody": "kill:Nullifier",
+  "ParentBody": "kill:Parent",
+  "PlantMushBody": "kill:Mushling",
+  "PoltergeistBody": "kill:Poltergeist",
+  "ProvFinalBody": "kill:EchoOfProvidence",
+  "ProvidenceShadowCloneBody": "kill:EchoingUmbra",
+  "ProvidenceShadowCloneLasorBody": "kill:EchoingUmbra",
+  "ReaperBossBody": "kill:AnimaHarvester",
+  "RoboBallBossBody": "kill:RoboBallBossBody",
+  "RoboBallMiniBody": "kill:RoboBallMiniBody",
+  "ScavBody": "kill:Scav",
+  "ScavLunar1Body": "kill:TwistedScavenger",
+  "ScavLunar2Body": "kill:TwistedScavenger",
+  "ScavLunar3Body": "kill:TwistedScavenger",
+  "ScavLunar4Body": "kill:TwistedScavenger",
+  "ScorchlingBody": "kill:ScorchlingBody",
+  "SolusAmalgamatorBody": "kill:SolusAmalgamatorBody",
+  "SolusAmalgamatorFlamethrowerCannonBody": "kill:SeveredScorcher",
+  "SolusAmalgamatorMissilePodBody": "kill:SeveredBreaker",
+  "SolusAmalgamatorThrusterBody": "kill:SeveredProbe",
+  "SolusHeartBody": "kill:SolusHeart",
+  "SolusMineBody": "kill:SolusMine",
+  "SolusWingBody": "kill:SolusWing",
+  "SuperRoboBallBossBody": "kill:AlloyWorshipUnit",
+  "TankerBody": "kill:TankerBody",
+  "TitanBody": "kill:TitanBody",
+  "TitanGoldBody": "kill:Aurelionite",
+  "TotemBody": "kill:TotemBody",
+  "TotemPillarBody": "kill:LynxiteSpire",
+  "UrchinTurretBody": "kill:MalachiteUrchin",
+  "VagrantBody": "kill:VagrantBody",
+  "VerminBody": "kill:VerminBody",
+  "VoidBarnacleBody": "kill:VoidBarnacleBody",
+  "VoidInfestorBody": "kill:VoidInfestor",
+  "VoidJailerBody": "kill:VoidJailerBody",
+  "VoidMegaCrabBody": "kill:VoidMegaCrab",
+  "VultureBody": "kill:VultureBody",
+  "VultureHunterBody": "kill:AlloyHunter",
+  "WispBody": "kill:WispBody",
+  "WorkerUnitBody": "kill:WorkerUnitBody"
  },
  "items": [
   {
@@ -3441,7 +3506,7 @@
    "expansions": [],
    "rules": {
     "events": [
-     "Reached Stage 4"
+     "Reached Stage 3"
     ]
    },
    "tags": []
@@ -3538,7 +3603,10 @@
     "DLC4"
    ],
    "rules": {
-    "survivor": "Acolyte"
+    "survivor": "Acolyte",
+    "kills": [
+     "kill:LemurianBruiserBody"
+    ]
    },
    "tags": []
   },
@@ -4064,8 +4132,8 @@
    "expansions": [],
    "rules": {
     "survivor": "Commando",
-    "events": [
-     "Can Loop"
+    "kills": [
+     "kill:ElectricWormBody"
     ]
    },
    "tags": []
@@ -4197,7 +4265,7 @@
    "expansions": [],
    "rules": {
     "events": [
-     "Reached Stage 4"
+     "Reached Stage 3"
     ]
    },
    "tags": []
@@ -4309,8 +4377,8 @@
    "expansions": [],
    "rules": {
     "survivor": "Croco",
-    "events": [
-     "Can Loop"
+    "kills": [
+     "kill:Scav"
     ]
    },
    "tags": []
@@ -4388,6 +4456,9 @@
    "rules": {
     "scenes": [
      "shipgraveyard"
+    ],
+    "kills": [
+     "kill:AlloyWorshipUnit"
     ]
    },
    "tags": []
@@ -4528,7 +4599,10 @@
     "DLC3"
    ],
    "rules": {
-    "survivor": "DroneTech"
+    "survivor": "DroneTech",
+    "kills": [
+     "kill:LemurianBruiserBody"
+    ]
    },
    "tags": []
   },
@@ -4622,7 +4696,10 @@
     "DLC4"
    ],
    "rules": {
-    "survivor": "Enforcer2"
+    "survivor": "Enforcer2",
+    "kills": [
+     "kill:VagrantBody"
+    ]
    },
    "tags": []
   },
@@ -4637,8 +4714,8 @@
    ],
    "rules": {
     "survivor": "Enforcer2",
-    "events": [
-     "Reached Stage 3"
+    "kills": [
+     "kill:MagmaWormBody"
     ]
    },
    "tags": []
@@ -4653,7 +4730,10 @@
     "DLC4"
    ],
    "rules": {
-    "survivor": "Enforcer2"
+    "survivor": "Enforcer2",
+    "kills": [
+     "kill:TitanBody"
+    ]
    },
    "tags": []
   },
@@ -5135,6 +5215,9 @@
    "rules": {
     "scenes": [
      "goldshores"
+    ],
+    "kills": [
+     "kill:Aurelionite"
     ]
    },
    "tags": []
@@ -5573,7 +5656,7 @@
    "expansions": [],
    "rules": {
     "events": [
-     "Reached Stage 5"
+     "Reached Stage 4"
     ]
    },
    "tags": []
@@ -6186,8 +6269,8 @@
    "expansions": [],
    "rules": {
     "survivor": "Toolbot",
-    "events": [
-     "Reached Stage 2"
+    "kills": [
+     "kill:BeetleQueenBody"
     ]
    },
    "tags": []
@@ -6201,11 +6284,11 @@
    "expansions": [],
    "rules": {
     "survivor": "Toolbot",
-    "events": [
-     "Reached Stage 3"
-    ],
     "items": [
      "Items.BFG"
+    ],
+    "kills": [
+     "kill:ImpBossBody"
     ]
    },
    "tags": []
@@ -6363,6 +6446,9 @@
     "survivor": "Treebot",
     "scenes": [
      "goolake"
+    ],
+    "kills": [
+     "kill:ClayBossBody"
     ]
    },
    "tags": []
@@ -6465,440 +6551,6 @@
     ]
    },
    "tags": []
-  },
-  {
-   "key": "boss:BeetleQueen",
-   "name": "Defeat Beetle Queen",
-   "id": 11000,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Reached Stage 2"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:ClayDunestrider",
-   "name": "Defeat Clay Dunestrider",
-   "id": 11001,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Reached Stage 2"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:StoneTitan",
-   "name": "Defeat Stone Titan",
-   "id": 11002,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {},
-   "tags": []
-  },
-  {
-   "key": "boss:WanderingVagrant",
-   "name": "Defeat Wandering Vagrant",
-   "id": 11003,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {},
-   "tags": []
-  },
-  {
-   "key": "boss:MagmaWorm",
-   "name": "Defeat Magma Worm",
-   "id": 11004,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:ImpOverlord",
-   "name": "Defeat Imp Overlord",
-   "id": 11005,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:Grovetender",
-   "name": "Defeat Grovetender",
-   "id": 11006,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:SolusControlUnit",
-   "name": "Defeat Solus Control Unit",
-   "id": 11007,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:Grandparent",
-   "name": "Defeat Grandparent",
-   "id": 11008,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Reached Stage 5"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:OverloadingWorm",
-   "name": "Defeat Overloading Worm",
-   "id": 11009,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Can Loop"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:Scavenger",
-   "name": "Defeat Scavenger",
-   "id": 11010,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "events": [
-     "Can Loop"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:AlloyWorshipUnit",
-   "name": "Defeat Alloy Worship Unit",
-   "id": 11011,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "scenes": [
-     "shipgraveyard"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:Aurelionite",
-   "name": "Defeat Aurelionite",
-   "id": 11012,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "scenes": [
-     "goldshores"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:Mithrix",
-   "name": "Defeat Mithrix",
-   "id": 11013,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "scenes": [
-     "moon2"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:TwistedScavenger",
-   "name": "Defeat Twisted Scavenger",
-   "id": 11014,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [],
-   "rules": {
-    "scenes": [
-     "limbo"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:XiConstruct",
-   "name": "Defeat Xi Construct",
-   "id": 11015,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC1"
-   ],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": []
-  },
-  {
-   "key": "boss:VoidDevastator",
-   "name": "Defeat Void Devastator",
-   "id": 11016,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC1"
-   ],
-   "rules": {
-    "events": [
-     "Can Loop"
-    ]
-   },
-   "tags": [
-    "verify"
-   ]
-  },
-  {
-   "key": "boss:Voidling",
-   "name": "Defeat Voidling",
-   "id": 11017,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC1"
-   ],
-   "rules": {
-    "scenes": [
-     "voidraid"
-    ]
-   },
-   "tags": [
-    "verify"
-   ]
-  },
-  {
-   "key": "boss:FalseSon",
-   "name": "Defeat False Son",
-   "id": 11018,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC2"
-   ],
-   "rules": {
-    "scenes": [
-     "meridian"
-    ]
-   },
-   "tags": [
-    "verify"
-   ]
-  },
-  {
-   "key": "boss:AlloyHunter",
-   "name": "Defeat Alloy Hunter",
-   "id": 11019,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC3"
-   ],
-   "rules": {
-    "scenes": [
-     "conduitcanyon"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:SolusWing",
-   "name": "Defeat Solus Wing",
-   "id": 11020,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC3"
-   ],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:SolusAmalgamator",
-   "name": "Defeat Solus Amalgamator",
-   "id": 11021,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC3"
-   ],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:SolusHeart",
-   "name": "Defeat Solus Heart",
-   "id": 11022,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC3"
-   ],
-   "rules": {
-    "scenes": [
-     "solusweb"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:Shruum",
-   "name": "Defeat Shruum",
-   "id": 11023,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC4"
-   ],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:CorrodedWurms",
-   "name": "Defeat Corroded Wurms",
-   "id": 11024,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC4"
-   ],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:LynxTotem",
-   "name": "Defeat Lynx Totem",
-   "id": 11025,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC4"
-   ],
-   "rules": {
-    "events": [
-     "Reached Stage 3"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:AnimaHarvester",
-   "name": "Defeat Anima Harvester",
-   "id": 11026,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC4"
-   ],
-   "rules": {
-    "scenes": [
-     "champrush"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
-  },
-  {
-   "key": "boss:EchoOfProvidence",
-   "name": "Defeat Echo of Providence",
-   "id": 11027,
-   "kind": "boss",
-   "category": "bosses",
-   "expansions": [
-    "DLC4"
-   ],
-   "rules": {
-    "scenes": [
-     "champrush"
-    ]
-   },
-   "tags": [
-    "experimental"
-   ]
   },
   {
    "key": "win:Commando",
@@ -7157,6 +6809,5406 @@
     "survivor": "Enforcer2"
    },
    "tags": []
+  },
+  {
+   "key": "kill:AcidLarva",
+   "name": "Defeat Larva",
+   "id": 12000,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC1",
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:BeetleBody",
+   "name": "Defeat Beetle",
+   "id": 12001,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:BeetleGuardBody",
+   "name": "Defeat Beetle Guard",
+   "id": 12002,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:BeetleQueenBody",
+   "name": "Defeat Beetle Queen",
+   "id": 12003,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:BellBody",
+   "name": "Defeat Brass Contraption",
+   "id": 12004,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:BigMush",
+   "name": "Defeat Shruum",
+   "id": 12005,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:BisonBody",
+   "name": "Defeat Bighorn Bison",
+   "id": 12006,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ChildBody",
+   "name": "Defeat Child",
+   "id": 12007,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ClayBossBody",
+   "name": "Defeat Clay Dunestrider",
+   "id": 12008,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ClayBruiserBody",
+   "name": "Defeat Clay Templar",
+   "id": 12009,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ClayGrenadierBody",
+   "name": "Defeat Clay Apothecary",
+   "id": 12010,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": true,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:DefectiveUnitBody",
+   "name": "Defeat Solus Invalidator",
+   "id": 12011,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ElectricWormBody",
+   "name": "Defeat Overloading Worm",
+   "id": 12012,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ExtractorUnitBody",
+   "name": "Defeat Solus Extractor",
+   "id": 12013,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "solutionalhaunt",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:FlyingVerminBody",
+   "name": "Defeat Blind Pest",
+   "id": 12014,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:GeepBody",
+   "name": "Defeat Geep",
+   "id": 12015,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:GipBody",
+   "name": "Defeat Gip",
+   "id": 12016,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:GolemBody",
+   "name": "Defeat Stone Golem",
+   "id": 12017,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:GrandparentBody",
+   "name": "Defeat Grandparent",
+   "id": 12018,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:GravekeeperBody",
+   "name": "Defeat Grovetender",
+   "id": 12019,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:GreaterWispBody",
+   "name": "Defeat Greater Wisp",
+   "id": 12020,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:GupBody",
+   "name": "Defeat Gup",
+   "id": 12021,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:HalcyoniteBody",
+   "name": "Defeat Halcyonite",
+   "id": 12022,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "blackbeach",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:HermitCrabBody",
+   "name": "Defeat Hermit Crab",
+   "id": 12023,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ImpBody",
+   "name": "Defeat Imp",
+   "id": 12024,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ImpBossBody",
+   "name": "Defeat Imp Overlord",
+   "id": 12025,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:IronHaulerBody",
+   "name": "Defeat Solus Transporter",
+   "id": 12026,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "solutionalhaunt",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:JellyfishBody",
+   "name": "Defeat Jellyfish",
+   "id": 12027,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:LemurianBody",
+   "name": "Defeat Lemurian",
+   "id": 12028,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:LemurianBruiserBody",
+   "name": "Defeat Elder Lemurian",
+   "id": 12029,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:LunarExploder",
+   "name": "Defeat Lunar Chimera (Exploder)",
+   "id": 12030,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "moon2",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:LunarGolem",
+   "name": "Defeat Lunar Chimera (Golem)",
+   "id": 12031,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "moon2",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:LunarWisp",
+   "name": "Defeat Lunar Chimera (Wisp)",
+   "id": 12032,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "moon2",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:Lynx2Body",
+   "name": "Defeat Lynx Berserker",
+   "id": 12033,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "champrush",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:LynxAmbusherBody",
+   "name": "Defeat Lynx Assassin",
+   "id": 12034,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "champrush",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC2",
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:LynxArcherBody",
+   "name": "Defeat Lynx Deadeye",
+   "id": 12035,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "champrush",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2",
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:MagmaWormBody",
+   "name": "Defeat Magma Worm",
+   "id": 12036,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:MegaConstructBody",
+   "name": "Defeat Xi Construct",
+   "id": 12037,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": true,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:MinePodBody",
+   "name": "Defeat Solus Distributor",
+   "id": 12038,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:MiniMushroom",
+   "name": "Defeat Mini Mushrum",
+   "id": 12039,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:MinorConstructBody",
+   "name": "Defeat Alpha Construct",
+   "id": 12040,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": true,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:Nullifier",
+   "name": "Defeat Void Reaver",
+   "id": 12041,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "frozenwall",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "voidstage",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:Parent",
+   "name": "Defeat Parent",
+   "id": 12042,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:RoboBallBossBody",
+   "name": "Defeat Solus Control Unit",
+   "id": 12043,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC1",
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:RoboBallMiniBody",
+   "name": "Defeat Solus Probe",
+   "id": 12044,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "solutionalhaunt",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:Scav",
+   "name": "Defeat Scavenger",
+   "id": 12045,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ScorchlingBody",
+   "name": "Defeat Scorch Worm",
+   "id": 12046,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC2",
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": true,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:SolusAmalgamatorBody",
+   "name": "Defeat Solus Amalgamator",
+   "id": 12047,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:TankerBody",
+   "name": "Defeat Solus Scorcher",
+   "id": 12048,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:TitanBody",
+   "name": "Defeat Stone Titan",
+   "id": 12049,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:TotemBody",
+   "name": "Defeat Lynx Totem",
+   "id": 12050,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2",
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC2",
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:VagrantBody",
+   "name": "Defeat Wandering Vagrant",
+   "id": 12051,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:VerminBody",
+   "name": "Defeat Blind Vermin",
+   "id": 12052,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": true,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:VoidBarnacleBody",
+   "name": "Defeat Void Barnacle",
+   "id": 12053,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "voidstage",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:VoidJailerBody",
+   "name": "Defeat Void Jailer",
+   "id": 12054,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "voidstage",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:VoidMegaCrab",
+   "name": "Defeat Void Devastator",
+   "id": 12055,
+   "kind": "kill",
+   "category": "normal_bosses",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "voidstage",
+      "loop": false,
+      "requires": [
+       "DLC1"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:VultureBody",
+   "name": "Defeat Alloy Vulture",
+   "id": 12056,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": true,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:WispBody",
+   "name": "Defeat Lesser Wisp",
+   "id": 12057,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:WorkerUnitBody",
+   "name": "Defeat Solus Prospector",
+   "id": 12058,
+   "kind": "kill",
+   "category": "normal_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "solutionalhaunt",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:HealingCore",
+   "name": "Defeat Healing Core",
+   "id": 12059,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:MalachiteUrchin",
+   "name": "Defeat Malachite Urchin",
+   "id": 12060,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:Mimic",
+   "name": "Defeat Mimic",
+   "id": 12061,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {},
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:Mushling",
+   "name": "Defeat Mushling",
+   "id": 12062,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:Poltergeist",
+   "name": "Defeat Poltergeist",
+   "id": 12063,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:LynxiteSpire",
+   "name": "Defeat Lynxite Spire",
+   "id": 12064,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2",
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC2",
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": true,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [
+       "DLC4"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:SeveredBreaker",
+   "name": "Defeat Severed Breaker",
+   "id": 12065,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:SeveredProbe",
+   "name": "Defeat Severed Probe",
+   "id": 12066,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:SeveredScorcher",
+   "name": "Defeat Severed Scorcher",
+   "id": 12067,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": true,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:SolusMine",
+   "name": "Defeat Solus Mine",
+   "id": 12068,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     }
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:VoidInfestor",
+   "name": "Defeat Void Infestor",
+   "id": 12069,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "arena",
+     "voidstage"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:CoolantDistributor",
+   "name": "Defeat Coolant Distributor",
+   "id": 12070,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:HeatVent",
+   "name": "Defeat Heat Vent",
+   "id": 12071,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [],
+   "rules": {},
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:EchoingUmbra",
+   "name": "Defeat Echoing Umbra",
+   "id": 12072,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:AlloyWorshipUnit",
+   "name": "Defeat Alloy Worship Unit",
+   "id": 12073,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "shipgraveyard"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:Aurelionite",
+   "name": "Defeat Aurelionite",
+   "id": 12074,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "goldshores"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:ArtifactReliquary",
+   "name": "Defeat Artifact Reliquary",
+   "id": 12075,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:Mithrix",
+   "name": "Defeat Mithrix",
+   "id": 12076,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "moon2"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:TwistedScavenger",
+   "name": "Defeat Twisted Scavenger",
+   "id": 12077,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "limbo"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "key": "kill:Voidling",
+   "name": "Defeat Voidling",
+   "id": 12078,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "voidraid"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:FalseSon",
+   "name": "Defeat False Son",
+   "id": 12079,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": [
+    "verify"
+   ]
+  },
+  {
+   "key": "kill:AlloyHunter",
+   "name": "Defeat Alloy Hunter",
+   "id": 12080,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "conduitcanyon"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:SolusWing",
+   "name": "Defeat Solus Wing",
+   "id": 12081,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:SolusHeart",
+   "name": "Defeat Solus Heart",
+   "id": 12082,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:CorrodedWurms",
+   "name": "Defeat Corroded Wurms",
+   "id": 12083,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:AnimaHarvester",
+   "name": "Defeat Anima Harvester",
+   "id": 12084,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
+  },
+  {
+   "key": "kill:EchoOfProvidence",
+   "name": "Defeat Echo of Providence",
+   "id": 12085,
+   "kind": "kill",
+   "category": "special_bosses",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [
+    "experimental"
+   ]
   }
  ]
 }

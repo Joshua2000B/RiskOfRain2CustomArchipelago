@@ -30,7 +30,7 @@ namespace ROR2Challenges.Connection
         private static Dictionary<long, string> _itemPayloads = new Dictionary<long, string>();
         private static int _goalSurvivorWins = int.MaxValue;
         private static HashSet<string> _acceptedEndings = new HashSet<string>();
-        private static Dictionary<string, string> _bossBodies = new Dictionary<string, string>();
+        private static Dictionary<string, string> _killBodies = new Dictionary<string, string>();
         private static bool _goalSent;
 
         /// <summary>Allows binding a profile that already has gameplay stats. Dev testing only.</summary>
@@ -58,11 +58,12 @@ namespace ROR2Challenges.Connection
                 SendLocations("win:" + survivor);
                 EvaluateGoal();
             };
-            BossKillTracker.BossKilledFirstTime += body =>
+            KillTracker.BodyKilledFirstTime += body =>
             {
-                if (!IsConnected || !_bossBodies.TryGetValue(body, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
+                if (!IsConnected || !_killBodies.TryGetValue(body, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
+                if (_session.Locations.AllLocationsChecked.Contains(id)) return; // another body of the same monster
                 SendLocations(key);
-                Notify.Chat($"Boss check: <color=#ff7c7c>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
+                Notify.Chat($"Kill check: <color=#ff7c7c>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
             };
             ProfileGuard.Deactivated += profile => Disconnect("the Archipelago profile is no longer active");
         }
@@ -196,7 +197,7 @@ namespace ROR2Challenges.Connection
                 }
                 _goalSurvivorWins = Convert.ToInt32(slotData["goal_survivor_wins"]);
                 _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
-                _bossBodies = ((JObject)slotData["boss_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
+                _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
                 ChallengeInterceptor.AwardLunarCoins = Convert.ToBoolean(slotData["challenge_lunar_coins"]);
                 Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
                 _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());
@@ -226,7 +227,7 @@ namespace ROR2Challenges.Connection
         {
             var store = ProgressStore.For(profile);
             var keys = store.CompletedChallenges.Select(id => "ach:" + id)
-                .Concat(store.BossKills.Where(_bossBodies.ContainsKey).Select(body => _bossBodies[body]))
+                .Concat(store.KilledBodies.Where(_killBodies.ContainsKey).Select(body => _killBodies[body]))
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))
                 .Distinct()
                 .ToArray();

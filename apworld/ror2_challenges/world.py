@@ -15,6 +15,7 @@ CATALOG: dict[str, Any] = json.loads(pkgutil.get_data(__package__, "catalog.json
 ITEMS_BY_NAME = {item["name"]: item for item in CATALOG["items"]}
 ITEMS_BY_UNLOCKABLE = {item["key"][len("unlock:"):]: item for item in CATALOG["items"] if item["key"].startswith("unlock:")}
 LOCATIONS_BY_NAME = {location["name"]: location for location in CATALOG["locations"]}
+LOCATIONS_BY_KEY = {location["key"]: location for location in CATALOG["locations"]}
 SURVIVORS = {survivor["name"]: survivor for survivor in CATALOG["survivors"]}
 FILLER_ITEM = "Lunar Coins"
 VICTORY_EVENT = "Survivor Victory"
@@ -61,7 +62,7 @@ class RoR2ChallengesWeb(WebWorld):
 
 class RoR2ChallengesWorld(World):
     """
-    Risk of Rain 2, randomized around its challenges: completing challenges, killing bosses and winning
+    Risk of Rain 2, randomized around its challenges: completing challenges, first kills of each monster and winning
     runs sends checks, and the survivors, skills, items and environments those unlock are shuffled into
     the multiworld. Win runs with enough different survivors to reach your goal.
     """
@@ -82,7 +83,9 @@ class RoR2ChallengesWorld(World):
     }
     location_name_groups = {
         "Challenges": {l["name"] for l in CATALOG["locations"] if l["kind"] == "challenge"},
-        "Bosses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "boss"},
+        "Kills": {l["name"] for l in CATALOG["locations"] if l["kind"] == "kill"},
+        "Monster Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_monsters", "special_monsters")},
+        "Boss Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_bosses", "special_bosses")},
         "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
     }
 
@@ -140,6 +143,24 @@ class RoR2ChallengesWorld(World):
     def expansions_enabled(self, expansions: list[str | None]) -> bool:
         return all(e is None or e in self.enabled_expansions for e in expansions)
 
+    def viable_spawns(self, spawns: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Spawn records possible with this seed's environments and DLCs."""
+        return [s for s in spawns
+                if s["scene"] in self.environments
+                and all(e in self.enabled_expansions for e in s["requires"])
+                and not any(all(e in self.enabled_expansions for e in condition) for condition in s["unless"])]
+
+    def can_ever_meet(self, kill_location: dict[str, Any]) -> bool:
+        """Whether a monster referenced by a "kills" rule exists in this seed at all."""
+        rules = kill_location["rules"]
+        if not self.expansions_enabled(kill_location["expansions"]):
+            return False
+        if rules.get("spawns"):
+            return bool(self.viable_spawns(rules["spawns"]))
+        if rules.get("scenes"):
+            return any(scene in self.environments for scene in rules["scenes"])
+        return True
+
     def location_included(self, location: dict[str, Any]) -> bool:
         if not self.expansions_enabled(location["expansions"]):
             return False
@@ -147,6 +168,8 @@ class RoR2ChallengesWorld(World):
         if rules.get("survivor") and rules["survivor"] not in self.survivors:
             return False
         if rules.get("scenes") and not any(scene in self.environments for scene in rules["scenes"]):
+            return False
+        if rules.get("spawns") and not self.viable_spawns(rules["spawns"]):
             return False
         for event in rules.get("events", []):
             if event.startswith("Ending: ") and event[len("Ending: "):] not in self.endings:
@@ -159,8 +182,11 @@ class RoR2ChallengesWorld(World):
                 return False
             if "grind" in tags and self.options.grind_challenges == self.options.grind_challenges.option_remove:
                 return False
-        elif location["kind"] == "boss":
-            if not self.options.boss_checks:
+        elif location["kind"] == "kill":
+            if location["category"] not in self.options.kill_checks.value:
+                return False
+        for kill_key in rules.get("kills", []):
+            if not self.can_ever_meet(LOCATIONS_BY_KEY[kill_key]):
                 return False
         return True
 
@@ -188,8 +214,9 @@ class RoR2ChallengesWorld(World):
             if env["tier"]:
                 region.connect(hubs[env["tier"] + 1], f"{region.name} -> {hub_name(env['tier'] + 1)}")
 
+        # "Reached Stage N": you can stand on a stage-N environment, i.e. reach the hub after stage N.
         for n in range(2, 6):
-            self.add_event(hubs[n], f"Reached Stage {n}")
+            self.add_event(hubs[n + 1], f"Reached Stage {n}")
         self.add_event(hubs[6], "Can Loop")
         for ending_id, ending in self.endings.items():
             self.add_event(env_regions[ending["scene"]], f"Ending: {ending_id}")
@@ -238,6 +265,9 @@ class RoR2ChallengesWorld(World):
         scene_regions = [env_region_name(self.environments[s]) for s in rules.get("scenes", []) if s in self.environments]
         min_realms = rules.get("min_realms", 0)
         realm_regions = [env_region_name(env) for scene, env in self.environments.items() if not env["tier"] and scene != "moon2"]
+        spawns = self.spawn_options(rules.get("spawns", []))
+        # "kills": every referenced monster must be meetable, using that monster's own spawn logic.
+        kill_requirements = [self.location_rule(LOCATIONS_BY_KEY[key]["rules"]) for key in rules.get("kills", [])]
 
         def rule(state: CollectionState) -> bool:
             if survivor and not self.can_play(state, survivor):
@@ -252,9 +282,20 @@ class RoR2ChallengesWorld(World):
                 return False
             if min_realms and sum(state.can_reach_region(r, player) for r in realm_regions) < min_realms:
                 return False
+            if spawns and not any(state.can_reach_region(region, player) and (not loop or state.has("Can Loop", player))
+                                  for region, loop in spawns):
+                return False
+            if kill_requirements and not all(requirement(state) for requirement in kill_requirements):
+                return False
             return True
 
         return rule
+
+    def spawn_options(self, spawns: list[dict[str, Any]]) -> list[tuple[str, bool]]:
+        """(environment region, needs the loop) pairs for the spawns possible in this seed."""
+        options = {(env_region_name(self.environments[s["scene"]]), s["loop"]) for s in self.viable_spawns(spawns)}
+        # Where a region works without the loop, the looped variant is redundant.
+        return sorted((region, loop) for region, loop in options if not (loop and (region, False) in options))
 
     def set_rules(self) -> None:
         for location in self.included_locations:
@@ -328,7 +369,7 @@ class RoR2ChallengesWorld(World):
                     precollect.append(name)
         if len(pool) > capacity:
             raise OptionError(f"{self.player_name}: only {location_count} locations for {len(pool)} required items. "
-                              "Enable more challenge categories or boss checks.")
+                              "Enable more challenge categories or kill checks.")
 
         skins = self.available_items("skin")
         self.random.shuffle(skins)
@@ -348,7 +389,7 @@ class RoR2ChallengesWorld(World):
 
     def fill_slot_data(self) -> Mapping[str, Any]:
         ending_defs = {e["id"]: e["ending"] for e in CATALOG["endings"]}
-        included_bosses = {l["key"] for l in self.included_locations if l["kind"] == "boss"}
+        included_kills = {l["key"] for l in self.included_locations if l["kind"] == "kill"}
         gated_scenes = sorted(scene for env in CATALOG["environments"] for scene in env["scenes"]) \
             if self.options.environment_shuffle else []
         return {
@@ -360,6 +401,5 @@ class RoR2ChallengesWorld(World):
             "gated_scenes": gated_scenes,
             "locations": {l["key"]: l["id"] for l in self.included_locations},
             "items": {str(i["id"]): i["payload"] for i in CATALOG["items"]},
-            "boss_bodies": {body: f"boss:{boss}" for body, boss in CATALOG["boss_bodies"].items()
-                            if f"boss:{boss}" in included_bosses},
+            "kill_bodies": {body: key for body, key in CATALOG["kill_bodies"].items() if key in included_kills},
         }

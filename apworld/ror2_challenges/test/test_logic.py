@@ -34,6 +34,45 @@ class TestDefaults(RoR2ChallengesTestBase):
         self.assertTrue(self.can_reach_location("Defeat Twisted Scavenger"))
 
 
+class TestKillsAndStages(RoR2ChallengesTestBase):
+    """Regressions from the M3 playtest."""
+    early = ["Environment: Titanic Plains", "Environment: Distant Roost", "Environment: Verdant Falls",
+             "Environment: Wetland Aspect", "Environment: Abandoned Aqueduct"]
+
+    def test_imp_overlord_needs_a_stage_three_environment(self) -> None:
+        self.collect_by_name(self.early)
+        self.assertFalse(self.can_reach_location("Defeat Imp Overlord"))
+        self.collect_by_name(["Environment: Rallypoint Delta"])
+        self.assertTrue(self.can_reach_location("Defeat Imp Overlord"))
+
+    def test_gotcha_needs_mul_t_preon_and_an_imp_overlord(self) -> None:
+        self.collect_by_name(self.early + ["Survivor: MUL-T", "Unlock: Preon Accumulator"])
+        self.assertFalse(self.can_reach_location("MUL-T: Gotcha!"))
+        self.collect_by_name(["Environment: Scorched Acres"])
+        self.assertTrue(self.can_reach_location("MUL-T: Gotcha!"))
+
+    def test_reached_stage_three_means_standing_on_stage_three(self) -> None:
+        self.collect_by_name(self.early)
+        self.assertFalse(self.can_reach_location("Warrior"))
+        self.collect_by_name(["Environment: Rallypoint Delta"])
+        self.assertTrue(self.can_reach_location("Warrior"))
+
+    def test_early_monsters_and_looping_scavengers(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains"])
+        self.assertTrue(self.can_reach_location("Defeat Beetle"))
+        self.collect_by_name(["Environment: Wetland Aspect", "Environment: Rallypoint Delta", "Environment: Siren's Call"])
+        self.assertFalse(self.can_reach_location("Defeat Scavenger"))
+        self.collect_by_name(["Environment: Sky Meadow"])
+        self.assertTrue(self.can_reach_location("Defeat Scavenger"))
+
+
+class TestNoKillChecks(RoR2ChallengesTestBase):
+    options = {"kill_checks": []}
+
+    def test_no_kill_locations(self) -> None:
+        self.assertFalse(any(location.name.startswith("Defeat ") for location in self.multiworld.get_locations(self.player)))
+
+
 class TestNoEnvironmentShuffle(RoR2ChallengesTestBase):
     options = {"environment_shuffle": False}
 
@@ -58,7 +97,7 @@ class TestAllDLC(RoR2ChallengesTestBase):
 
 
 class TestMinimalChecks(RoR2ChallengesTestBase):
-    options = {"challenge_categories": ["general"], "boss_checks": False, "grind_challenges": "remove"}
+    options = {"challenge_categories": ["general"], "kill_checks": [], "grind_challenges": "remove"}
 
 
 class TestStartWithAllSkins(RoR2ChallengesTestBase):

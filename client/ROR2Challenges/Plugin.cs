@@ -50,8 +50,10 @@ namespace ROR2Challenges
 
             // Gameplay hooks. Each one checks ProfileGuard itself and passes through on other profiles.
             ChallengeInterceptor.Install();
+            ArtifactTrials.Install();
+            ChallengeObjects.Install();
             UnlockGate.Install();
-            BossKillTracker.Install();
+            KillTracker.Install();
             RunOutcomeTracker.Install();
             EnvironmentGate.Install();
             ApConnection.Install();
@@ -68,7 +70,7 @@ namespace ROR2Challenges
         {
             var store = ProgressStore.For(profile);
             var managed = UnlockGate.ManagedUnlocksOn(profile);
-            Log.Message($"Progress: {store.CompletedChallenges.Count} challenge(s) completed, {store.BossKills.Count} boss(es) killed, " +
+            Log.Message($"Progress: {store.CompletedChallenges.Count} challenge(s) completed, {store.KilledBodies.Count} enemy type(s) killed, " +
                         $"{store.SurvivorWins.Count} win(s). Archipelago-managed unlocks on profile: {managed.Count}" +
                         (managed.Count > 0 ? $" ({string.Join(", ", managed.ConvertAll(d => d.cachedName))})" : ""));
 

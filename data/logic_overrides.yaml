@@ -4,10 +4,12 @@
 #   survivor: <SurvivorDef name>      the challenge must be done as this survivor
 #   scenes:   [scene, ...]            ANY of these environments must be reachable
 #   events:   [event, ...]            ALL of these must be reachable. Events:
-#                                       "Reached Stage N" (N = 2..5), "Can Loop",
+#                                       "Reached Stage N" (N = 2..5: you can stand on a
+#                                       stage-N environment), "Can Loop",
 #                                       "Ending: <ending id>", "Any Ending"
 #   items:    [unlockable, ...]       ALL of these Archipelago unlocks are needed (e.g. Items.Crowbar)
 #   min_realms: N                     at least N hidden realms reachable
+#   kills:    [body name, ...]        ALL of these monsters can be met (uses their kill-check logic)
 #   tags:     [online|monsoon|grind|long_run|luck|experimental|verify]
 #
 # "experimental" marks logic for Alloyed Collective / Hallowed Concepts content whose access paths
@@ -75,38 +77,72 @@ endings:
   solus_heart: {ending: DecompileEnding, scene: solusweb, tags: [experimental]}
   nkuhana: {ending: CRSacrificeEndingGood, scene: champrush, tags: [experimental]}
 
-# Bosses are encounters, not bodies: only the body whose death ends the fight counts.
-bosses:
-  BeetleQueen: {name: Beetle Queen, bodies: [BeetleQueen2Body], events: ["Reached Stage 2"]}
-  ClayDunestrider: {name: Clay Dunestrider, bodies: [ClayBossBody], events: ["Reached Stage 2"]}
-  StoneTitan: {name: Stone Titan, bodies: [TitanBody]}
-  WanderingVagrant: {name: Wandering Vagrant, bodies: [VagrantBody]}
-  MagmaWorm: {name: Magma Worm, bodies: [MagmaWormBody], events: ["Reached Stage 3"]}
-  ImpOverlord: {name: Imp Overlord, bodies: [ImpBossBody], events: ["Reached Stage 3"]}
-  Grovetender: {name: Grovetender, bodies: [GravekeeperBody], events: ["Reached Stage 3"]}
-  SolusControlUnit: {name: Solus Control Unit, bodies: [RoboBallBossBody], events: ["Reached Stage 3"]}
-  Grandparent: {name: Grandparent, bodies: [GrandParentBody], events: ["Reached Stage 5"]}
-  OverloadingWorm: {name: Overloading Worm, bodies: [ElectricWormBody], events: ["Can Loop"]}
-  Scavenger: {name: Scavenger, bodies: [ScavBody], events: ["Can Loop"]}
+# ---------------------------------------------------------------------------------------------
+# First-kill checks ("Defeat <monster>"). Four categories, each an option:
+#   normal_monsters / normal_bosses: generated from the game's stage spawn pools ("Standard"
+#     category). Logic: any environment whose pool contains the monster; if the spawn card needs more
+#     cleared stages than you have on the first visit, the loop is needed too.
+#   special_monsters / special_bosses: curated below (event spawns, unique guardians, final bosses).
+# A monster is identified by its logbook entry; bodies without one are grouped by display name.
+# ---------------------------------------------------------------------------------------------
+
+spawn_data:
+  # Pool folder -> scene, where the folder isn't the scene name.
+  pool_scene_aliases: {dampcave: dampcavesimple, moon: moon2}
+  # Pools named here map to a scene directly (pools stored outside a scene folder).
+  pool_name_scenes: {dpSulfurPoolsMonstersDLC2: sulfurpools}
+  # Pool folders that are not reachable stages (Simulacrum, tests, Hallowed Concepts trials).
+  ignored_pool_folders: [_DCCS_Generic, testingscene, sad1, soul1, surv2, InfiniteTowerRun]
+  ignored_pool_folder_prefixes: [it]
+  # Pool categories used for logic. Family events and void invasions are random, so not relied on.
+  pool_categories: ["Standard", ""]
+  # Spawn-table categories that are not monsters.
+  ignored_card_categories: [Shrines]
+
+# Bodies that appear in spawn pools but are not checks.
+excluded_monsters: [CommandoUmbraBody, MajorConstructBody]
+
+# Names for monsters whose in-game names collide (by monster id = logbook entry or body name).
+monster_names:
+  LunarExploder: Lunar Chimera (Exploder)
+  LunarGolem: Lunar Chimera (Golem)
+  LunarWisp: Lunar Chimera (Wisp)
+
+# Event-spawned monsters. "spawns_like" copies the spawn logic of generated monsters (by body name).
+special_monsters:
+  HealingCore: {name: Healing Core, bodies: [AffixEarthHealerBody], expansions: [DLC1], tags: [verify]}
+  MalachiteUrchin: {name: Malachite Urchin, bodies: [UrchinTurretBody], events: ["Can Loop"], tags: [verify]}
+  Mimic: {name: Mimic, bodies: [MimicBody], tags: [experimental]}
+  Mushling: {name: Mushling, bodies: [PlantMushBody], spawns_like: [BigMushBody], tags: [experimental]}
+  Poltergeist: {name: Poltergeist, bodies: [PoltergeistBody], tags: [verify]}
+  LynxiteSpire: {name: Lynxite Spire, bodies: [TotemPillarBody], spawns_like: [TotemBody], tags: [verify]}
+  SeveredBreaker: {name: Severed Breaker, bodies: [SolusAmalgamatorMissilePodBody], spawns_like: [SolusAmalgamatorBody], tags: [experimental]}
+  SeveredProbe: {name: Severed Probe, bodies: [SolusAmalgamatorThrusterBody], spawns_like: [SolusAmalgamatorBody], tags: [experimental]}
+  SeveredScorcher: {name: Severed Scorcher, bodies: [SolusAmalgamatorFlamethrowerCannonBody], spawns_like: [SolusAmalgamatorBody], tags: [experimental]}
+  SolusMine: {name: Solus Mine, bodies: [SolusMineBody], spawns_like: [MinePodBody], tags: [experimental]}
+  VoidInfestor: {name: Void Infestor, bodies: [VoidInfestorBody], scenes: [voidstage, arena], tags: [verify]}
+  CoolantDistributor: {name: Coolant Distributor, bodies: [FireExtinguisherPodBody], tags: [verify]}
+  HeatVent: {name: Heat Vent, bodies: [BasePodBody, BasePodBody_NoRevive, HeatSinkPodBody, HeaterPodBody, HeaterPodBodyNoRespawn, HeaterPodBodyNoRespawn_Large], tags: [verify]}
+  EchoingUmbra: {name: Echoing Umbra, bodies: [ProvidenceShadowCloneBody, ProvidenceShadowCloneLasorBody], scenes: [champrush], tags: [experimental]}
+
+# Unique bosses. Only the body whose death ends the fight counts (Mithrix fired 3 times otherwise).
+special_bosses:
   AlloyWorshipUnit: {name: Alloy Worship Unit, bodies: [SuperRoboBallBossBody], scenes: [shipgraveyard]}
   Aurelionite: {name: Aurelionite, bodies: [TitanGoldBody], scenes: [goldshores]}
+  ArtifactReliquary: {name: Artifact Reliquary, bodies: [ArtifactShellBody], scenes: [artifactworld]}
   Mithrix: {name: Mithrix, bodies: [BrotherHurtBody], scenes: [moon2]}
   TwistedScavenger: {name: Twisted Scavenger, bodies: [ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body], scenes: [limbo]}
-  XiConstruct: {name: Xi Construct, bodies: [MegaConstructBody], events: ["Reached Stage 3"]}
-  VoidDevastator: {name: Void Devastator, bodies: [VoidMegaCrabBody], events: ["Can Loop"], tags: [verify]}
   Voidling: {name: Voidling, bodies: [MiniVoidRaidCrabBodyPhase3], scenes: [voidraid], tags: [verify]}
   FalseSon: {name: False Son, bodies: [FalseSonBossBodyBrokenLunarShard], scenes: [meridian], tags: [verify]}
   AlloyHunter: {name: Alloy Hunter, bodies: [VultureHunterBody], scenes: [conduitcanyon], tags: [experimental]}
   SolusWing: {name: Solus Wing, bodies: [SolusWingBody], events: ["Reached Stage 3"], tags: [experimental]}
-  SolusAmalgamator: {name: Solus Amalgamator, bodies: [SolusAmalgamatorBody], events: ["Reached Stage 3"], tags: [experimental]}
   SolusHeart: {name: Solus Heart, bodies: [SolusHeartBody], scenes: [solusweb], tags: [experimental]}
-  Shruum: {name: Shruum, bodies: [BigMushBody], events: ["Reached Stage 3"], tags: [experimental]}
   CorrodedWurms: {name: Corroded Wurms, bodies: [GildedWurmLaserBody, GildedWurmOrbBody], events: ["Reached Stage 3"], tags: [experimental]}
-  LynxTotem: {name: Lynx Totem, bodies: [TotemBody], events: ["Reached Stage 3"], tags: [experimental]}
   AnimaHarvester: {name: Anima Harvester, bodies: [ReaperBossBody], scenes: [champrush], tags: [experimental]}
   EchoOfProvidence: {name: Echo of Providence, bodies: [ProvFinalBody], scenes: [champrush], tags: [experimental]}
 
-# Champion bodies from the dump that are deliberately not bosses (phases, logbook copies, allies).
+# Champion bodies that are deliberately not checks (fight phases, logbook copies, allies). The build
+# fails if a champion body is neither a generated boss, a special boss, nor listed here.
 ignored_bodies: [BrotherBody, BrotherThroneBody, BrotherPhantomBody, BrotherBodyLogbook, ITBrotherBody,
   MiniVoidRaidCrabBodyBase, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2,
   FalseSonBossBody, FalseSonBossBodyLunarShard, SolusHeartBody_Logbook, SolusHeartBody_Offering,
@@ -139,12 +175,12 @@ achievements:
   CompleteMainEndingHard: {events: ["Ending: mithrix"], tags: [monsoon]}
   CompleteMultiBossShrine: {tags: [luck]}
   CompletePrismaticTrial: {tags: [online]}
-  CompleteThreeStages: {events: ["Reached Stage 4"]}
-  CompleteThreeStagesWithoutHealing: {events: ["Reached Stage 4"]}
+  CompleteThreeStages: {events: ["Reached Stage 3"]}
+  CompleteThreeStagesWithoutHealing: {events: ["Reached Stage 3"]}
   CompleteUnknownEnding: {events: ["Ending: obliteration"]}
   CompleteVoidEnding: {events: ["Ending: voidling"]}
   DefeatFalseSon: {scenes: [meridian]}
-  DefeatSuperRoboBallBoss: {scenes: [shipgraveyard]}
+  DefeatSuperRoboBallBoss: {scenes: [shipgraveyard], kills: [SuperRoboBallBossBody]}
   FailShrineChance: {tags: [luck]}
   FindDevilAltar: {tags: [verify]}
   FindTimedChest: {scenes: [frozenwall]}
@@ -154,10 +190,10 @@ achievements:
   HardEliteBossKill: {tags: [monsoon]}
   KillBossQuantityInRun: {events: ["Can Loop"], tags: [long_run]}
   KillElementalLemurians: {scenes: [goolake]}
-  KillGoldTitanInOneCycle: {scenes: [goldshores]}
+  KillGoldTitanInOneCycle: {scenes: [goldshores], kills: [TitanGoldBody]}
   LoopOnce: {events: ["Can Loop"]}
   MultiCombatShrine: {tags: [luck]}
-  NeverBackDown: {events: ["Reached Stage 5"]}
+  NeverBackDown: {events: ["Reached Stage 4"]}
   RepeatedlyDuplicateItems: {tags: [luck]}
   RescueTreebot: {tags: [verify]}
   StayAlive1: {events: ["Reached Stage 4"], tags: [long_run]}
@@ -173,13 +209,13 @@ achievements:
   BurnMithrix: {scenes: [moon2]}
   CaptainSupplyDropFinale: {events: ["Ending: mithrix"]}
   CaptainVisitSeveralStages: {events: ["Can Loop"], tags: [long_run]}
-  CommandoKillOverloadingWorm: {events: ["Can Loop"]}
+  CommandoKillOverloadingWorm: {kills: [ElectricWormBody]}
   CommandoNonLunarEndurance: {events: ["Can Loop"], tags: [long_run]}
   CrocoClearGameRestack: {events: ["Any Ending"]}
-  CrocoKillScavenger: {events: ["Can Loop"]}
+  CrocoKillScavenger: {kills: [ScavBody]}
   DrifterTinkerAchievement: {scenes: [solutionalhaunt], tags: [experimental]}
   DroneTechDefeatVultureBossWhileAirborne: {scenes: [conduitcanyon], tags: [experimental]}
-  Enforcer2RepeatedlyDamageMagmaWorm: {events: ["Reached Stage 3"]}
+  Enforcer2RepeatedlyDamageMagmaWorm: {kills: [MagmaWormBody]}
   FalseSonKillMithrixWithGoldenGal: {scenes: [moon2]}
   HuntressCollectArtifact: {scenes: [artifactworld]}
   HuntressCollectCrowbars: {items: [Items.Crowbar]}
@@ -189,7 +225,11 @@ achievements:
   MagePillarSkip: {scenes: [moon2]}
   MercCompleteTrialWithFullHealth: {tags: [online]}
   ToolbotBeatArenaLater: {scenes: [arena], events: ["Can Loop"]}
-  ToolbotGuardTeleporter: {events: ["Reached Stage 2"]}
-  ToolbotKillImpBossWithBfg: {items: [Items.BFG], events: ["Reached Stage 3"]}
+  ToolbotGuardTeleporter: {kills: [BeetleQueen2Body]}
+  ToolbotKillImpBossWithBfg: {items: [Items.BFG], kills: [ImpBossBody]}
   TreebotClearGameWithLunars: {events: ["Any Ending"]}
-  TreebotDunkClayBoss: {scenes: [goolake]}
+  TreebotDunkClayBoss: {scenes: [goolake], kills: [ClayBossBody]}
+  Enforcer2ParryVagrant: {kills: [VagrantBody]}
+  Enforcer2TankTitanLaser: {kills: [TitanBody]}
+  AcolyteJuggleLemurian: {kills: [LemurianBruiserBody]}
+  DroneTechJuggleLemurian: {kills: [LemurianBruiserBody]}

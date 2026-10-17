@@ -6,8 +6,10 @@ using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RoR2;
+using System.Reflection;
 using RoR2.ExpansionManagement;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace ROR2Challenges.Dev
 {
@@ -18,7 +20,7 @@ namespace ROR2Challenges.Dev
     /// </summary>
     internal static class GameDataDump
     {
-        internal const int FormatVersion = 1;
+        internal const int FormatVersion = 2;
 
         private static JArray _problems;
 
@@ -61,7 +63,10 @@ namespace ROR2Challenges.Dev
                 ["unlockables"] = Section("unlockables", DumpUnlockables),
                 ["survivors"] = Section("survivors", DumpSurvivors),
                 ["scenes"] = Section("scenes", DumpScenes),
-                ["bodies"] = Section("bodies", DumpNotableBodies),
+                ["bodies"] = Section("bodies", DumpBodies),
+                ["spawn_pools"] = Section("spawn_pools", DumpSpawnPools),
+                ["spawn_tables"] = Section("spawn_tables", DumpSpawnTables),
+                ["portals"] = Section("portals", DumpPortals),
                 ["endings"] = Section("endings", DumpEndings),
             };
             root["meta"]["problems"] = _problems;
@@ -293,23 +298,203 @@ namespace ROR2Challenges.Dev
             return result;
         }
 
-        /// <summary>Champions and anything with a boss subtitle; the curated boss list is chosen from these.</summary>
-        private static JArray DumpNotableBodies()
+        /// <summary>Every character body: monsters, bosses, survivors, allies. Logs identify logbook monsters.</summary>
+        private static JArray DumpBodies()
         {
             var result = new JArray();
             for (var i = 0; i < BodyCatalog.bodyCount; i++)
             {
                 var body = BodyCatalog.GetBodyPrefabBodyComponent((BodyIndex)i);
                 if (!body) continue;
-                if (!body.isChampion && string.IsNullOrEmpty(body.subtitleNameToken)) continue;
+                var deathRewards = body.GetComponent<DeathRewards>();
                 result.Add(new JObject
                 {
                     ["name"] = body.name,
                     ["display_name"] = En(body.baseNameToken),
                     ["subtitle"] = En(body.subtitleNameToken),
                     ["is_champion"] = body.isChampion,
+                    ["is_survivor"] = SurvivorCatalog.GetSurvivorIndexFromBodyIndex((BodyIndex)i) != SurvivorIndex.None,
+                    ["log"] = deathRewards && deathRewards.logUnlockableDef ? deathRewards.logUnlockableDef.cachedName : null,
                     ["expansion"] = BodyExpansion(body.gameObject),
                 });
+            }
+            return result;
+        }
+
+        /// <summary>String addressable keys of assets of type T (deduplicated, game assets only).</summary>
+        private static List<string> AddressableKeys<T>(Func<string, bool> filter)
+        {
+            var keys = new HashSet<string>();
+            foreach (var locator in Addressables.ResourceLocators)
+            {
+                foreach (var key in locator.Keys)
+                {
+                    if (key is string name && name.StartsWith("RoR2/") && filter(name) && !keys.Contains(name)
+                        && locator.Locate(name, typeof(T), out var locations) && locations.Count > 0)
+                        keys.Add(name);
+                }
+            }
+            return keys.OrderBy(k => k, StringComparer.Ordinal).ToList();
+        }
+
+        private static string AssetName(UnityEngine.Object asset) => asset ? asset.name : null;
+
+        private static JArray Expansions(IEnumerable<ExpansionDef> expansions) =>
+            new JArray((expansions ?? Enumerable.Empty<ExpansionDef>()).Where(e => e).Select(ExpansionName));
+
+        private static readonly Dictionary<string, DirectorCardCategorySelection> SeenTables = new Dictionary<string, DirectorCardCategorySelection>();
+
+        private static JArray PoolEntries(IEnumerable<DccsPool.PoolEntry> entries)
+        {
+            var result = new JArray();
+            foreach (var poolEntry in entries ?? Enumerable.Empty<DccsPool.PoolEntry>())
+            {
+                if (poolEntry == null || !poolEntry.dccs) continue;
+                SeenTables[poolEntry.dccs.name] = poolEntry.dccs;
+                var entry = new JObject { ["table"] = poolEntry.dccs.name, ["weight"] = poolEntry.weight };
+                if (poolEntry is DccsPool.ConditionalPoolEntry conditional)
+                    entry["required_expansions"] = Expansions(conditional.requiredExpansions);
+                result.Add(entry);
+            }
+            return result;
+        }
+
+        /// <summary>Monster spawn pools (DccsPool assets). Each stage's ClassicStageInfo uses one of these.</summary>
+        private static JArray DumpSpawnPools()
+        {
+            SeenTables.Clear();
+            var result = new JArray();
+            foreach (var key in AddressableKeys<DccsPool>(k => k.EndsWith(".asset")))
+            {
+                try
+                {
+                    var pool = Addressables.LoadAssetAsync<DccsPool>(key).WaitForCompletion();
+                    if (!pool) continue;
+                    var categories = new JArray();
+                    foreach (var category in pool.poolCategories ?? Array.Empty<DccsPool.Category>())
+                    {
+                        categories.Add(new JObject
+                        {
+                            ["name"] = category.name,
+                            ["weight"] = category.categoryWeight,
+                            ["always"] = PoolEntries(category.alwaysIncluded),
+                            ["if_conditions_met"] = PoolEntries(category.includedIfConditionsMet),
+                            ["if_no_conditions_met"] = PoolEntries(category.includedIfNoConditionsMet),
+                        });
+                    }
+                    result.Add(new JObject { ["key"] = key, ["name"] = pool.name, ["categories"] = categories });
+                }
+                catch (Exception e)
+                {
+                    Problem($"spawn pool {key}", e);
+                }
+            }
+            return result;
+        }
+
+        private static readonly FieldInfo FamilyMinStage = typeof(FamilyDirectorCardCategorySelection)
+            .GetField("minimumStageCompletion", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+        private static readonly FieldInfo FamilyMaxStage = typeof(FamilyDirectorCardCategorySelection)
+            .GetField("maximumStageCompletion", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+
+        /// <summary>Spawn tables (DirectorCardCategorySelection): which monster bodies, from how many cleared stages.</summary>
+        private static JArray DumpSpawnTables()
+        {
+            // Tables referenced by pools, plus standalone ones found by key.
+            foreach (var key in AddressableKeys<DirectorCardCategorySelection>(k => k.EndsWith(".asset")))
+            {
+                try
+                {
+                    var table = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key).WaitForCompletion();
+                    if (table && !SeenTables.ContainsKey(table.name)) SeenTables[table.name] = table;
+                }
+                catch (Exception e)
+                {
+                    Problem($"spawn table {key}", e);
+                }
+            }
+
+            var result = new JArray();
+            foreach (var pair in SeenTables.OrderBy(p => p.Key, StringComparer.Ordinal))
+            {
+                var table = pair.Value;
+                try
+                {
+                    var categories = new JArray();
+                    foreach (var category in table.categories ?? Array.Empty<DirectorCardCategorySelection.Category>())
+                    {
+                        var cards = new JArray();
+                        foreach (var card in category.cards ?? Array.Empty<DirectorCard>())
+                        {
+                            if (card == null) continue;
+                            var spawnCard = card.GetSpawnCard();
+                            var master = spawnCard && spawnCard.prefab ? spawnCard.prefab.GetComponent<CharacterMaster>() : null;
+                            var characterCard = spawnCard as CharacterSpawnCard;
+                            cards.Add(new JObject
+                            {
+                                ["spawn_card"] = AssetName(spawnCard),
+                                ["body"] = master && master.bodyPrefab ? master.bodyPrefab.name : null,
+                                ["weight"] = card.selectionWeight,
+                                ["min_stage_completions"] = card.minimumStageCompletions,
+                                ["required_unlockable"] = card.requiredUnlockableDef ? card.requiredUnlockableDef.cachedName : null,
+                                ["forbidden_unlockable"] = card.forbiddenUnlockableDef ? card.forbiddenUnlockableDef.cachedName : null,
+                                ["forbidden_as_boss"] = characterCard && characterCard.forbiddenAsBoss,
+                            });
+                        }
+                        categories.Add(new JObject { ["name"] = category.name, ["weight"] = category.selectionWeight, ["cards"] = cards });
+                    }
+                    var entry = new JObject
+                    {
+                        ["name"] = table.name,
+                        ["kind"] = table.GetType().Name,
+                        ["expansions_in_effect"] = Expansions(table.expansionsInEffect),
+                        ["categories"] = categories,
+                    };
+                    if (table is FamilyDirectorCardCategorySelection family)
+                    {
+                        entry["family_min_stage_completions"] = FamilyMinStage != null ? JToken.FromObject(FamilyMinStage.GetValue(family)) : null;
+                        entry["family_max_stage_completions"] = FamilyMaxStage != null ? JToken.FromObject(FamilyMaxStage.GetValue(family)) : null;
+                    }
+                    result.Add(entry);
+                }
+                catch (Exception e)
+                {
+                    Problem($"spawn table {pair.Key}", e);
+                }
+            }
+            return result;
+        }
+
+        private static string SceneName(SceneDef def) => def ? def.cachedName : null;
+
+        /// <summary>Portal prefabs and where their SceneExitController sends you.</summary>
+        private static JArray DumpPortals()
+        {
+            var result = new JArray();
+            foreach (var key in AddressableKeys<GameObject>(k => k.EndsWith(".prefab") && k.IndexOf("portal", StringComparison.OrdinalIgnoreCase) >= 0))
+            {
+                try
+                {
+                    var prefab = Addressables.LoadAssetAsync<GameObject>(key).WaitForCompletion();
+                    var exit = prefab ? prefab.GetComponentInChildren<SceneExitController>(true) : null;
+                    if (!exit) continue;
+                    result.Add(new JObject
+                    {
+                        ["key"] = key,
+                        ["name"] = prefab.name,
+                        ["destination"] = SceneName(exit.destinationScene),
+                        ["use_run_next_stage"] = exit.useRunNextStageScene,
+                        ["is_alternate_path"] = exit.isAlternatePath,
+                        ["is_colossus_portal"] = exit.isColossusPortal,
+                        ["tier_alternates"] = new JArray(SceneName(exit.tier1AlternateDestinationScene), SceneName(exit.tier2AlternateDestinationScene),
+                            SceneName(exit.tier3AlternateDestinationScene), SceneName(exit.tier4AlternateDestinationScene),
+                            SceneName(exit.tier5AlternateDestinationScene)),
+                    });
+                }
+                catch (Exception e)
+                {
+                    Problem($"portal {key}", e);
+                }
             }
             return result;
         }

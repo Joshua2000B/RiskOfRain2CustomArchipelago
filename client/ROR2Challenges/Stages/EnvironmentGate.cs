@@ -64,8 +64,35 @@ namespace ROR2Challenges.Stages
             if (store == null) return false;
             var added = false;
             foreach (var scene in scenes) added |= store.UnlockedScenes.Add(scene);
-            if (added) store.Save();
+            if (added)
+            {
+                store.Save();
+                RefreshNextStage();
+            }
             return added;
+        }
+
+        /// <summary>The stage the teleporter should normally lead to from the current one, or 0 off the ordered path.</summary>
+        private static int ExpectedNextStageOrder()
+        {
+            var current = Stage.instance ? Stage.instance.sceneDef : SceneCatalog.mostRecentSceneDef;
+            return IsOrderedStage(current) ? current.stageOrder % 5 + 1 : 0;
+        }
+
+        /// <summary>
+        /// The game picks the next stage when a stage starts. If that pick was a loop-back because nothing was
+        /// unlocked, pick again with the current unlocks (e.g. an environment received during the stage).
+        /// </summary>
+        private static void RefreshNextStage()
+        {
+            var run = Run.instance;
+            if (!NetworkServer.active || !run || !run.nextStageScene) return;
+            var expected = ExpectedNextStageOrder();
+            if (expected == 0 || (run.nextStageScene.stageOrder == expected && IsAllowed(run.nextStageScene))) return;
+            var previous = run.nextStageScene;
+            run.PickNextStageSceneFromCurrentSceneDestinations();
+            if (run.nextStageScene != previous)
+                Log.Info($"Next stage re-picked with new unlocks: {previous.cachedName} -> {run.nextStageScene.cachedName}.");
         }
 
         internal static bool IsAllowed(SceneDef scene)
@@ -108,12 +135,9 @@ namespace ROR2Challenges.Stages
                 var nextOrder = IsOrderedStage(current) ? current.stageOrder % 5 + 1 : 1;
                 var probe = SceneCatalog.allStageSceneDefs.FirstOrDefault(s => s && s.stageOrder == nextOrder);
                 var replacement = probe ? Replacement(probe) : null;
-                if (replacement)
-                {
-                    choices.AddChoice(replacement, 1f);
-                    if (replacement.stageOrder != nextOrder)
-                        Notify.Chat($"No unlocked environment for stage {nextOrder}; looping back to <color=#7cf0ff>{DisplayName(replacement)}</color>.");
-                }
+                // Announced when the stage is actually left (SceneExitController_Begin): the game picks the
+                // next stage more than once per stage, so the final choice is only known then.
+                if (replacement) choices.AddChoice(replacement, 1f);
             }
             orig(self, choices);
         }
@@ -126,11 +150,13 @@ namespace ROR2Challenges.Stages
                 orig(self);
                 return;
             }
+            if (self.useRunNextStageScene) RefreshNextStage();
             var args = new object[] { null };
             var known = (bool)TryDetermineDestinationScene.Invoke(self, args);
             var destination = args[0] as SceneDef;
             if (!known || IsAllowed(destination))
             {
+                AnnounceLoopBack(self, destination);
                 orig(self);
                 return;
             }
@@ -165,6 +191,14 @@ namespace ROR2Challenges.Stages
                 self.destinationScene = replacement;
             }
             orig(self);
+        }
+
+        private static void AnnounceLoopBack(SceneExitController exit, SceneDef destination)
+        {
+            var expected = ExpectedNextStageOrder();
+            var viaTeleporter = exit.useRunNextStageScene || exit.GetComponent<TeleporterInteraction>();
+            if (viaTeleporter && expected > 1 && IsOrderedStage(destination) && destination.stageOrder != expected)
+                Notify.Chat($"No unlocked environment for stage {expected}; looping back to <color=#7cf0ff>{DisplayName(destination)}</color>.");
         }
 
         private static void SeerStationController_SetTargetScene(On.RoR2.SeerStationController.orig_SetTargetScene orig, SeerStationController self, SceneDef sceneDef)

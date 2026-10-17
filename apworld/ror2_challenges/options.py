@@ -96,9 +96,16 @@ class GrindChallenges(Choice):
     default = 1
 
 
-class BossChecks(DefaultOnToggle):
-    """The first kill of each boss is a check."""
-    display_name = "Boss Checks"
+class KillChecks(OptionSet):
+    """
+    Which first kills are checks ("Defeat <monster>"). Every kill counts, not only teleporter bosses.
+    normal_monsters: regular enemies. normal_bosses: teleporter bosses. special_monsters: enemies that
+    only appear through special events (Healing Core, Mimic, ...). special_bosses: unique bosses
+    (Mithrix, Aurelionite, the Artifact Reliquary, ...).
+    """
+    display_name = "Kill Checks"
+    valid_keys = ["normal_monsters", "normal_bosses", "special_monsters", "special_bosses"]
+    default = frozenset(valid_keys)
 
 
 class Skins(Choice):
@@ -129,7 +136,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     challenge_categories: ChallengeCategories
     excluded_challenge_tags: ExcludedChallengeTags
     grind_challenges: GrindChallenges
-    boss_checks: BossChecks
+    kill_checks: KillChecks
     skins: Skins
     challenge_lunar_coins: ChallengeLunarCoins
 
@@ -137,13 +144,13 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("Content", [DLCSurvivorsOfTheVoid, DLCSeekersOfTheStorm, DLCAlloyedCollective, DLCHallowedConcepts]),
     OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings]),
-    OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, BossChecks]),
+    OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks]),
     OptionGroup("Items", [EnvironmentShuffle, Skins, ChallengeLunarCoins]),
 ]
 
 # Web presets only support simple option types (no OptionSet).
 option_presets = {
-    "Quick": {"goal_survivor_wins": 1, "grind_challenges": "remove", "boss_checks": False},
+    "Quick": {"goal_survivor_wins": 1, "grind_challenges": "remove"},
     "Standard": {},
     "Long": {"goal_survivor_wins": 8, "grind_challenges": "normal"},
 }

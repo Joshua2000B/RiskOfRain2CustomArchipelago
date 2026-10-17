@@ -25,7 +25,7 @@ namespace ROR2Challenges.Progress
         /// <summary>How many received items have been applied; guards non-repeatable items (lunar coins).</summary>
         public int ItemsApplied;
         public HashSet<string> CompletedChallenges = new HashSet<string>(StringComparer.Ordinal);
-        public HashSet<string> BossKills = new HashSet<string>(StringComparer.Ordinal);
+        public HashSet<string> KilledBodies = new HashSet<string>(StringComparer.Ordinal);
         public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
 
         /// <summary>Scenes this seed gates (environment shuffle) and the ones received so far.</summary>
@@ -81,7 +81,7 @@ namespace ROR2Challenges.Progress
         }
 
         internal bool IsEmpty =>
-            BoundSeed == null && CompletedChallenges.Count == 0 && BossKills.Count == 0 && SurvivorWins.Count == 0;
+            BoundSeed == null && CompletedChallenges.Count == 0 && KilledBodies.Count == 0 && SurvivorWins.Count == 0;
 
         /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
         internal void Clear()
@@ -91,7 +91,7 @@ namespace ROR2Challenges.Progress
             LastServer = null;
             ItemsApplied = 0;
             CompletedChallenges.Clear();
-            BossKills.Clear();
+            KilledBodies.Clear();
             SurvivorWins.Clear();
             DevBlockedScenes.Clear();
             GatedScenes.Clear();

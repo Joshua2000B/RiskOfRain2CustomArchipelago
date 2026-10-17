@@ -7,12 +7,13 @@ using UnityEngine.Networking;
 namespace ROR2Challenges.Tracking
 {
     /// <summary>
-    /// First kill of each champion body. Server side; in single player that is us. Which bodies end a
-    /// boss encounter comes from the seed (slot data "boss_bodies"), so multi-phase fights count once.
+    /// First kill of each enemy body (anything not on the player team), wherever it happens; not only
+    /// teleporter bosses. Server side; in single player that is us. Which bodies are checks, and which body
+    /// ends a multi-phase fight, comes from the seed (slot data "kill_bodies").
     /// </summary>
-    internal static class BossKillTracker
+    internal static class KillTracker
     {
-        internal static event Action<string> BossKilledFirstTime;
+        internal static event Action<string> BodyKilledFirstTime;
 
         internal static void Install()
         {
@@ -21,18 +22,15 @@ namespace ROR2Challenges.Tracking
 
         private static void OnCharacterDeath(DamageReport report)
         {
-            if (!ProfileGuard.IsActive || !NetworkServer.active || report == null || !report.victimIsChampion) return;
+            if (!ProfileGuard.IsActive || !NetworkServer.active || report == null || report.victimTeamIndex == TeamIndex.Player) return;
             var bodyName = BodyCatalog.GetBodyName(report.victimBodyIndex);
             if (string.IsNullOrEmpty(bodyName)) return;
 
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
-            if (!store.BossKills.Add(bodyName)) return;
+            if (!store.KilledBodies.Add(bodyName)) return;
             store.Save();
-
-            // Only some champion bodies are bosses (phases and copies are not); the connection decides
-            // with the seed's boss table and announces real boss checks.
-            Log.Info($"First kill of champion body {bodyName}.");
-            BossKilledFirstTime?.Invoke(bodyName);
+            Log.Info($"First kill of {bodyName}.");
+            BodyKilledFirstTime?.Invoke(bodyName);
         }
     }
 

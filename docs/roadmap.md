@@ -60,6 +60,22 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
       **Not yet tested in game.**
 - [ ] UI: connect panel, chat feedback, challenge-menu reward labels.
 
+## M3.1: Playtest fixes and kill checks (2026-10-16)
+
+- [x] Artifact trials completed instantly when the artifact arrived as an item, and real trials
+      were never detected. They now count when the game hands out the artifact (Bulwark's Ambry
+      pickup, Shrine of Rebirth).
+- [x] Challenge objects (N'kuhana's altar skeleton, and likely Artificer's cell and the broken REX)
+      were hidden once their reward arrived as an item. Hiding now waits for the challenge itself.
+- [x] Next stage is re-picked when an environment arrives mid-stage. The loop-back message now
+      fires when you leave and names the real destination.
+- [x] "Reached Stage N" logic meant one stage too early (MUL-T: Gotcha! / Imp Overlord, Grandparent).
+- [x] First-kill checks for every monster (86), with logic generated from the game's spawn
+      pools. They count wherever the kill happens.
+- [x] `ap_dump` exports spawn pools, spawn tables and portal destinations. The access-node
+      portal has two versions: Conduit Canyon, or Solutional Haunt.
+- [ ] Playtest again ([m3-playtest.md](testing/m3-playtest.md#retest-after-m31)).
+
 ## M4: DLCs and starters
 
 - [ ] SotV, SotS, Alloyed Collective, Hallowed Concepts: environments, endings, bosses, overrides.
