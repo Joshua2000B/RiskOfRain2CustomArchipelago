@@ -105,3 +105,79 @@ class TestStartWithAllSkins(RoR2ChallengesTestBase):
 
     def test_no_skins_in_pool(self) -> None:
         self.assertFalse(any(item.name.startswith("Skin: ") for item in self.multiworld.itempool))
+
+
+ALL_DLC = {
+    "dlc_survivors_of_the_void": True,
+    "dlc_seekers_of_the_storm": True,
+    "dlc_alloyed_collective": True,
+    "dlc_hallowed_concepts": True,
+}
+DEFAULT_SURVIVORS = ["Commando", "Huntress", "Railgunner", "Seeker", "DroneTech", "Enforcer2"]
+
+
+class TestVanillaStarters(RoR2ChallengesTestBase):
+    options = dict(ALL_DLC)
+
+    def test_default_survivors_are_not_items(self) -> None:
+        names = {item.name for item in self.multiworld.itempool} | {item.name for item in self.multiworld.precollected_items[self.player]}
+        self.assertNotIn("Survivor: Commando", names)
+        self.assertNotIn("Survivor: Operator", names)
+        self.assertEqual(self.world.fill_slot_data()["gated_survivors"], [])
+
+    def test_custom_challenges_are_checks(self) -> None:
+        slot_data = self.world.fill_slot_data()
+        self.assertEqual(len(slot_data["custom_challenges"]), len(DEFAULT_SURVIVORS))
+        for key in slot_data["custom_challenges"]:
+            self.assertIn(key, slot_data["locations"])
+        self.assertIn("Standard Issue", {location.name for location in self.multiworld.get_locations(self.player)})
+
+
+class TestRandomStarter(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "starting_survivors": "random_single"}
+
+    def starter(self) -> str:
+        survivors = [item.name for item in self.multiworld.precollected_items[self.player] if item.name.startswith("Survivor: ")]
+        self.assertEqual(len(survivors), 1)
+        return survivors[0]
+
+    def test_one_random_starter_and_the_rest_are_items(self) -> None:
+        starter = self.starter()
+        pool = [item.name for item in self.multiworld.itempool if item.name.startswith("Survivor: ")]
+        self.assertNotIn(starter, pool)
+        self.assertEqual(len(pool) + 1, len(self.world.survivors))
+
+    def test_default_survivors_need_their_item(self) -> None:
+        starter = self.starter()
+        survivor = "Survivor: Huntress" if starter != "Survivor: Huntress" else "Survivor: Commando"
+        self.assertAccessDependency(["Win as " + survivor[len("Survivor: "):]], [[survivor]], only_check_listed=True)
+
+    def test_slot_data_gates_default_survivors(self) -> None:
+        self.assertEqual(sorted(self.world.fill_slot_data()["gated_survivors"]), sorted(DEFAULT_SURVIVORS))
+
+
+class TestDLCAccessPaths(RoR2ChallengesTestBase):
+    options = dict(ALL_DLC)
+
+    def reach(self, region: str) -> bool:
+        return self.multiworld.state.can_reach_region(region, self.player)
+
+    def test_prime_meridian_from_a_stage_three_environment(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Prime Meridian"])
+        self.assertFalse(self.reach("Prime Meridian"))
+        self.collect_by_name(["Environment: Rallypoint Delta"])
+        self.assertTrue(self.reach("Prime Meridian"))
+
+    def test_celestial_portal_on_stage_three_after_looping(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Rallypoint Delta",
+                              "Environment: A Moment, Fractured"])
+        self.assertFalse(self.reach("A Moment, Fractured"))
+        self.collect_by_name(["Environment: Siren's Call", "Environment: Sky Meadow"])
+        self.assertTrue(self.reach("A Moment, Fractured"))
+
+    def test_neural_sanctum_needs_solutional_haunt(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Rallypoint Delta",
+                              "Environment: Neural Sanctum"])
+        self.assertFalse(self.reach("Neural Sanctum"))
+        self.collect_by_name(["Environment: Siren's Call", "Environment: Solutional Haunt"])
+        self.assertTrue(self.reach("Neural Sanctum"))

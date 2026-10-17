@@ -24,14 +24,14 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m3-2"
+CATALOG_VERSION = "m4-1"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
                "artifact": 2300, "environment": 2400, "filler": 2900}
-LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000}
+LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500}
 BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100,
-              10000: 1000, 11000: 200, 11200: 800, 12000: 500}
+              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500}
 
 # M2 IDs, kept so the registry is a strict superset of what earlier seeds used.
 M2_REGISTRY = {
@@ -211,6 +211,21 @@ def build(dump, snapshot, ov, registry):
             "payload": key,
             "survivor": survivor["name"] if survivor else None,
             "expansions": sorted(e for e in expansion_set if e),
+        })
+
+    # Survivors that start unlocked: items only in random-starter seeds (payload handled by the mod).
+    for survivor in survivors.values():
+        if survivor["unlockable"]:
+            continue
+        key = f"survivor:{survivor['name']}"
+        items.append({
+            "key": key,
+            "name": f"Survivor: {survivor['display']}",
+            "id": assign_id(registry["items"], key, ITEM_BLOCKS["survivor"]),
+            "kind": "survivor",
+            "payload": key,
+            "survivor": survivor["name"],
+            "expansions": [survivor["expansion"]] if survivor["expansion"] else [],
         })
 
     for env in environments.values():
@@ -464,6 +479,32 @@ def build(dump, snapshot, ov, registry):
             "tags": sorted(rules.get("tags", [])),
         })
 
+    # ---------------- custom challenges ----------------
+    custom_challenges = {}
+    tracker_types = {"run_kills", "kill_burst", "fast_boss", "run_interactions", "drones_at_once"}
+    for ident, data in (ov.get("custom_challenges") or {}).items():
+        theme = survivors.get(data["theme"])
+        if theme is None:
+            raise BuildError(f"Custom challenge {ident}: unknown theme survivor {data['theme']}")
+        tracker = dict(data["tracker"])
+        if tracker.get("type") not in tracker_types:
+            raise BuildError(f"Custom challenge {ident}: unknown tracker type {tracker.get('type')}")
+        rules = {k: v for k, v in data.items() if k in RULE_KEYS or k == "tags"}
+        validate_rules(rules, f"custom challenge {ident}")
+        resolve_kills(rules, f"custom challenge {ident}")
+        key = f"custom:{ident}"
+        locations.append({
+            "key": key,
+            "name": data["name"],
+            "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["custom"]),
+            "kind": "challenge",
+            "category": "survivor_unlocks",
+            "expansions": [theme["expansion"]] if theme["expansion"] else [],
+            "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
+            "tags": sorted(set(rules.get("tags", [])) | {"custom"}),
+        })
+        custom_challenges[key] = {"name": data["name"], "description": data["description"], "theme": theme["name"], **tracker}
+
     # ---------------- survivor wins ----------------
     for survivor in survivors.values():
         key = f"win:{survivor['name']}"
@@ -494,6 +535,7 @@ def build(dump, snapshot, ov, registry):
         "environments": sorted(environments.values(), key=lambda e: e["key"]),
         "endings": endings,
         "kill_bodies": dict(sorted(kill_bodies.items())),
+        "custom_challenges": custom_challenges,
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }

@@ -53,9 +53,12 @@ namespace ROR2Challenges
             ArtifactTrials.Install();
             ChallengeObjects.Install();
             UnlockGate.Install();
+            SurvivorGate.Install();
+            CustomChallenges.Install();
             KillTracker.Install();
             RunOutcomeTracker.Install();
             EnvironmentGate.Install();
+            ExpansionCheck.Install();
             ApConnection.Install();
             ApConnection.AllowNonBlankProfile = () => _allowNonBlankProfile.Value;
             ProfileGuard.Activated += OnArchipelagoProfileActivated;

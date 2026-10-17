@@ -20,7 +20,7 @@ namespace ROR2Challenges.Dev
     /// </summary>
     internal static class GameDataDump
     {
-        internal const int FormatVersion = 2;
+        internal const int FormatVersion = 3;
 
         private static JArray _problems;
 
@@ -67,6 +67,7 @@ namespace ROR2Challenges.Dev
                 ["spawn_pools"] = Section("spawn_pools", DumpSpawnPools),
                 ["spawn_tables"] = Section("spawn_tables", DumpSpawnTables),
                 ["portals"] = Section("portals", DumpPortals),
+                ["portal_spawners"] = Section("portal_spawners", DumpPortalSpawners),
                 ["endings"] = Section("endings", DumpEndings),
             };
             root["meta"]["problems"] = _problems;
@@ -494,6 +495,67 @@ namespace ROR2Challenges.Dev
                 catch (Exception e)
                 {
                     Problem($"portal {key}", e);
+                }
+            }
+            return result;
+        }
+
+        private static readonly string[] SpawnerKeyHints = { "teleporter", "portal", "shrine", "access", "solus", "halcyon", "mission", "colossus", "catastrophe" };
+
+        private static JToken FieldValue(object owner, string field)
+        {
+            var info = owner.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            var value = info?.GetValue(owner);
+            switch (value)
+            {
+                case null: return null;
+                case UnityEngine.Object obj: return obj ? obj.name : null;
+                case string text: return text;
+                case System.Collections.IEnumerable list:
+                    return new JArray(list.Cast<object>().Select(o => o is UnityEngine.Object u ? (u ? u.name : null) : o?.ToString()));
+                default: return JToken.FromObject(value);
+            }
+        }
+
+        /// <summary>
+        /// PortalSpawner components on teleporters, shrines and mission objects: which portal, at what
+        /// chance, and the stage tier, stage count, event flag and expansion rules. Scene-placed spawners
+        /// aren't Addressable prefabs, so they are not included.
+        /// </summary>
+        private static JArray DumpPortalSpawners()
+        {
+            var result = new JArray();
+            foreach (var key in AddressableKeys<GameObject>(k => k.EndsWith(".prefab") && SpawnerKeyHints.Any(h => k.IndexOf(h, StringComparison.OrdinalIgnoreCase) >= 0)))
+            {
+                try
+                {
+                    var prefab = Addressables.LoadAssetAsync<GameObject>(key).WaitForCompletion();
+                    if (!prefab) continue;
+                    foreach (var spawner in prefab.GetComponentsInChildren<PortalSpawner>(true))
+                    {
+                        var card = spawner.PortalSpawnCard;
+                        var exit = card && card.prefab ? card.prefab.GetComponentInChildren<SceneExitController>(true) : null;
+                        var entry = new JObject
+                        {
+                            ["prefab"] = key,
+                            ["object"] = spawner.gameObject.name,
+                            ["spawn_card"] = AssetName(card),
+                            ["destination"] = exit ? SceneName(exit.destinationScene) : null,
+                            ["use_run_next_stage"] = exit && exit.useRunNextStageScene,
+                        };
+                        foreach (var field in new[] { "spawnChance", "requiredExpansion", "minStagesCleared", "requiredEventFlag", "bannedEventFlag", "validStages", "invalidStages", "validStageTiers" })
+                            entry[field] = FieldValue(spawner, field);
+                        // Which component drives it (mission overrides force WillSpawn and skip the rules above).
+                        entry["owners"] = new JArray(prefab.GetComponentsInChildren<MonoBehaviour>(true)
+                            .Where(b => b && !(b is PortalSpawner) && b.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                                .Any(f => f.FieldType == typeof(PortalSpawner) && (PortalSpawner)f.GetValue(b) == spawner))
+                            .Select(b => b.GetType().Name).Distinct());
+                        result.Add(entry);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Problem($"portal spawner {key}", e);
                 }
             }
             return result;

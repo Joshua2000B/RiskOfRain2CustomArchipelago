@@ -23,7 +23,7 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal const string SupportedCatalogPrefix = "m3-";
+        internal const string SupportedCatalogPrefix = "m4-";
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
@@ -47,6 +47,7 @@ namespace ROR2Challenges.Connection
         internal static void Install()
         {
             ChallengeInterceptor.ChallengeCompleted += id => SendLocations("ach:" + id);
+            CustomChallenges.Completed += key => SendLocations(key);
             RunOutcomeTracker.SurvivorWon += (survivor, ending) =>
             {
                 if (!IsConnected) return; // Sent on the next connect if the ending counts.
@@ -200,6 +201,10 @@ namespace ROR2Challenges.Connection
                 _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
                 ChallengeInterceptor.AwardLunarCoins = Convert.ToBoolean(slotData["challenge_lunar_coins"]);
                 Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
+                ExpansionCheck.Configure(((JArray)slotData["enabled_expansions"]).Values<string>());
+                SurvivorGate.Configure(((JArray)slotData["gated_survivors"]).Values<string>());
+                CustomChallenges.Configure(((JObject)slotData["custom_challenges"]).Properties()
+                    .ToDictionary(p => p.Name, p => p.Value.ToObject<CustomChallengeSpec>()));
                 _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());
                 _itemPayloads = ((JObject)slotData["items"]).Properties().ToDictionary(p => long.Parse(p.Name), p => p.Value.Value<string>());
                 Log.Info($"Slot data: catalog {catalog}, goal {_goalSurvivorWins} survivor win(s), {_locationIds.Count} locations, {_itemPayloads.Count} item types.");
@@ -227,6 +232,7 @@ namespace ROR2Challenges.Connection
         {
             var store = ProgressStore.For(profile);
             var keys = store.CompletedChallenges.Select(id => "ach:" + id)
+                .Concat(store.CompletedCustom)
                 .Concat(store.KilledBodies.Where(_killBodies.ContainsKey).Select(body => _killBodies[body]))
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))
                 .Distinct()
@@ -239,6 +245,10 @@ namespace ROR2Challenges.Connection
             foreach (var pair in _locationIds.Where(p => p.Key.StartsWith("ach:") && checkedIds.Contains(p.Value)))
             {
                 if (store.CompletedChallenges.Add(pair.Key.Substring(4))) restored++;
+            }
+            foreach (var pair in _locationIds.Where(p => p.Key.StartsWith("custom:") && checkedIds.Contains(p.Value)))
+            {
+                if (store.CompletedCustom.Add(pair.Key)) restored++;
             }
             if (restored > 0)
             {
@@ -280,6 +290,11 @@ namespace ROR2Challenges.Connection
                     if (!UnlockGate.Grant(unlockable, announce: false))
                         Log.Warning($"Could not grant unlockable {unlockable}.");
                     else if (!had)
+                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                }
+                else if (payload.StartsWith("survivor:"))
+                {
+                    if (SurvivorGate.Unlock(payload.Substring("survivor:".Length)))
                         Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
                 }
                 else if (payload.StartsWith("env:"))

@@ -40,6 +40,21 @@ namespace ROR2Challenges.Dev
                       $"  dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");
         }
 
+        [ConCommand(commandName = "ap_survivors", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list which survivors are unlocked.")]
+        private static void CCSurvivors(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var profile = ProfileGuard.ActiveProfile;
+            var store = ProgressStore.For(profile);
+            var lines = SurvivorCatalog.orderedSurvivorDefs.Where(s => s && !s.hidden).Select(s =>
+            {
+                var state = profile.HasSurvivorUnlocked(s.survivorIndex) ? "unlocked" : "locked";
+                var note = store.GatedSurvivors.Contains(s.cachedName) ? " (Archipelago item in this seed)" : "";
+                return $"  {Language.GetString(s.displayNameToken)} ({s.cachedName}): {state}{note}";
+            });
+            Debug.Log("[AP] Survivors:\n" + string.Join("\n", lines));
+        }
+
         [ConCommand(commandName = "ap_envs", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list unlocked and locked environments.")]
         private static void CCEnvs(ConCommandArgs args)
         {
@@ -69,6 +84,8 @@ namespace ROR2Challenges.Dev
                 .OrderBy(id => id)
                 .Select(id => $"  {id}: {Language.GetString(AchievementManager.GetAchievementDef(id)?.nameToken ?? id)}");
             Debug.Log("[AP] Completed challenges:\n" + string.Join("\n", lines));
+            var custom = Challenges.CustomChallenges.Describe().Select(line => "  " + line).ToList();
+            if (custom.Count > 0) Debug.Log("[AP] Custom challenges:\n" + string.Join("\n", custom));
         }
 
         [ConCommand(commandName = "ap_unlocks", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list Archipelago-managed unlocks on the profile.")]
@@ -118,14 +135,19 @@ namespace ROR2Challenges.Dev
         }
 
         [ConCommand(commandName = "ap_dev_complete", flags = ConVarFlags.None,
-            helpText = "Archipelago Challenges (dev): mark challenges complete as if they were earned, e.g. ap_dev_complete KillEliteMonster")]
+            helpText = "Archipelago Challenges (dev): mark challenges complete as if they were earned, e.g. ap_dev_complete KillEliteMonster custom:CommandoStandardIssue")]
         private static void CCComplete(ConCommandArgs args)
         {
             if (!RequireActive()) return;
             for (var i = 0; i < args.Count; i++)
             {
                 var id = args.GetArgString(i);
-                if (AchievementManager.GetAchievementDef(id) == null)
+                if (id.StartsWith("custom:"))
+                {
+                    if (!Challenges.CustomChallenges.DevComplete(id))
+                        Debug.Log($"[AP] Unknown or already completed custom challenge \"{id}\" (ap_challenges lists them).");
+                }
+                else if (AchievementManager.GetAchievementDef(id) == null)
                     Debug.Log($"[AP] Unknown challenge \"{id}\" (use the identifier, e.g. KillEliteMonster).");
                 else
                     ProfileGuard.ActiveProfile.AddAchievement(id, false);

@@ -78,10 +78,21 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
 
 ## M4: DLCs and starters
 
-- [ ] SotV, SotS, Alloyed Collective, Hallowed Concepts: environments, endings, bosses, overrides.
-- [ ] DLC ownership validation on connect.
-- [ ] `starting_survivors: random_single`, plus custom unlock challenges for every challenge-less
-      survivor (to be designed together).
+- [x] SotV, SotS, Alloyed Collective, Hallowed Concepts: access paths from the game code and the
+      new `portal_spawners` dump section. Halcyon shrines open the storm portal (tier 1 → Reformed
+      Altar, 2 → Treeborn Colony, 3 → Prime Meridian) or a Gilded Coast portal (tiers 4–5). Celestial
+      Portal: third stage of every loop after the first. Access Node: Conduit Canyon on the third
+      stage of a loop, Solutional Haunt otherwise, the Computational Exchange once the Solus Wing
+      is beaten. Neural Sanctum: the Solus Wing's core handed to the Exchange vendor. Soulbound
+      Threshold: Shrine of Catastrophe after collecting Pages. **Not playtested** (`verify` tags).
+- [x] DLC check: the seed lists its expansions; at run start the mod warns when the run's
+      expansions differ or one isn't owned. (Ownership isn't known reliably at sign-in, so it isn't
+      checked on connect.)
+- [x] `starting_survivors: random_single`: one random starter, every other survivor is an item.
+      Custom challenges for the six default survivors, in every seed (proposals; see the
+      [apworld design](design/apworld.md#starting-state)). Verified automatically: the starter
+      arrives, the other default survivors are locked, a custom check reaches the server.
+- [ ] Playtest ([m4-playtest.md](testing/m4-playtest.md)).
 
 ## M5: Polish and release
 
@@ -116,6 +127,9 @@ To add after the core works. Each would be an option, off by default unless note
   the counter for content decisions (alternate portals, Access Nodes, some spawn and loop checks)
   and deciding per case which one should apply. Logic uses environment tiers already; this is
   about making the game agree. Also needed for stage-tier shuffle (see Future ideas).
+  Found in M4: the Celestial Portal (third stage of a loop) and the Access Node's Conduit Canyon
+  portal also use the counter. Halcyon shrines, the storm portal and the Exchange portal use the
+  environment's tier or name, so they already behave.
 
 ## Risks
 

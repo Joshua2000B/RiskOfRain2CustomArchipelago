@@ -1,10 +1,10 @@
 {
   "meta": {
-    "format_version": 2,
+    "format_version": 3,
     "game_build": "1.5.0",
     "unity_version": "2021.3.45f2",
     "mod_version": "0.1.0",
-    "dumped_at": "2026-10-17T02:11:48.5980278Z",
+    "dumped_at": "2026-10-17T20:22:46.7001082Z",
     "language": "en",
     "problems": []
   },
@@ -49746,6 +49746,550 @@
         null,
         null
       ]
+    }
+  ],
+  "portal_spawners": [
+    {
+      "prefab": "RoR2/Base/Teleporters/LunarTeleporter Variant, SkipCharge.prefab",
+      "object": "LunarTeleporter Variant, SkipCharge",
+      "spawn_card": "iscVoidPortal",
+      "destination": "voidstage",
+      "use_run_next_stage": false,
+      "spawnChance": 0.1,
+      "requiredExpansion": "DLC1",
+      "minStagesCleared": 6,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "NoVoidStage",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/LunarTeleporter Variant, SkipCharge.prefab",
+      "object": "LunarTeleporter Variant, SkipCharge",
+      "spawn_card": "iscColossusPortal",
+      "destination": "meridian",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "FalseSonBossComplete",
+      "validStages": [
+        "habitat",
+        "lemuriantemple",
+        "habitatfall"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/LunarTeleporter Variant, SkipCharge.prefab",
+      "object": "LunarTeleporter Variant, SkipCharge",
+      "spawn_card": "iscSolusPortalBackout",
+      "destination": "computationalexchange",
+      "use_run_next_stage": true,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [
+        "nest",
+        "ironalluvium",
+        "ironalluvium2",
+        "conduitcanyon",
+        "repurposedcrater"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/LunarTeleporter Variant.prefab",
+      "object": "LunarTeleporter Variant",
+      "spawn_card": "iscVoidPortal",
+      "destination": "voidstage",
+      "use_run_next_stage": false,
+      "spawnChance": 0.1,
+      "requiredExpansion": "DLC1",
+      "minStagesCleared": 6,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "NoVoidStage",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/LunarTeleporter Variant.prefab",
+      "object": "LunarTeleporter Variant",
+      "spawn_card": "iscColossusPortal",
+      "destination": "meridian",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "FalseSonBossComplete",
+      "validStages": [
+        "habitat",
+        "lemuriantemple",
+        "habitatfall"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/LunarTeleporter Variant.prefab",
+      "object": "LunarTeleporter Variant",
+      "spawn_card": "iscSolusPortalBackout",
+      "destination": "computationalexchange",
+      "use_run_next_stage": true,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [
+        "nest",
+        "ironalluvium",
+        "ironalluvium2",
+        "conduitcanyon",
+        "repurposedcrater"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/Teleporter1.prefab",
+      "object": "Teleporter1",
+      "spawn_card": "iscVoidPortal",
+      "destination": "voidstage",
+      "use_run_next_stage": false,
+      "spawnChance": 0.1,
+      "requiredExpansion": "DLC1",
+      "minStagesCleared": 6,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "NoVoidStage",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/Teleporter1.prefab",
+      "object": "Teleporter1",
+      "spawn_card": "iscColossusPortal",
+      "destination": "meridian",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "FalseSonBossComplete",
+      "validStages": [
+        "habitat",
+        "lemuriantemple",
+        "habitatfall"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/Teleporters/Teleporter1.prefab",
+      "object": "Teleporter1",
+      "spawn_card": "iscSolusPortalBackout",
+      "destination": "computationalexchange",
+      "use_run_next_stage": true,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [
+        "nest",
+        "ironalluvium",
+        "ironalluvium2",
+        "conduitcanyon",
+        "repurposedcrater"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/Base/arena/ArenaMissionController.prefab",
+      "object": "VoidPortalSpawner",
+      "spawn_card": "iscVoidPortal",
+      "destination": "voidstage",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC1",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite.prefab",
+      "object": "ShrineHalcyonite",
+      "spawn_card": "iscColossusPortal",
+      "destination": "meridian",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "StormPortalTaken",
+      "validStages": [],
+      "invalidStages": [
+        "habitat",
+        "habitatfall",
+        "lemuriantemple"
+      ],
+      "validStageTiers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite.prefab",
+      "object": "ShrineHalcyonite",
+      "spawn_card": "iscGoldshoresPortal",
+      "destination": "goldshores",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [
+        "4",
+        "5"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite.prefab",
+      "object": "ShrineHalcyonite",
+      "spawn_card": "iscGoldshoresPortal",
+      "destination": "goldshores",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "StormPortalTaken",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite.prefab",
+      "object": "ShrineHalcyonite",
+      "spawn_card": "iscGoldshoresPortal",
+      "destination": "goldshores",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "StormPortalTaken",
+      "validStages": [
+        "habitat",
+        "habitatfall",
+        "lemuriantemple"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite_Stage1 Variant.prefab",
+      "object": "ShrineHalcyonite_Stage1 Variant",
+      "spawn_card": "iscColossusPortal",
+      "destination": "meridian",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "StormPortalTaken",
+      "validStages": [],
+      "invalidStages": [
+        "habitat",
+        "habitatfall",
+        "lemuriantemple"
+      ],
+      "validStageTiers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite_Stage1 Variant.prefab",
+      "object": "ShrineHalcyonite_Stage1 Variant",
+      "spawn_card": "iscGoldshoresPortal",
+      "destination": "goldshores",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [
+        "4",
+        "5"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite_Stage1 Variant.prefab",
+      "object": "ShrineHalcyonite_Stage1 Variant",
+      "spawn_card": "iscGoldshoresPortal",
+      "destination": "goldshores",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "StormPortalTaken",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC2/ShrineHalcyonite_Stage1 Variant.prefab",
+      "object": "ShrineHalcyonite_Stage1 Variant",
+      "spawn_card": "iscGoldshoresPortal",
+      "destination": "goldshores",
+      "use_run_next_stage": false,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC2",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "StormPortalTaken",
+      "validStages": [
+        "habitat",
+        "habitatfall",
+        "lemuriantemple"
+      ],
+      "invalidStages": [],
+      "validStageTiers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "owners": []
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/Access Codes Portals.prefab",
+      "object": "Portal Spawner Canyon",
+      "spawn_card": "iscHardwareProgPortal",
+      "destination": "conduitcanyon",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/Access Codes Portals.prefab",
+      "object": "Portal Spawner Haunt",
+      "spawn_card": "iscHardwareProgPortal_Haunt",
+      "destination": "solutionalhaunt",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/Access Codes Portals.prefab",
+      "object": "Portal Spawner Exchange",
+      "spawn_card": "iscSolusShopPortal",
+      "destination": "computationalexchange",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/GROUP_ Access Codes Haunt Variant.prefab",
+      "object": "Portal Spawner Canyon",
+      "spawn_card": "iscHardwareProgPortal",
+      "destination": "conduitcanyon",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/GROUP_ Access Codes Haunt Variant.prefab",
+      "object": "Portal Spawner Haunt",
+      "spawn_card": "iscHardwareProgPortal_Haunt",
+      "destination": "solutionalhaunt",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/GROUP_ Access Codes Haunt Variant.prefab",
+      "object": "Portal Spawner Exchange",
+      "spawn_card": "iscSolusShopPortal",
+      "destination": "computationalexchange",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/GROUP_ Access Codes.prefab",
+      "object": "Portal Spawner Canyon",
+      "spawn_card": "iscHardwareProgPortal",
+      "destination": "conduitcanyon",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/GROUP_ Access Codes.prefab",
+      "object": "Portal Spawner Haunt",
+      "spawn_card": "iscHardwareProgPortal_Haunt",
+      "destination": "solutionalhaunt",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC3/AccessCodesNode/GROUP_ Access Codes.prefab",
+      "object": "Portal Spawner Exchange",
+      "spawn_card": "iscSolusShopPortal",
+      "destination": "computationalexchange",
+      "use_run_next_stage": false,
+      "spawnChance": 0.0,
+      "requiredExpansion": "DLC3",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": [
+        "SolusFight"
+      ]
+    },
+    {
+      "prefab": "RoR2/DLC4/TrialPortalSpawner.prefab",
+      "object": "TrialPortalSpawner",
+      "spawn_card": "iscTrialPortalExit",
+      "destination": null,
+      "use_run_next_stage": true,
+      "spawnChance": 1.0,
+      "requiredExpansion": "DLC4",
+      "minStagesCleared": 0,
+      "requiredEventFlag": "",
+      "bannedEventFlag": "",
+      "validStages": [],
+      "invalidStages": [],
+      "validStageTiers": [],
+      "owners": []
     }
   ],
   "endings": [

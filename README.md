@@ -22,11 +22,12 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Milestone M3 (full catalog, plus the M3.1 fixes and kill checks) done and playtested. The apworld is generated from the game
-itself: 205 challenges, 86 first-kill checks (monsters and bosses) and 20 survivor wins as locations; survivors, skills,
-item unlocks, artifacts, skins and 40 environments as items. Environment shuffle, the boss
-encounter table and the options are in place. The mod gates environments and portals. Next: the
-logic pass over `data/logic_overrides.yaml`, and M4 (DLC verification, random starting survivor).
+Milestones M3 (full catalog, kill checks) done and playtested; M4 (DLC access paths, DLC check,
+random starting survivor, custom survivor challenges) built and awaiting a playtest. The apworld
+is generated from the game itself: 205 challenges, 6 custom challenges, 86 first-kill checks and
+20 survivor wins as locations; survivors, skills, item unlocks, artifacts, skins and 40
+environments as items. Next: the M4 playtest, and the logic pass over
+`data/logic_overrides.yaml`.
 
 ## Documentation
 

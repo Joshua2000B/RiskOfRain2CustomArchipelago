@@ -32,6 +32,7 @@ Runs after the catalogs load (`RoR2Application.onLoadFinished`) and writes JSON 
 | `spawn_pools` | every `DccsPool` asset: categories (Standard / Family / VoidInvasion), entries with required expansions | Addressables |
 | `spawn_tables` | every `DirectorCardCategorySelection`: categories and cards (body, weight, minimum stage completions, unlockable conditions) | Addressables |
 | `portals` | every portal prefab: destination, "use next stage", alternate-path tier destinations | Addressables + `SceneExitController` |
+| `portal_spawners` (M4) | every `PortalSpawner` on teleporters, shrines and mission prefabs: which portal, spawn chance, valid stages and stage tiers, minimum cleared stages, required and banned event flags, required expansion, and the component that drives it | Addressables |
 | `endings` | GameEndingDef cachedName, isWin | `GameEndingCatalog` |
 | `meta` | game build id, mod version, dump time | |
 
@@ -162,9 +163,18 @@ The apworld reads `catalog.json` with `pkgutil.get_data`, which works inside a z
 `.apworld`. **The client does not embed the catalog**: it receives the tables it needs in slot
 data (see the apworld design).
 
-Current output (2026-10-16): items are 14 survivors, 65 skills, 62 skins, 44 item/equipment
-unlocks, 20 artifacts, 40 environments and Lunar Coins; locations are 205 challenges, 28
-bosses and 20 survivor wins. (M3.1: 86 kill checks replace the 28 boss checks.)
+Current output (2026-10-17, M4): items are 20 survivors (6 of them only used in random-starter
+seeds), 65 skills, 62 skins, 44 item/equipment unlocks, 20 artifacts, 40 environments and Lunar
+Coins; locations are 205 challenges, 6 custom challenges, 86 kill checks and 20 survivor wins.
+
+### Custom challenges (M4)
+
+`custom_challenges` in the overrides defines challenges the game doesn't have, one per survivor
+that starts unlocked. Each has a `theme` survivor (its expansion gates the challenge), a name and
+description, a `tracker` (`type` plus parameters) and the usual rule keys. The build gives them
+`custom:<id>` keys in their own ID block, and the catalog's `custom_challenges` table goes to the
+client in slot data. Tracker types live in the client (`Challenges/CustomChallenges.cs`); adding a
+new type needs a mod update, but new challenges with existing types don't.
 
 ## 5. Keeping it fresh
 

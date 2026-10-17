@@ -28,6 +28,17 @@ namespace ROR2Challenges.Progress
         public HashSet<string> KilledBodies = new HashSet<string>(StringComparer.Ordinal);
         public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
 
+        /// <summary>The seed's custom challenges (location key -> definition) and which are done.</summary>
+        public Dictionary<string, Challenges.CustomChallengeSpec> CustomChallenges = new Dictionary<string, Challenges.CustomChallengeSpec>(StringComparer.Ordinal);
+        public HashSet<string> CompletedCustom = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Survivors that normally start unlocked but are Archipelago items in this seed (random starter
+        /// mode), and the ones received so far.
+        /// </summary>
+        public HashSet<string> GatedSurvivors = new HashSet<string>(StringComparer.Ordinal);
+        public HashSet<string> UnlockedSurvivors = new HashSet<string>(StringComparer.Ordinal);
+
         /// <summary>Scenes this seed gates (environment shuffle) and the ones received so far.</summary>
         public HashSet<string> GatedScenes = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> UnlockedScenes = new HashSet<string>(StringComparer.Ordinal);
@@ -81,7 +92,7 @@ namespace ROR2Challenges.Progress
         }
 
         internal bool IsEmpty =>
-            BoundSeed == null && CompletedChallenges.Count == 0 && KilledBodies.Count == 0 && SurvivorWins.Count == 0;
+            BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && SurvivorWins.Count == 0;
 
         /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
         internal void Clear()
@@ -93,6 +104,10 @@ namespace ROR2Challenges.Progress
             CompletedChallenges.Clear();
             KilledBodies.Clear();
             SurvivorWins.Clear();
+            CustomChallenges.Clear();
+            CompletedCustom.Clear();
+            GatedSurvivors.Clear();
+            UnlockedSurvivors.Clear();
             DevBlockedScenes.Clear();
             GatedScenes.Clear();
             UnlockedScenes.Clear();

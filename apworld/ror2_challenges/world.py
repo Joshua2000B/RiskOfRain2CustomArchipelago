@@ -17,6 +17,7 @@ ITEMS_BY_UNLOCKABLE = {item["key"][len("unlock:"):]: item for item in CATALOG["i
 LOCATIONS_BY_NAME = {location["name"]: location for location in CATALOG["locations"]}
 LOCATIONS_BY_KEY = {location["key"]: location for location in CATALOG["locations"]}
 SURVIVORS = {survivor["name"]: survivor for survivor in CATALOG["survivors"]}
+SURVIVOR_ITEMS = {item["survivor"]: item["name"] for item in CATALOG["items"] if item["kind"] == "survivor"}
 FILLER_ITEM = "Lunar Coins"
 VICTORY_EVENT = "Survivor Victory"
 LOOP_HUB = "After Stage 5"
@@ -99,11 +100,13 @@ class RoR2ChallengesWorld(World):
     included_locations: list[dict[str, Any]]
     progression_items: set[str]
     starting_environment: str | None
+    random_starter: bool
 
     # ------------------------------------------------------------------ setup
 
     def generate_early(self) -> None:
         self.enabled_expansions = {dlc for dlc, option in EXPANSION_OPTIONS.items() if getattr(self.options, option).value}
+        self.random_starter = self.options.starting_survivors == self.options.starting_survivors.option_random_single
         self.survivors = {name: s for name, s in SURVIVORS.items() if self.expansions_enabled([s["expansion"]])}
 
         # Environments of enabled expansions whose way in still exists (drop ones only reachable from disabled ones).
@@ -248,8 +251,9 @@ class RoR2ChallengesWorld(World):
     # ------------------------------------------------------------------ rules
 
     def can_play(self, state: CollectionState, survivor_name: str) -> bool:
-        unlockable = self.survivors[survivor_name]["unlockable"]
-        return unlockable is None or state.has(ITEMS_BY_UNLOCKABLE[unlockable]["name"], self.player)
+        if self.survivors[survivor_name]["unlockable"] is None and not self.random_starter:
+            return True
+        return state.has(SURVIVOR_ITEMS[survivor_name], self.player)
 
     def location_rule(self, rules: dict[str, Any]) -> Callable[[CollectionState], bool]:
         player = self.player
@@ -337,6 +341,8 @@ class RoR2ChallengesWorld(World):
                 continue
             if kind == "environment" and (not self.options.environment_shuffle or item["key"][len("env:"):] not in self.environments):
                 continue
+            if item["key"].startswith("survivor:") and not self.random_starter:
+                continue  # starts unlocked
             result.append(item["name"])
         return result
 
@@ -349,7 +355,13 @@ class RoR2ChallengesWorld(World):
             environments.remove(self.starting_environment)
             precollect.append(self.starting_environment)
 
-        core = self.available_items("survivor") + environments
+        survivors = self.available_items("survivor")
+        if self.random_starter:
+            starter = self.random.choice(sorted(survivors))
+            survivors.remove(starter)
+            precollect.append(starter)
+
+        core = survivors + environments
         optional = {kind: self.available_items(kind) for kind in ("item", "equipment", "skill", "artifact")}
         for kind in optional:
             self.random.shuffle(optional[kind])
@@ -385,6 +397,19 @@ class RoR2ChallengesWorld(World):
         for name in precollect:
             self.multiworld.push_precollected(self.create_item(name))
 
+    def pre_fill(self) -> None:
+        # Solo seeds: fill needs checks that are doable with the starting items. Options that leave none
+        # (for example only skins, or only artifact trials and special bosses) can't generate.
+        if self.multiworld.players > 1:
+            return
+        state = CollectionState(self.multiworld)
+        state.sweep_for_advancements()
+        open_locations = [l for l in self.multiworld.get_reachable_locations(state, self.player)
+                          if l.address is not None and l.item is None and l.progress_type != LocationProgressType.EXCLUDED]
+        if len(open_locations) < 3:
+            raise OptionError(f"{self.player_name}: only {len(open_locations)} check(s) can be done at the start, so the seed "
+                              "can't be filled. Enable more challenge categories (general, survivor_unlocks) or kill checks.")
+
     # ------------------------------------------------------------------ output
 
     def fill_slot_data(self) -> Mapping[str, Any]:
@@ -395,6 +420,13 @@ class RoR2ChallengesWorld(World):
         return {
             "catalog_version": CATALOG["version"],
             "goal_survivor_wins": self.goal,
+            "starting_survivors": self.options.starting_survivors.current_key,
+            # Every survivor that starts unlocked, also from DLCs outside the seed (they give no checks).
+            "gated_survivors": sorted(s["name"] for s in CATALOG["survivors"] if s["unlockable"] is None)
+            if self.random_starter else [],
+            "custom_challenges": {key: spec for key, spec in CATALOG["custom_challenges"].items()
+                                  if key in {l["key"] for l in self.included_locations}},
+            "enabled_expansions": sorted(self.enabled_expansions),
             "accepted_endings": [ending_defs[e] for e in self.accepted_endings],
             "environment_shuffle": bool(self.options.environment_shuffle),
             "challenge_lunar_coins": bool(self.options.challenge_lunar_coins),

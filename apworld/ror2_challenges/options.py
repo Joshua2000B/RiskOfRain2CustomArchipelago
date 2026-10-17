@@ -15,16 +15,16 @@ class DLCSeekersOfTheStorm(Toggle):
 
 class DLCAlloyedCollective(Toggle):
     """
-    Include Alloyed Collective content. Experimental: logic for its hidden path and the Solus Heart is
-    not verified yet.
+    Include Alloyed Collective content. Its hidden path (Access Nodes, Solutional Haunt, the
+    Computational Exchange, the Solus Heart) follows the game code but is not playtested yet.
     """
     display_name = "DLC: Alloyed Collective"
 
 
 class DLCHallowedConcepts(Toggle):
     """
-    Include Hallowed Concepts content. Experimental: logic for Soulbound Threshold and N'kuhana's ending
-    is not verified yet.
+    Include Hallowed Concepts content. Soulbound Threshold and N'kuhana's ending follow the game code
+    but are not playtested yet.
     """
     display_name = "DLC: Hallowed Concepts"
 
@@ -51,6 +51,18 @@ class AcceptedEndings(OptionSet):
     default = frozenset(valid_keys)
 
 
+class StartingSurvivors(Choice):
+    """
+    vanilla: survivors without an unlock challenge (Commando, Huntress, and one per DLC) start unlocked.
+    random_single: you start with one random survivor, and every other survivor is an item.
+    Either way, each of those survivors has a custom challenge that is a check.
+    """
+    display_name = "Starting Survivors"
+    option_vanilla = 0
+    option_random_single = 1
+    default = 0
+
+
 class EnvironmentShuffle(DefaultOnToggle):
     """
     Environments are items: you can only travel to environments you have received. You start with one
@@ -62,7 +74,8 @@ class EnvironmentShuffle(DefaultOnToggle):
 class ChallengeCategories(OptionSet):
     """
     Which kinds of challenges are checks, by what they normally unlock.
-    general: item and equipment unlocks. survivor_unlocks: challenges that unlock survivors.
+    general: item and equipment unlocks. survivor_unlocks: challenges that unlock survivors, plus the
+    custom challenges for survivors that start unlocked.
     skills: survivor skill challenges. skins: survivor skin challenges (mostly long Monsoon or
     late-game wins). artifacts: artifact trials.
     """
@@ -131,6 +144,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     dlc_alloyed_collective: DLCAlloyedCollective
     dlc_hallowed_concepts: DLCHallowedConcepts
     goal_survivor_wins: GoalSurvivorWins
+    starting_survivors: StartingSurvivors
     accepted_endings: AcceptedEndings
     environment_shuffle: EnvironmentShuffle
     challenge_categories: ChallengeCategories
@@ -145,7 +159,7 @@ option_groups = [
     OptionGroup("Content", [DLCSurvivorsOfTheVoid, DLCSeekersOfTheStorm, DLCAlloyedCollective, DLCHallowedConcepts]),
     OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings]),
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks]),
-    OptionGroup("Items", [EnvironmentShuffle, Skins, ChallengeLunarCoins]),
+    OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, Skins, ChallengeLunarCoins]),
 ]
 
 # Web presets only support simple option types (no OptionSet).

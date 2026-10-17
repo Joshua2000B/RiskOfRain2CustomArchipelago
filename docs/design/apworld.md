@@ -35,12 +35,24 @@ pipeline doc):
   - `vanilla` (default): survivors without an unlock challenge start unlocked. That's Commando
     and Huntress, plus the DLC defaults Railgunner (SotV), Seeker (SotS), Operator (AC) and
     Enforcer (HC).
-  - `random_single`: **every** survivor becomes an item, and one random survivor is
-    precollected as the starter. Each challenge-less survivor gets a **custom unlock challenge**
-    designed by us, so every survivor has a location and the pool stays balanced. The client
-    must also hook `UserProfile.HasSurvivorUnlocked` (or the character select screen) because
-    these survivors have no `UnlockableDef`. The custom challenges themselves are TBD; they
-    could be themed after each survivor's lore or kit.
+  - `random_single` (M4): **every** survivor becomes an item, and one random survivor (from all
+    of them, not only the defaults) is precollected as the starter. The six default survivors get
+    items `Survivor: X` with payload `survivor:<SurvivorDef name>`. The client hooks
+    `UserProfile.HasSurvivorUnlocked` because these survivors have no `UnlockableDef`, and
+    `GetSurvivorPreference` so a locked Commando isn't preselected.
+  - In **both** modes, each default survivor has a **custom challenge** (category
+    `survivor_unlocks`, tag `custom`) that any survivor can do, so the pool stays balanced. They
+    are defined in `data/logic_overrides.yaml` (`custom_challenges`) with a tracker type and
+    parameters, and the client tracks them from slot data:
+
+    | Challenge | For | Task |
+    |---|---|---|
+    | Standard Issue | Commando | Defeat 100 enemies in a single run |
+    | Marked Prey | Huntress | Defeat 10 elite enemies in a single run |
+    | Clean Shot | Railgunner | Defeat a teleporter boss within 30 seconds of it appearing |
+    | Pilgrimage | Seeker | Use shrines 5 times in a single run |
+    | Fleet Commander | Operator | Have 3 drones or turrets fighting for you at once |
+    | Crowd Control | Enforcer | Defeat 10 enemies within 5 seconds |
 - **Environments:** one random stage-1 environment is precollected, as in Explore mode.
 - **Items:** every item without an unlock challenge (most of the game's items) can drop from the
   start. Only the 44 unlock-gated items and equipment are Archipelago items.
@@ -173,7 +185,7 @@ grind challenges hold progression). The web presets can't contain OptionSet valu
 Changed from the draft:
 - Stage variants (Titanic Plains 2, Viscous Falls, …) share their base environment's item, so
   there's no `stage_variants` option.
-- `starting_survivors` moves to M4, together with the custom survivor challenges.
+- `starting_survivors` arrived in M4, together with the custom survivor challenges.
 - `logic_difficulty` and `death_link` are deferred.
 
 ### Logic as built
@@ -227,8 +239,24 @@ never needs its own copy of the catalog:
 
 That's a few KB even with the full catalog. It keeps the mod and apworld loosely coupled: a new
 apworld can add challenges without a mod update, as long as the payload kinds (`unlock:`,
-`coins:`, …) are known. `catalog_version` (`m2-*` today) lets the client refuse seeds it can't
+`coins:`, …) are known. `catalog_version` (`m4-*` today) lets the client refuse seeds it can't
 understand.
+
+Added in M4:
+
+```json
+"enabled_expansions": ["DLC1", "DLC2"],
+"starting_survivors": "random_single",
+"gated_survivors": ["Commando", "DroneTech", "Enforcer2", "Huntress", "Railgunner", "Seeker"],
+"custom_challenges": { "custom:CommandoStandardIssue": { "name": "Standard Issue", "type": "run_kills", "count": 100, ... } }
+```
+
+`gated_survivors` is empty in `vanilla` mode. The client warns at run start when the run's
+expansions differ from `enabled_expansions`, or when you don't own one.
+
+**Solo seeds** must have at least 3 checks doable with the starting items, or generation stops
+with an option error (for example with only skin challenges enabled, or only artifact trials and
+special bosses). In a multiworld, other games can provide those early locations.
 
 ## IDs
 
@@ -239,7 +267,7 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills | 10000 / 11000 / 11200 / 12000 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges | 10000 / 11000 / 11200 / 12000 / 12500 |
 
 ## Tests
 

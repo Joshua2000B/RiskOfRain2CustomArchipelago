@@ -40,33 +40,52 @@ ungated_scenes: [artreview, testotherbrother, soul_perftest, sad1, soul1, surv2]
 # Ordered stages (stage_order 1-5) come from the dump. Stages that are only reachable through an
 # alternate path (not chosen at random) attach to their parent scene instead of the stage hub.
 alternate_path_stages:
-  habitat: {from_scenes: [lemuriantemple]}            # Colossus path (SotS)
+  # Treeborn Colony: its Golden Dieback variant is a normal stage 3, and the storm portal (a Halcyon
+  # shrine on a stage-2 environment, or the Reformed Altar teleporter) leads to it.
+  habitat: {from_tier: 2}
   helminthroost: {from_tier: 4}                        # follows the existing Explore-mode graph
-  conduitcanyon: {from_scenes: [computationalexchange], tags: [experimental]}
+  # Conduit Canyon: the Access Node's portal on the third stage of a loop (the game uses the stage
+  # counter here, see Known issues), or the Computational Exchange's hardware portal.
+  conduitcanyon: {from_tier: 3, from_scenes: [computationalexchange], tags: [verify]}
 
 # Hidden realms and special stages: where they are entered from.
 #   from_tier: N   reachable once any stage-N environment is reachable (portal after that stage)
 #   from_scenes:   reachable from any of these environments
 #   events:        extra requirements
 #   items:         Archipelago unlocks needed to use the way in
+# Portal rules come from the game dump's "portal_spawners" (teleporters and Halcyon shrines) and from
+# the decompiled mission code.
 realms:
   bazaar: {from_tier: 1}
   arena: {from_scenes: [bazaar]}                       # Void Fields, via the Null Portal
-  goldshores: {from_tier: 3, tags: [verify]}           # Gilded Coast gold portal
-  mysteryspace: {from_tier: 5, events: ["Can Loop"]}   # A Moment, Fractured (Celestial Portal)
+  # Gilded Coast: the Altar of Gold spawns from the second stage on; Halcyon shrines on stage-4 and
+  # stage-5 environments also open a gold portal.
+  goldshores: {from_tier: 2}
+  # Celestial Portal: opens on the third stage of every loop after the first (stage counter).
+  mysteryspace: {from_tier: 3, events: ["Can Loop"]}  # A Moment, Fractured
   # A Moment, Whole: Celestial Portal while holding Beads of Fealty, which only drops once Mercenary
   # is unlocked (Characters.Mercenary also unlocks Beads of Fealty).
-  limbo: {from_tier: 5, events: ["Can Loop"], items: [Characters.Mercenary]}
+  limbo: {from_tier: 3, events: ["Can Loop"], items: [Characters.Mercenary]}
   artifactworld: {from_scenes: [skymeadow]}            # Bulwark's Ambry (artifact code)
   moon2: {from_tier: 5}                                # Commencement
-  voidstage: {from_scenes: [arena]}                    # Void Locus
+  voidstage: {from_scenes: [arena]}                    # Void Locus (also 10% from looped teleporters)
   voidraid: {from_scenes: [voidstage, moon2]}          # The Planetarium
-  meridian: {from_scenes: [habitat]}                   # Prime Meridian
-  computationalexchange: {from_tier: 1, tags: [experimental]}
-  solutionalhaunt: {from_scenes: [conduitcanyon], tags: [experimental]}
-  solusweb: {from_scenes: [solutionalhaunt], tags: [experimental]}
-  champrush: {from_tier: 1, tags: [experimental]}      # Soulbound Threshold
-  ultima: {from_scenes: [champrush], tags: [experimental]}
+  # Prime Meridian: the storm portal from a Halcyon shrine on a stage-3 environment, or from the
+  # Treeborn Colony / Golden Dieback teleporter. Gilded Coast's exit opens it too.
+  meridian: {from_tier: 3}
+  # Computational Exchange: the coin slot portal on Alloyed Collective stages, the Eye portal after the
+  # Solus Wing (Solutional Haunt), and the Access Node once the Solus Wing is beaten.
+  computationalexchange: {from_scenes: [nest, ironalluvium, conduitcanyon, repurposedcrater, solutionalhaunt], tags: [verify]}
+  # Solutional Haunt: the Access Node's portal on the other stages. Logic uses stage 4 (what the M3
+  # playtest showed); the game allows any stage except the third of a loop.
+  solutionalhaunt: {from_tier: 4, tags: [verify]}
+  # Neural Sanctum: hand the Exchange vendor the decrypted core, which comes from the Solus Wing's drop
+  # (fought in Solutional Haunt; its Eye portal leads to the Exchange).
+  solusweb: {from_scenes: [solutionalhaunt], tags: [verify]}
+  # Soulbound Threshold: once enough Pages are held, a Shrine of Catastrophe appears; the next
+  # teleporter's overcharge opens the portal. Pages take a few stages to collect.
+  champrush: {from_tier: 3, tags: [verify]}
+  ultima: {from_scenes: [champrush], tags: [verify]}
 
 endings:
   mithrix: {ending: MainEnding, scene: moon2}
@@ -74,8 +93,8 @@ endings:
   twisted_scavenger: {ending: LimboEnding, scene: limbo}
   voidling: {ending: VoidEnding, scene: voidraid}
   false_son: {ending: RebirthEndingDef, scene: meridian}
-  solus_heart: {ending: DecompileEnding, scene: solusweb, tags: [experimental]}
-  nkuhana: {ending: CRSacrificeEndingGood, scene: champrush, tags: [experimental]}
+  solus_heart: {ending: DecompileEnding, scene: solusweb, tags: [verify]}
+  nkuhana: {ending: CRSacrificeEndingGood, scene: champrush, tags: [verify]}
 
 # ---------------------------------------------------------------------------------------------
 # First-kill checks ("Defeat <monster>"). Four categories, each an option:
@@ -135,7 +154,7 @@ special_bosses:
   Voidling: {name: Voidling, bodies: [MiniVoidRaidCrabBodyPhase3], scenes: [voidraid], tags: [verify]}
   FalseSon: {name: False Son, bodies: [FalseSonBossBodyBrokenLunarShard], scenes: [meridian], tags: [verify]}
   AlloyHunter: {name: Alloy Hunter, bodies: [VultureHunterBody], scenes: [conduitcanyon], tags: [experimental]}
-  SolusWing: {name: Solus Wing, bodies: [SolusWingBody], events: ["Reached Stage 3"], tags: [experimental]}
+  SolusWing: {name: Solus Wing, bodies: [SolusWingBody], scenes: [solutionalhaunt], tags: [verify]}
   SolusHeart: {name: Solus Heart, bodies: [SolusHeartBody], scenes: [solusweb], tags: [experimental]}
   CorrodedWurms: {name: Corroded Wurms, bodies: [GildedWurmLaserBody, GildedWurmOrbBody], events: ["Reached Stage 3"], tags: [experimental]}
   AnimaHarvester: {name: Anima Harvester, bodies: [ReaperBossBody], scenes: [champrush], tags: [experimental]}
@@ -233,3 +252,54 @@ achievements:
   Enforcer2TankTitanLaser: {kills: [TitanBody]}
   AcolyteJuggleLemurian: {kills: [LemurianBruiserBody]}
   DroneTechJuggleLemurian: {kills: [LemurianBruiserBody]}
+
+# ---------------------------------------------------------------------------------------------
+# Custom challenges: one for each survivor that starts unlocked in the base game (they have no
+# challenge of their own). They are checks in every seed (category survivor_unlocks), and doable
+# with any survivor, since in random-starter seeds you won't have the survivor yet. The mod tracks
+# them; definitions go to the client in slot data. Tracker types (see CustomChallenges.cs):
+#   run_kills {count, elite?, champion?}  kills in one run (your minions' kills count)
+#   kill_burst {count, seconds}           kills within a time window
+#   fast_boss {seconds}                   teleporter boss defeated within N seconds of appearing
+#   run_interactions {count, match}       interactions in one run with objects whose name contains a match
+#   drones_at_once {count}                mechanical allies (drones, turrets) alive at once
+# theme: the survivor it stands in for (its expansion gates the challenge). Rules use the same
+# vocabulary as challenges.
+# ---------------------------------------------------------------------------------------------
+custom_challenges:
+  CommandoStandardIssue:
+    theme: Commando
+    name: Standard Issue
+    description: Defeat 100 enemies in a single run.
+    tracker: {type: run_kills, count: 100}
+    events: ["Reached Stage 2"]
+  HuntressMarkedPrey:
+    theme: Huntress
+    name: Marked Prey
+    description: Defeat 10 elite enemies in a single run.
+    tracker: {type: run_kills, count: 10, elite: true}
+    events: ["Reached Stage 3"]
+  RailgunnerCleanShot:
+    theme: Railgunner
+    name: Clean Shot
+    description: Defeat a teleporter boss within 30 seconds of it appearing.
+    tracker: {type: fast_boss, seconds: 30}
+    events: ["Reached Stage 3"]
+  SeekerPilgrimage:
+    theme: Seeker
+    name: Pilgrimage
+    description: Use shrines 5 times in a single run.
+    tracker: {type: run_interactions, count: 5, match: [Shrine]}
+    events: ["Reached Stage 2"]
+  DroneTechFleetCommander:
+    theme: DroneTech
+    name: Fleet Commander
+    description: Have 3 drones or turrets fighting for you at the same time.
+    tracker: {type: drones_at_once, count: 3}
+    events: ["Reached Stage 2"]
+  Enforcer2CrowdControl:
+    theme: Enforcer2
+    name: Crowd Control
+    description: Defeat 10 enemies within 5 seconds.
+    tracker: {type: kill_burst, count: 10, seconds: 5}
+    events: ["Reached Stage 3"]

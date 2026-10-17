@@ -1,5 +1,5 @@
 {
- "version": "m3-2",
+ "version": "m4-1",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -249,11 +249,11 @@
     "DLC4"
    ],
    "entry": {
-    "from_tier": 1
+    "from_tier": 3
    },
    "items": [],
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -268,11 +268,17 @@
     "DLC3"
    ],
    "entry": {
-    "from_tier": 1
+    "from_scenes": [
+     "nest",
+     "ironalluvium",
+     "conduitcanyon",
+     "repurposedcrater",
+     "solutionalhaunt"
+    ]
    },
    "items": [],
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -287,13 +293,14 @@
     "DLC3"
    ],
    "entry": {
+    "from_tier": 3,
     "from_scenes": [
      "computationalexchange"
     ]
    },
    "items": [],
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -368,12 +375,10 @@
    "expansion": null,
    "variant_expansions": [],
    "entry": {
-    "from_tier": 3
+    "from_tier": 2
    },
    "items": [],
-   "tags": [
-    "verify"
-   ]
+   "tags": []
   },
   {
    "key": "env:golemplains",
@@ -419,9 +424,7 @@
     "DLC2"
    ],
    "entry": {
-    "from_scenes": [
-     "lemuriantemple"
-    ]
+    "from_tier": 2
    },
    "items": [],
    "tags": []
@@ -506,7 +509,7 @@
    "expansion": null,
    "variant_expansions": [],
    "entry": {
-    "from_tier": 5,
+    "from_tier": 3,
     "events": [
      "Can Loop"
     ]
@@ -528,9 +531,7 @@
     "DLC2"
    ],
    "entry": {
-    "from_scenes": [
-     "habitat"
-    ]
+    "from_tier": 3
    },
    "items": [],
    "tags": []
@@ -577,7 +578,7 @@
    "expansion": null,
    "variant_expansions": [],
    "entry": {
-    "from_tier": 5,
+    "from_tier": 3,
     "events": [
      "Can Loop"
     ]
@@ -716,7 +717,7 @@
    },
    "items": [],
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -731,13 +732,11 @@
     "DLC3"
    ],
    "entry": {
-    "from_scenes": [
-     "conduitcanyon"
-    ]
+    "from_tier": 4
    },
    "items": [],
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -775,7 +774,7 @@
    },
    "items": [],
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -893,7 +892,7 @@
    "scene": "solusweb",
    "expansion": "DLC3",
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -902,7 +901,7 @@
    "scene": "champrush",
    "expansion": "DLC4",
    "tags": [
-    "experimental"
+    "verify"
    ]
   }
  ],
@@ -1004,6 +1003,55 @@
   "VultureHunterBody": "kill:AlloyHunter",
   "WispBody": "kill:WispBody",
   "WorkerUnitBody": "kill:WorkerUnitBody"
+ },
+ "custom_challenges": {
+  "custom:CommandoStandardIssue": {
+   "name": "Standard Issue",
+   "description": "Defeat 100 enemies in a single run.",
+   "theme": "Commando",
+   "type": "run_kills",
+   "count": 100
+  },
+  "custom:HuntressMarkedPrey": {
+   "name": "Marked Prey",
+   "description": "Defeat 10 elite enemies in a single run.",
+   "theme": "Huntress",
+   "type": "run_kills",
+   "count": 10,
+   "elite": true
+  },
+  "custom:RailgunnerCleanShot": {
+   "name": "Clean Shot",
+   "description": "Defeat a teleporter boss within 30 seconds of it appearing.",
+   "theme": "Railgunner",
+   "type": "fast_boss",
+   "seconds": 30
+  },
+  "custom:SeekerPilgrimage": {
+   "name": "Pilgrimage",
+   "description": "Use shrines 5 times in a single run.",
+   "theme": "Seeker",
+   "type": "run_interactions",
+   "count": 5,
+   "match": [
+    "Shrine"
+   ]
+  },
+  "custom:DroneTechFleetCommander": {
+   "name": "Fleet Commander",
+   "description": "Have 3 drones or turrets fighting for you at the same time.",
+   "theme": "DroneTech",
+   "type": "drones_at_once",
+   "count": 3
+  },
+  "custom:Enforcer2CrowdControl": {
+   "name": "Crowd Control",
+   "description": "Defeat 10 enemies within 5 seconds.",
+   "theme": "Enforcer2",
+   "type": "kill_burst",
+   "count": 10,
+   "seconds": 5
+  }
  },
  "items": [
   {
@@ -1140,6 +1188,68 @@
    "survivor": "VoidSurvivor",
    "expansions": [
     "DLC1"
+   ]
+  },
+  {
+   "key": "survivor:Commando",
+   "name": "Survivor: Commando",
+   "id": 1014,
+   "kind": "survivor",
+   "payload": "survivor:Commando",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "survivor:Huntress",
+   "name": "Survivor: Huntress",
+   "id": 1015,
+   "kind": "survivor",
+   "payload": "survivor:Huntress",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "survivor:Railgunner",
+   "name": "Survivor: Railgunner",
+   "id": 1016,
+   "kind": "survivor",
+   "payload": "survivor:Railgunner",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "survivor:Seeker",
+   "name": "Survivor: Seeker",
+   "id": 1017,
+   "kind": "survivor",
+   "payload": "survivor:Seeker",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "survivor:DroneTech",
+   "name": "Survivor: Operator",
+   "id": 1018,
+   "kind": "survivor",
+   "payload": "survivor:DroneTech",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "survivor:Enforcer2",
+   "name": "Survivor: Enforcer",
+   "id": 1019,
+   "kind": "survivor",
+   "payload": "survivor:Enforcer2",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
    ]
   },
   {
@@ -12130,12 +12240,12 @@
     "DLC3"
    ],
    "rules": {
-    "events": [
-     "Reached Stage 3"
+    "scenes": [
+     "solutionalhaunt"
     ]
    },
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -12208,6 +12318,110 @@
    },
    "tags": [
     "experimental"
+   ]
+  },
+  {
+   "key": "custom:CommandoStandardIssue",
+   "name": "Standard Issue",
+   "id": 12500,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 2"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "custom:HuntressMarkedPrey",
+   "name": "Marked Prey",
+   "id": 12501,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "custom:RailgunnerCleanShot",
+   "name": "Clean Shot",
+   "id": 12502,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "custom:SeekerPilgrimage",
+   "name": "Pilgrimage",
+   "id": 12503,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 2"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "custom:DroneTechFleetCommander",
+   "name": "Fleet Commander",
+   "id": 12504,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 2"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "custom:Enforcer2CrowdControl",
+   "name": "Crowd Control",
+   "id": 12505,
+   "kind": "challenge",
+   "category": "survivor_unlocks",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "custom"
    ]
   }
  ]

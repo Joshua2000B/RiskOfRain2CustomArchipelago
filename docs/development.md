@@ -59,16 +59,17 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | Command | Effect |
 |---|---|
 | `ap_status` | Active profile, backup folder, progress counts |
-| `ap_challenges` | Completed challenges |
+| `ap_challenges` | Completed challenges, and custom challenges with their progress this run |
 | `ap_unlocks` | Archipelago-managed unlocks the profile holds |
 | `ap_grant <unlockable> [...]` | Simulate receiving Archipelago items, e.g. `ap_grant Characters.Mage Skills.Huntress.Snipe`. Names are in `data/dump/game_dump.json`. |
 | `ap_dev_block <scene> [...]` / `ap_dev_unblock <scene>\|all` | Dev environment blocklist (scene names like `golemplains`) |
 | `ap_dev_reset confirm` | Revoke every managed unlock and clear progress on the Archipelago profile, then restart the game |
 | `ap_dump` | Write the game data dump |
 | `ap_envs` | List unlocked and locked environments |
+| `ap_survivors` | List which survivors are unlocked, and which are Archipelago items in this seed |
 | `ap_connect <host:port> <slot> [password]` | Connect to an Archipelago server (binds a blank profile to the seed on first connect) |
 | `ap_reconnect [password]` / `ap_disconnect` | Reconnect to the last server with the bound slot / disconnect |
-| `ap_dev_complete <achievement id> [...]` | Dev: mark challenges complete as if earned (e.g. `KillEliteMonster`); sends their checks |
+| `ap_dev_complete <achievement id> [...]` | Dev: mark challenges complete as if earned (e.g. `KillEliteMonster`, or `custom:CommandoStandardIssue` for a custom challenge); sends their checks |
 | `ap_dev_win <survivor> [...]` | Dev: record a win as a survivor (e.g. `Commando`, `Mage`); sends "Win as X" and evaluates the goal |
 
 `Dev.AllowNonBlankProfile = true` in the config lets a seed bind to a profile that already has
@@ -132,3 +133,10 @@ Risk of Rain 2 Challenges:
 ```
 
 In game: `ap_connect localhost:38281 Tester`.
+
+`tools/host_test_seed.ps1` does generation and hosting in one step. Extra options go in
+`-Options`, separated by semicolons:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\host_test_seed.ps1 -Slot Player -Goal 2 -Options "starting_survivors: random_single; dlc_survivors_of_the_void: true"
+```
