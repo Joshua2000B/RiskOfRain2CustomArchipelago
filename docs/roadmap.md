@@ -74,7 +74,7 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
       pools. They count wherever the kill happens.
 - [x] `ap_dump` exports spawn pools, spawn tables and portal destinations. The access-node
       portal has two versions: Conduit Canyon, or Solutional Haunt.
-- [ ] Playtest again ([m3-playtest.md](testing/m3-playtest.md#retest-after-m31)).
+- [x] Playtest again ([m3-playtest.md](testing/m3-playtest.md#retest-after-m31)): passed 2026-10-17. Still untested: completing a real artifact trial.
 
 ## M4: DLCs and starters
 

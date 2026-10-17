@@ -83,13 +83,18 @@ checks. "Read the log" works too.
 
 Use a **new** seed and the blank `Archipelago` profile (it was reset after automated testing).
 
-- [ ] No checks fire at connect. Receiving `Artifact: X` doesn't complete "Trial of X".
-- [ ] `[AP] Kill check: Defeat <monster>` on the first kill of each monster type, including
+- [x] No checks fire at connect. Receiving `Artifact: X` doesn't complete "Trial of X".
+- [x] `[AP] Kill check: Defeat <monster>` on the first kill of each monster type, including
       non-boss enemies and bosses killed away from the teleporter.
-- [ ] Mithrix gives one kill check (after the last phase).
-- [ ] Receive a stage-2 environment mid-stage (use `/send` from the server window). The
+- [x] Mithrix gives one kill check (after the last phase).
+- [x] Receive a stage-2 environment mid-stage (use `/send` from the server window). The
       teleporter goes there instead of looping, with no wrong message.
-- [ ] Loop-back message only when you actually loop, naming the stage you arrive on.
-- [ ] Challenge objects still appear after their reward arrives: Altar to N'kuhana (Her
+- [x] Loop-back message only when you actually loop, naming the stage you arrive on.
+- [x] Challenge objects still appear after their reward arrives: Altar to N'kuhana (Her
       Concepts), Artificer's cell (Pause.), the broken robot (Power Plant).
 - [ ] If you reach Bulwark's Ambry, completing a trial sends "Trial of X".
+
+**Retest result (2026-10-17, played by the user):** everything enabled worked. No checks at
+connect, monsters gave kill checks, only Mithrix's final phase counted, an environment received
+mid-stage was used, loop-back messages were correct, and challenge objects appeared after their
+rewards arrived. A real artifact trial in Bulwark's Ambry is still untested.
