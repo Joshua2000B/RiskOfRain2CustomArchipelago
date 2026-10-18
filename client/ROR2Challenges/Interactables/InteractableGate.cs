@@ -25,10 +25,11 @@ namespace ROR2Challenges.Interactables
     /// "Interactable: X" item arrives, and the first use of each kind is a location ("use:X").
     /// Kinds not in the list (the normal Chest, portals, the teleporter, ...) are never touched.
     ///
-    /// Spawns are blocked in three places: the scene director's card list, DirectorCore.TrySpawnObject
-    /// (hard-coded spawns, Void Seed camps), and objects already placed in the scene, which are swept
-    /// away after the director runs and every few seconds after that. Server side; in single player
-    /// that is us.
+    /// Spawns are blocked in two places: DirectorCore.TrySpawnObject, and objects already placed in the
+    /// scene, which are swept away after the director runs and every few seconds after that. The scene
+    /// director keeps locked kinds in its card list: it pays for a pick before trying to spawn it, so a
+    /// refused spawn uses up the same credits the real interactable would have, and unlocked kinds keep
+    /// their normal counts instead of filling the gap. Server side; in single player that is us.
     /// </summary>
     internal static class InteractableGate
     {
@@ -39,16 +40,24 @@ namespace ROR2Challenges.Interactables
         private static readonly HashSet<string> UnknownTokens = new HashSet<string>(StringComparer.Ordinal);
         private static float _nextSweep;
         private static int _blockedThisStage;
+        private static readonly Dictionary<string, int> RefusedSpawns = new Dictionary<string, int>(StringComparer.Ordinal);
         private static readonly HashSet<GameObject> Removed = new HashSet<GameObject>();
 
         internal static void Install()
         {
-            SceneDirector.onGenerateInteractableCardSelection += FilterDirectorCards;
-            SceneDirector.onPostPopulateSceneServer += _ => Sweep(log: true);
-            Stage.onServerStageBegin += _ =>
+            // Per-stage bookkeeping resets before the director runs (Stage.onServerStageBegin comes later).
+            SceneDirector.onPrePopulateSceneServer += _ =>
             {
-                _blockedThisStage = 0;
+                RefusedSpawns.Clear();
                 Removed.Clear();
+                _blockedThisStage = 0;
+            };
+            SceneDirector.onPostPopulateSceneServer += _ =>
+            {
+                if (RefusedSpawns.Count > 0)
+                    Log.Info("Interactable shuffle: the director's picks of locked kinds were refused (credits spent as if spawned): " +
+                             string.Join(", ", RefusedSpawns.Keys.OrderBy(k => k)) + ".");
+                Sweep(log: true);
             };
             On.RoR2.DirectorCore.TrySpawnObject += DirectorCore_TrySpawnObject;
             GlobalEventManager.OnInteractionsGlobal += OnInteraction;
@@ -131,21 +140,6 @@ namespace ROR2Challenges.Interactables
 
         // ------------------------------------------------------------------ blocking
 
-        private static void FilterDirectorCards(SceneDirector director, DirectorCardCategorySelection selection)
-        {
-            if (!Active || !selection) return;
-            var removed = new List<string>();
-            selection.RemoveCardsThatFailFilter(card =>
-            {
-                var kind = KindOfCard(card?.GetSpawnCard());
-                if (!IsLocked(kind)) return true;
-                removed.Add(kind);
-                return false;
-            });
-            if (removed.Count > 0)
-                Log.Info($"Interactable shuffle: removed {removed.Count} director card(s) of locked kinds ({string.Join(", ", removed.Distinct())}).");
-        }
-
         private static GameObject DirectorCore_TrySpawnObject(On.RoR2.DirectorCore.orig_TrySpawnObject orig, DirectorCore self, DirectorSpawnRequest request)
         {
             if (Active && request?.spawnCard is InteractableSpawnCard card)
@@ -153,8 +147,8 @@ namespace ROR2Challenges.Interactables
                 var kind = KindOfCard(card);
                 if (IsLocked(kind))
                 {
-                    _blockedThisStage++;
-                    Log.Debug($"Interactable shuffle: refused to spawn {card.name} ({kind}).");
+                    RefusedSpawns.TryGetValue(kind, out var attempts);
+                    RefusedSpawns[kind] = attempts + 1;
                     return null;
                 }
             }
@@ -203,7 +197,7 @@ namespace ROR2Challenges.Interactables
             _blockedThisStage += removed.Count;
             if (removed.Count > 0 || log)
                 Log.Info($"Interactable shuffle: removed {removed.Count} placed interactable(s) of locked kinds" +
-                         (removed.Count > 0 ? $" ({string.Join(", ", removed.Distinct())})" : "") + $"; {_blockedThisStage} blocked this stage.");
+                         (removed.Count > 0 ? $" ({string.Join(", ", removed.Distinct())})" : "") + $"; {_blockedThisStage} this stage.");
         }
 
         /// <summary>Logs interactables the seed doesn't know (once per token), to find kinds the catalog misses.</summary>

@@ -38,9 +38,8 @@ Gong, the Ancient Sepulcher, Void Seeds).
 
 ## 3. Questions while you play
 
-- With most kinds locked, the director spends its credits on normal Chests: the automated test
-  had **17 Chests** on stage 1. Too generous? I can scale the director's credits down by the
-  share of locked kinds instead.
+- Locked kinds still use up the director's credits (nothing spawns in their place), so chest
+  counts should look normal (the automated test had 7 on stage 1). Does the item flow feel right?
 - Fans: does a locked fan cut off part of any map?
 
 ## 4. Report back

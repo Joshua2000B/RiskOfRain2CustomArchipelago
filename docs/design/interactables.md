@@ -18,8 +18,8 @@ Status: **implemented** (2026-10-17), awaiting a playtest. Option `interactable_
 
 | Spawn path | Examples | How it's blocked |
 |---|---|---|
-| The scene director's random picks | chests, shrines, drones, printers, barrels | `SceneDirector.onGenerateInteractableCardSelection` hands mods a copy of the card list before anything is picked; locked cards are removed. The director then spends its credits on what's left (more chests early on). |
-| Hard-coded spawns through `DirectorCore.TrySpawnObject` | Halcyon Shrine, Void Seed contents (its own card list), item-made lockboxes | A guard on `TrySpawnObject` refuses spawn cards of locked kinds. |
+| The scene director's random picks | chests, shrines, drones, printers, barrels | The director keeps locked kinds in its card list. It pays for a pick before it tries to spawn it, and the spawn guard below refuses the spawn, so a locked pick uses up the same credits the real interactable would have. Unlocked kinds keep their normal counts. (A first version removed locked cards from the list, and the director spent the freed credits on normal Chests: 17 on stage 1 instead of about 7.) |
+| Everything through `DirectorCore.TrySpawnObject` | the director's picks, Halcyon Shrine, Void Seed contents (its own card list) | A guard on `TrySpawnObject` refuses spawn cards of locked kinds. |
 | Objects placed in the scene | Newt Altars, the Ritual Gong, guaranteed Legendary Chests, Fans, the Timed Security Chest, Access Nodes, the Cauldrons | When a stage starts (after the director has populated it), and again when objects appear later, the mod finds interactables of locked kinds and removes them. |
 
 **Recognizing a kind.** Almost every interactable carries a display-name token
@@ -84,7 +84,7 @@ Resupply. Also the normal Chest (always available, so its first use isn't a loca
 ## Defaults I'd use unless you say otherwise
 
 - **Barrels** are shuffled like the rest. Early runs then have less gold until you receive
-  them; the director spends the freed credits on chests instead.
+  them (their director credits are used up without spawning anything).
 - **Fans** are shuffled. On some maps a fan is how you reach a ledge; until it arrives, that
   part of the map may be out of reach. (I'll check the affected maps during implementation.)
 - **Not-yet-received kinds are removed silently**, with one line in the log per stage. An
@@ -101,15 +101,15 @@ Resupply. Also the normal Chest (always available, so its first use isn't a loca
   Wandering CHEF) or "any stage" (Newt Altar, Access Node, Fan, Shrine of Descent, Hallowed Shrine,
   Ancient Sepulcher, which comes from a Hallowed Concepts stage-event table).
 - An interactable's item is in the pool only when its location is in the seed.
-- Client (`Interactables/InteractableGate.cs`): removes locked cards from the director's list,
-  refuses locked spawn cards in `DirectorCore.TrySpawnObject`, and sweeps the scene after the
-  director runs and every 3 seconds. First uses come from the interaction event (multishop
+- Client (`Interactables/InteractableGate.cs`): refuses locked spawn cards in
+  `DirectorCore.TrySpawnObject` (the director's own picks included, so their credits are spent as
+  if they had spawned), and sweeps the scene after the director runs and every 3 seconds. First uses come from the interaction event (multishop
   terminals count for their shop), the Ritual Gong ringing, an Ancient Sepulcher starting to
   charge, and a Void Seed camp being cleared. `ap_interactables` lists unlocked, locked and used
   kinds, interactables seen that aren't shuffled, and what's standing in the current stage.
-- Checked in game (automated): on the first stage the director removed 33 locked kinds, two
-  pre-placed Newt Altars were removed, and the stage held 17 Chests, the one Shrine of Chance from
-  the starting inventory, and the teleporter.
+- Checked in game (automated, 2026-10-18): on the first stage the director's picks of nine locked
+  kinds were refused, a pre-placed Newt Altar was removed, and the stage held 7 Chests (a normal
+  amount), the one Shrine of Chance from the starting inventory, and the teleporter.
 
 ## Decisions (2026-10-17)
 
