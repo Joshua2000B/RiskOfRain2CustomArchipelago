@@ -14,7 +14,10 @@ namespace ROR2Challenges.Stages
     ///
     /// - Ordered stages: Run.CanPickStage refuses locked scenes; if nothing is left for the next stage, the
     ///   run falls back to an unlocked environment of the same stage, else of stage 1 (a loop).
-    /// - Portals to locked hidden realms refuse to activate (the teleporter still works).
+    /// - Portals to locked hidden realms refuse to activate (the teleporter still works). When such a portal
+    ///   is the only way forward (no usable teleporter and no other open exit, e.g. the Eye portal after
+    ///   the Solus Wing, or the Ritual portal after a teleporter burned out by a Shrine of Descent), it
+    ///   takes you to the next stage instead.
     /// - A teleporter exit whose destination is locked (e.g. the Primordial Teleporter to a locked
     ///   Commencement) is redirected instead, so a run can never get stuck.
     /// - Bazaar seers only show unlocked environments.
@@ -162,6 +165,20 @@ namespace ROR2Challenges.Stages
             }
 
             var isTeleporter = self.GetComponent<TeleporterInteraction>() || self.useRunNextStageScene;
+            if (!isTeleporter && IsOnlyWayForward(self))
+            {
+                var next = Run.instance.nextStageScene;
+                var target = next && IsAllowed(next) ? next : Replacement(next ? next : destination);
+                if (target)
+                {
+                    Notify.Chat($"<color=#ff7c7c>{DisplayName(destination)}</color> is locked; this portal takes you to <color=#7cf0ff>{DisplayName(target)}</color> instead.");
+                    self.isAlternatePath = false;
+                    self.isColossusPortal = false;
+                    self.destinationScene = target;
+                    orig(self);
+                    return;
+                }
+            }
             if (!isTeleporter)
             {
                 // A portal into a locked environment: refuse; the teleporter is still there.
@@ -191,6 +208,19 @@ namespace ROR2Challenges.Stages
                 self.destinationScene = replacement;
             }
             orig(self);
+        }
+
+        /// <summary>
+        /// Whether this portal is the only way to leave the stage: the teleporter is missing or burned out
+        /// (overcharged by a Shrine of Descent), and no other exit in the scene is open.
+        /// </summary>
+        private static bool IsOnlyWayForward(SceneExitController portal)
+        {
+            var teleporter = TeleporterInteraction.instance;
+            if (teleporter && !teleporter.isOverCharged) return false;
+            return !Object.FindObjectsOfType<SceneExitController>().Any(exit =>
+                exit != portal && exit.isActiveAndEnabled && !exit.GetComponent<TeleporterInteraction>()
+                && (exit.useRunNextStageScene || (exit.destinationScene && IsAllowed(exit.destinationScene))));
         }
 
         private static void AnnounceLoopBack(SceneExitController exit, SceneDef destination)

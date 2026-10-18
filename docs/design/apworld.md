@@ -50,9 +50,9 @@ pipeline doc):
     | Standard Issue | Commando | Defeat 100 enemies in a single run |
     | Marked Prey | Huntress | Defeat 10 elite enemies in a single run |
     | Clean Shot | Railgunner | Defeat a teleporter boss within 30 seconds of it appearing |
-    | Pilgrimage | Seeker | Use shrines 5 times in a single run |
-    | Fleet Commander | Operator | Have 3 drones or turrets fighting for you at once |
-    | Crowd Control | Enforcer | Defeat 10 enemies within 5 seconds |
+    | Pilgrimage | Seeker | Use 5 different kinds of shrines in a single run |
+    | Fleet Commander | Operator | Have 10 drones or turrets fighting for you at once |
+    | Crowd Control | Enforcer | Defeat 20 enemies within 5 seconds (close to "Multikill!"; revisit) |
 - **Environments:** one random stage-1 environment is precollected, as in Explore mode.
 - **Items:** every item without an unlock challenge (most of the game's items) can drop from the
   start. Only the 44 unlock-gated items and equipment are Archipelago items.

@@ -16,6 +16,7 @@ namespace ROR2Challenges.Challenges
     ///   kill_burst         Count kills within Seconds
     ///   fast_boss          defeat the teleporter boss within Seconds of it appearing
     ///   run_interactions   Count interactions in one run with objects whose name contains any of Match
+    ///                      (Distinct: Count different kinds, e.g. different shrines)
     ///   drones_at_once     Count mechanical allies (drones, turrets) alive at the same time
     /// Kills by your minions count as yours.
     /// </summary>
@@ -29,6 +30,7 @@ namespace ROR2Challenges.Challenges
         public float Seconds;
         public bool Elite;
         public bool Champion;
+        public bool Distinct;
         public List<string> Match = new List<string>();
     }
 #pragma warning restore CS0649
@@ -40,6 +42,8 @@ namespace ROR2Challenges.Challenges
         internal static event Action<string> Completed;
 
         private static readonly Dictionary<string, int> RunCounts = new Dictionary<string, int>();
+        private static readonly Dictionary<string, HashSet<string>> RunKinds = new Dictionary<string, HashSet<string>>();
+        private static readonly Dictionary<BossGroup, Run.FixedTimeStamp> BossAppeared = new Dictionary<BossGroup, Run.FixedTimeStamp>();
         private static readonly List<float> KillTimes = new List<float>();
         private static float _nextPoll;
 
@@ -48,6 +52,8 @@ namespace ROR2Challenges.Challenges
             Run.onRunStartGlobal += _ => ResetRun();
             GlobalEventManager.onCharacterDeathServer += OnCharacterDeath;
             BossGroup.onBossGroupDefeatedServer += OnBossGroupDefeated;
+            On.RoR2.Run.OnServerBossAdded += Run_OnServerBossAdded;
+            Stage.onServerStageBegin += _ => BossAppeared.Clear();
             GlobalEventManager.OnInteractionsGlobal += OnInteraction;
             RoR2Application.onUpdate += Poll;
         }
@@ -63,6 +69,8 @@ namespace ROR2Challenges.Challenges
         private static void ResetRun()
         {
             RunCounts.Clear();
+            RunKinds.Clear();
+            BossAppeared.Clear();
             KillTimes.Clear();
         }
 
@@ -127,17 +135,25 @@ namespace ROR2Challenges.Challenges
             }
         }
 
+        /// <summary>Remembers when each boss group's first boss spawned (the group itself exists from stage start).</summary>
+        private static void Run_OnServerBossAdded(On.RoR2.Run.orig_OnServerBossAdded orig, Run self, BossGroup bossGroup, CharacterMaster characterMaster)
+        {
+            orig(self, bossGroup, characterMaster);
+            if (bossGroup && !BossAppeared.ContainsKey(bossGroup)) BossAppeared[bossGroup] = Run.FixedTimeStamp.now;
+        }
+
         private static void OnBossGroupDefeated(BossGroup group)
         {
             if (!ProfileGuard.IsActive || !NetworkServer.active || !group) return;
             var teleporter = TeleporterInteraction.instance;
-            if (!teleporter || teleporter.bossGroup != group) return;
+            if (!teleporter || teleporter.bossGroup != group || !BossAppeared.TryGetValue(group, out var appeared)) return;
             var local = LocalMaster;
             if (!local || !local.hasBody) return;
+            var seconds = appeared.timeSince;
             foreach (var pair in Active("fast_boss"))
             {
-                Log.Info($"Teleporter boss defeated after {group.fixedAge:0.0}s (custom challenge {pair.Key} needs {pair.Value.Seconds}s).");
-                if (group.fixedAge <= pair.Value.Seconds) Complete(pair.Key, pair.Value);
+                Log.Info($"Teleporter boss defeated {seconds:0.0}s after it appeared (custom challenge {pair.Key} needs {pair.Value.Seconds}s).");
+                if (seconds <= pair.Value.Seconds) Complete(pair.Key, pair.Value);
             }
         }
 
@@ -150,8 +166,28 @@ namespace ROR2Challenges.Challenges
             foreach (var pair in Active("run_interactions"))
             {
                 if (!pair.Value.Match.Any(m => target.name.IndexOf(m, StringComparison.OrdinalIgnoreCase) >= 0)) continue;
-                if (AddRunCount(pair.Key) >= pair.Value.Count) Complete(pair.Key, pair.Value);
+                int count;
+                if (pair.Value.Distinct)
+                {
+                    if (!RunKinds.TryGetValue(pair.Key, out var kinds)) RunKinds[pair.Key] = kinds = new HashSet<string>();
+                    kinds.Add(Kind(target.name));
+                    count = RunCounts[pair.Key] = kinds.Count;
+                }
+                else
+                    count = AddRunCount(pair.Key);
+                if (count >= pair.Value.Count) Complete(pair.Key, pair.Value);
             }
+        }
+
+        /// <summary>
+        /// The kind of an interactable from its object name, ignoring clone and themed variants:
+        /// "ShrineChanceSandy Variant(Clone)" and "ShrineChance(Clone)" are both "shrinechance".
+        /// </summary>
+        private static string Kind(string objectName)
+        {
+            var name = objectName.ToLowerInvariant();
+            name = System.Text.RegularExpressions.Regex.Replace(name, @"\(clone\)|variant|sandy|snowy|_stage\d+", "");
+            return System.Text.RegularExpressions.Regex.Replace(name, "[^a-z]", "");
         }
 
         private static void Poll()

@@ -61,3 +61,31 @@ feels fair for any survivor; the numbers are easy to change.
 
 Anything odd, especially survivors that are selectable when they shouldn't be, custom challenges
 that don't fire, and portals that lead somewhere other than this list says.
+
+## Results (2026-10-17, played by the user)
+
+| Finding | Fix |
+|---|---|
+| Clean Shot never completed (bosses died fast) | It timed from stage start (the boss group exists from then; the log said 108 s and 159 s). It now times from the first boss spawning. |
+| Crowd Control works but is close to "Multikill!" | 20 enemies within 5 s for now; revisit later |
+| Standard Issue, Marked Prey work and feel good | — |
+| Pilgrimage works; dying and reviving would be nicer but less consistent | Now 5 **different kinds** of shrines in a run |
+| Fleet Commander too easy | Now 10 drones or turrets at once |
+| The Eye portal after the Solus Wing is the only way out of Solutional Haunt, and was refused without the Computational Exchange | A locked portal that is the only way forward now takes you to the next stage |
+| The Ritual portal after a Shrine of Descent (the teleporter burns out) had the same softlock | Same fix (a burned-out teleporter doesn't count as a way out) |
+| The Anima portal from a Ritual Gong wasn't gated | The three Winnowings are one item, **Environment: Winnowings**, like Bulwark's Ambry |
+
+## Retest
+
+New seed needed (the catalog changed). Same command as above.
+
+- [ ] Clean Shot: kill a teleporter boss within 30 s of it spawning. The log shows
+      `Teleporter boss defeated N s after it appeared`.
+- [ ] Pilgrimage counts kinds: two Shrines of Chance count once. `ap_challenges` shows the count.
+- [ ] Fleet Commander at 10, Crowd Control at 20.
+- [ ] Without the Computational Exchange: beat the Solus Wing, take the Eye portal. Chat says it
+      takes you to the next stage instead, and it does.
+- [ ] Without Soulbound Threshold: do a Shrine of Descent event, take the Ritual portal. Same.
+- [ ] Without Winnowings: a Ritual Gong's Anima portal is refused (the teleporter still works).
+      With `/send Player "Environment: Winnowings"` it works.
+- [ ] Where did you find the Ritual Gong? Logic assumes any stage; tell me if it needs something.

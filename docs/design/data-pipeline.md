@@ -165,7 +165,8 @@ data (see the apworld design).
 
 Current output (2026-10-17, M4): items are 20 survivors (6 of them only used in random-starter
 seeds), 65 skills, 62 skins, 44 item/equipment unlocks, 20 artifacts, 40 environments and Lunar
-Coins; locations are 205 challenges, 6 custom challenges, 86 kill checks and 20 survivor wins.
+Coins (41 environments since the Winnowings became one); locations are 205 challenges, 6 custom
+challenges, 86 kill checks and 20 survivor wins.
 
 ### Custom challenges (M4)
 

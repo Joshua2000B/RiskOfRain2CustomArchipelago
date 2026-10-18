@@ -33,9 +33,16 @@ scene_variants:
   artifactworld01: artifactworld
   artifactworld02: artifactworld
   artifactworld03: artifactworld
+  # Hallowed Concepts trials: one item for all three Winnowings.
+  sad1: soul1
+  surv2: soul1
+
+# Item names for environments whose scene name doesn't fit the whole group.
+environment_names:
+  soul1: Winnowings
 
 # Scenes that never become Environment items (tests, trials whose access is unknown, Simulacrum).
-ungated_scenes: [artreview, testotherbrother, soul_perftest, sad1, soul1, surv2]
+ungated_scenes: [artreview, testotherbrother, soul_perftest]
 
 # Ordered stages (stage_order 1-5) come from the dump. Stages that are only reachable through an
 # alternate path (not chosen at random) attach to their parent scene instead of the stage hub.
@@ -86,6 +93,9 @@ realms:
   # teleporter's overcharge opens the portal. Pages take a few stages to collect.
   champrush: {from_tier: 3, tags: [verify]}
   ultima: {from_scenes: [champrush], tags: [verify]}
+  # The Winnowings (Predation, Mortality, Survival): the Anima portal from a Ritual Gong. Each trial
+  # ends with another gong (to a different Winnowing) and an exit to the next stage.
+  soul1: {from_tier: 1, tags: [verify]}
 
 endings:
   mithrix: {ending: MainEnding, scene: moon2}
@@ -261,7 +271,8 @@ achievements:
 #   run_kills {count, elite?, champion?}  kills in one run (your minions' kills count)
 #   kill_burst {count, seconds}           kills within a time window
 #   fast_boss {seconds}                   teleporter boss defeated within N seconds of appearing
-#   run_interactions {count, match}       interactions in one run with objects whose name contains a match
+#   run_interactions {count, match, distinct?}  interactions in one run with objects whose name
+#                                         contains a match (distinct: count different kinds)
 #   drones_at_once {count}                mechanical allies (drones, turrets) alive at once
 # theme: the survivor it stands in for (its expansion gates the challenge). Rules use the same
 # vocabulary as challenges.
@@ -288,18 +299,19 @@ custom_challenges:
   SeekerPilgrimage:
     theme: Seeker
     name: Pilgrimage
-    description: Use shrines 5 times in a single run.
-    tracker: {type: run_interactions, count: 5, match: [Shrine]}
-    events: ["Reached Stage 2"]
+    description: Use 5 different kinds of shrines in a single run.
+    tracker: {type: run_interactions, count: 5, match: [Shrine], distinct: true}
+    events: ["Reached Stage 3"]
   DroneTechFleetCommander:
     theme: DroneTech
     name: Fleet Commander
-    description: Have 3 drones or turrets fighting for you at the same time.
-    tracker: {type: drones_at_once, count: 3}
-    events: ["Reached Stage 2"]
+    description: Have 10 drones or turrets fighting for you at the same time.
+    tracker: {type: drones_at_once, count: 10}
+    events: ["Reached Stage 3"]
   Enforcer2CrowdControl:
     theme: Enforcer2
     name: Crowd Control
-    description: Defeat 10 enemies within 5 seconds.
-    tracker: {type: kill_burst, count: 10, seconds: 5}
+    # Close to the base game's "Multikill!"; revisit later.
+    description: Defeat 20 enemies within 5 seconds.
+    tracker: {type: kill_burst, count: 20, seconds: 5}
     events: ["Reached Stage 3"]

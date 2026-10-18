@@ -118,7 +118,11 @@ def build(dump, snapshot, ov, registry):
     realms = ov.get("realms", {})
     environments = {}
 
+    env_names = ov.get("environment_names", {})
+
     def env_display(scene_name):
+        if scene_name in env_names:
+            return env_names[scene_name]
         name = clean(scenes[scene_name]["display_name"], fixes)
         return re.sub(r"^Hidden Realm: ", "", name)
 

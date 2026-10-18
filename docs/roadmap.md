@@ -92,7 +92,12 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
       Custom challenges for the six default survivors, in every seed (proposals; see the
       [apworld design](design/apworld.md#starting-state)). Verified automatically: the starter
       arrives, the other default survivors are locked, a custom check reaches the server.
-- [ ] Playtest ([m4-playtest.md](testing/m4-playtest.md)).
+- [x] Playtest ([m4-playtest.md](testing/m4-playtest.md), 2026-10-17). Fixed after it: Clean Shot
+      timed from stage start instead of the boss's arrival; a locked Eye portal (after the Solus
+      Wing) or Ritual portal (after a Shrine of Descent burns out the teleporter) was a softlock and
+      now leads to the next stage; the three Winnowings are one environment item; custom challenge
+      numbers retuned.
+- [ ] Retest the fixes.
 
 ## M5: Polish and release
 

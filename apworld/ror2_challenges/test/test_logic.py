@@ -181,3 +181,9 @@ class TestDLCAccessPaths(RoR2ChallengesTestBase):
         self.assertFalse(self.reach("Neural Sanctum"))
         self.collect_by_name(["Environment: Siren's Call", "Environment: Solutional Haunt"])
         self.assertTrue(self.reach("Neural Sanctum"))
+
+    def test_winnowings_are_one_environment(self) -> None:
+        gated = self.world.fill_slot_data()["gated_scenes"]
+        for scene in ("sad1", "soul1", "surv2"):
+            self.assertIn(scene, gated)
+        self.assertIn("Environment: Winnowings", {item.name for item in self.multiworld.itempool})
