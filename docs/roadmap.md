@@ -179,6 +179,7 @@ An option with three modes:
 | Idea | Notes |
 |---|---|
 | DeathLink | Cheap to add. |
+| Default skill lock | (Idea from 2026-10-18.) Survivors start with only their default primary; their default secondary, utility and special become items too. Each of those default skills gets a new custom challenge, so there's a matching location. Same approach as the custom survivor challenges (M4); the client would lock default skills the way it locks default survivors. |
 | PopTracker pack | A tracker for the seed's checks. |
 | More checks | Eclipse-level checks, first-visit checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
