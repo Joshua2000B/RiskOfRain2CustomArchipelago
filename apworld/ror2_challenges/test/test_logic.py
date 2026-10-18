@@ -262,3 +262,62 @@ class TestSplitVisitChecks(RoR2ChallengesTestBase):
         self.assertEqual(slot_data["visit_locations"]["golemplains"], "visit:env:golemplains")
         self.assertEqual(slot_data["visit_locations"]["golemplains2"], "visit:scene:golemplains2")
         self.assertIn(["habitatfall"], slot_data["goal_exploration"])
+
+
+WIN_INTERACTABLES = ["Interactable: Large Chest", "Interactable: Legendary Chest", "Interactable: Multishop Terminal (Common)",
+                     "Interactable: Multishop Terminal (Uncommon)", "Interactable: Multishop Terminal (Equipment)",
+                     "Interactable: Equipment Barrel"]
+
+
+class TestInteractableShuffle(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "interactable_shuffle": True, "goal_final_bosses": 1}
+
+    def test_items_and_locations_exist(self) -> None:
+        names = {item.name for item in self.multiworld.itempool}
+        self.assertIn("Interactable: Shrine of Chance", names)
+        self.assertIn("Interactable: Void Seed", names)
+        self.assertNotIn("Interactable: Chest", names)
+        locations = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertIn("Use Shrine of Chance", locations)
+        self.assertIn("Defeat a Void Seed", locations)
+        self.assertIn("ShrineChance", self.world.fill_slot_data()["interactables"])
+
+    def test_use_needs_the_interactable(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains"])
+        self.assertFalse(self.can_reach_location("Use Shrine of Chance"))
+        self.assertFalse(self.can_reach_location('"Is This Bugged?"'))
+        self.collect_by_name(["Interactable: Shrine of Chance"])
+        self.assertTrue(self.can_reach_location("Use Shrine of Chance"))
+
+    def test_winning_and_final_bosses_need_the_big_chests(self) -> None:
+        self.collect_by_name(MITHRIX_ROUTE)
+        self.assertFalse(self.can_reach_location("Win as Commando"))
+        self.assertFalse(self.can_reach_location("Defeat Mithrix"))
+        self.collect_by_name(WIN_INTERACTABLES)
+        self.assertTrue(self.can_reach_location("Win as Commando"))
+        self.assertTrue(self.can_reach_location("Defeat Mithrix"))
+
+    def test_gilded_coast_needs_an_altar_or_halcyon_shrine(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Gilded Coast"])
+        self.assertFalse(self.multiworld.state.can_reach_region("Gilded Coast", self.player))
+        self.collect_by_name(["Interactable: Altar of Gold"])
+        self.assertTrue(self.multiworld.state.can_reach_region("Gilded Coast", self.player))
+
+    def test_void_seed_opens_void_monsters(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains"])
+        self.assertFalse(self.can_reach_location("Defeat Void Infestor"))
+        self.collect_by_name(["Interactable: Void Seed"])
+        self.assertTrue(self.can_reach_location("Defeat Void Infestor"))
+        self.assertFalse(self.can_reach_location("Open Stalk"))
+        self.collect_by_name(["Interactable: Stalk"])
+        self.assertTrue(self.can_reach_location("Open Stalk"))
+
+
+class TestNoInteractableShuffle(RoR2ChallengesTestBase):
+    options = dict(ALL_DLC)
+
+    def test_nothing_changes(self) -> None:
+        self.assertFalse(any(item.name.startswith("Interactable: ") for item in self.multiworld.itempool))
+        self.assertFalse(any(location.name.startswith("Use ") for location in self.multiworld.get_locations(self.player)))
+        self.collect_by_name(["Environment: Titanic Plains"])
+        self.assertTrue(self.can_reach_location('"Is This Bugged?"'))

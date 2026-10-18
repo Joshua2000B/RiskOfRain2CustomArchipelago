@@ -57,6 +57,23 @@ namespace ROR2Challenges.Dev
             Debug.Log("[AP] Survivors:\n" + string.Join("\n", lines));
         }
 
+        [ConCommand(commandName = "ap_interactables", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list unlocked, locked and used interactables (interactable shuffle).")]
+        private static void CCInteractables(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var (unlocked, locked, used) = Interactables.InteractableGate.Describe();
+            if (unlocked.Count + locked.Count == 0)
+            {
+                Debug.Log("[AP] Interactables are not shuffled in this seed (or you have not connected yet).");
+                return;
+            }
+            Debug.Log($"[AP] Interactables unlocked ({unlocked.Count}): {string.Join(", ", unlocked)}\n" +
+                      $"  locked ({locked.Count}): {string.Join(", ", locked)}\n" +
+                      $"  used ({used.Count}): {string.Join(", ", used)}\n" +
+                      $"  seen but not shuffled: {string.Join(", ", Interactables.InteractableGate.SeenUnknownTokens)}\n" +
+                      $"  in this stage: {string.Join(", ", Interactables.InteractableGate.SceneCensus())}");
+        }
+
         [ConCommand(commandName = "ap_envs", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list unlocked and locked environments.")]
         private static void CCEnvs(ConCommandArgs args)
         {

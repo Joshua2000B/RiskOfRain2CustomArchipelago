@@ -27,6 +27,11 @@ namespace ROR2Challenges.Progress
         public HashSet<string> CompletedChallenges = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> KilledBodies = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>Interactable shuffle: the seed's kinds (empty when off), the ones received, the ones used.</summary>
+        public Dictionary<string, Interactables.InteractableKind> InteractableKinds = new Dictionary<string, Interactables.InteractableKind>(StringComparer.Ordinal);
+        public HashSet<string> UnlockedInteractables = new HashSet<string>(StringComparer.Ordinal);
+        public HashSet<string> UsedInteractables = new HashSet<string>(StringComparer.Ordinal);
+
         /// <summary>Scenes visited in any run on this profile (exploration goal, visit checks).</summary>
         public HashSet<string> VisitedScenes = new HashSet<string>(StringComparer.Ordinal);
         public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
@@ -96,7 +101,7 @@ namespace ROR2Challenges.Progress
 
         internal bool IsEmpty =>
             BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && SurvivorWins.Count == 0
-            && VisitedScenes.Count == 0;
+            && VisitedScenes.Count == 0 && UsedInteractables.Count == 0;
 
         /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
         internal void Clear()
@@ -108,6 +113,9 @@ namespace ROR2Challenges.Progress
             CompletedChallenges.Clear();
             KilledBodies.Clear();
             VisitedScenes.Clear();
+            InteractableKinds.Clear();
+            UnlockedInteractables.Clear();
+            UsedInteractables.Clear();
             SurvivorWins.Clear();
             CustomChallenges.Clear();
             CompletedCustom.Clear();

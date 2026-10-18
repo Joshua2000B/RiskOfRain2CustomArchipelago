@@ -123,12 +123,14 @@ optionally with variants counted separately. First visits are optional checks.
 
 Optional (off by default). Draft design: [interactables.md](design/interactables.md).
 
-- [ ] Every interactable except default chests and the teleporter is an item: it can't spawn until
-      received.
-- [ ] The first use of each interactable is a location.
-- [ ] Logic follows: an environment or realm reached through an interactable needs it too (Conduit
-      Canyon needs the Access Node, Gilded Coast the Altar of Gold, the Colossus path a Halcyon
-      shrine, and so on).
+- [x] Every interactable except default chests, the teleporter and your exclusions is an item
+      (67 kinds): it can't spawn until received, including pre-placed ones.
+- [x] The first use of each interactable is a location; the Void Seed's is defeating it.
+- [x] Logic: ways in that need an interactable (Gilded Coast, Conduit Canyon, Solutional Haunt,
+      Soulbound Threshold, the Winnowings), the win and final-boss requirement, the Void Seed as a
+      way to meet void monsters, and the obvious challenges. Full pass in M10.
+- [x] Tests (92), fuzz (30 seeds), automated in-game check of the blocking.
+- [ ] Playtest ([m6-playtest.md](testing/m6-playtest.md)).
 
 ## M7: Stage-tier shuffle
 

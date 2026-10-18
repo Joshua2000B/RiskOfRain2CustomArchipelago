@@ -32,6 +32,7 @@ Runs after the catalogs load (`RoR2Application.onLoadFinished`) and writes JSON 
 | `spawn_pools` | every `DccsPool` asset: categories (Standard / Family / VoidInvasion), entries with required expansions | Addressables |
 | `spawn_tables` | every `DirectorCardCategorySelection`: categories and cards (body, weight, minimum stage completions, unlockable conditions) | Addressables |
 | `portals` | every portal prefab: destination, "use next stage", alternate-path tier destinations | Addressables + `SceneExitController` |
+| `interactables` (M6) | every InteractableSpawnCard: prefab, display-name token, English name, cost, director cost, spawn limit, components | Addressables |
 | `portal_spawners` (M4) | every `PortalSpawner` on teleporters, shrines and mission prefabs: which portal, spawn chance, valid stages and stage tiers, minimum cleared stages, required and banned event flags, required expansion, and the component that drives it | Addressables |
 | `endings` | GameEndingDef cachedName, isWin | `GameEndingCatalog` |
 | `meta` | game build id, mod version, dump time | |

@@ -24,14 +24,15 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m5-1"
+CATALOG_VERSION = "m6-1"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
-               "artifact": 2300, "environment": 2400, "filler": 2900}
-LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000}
-BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100,
-              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500}
+               "artifact": 2300, "environment": 2400, "filler": 2900, "interactable": 3000}
+LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000,
+                   "use": 13500}
+BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200,
+              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500}
 
 # M2 IDs, kept so the registry is a strict superset of what earlier seeds used.
 M2_REGISTRY = {
@@ -48,7 +49,7 @@ M2_REGISTRY = {
                   "win:Bandit2": 11204},
 }
 
-RULE_KEYS = ("survivor", "scenes", "events", "items", "min_realms", "kills", "spawns")
+RULE_KEYS = ("survivor", "scenes", "events", "items", "min_realms", "kills", "spawns", "interactables", "void_camp")
 
 
 class BuildError(Exception):
@@ -280,6 +281,9 @@ def build(dump, snapshot, ov, registry):
                 raise BuildError(f"{context}: {unlock} is not an Archipelago item")
         if rules.get("survivor") and rules["survivor"] not in survivors:
             raise BuildError(f"{context}: unknown survivor {rules['survivor']}")
+        for kind in rules.get("interactables", []):
+            if kind not in ov.get("interactables", {}):
+                raise BuildError(f"{context}: unknown interactable {kind}")
 
     # ---------------- kill locations (monsters and bosses) ----------------
     locations = []
@@ -510,6 +514,93 @@ def build(dump, snapshot, ov, registry):
         })
         custom_challenges[key] = {"name": data["name"], "description": data["description"], "theme": theme["name"], **tracker}
 
+    # ---------------- interactables (M6) ----------------
+    # Where each director spawn card can appear, from the interactable pools (like monster spawns).
+    spawns_by_card = {}
+    for pool in dump["spawn_pools"]:
+        if "Interactables" not in pool["name"]:
+            continue
+        mapped = pool_scene(pool)
+        if mapped is None:
+            continue
+        scene, variant_expansion = mapped
+        tier = environments[scene]["tier"]
+        for category in pool["categories"]:
+            conditional_sets = [sorted(e.get("required_expansions", [])) for e in category["if_conditions_met"]]
+            entries = [(e, [], []) for e in category["always"]] + \
+                      [(e, sorted(e.get("required_expansions", [])), []) for e in category["if_conditions_met"]] + \
+                      [(e, [], conditional_sets) for e in category["if_no_conditions_met"]]
+            for entry, requires, unless in entries:
+                for card_category in tables[entry["table"]]["categories"]:
+                    for card in card_category["cards"]:
+                        name = card["spawn_card"]
+                        if not name or not name.startswith("isc"):
+                            continue
+                        loop = card["min_stage_completions"] > tier - 1 if tier else card["min_stage_completions"] >= 5
+                        record = {"scene": scene, "loop": loop,
+                                  "requires": sorted(set(requires) | ({variant_expansion} if variant_expansion else set())),
+                                  "unless": unless}
+                        if record not in spawns_by_card.setdefault(name, []):
+                            spawns_by_card[name].append(record)
+
+    dumped_cards = {i["spawn_card"] for i in dump.get("interactables", [])}
+    interactables = {}
+    for kind, data in (ov.get("interactables") or {}).items():
+        for card in data.get("spawn_cards", []):
+            if card not in dumped_cards:
+                raise BuildError(f"Interactable {kind}: spawn card {card} is not in the dump")
+        spawns = minimal([s for card in data.get("spawn_cards", []) for s in spawns_by_card.get(card, [])])
+        rules = {"interactables": [kind]}
+        if data.get("scenes"):
+            rules["scenes"] = data["scenes"]
+        elif not data.get("anywhere"):
+            if not spawns:
+                raise BuildError(f"Interactable {kind} never spawns (no pool, scenes or anywhere)")
+            rules["spawns"] = spawns
+        if data.get("void_camp"):
+            rules["void_camp"] = True
+        validate_rules(rules, f"interactable {kind}")
+        # Expansion: given, else common to every way it spawns.
+        expansion = data.get("expansion")
+        if not expansion and spawns and not data.get("scenes") and not data.get("anywhere"):
+            common = set.intersection(*(set(s["requires"]) | ({environments[s["scene"]]["expansion"]} - {None})
+                                        for s in spawns))
+            expansion = sorted(common)[0] if len(common) == 1 else None
+        item_key = f"interactable:{kind}"
+        items.append({
+            "key": item_key, "name": f"Interactable: {data['name']}",
+            "id": assign_id(registry["items"], item_key, ITEM_BLOCKS["interactable"]),
+            "kind": "interactable", "payload": item_key, "survivor": None,
+            "expansions": [expansion] if expansion else [],
+        })
+        location_key = f"use:{kind}"
+        location_name = f"{data['verb']} a {data['name']}" if kind == "VoidSeed" else f"{data['verb']} {data['name']}"
+        locations.append({
+            "key": location_key, "name": location_name,
+            "id": assign_id(registry["locations"], location_key, LOCATION_BLOCKS["use"]),
+            "kind": "use", "category": "interactables",
+            "expansions": [expansion] if expansion else [],
+            "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
+            "tags": sorted(data.get("tags", [])),
+        })
+        interactables[kind] = {
+            "name": data["name"], "item": f"Interactable: {data['name']}", "location": location_key,
+            "tokens": data.get("tokens", []), "prefabs": data.get("prefabs", []),
+            "spawn_cards": data.get("spawn_cards", []), "expansion": expansion,
+        }
+    for kind in ov.get("interactables_to_win", []):
+        if kind not in interactables:
+            raise BuildError(f"interactables_to_win: unknown interactable {kind}")
+    for scene, env in environments.items():
+        for kind in env["entry"].get("interactables_any", []):
+            if kind not in interactables:
+                raise BuildError(f"Environment {scene}: unknown interactable {kind}")
+    # Kill checks for monsters a Void Seed camp spawns.
+    void_camp_keys = {kill_bodies[b] for b in ov.get("void_camp_monsters", []) if b in kill_bodies}
+    for location in locations:
+        if location["key"] in void_camp_keys:
+            location["rules"]["void_camp"] = True
+
     # ---------------- final bosses (boss-hunt goal) ----------------
     final_bosses = []
     for sid in ov.get("final_bosses", []):
@@ -584,6 +675,8 @@ def build(dump, snapshot, ov, registry):
         "kill_bodies": dict(sorted(kill_bodies.items())),
         "custom_challenges": custom_challenges,
         "final_bosses": final_bosses,
+        "interactables": interactables,
+        "interactables_to_win": ov.get("interactables_to_win", []),
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }

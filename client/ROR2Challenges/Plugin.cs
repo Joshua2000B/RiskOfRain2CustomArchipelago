@@ -37,8 +37,11 @@ namespace ROR2Challenges
         private static ConfigEntry<string> _commandsOnSignIn;
         private ConfigEntry<bool> _allowNonBlankProfile;
 
+        private static ROR2ChallengesPlugin _instance;
+
         private void Awake()
         {
+            _instance = this;
             Instance = this;
             Log.Init(Logger);
 
@@ -55,6 +58,7 @@ namespace ROR2Challenges
             UnlockGate.Install();
             SurvivorGate.Install();
             CustomChallenges.Install();
+            Interactables.InteractableGate.Install();
             KillTracker.Install();
             VisitTracker.Install();
             RunOutcomeTracker.Install();
@@ -79,13 +83,24 @@ namespace ROR2Challenges
                         (managed.Count > 0 ? $" ({string.Join(", ", managed.ConvertAll(d => d.cachedName))})" : ""));
 
             if (!string.IsNullOrWhiteSpace(_commandsOnSignIn.Value) && RoR2.Console.instance)
+                _instance.StartCoroutine(RunSignInCommands(_commandsOnSignIn.Value));
+        }
+
+        /// <summary>Dev: runs the CommandsOnSignIn list; "wait N" pauses N seconds (e.g. after "host 0").</summary>
+        private static IEnumerator RunSignInCommands(string commands)
+        {
+            foreach (var raw in commands.Split(';'))
             {
-                foreach (var command in _commandsOnSignIn.Value.Split(';'))
+                var command = raw.Trim();
+                if (command.Length == 0) continue;
+                Log.Info($"CommandsOnSignIn: {command}");
+                if (command.StartsWith("wait ") && float.TryParse(command.Substring(5), System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out var seconds))
                 {
-                    if (string.IsNullOrWhiteSpace(command)) continue;
-                    Log.Info($"CommandsOnSignIn: {command.Trim()}");
-                    RoR2.Console.instance.SubmitCmd((NetworkUser)null, command.Trim());
+                    yield return new WaitForSecondsRealtime(seconds);
+                    continue;
                 }
+                if (RoR2.Console.instance) RoR2.Console.instance.SubmitCmd((NetworkUser)null, command);
             }
         }
 

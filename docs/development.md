@@ -66,6 +66,7 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_reset confirm` | Revoke every managed unlock and clear progress on the Archipelago profile, then restart the game |
 | `ap_dump` | Write the game data dump |
 | `ap_envs` | List unlocked and locked environments |
+| `ap_interactables` | Interactable shuffle: unlocked, locked and used kinds, interactables seen that aren't shuffled, and what's in the current stage |
 | `ap_survivors` | List which survivors are unlocked, and which are Archipelago items in this seed |
 | `ap_connect <host:port> <slot> [password]` | Connect to an Archipelago server (binds a blank profile to the seed on first connect) |
 | `ap_reconnect [password]` / `ap_disconnect` | Reconnect to the last server with the bound slot / disconnect |
@@ -95,7 +96,8 @@ DumpPath = C:/Users/Joshu/Desktop/Mods/RiskOfRainCustomArchipelago/data/dump/gam
 
 Then launch the game. It waits for the game catalogs, writes the dump, waits until the main menu
 is up with settings loaded, and quits. `CommandsOnSignIn = cmd1; cmd2` runs console commands
-once the Archipelago profile is active, which is useful for unattended tests. **Set both flags back to `false` afterwards**, or the game will keep
+once the Archipelago profile is active, which is useful for unattended tests; `wait N` pauses N
+seconds, so `host 0; wait 10; pregame_start_run` starts a run without clicking. **Set both flags back to `false` afterwards**, or the game will keep
 quitting on its own.
 
 ## Rebuilding the catalog

@@ -1,0 +1,279 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using RoR2;
+using ROR2Challenges.Progress;
+using ROR2Challenges.Safety;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace ROR2Challenges.Interactables
+{
+    /// <summary>How the mod recognizes one interactable kind (slot data "interactables").</summary>
+#pragma warning disable CS0649 // Filled from JSON.
+    internal sealed class InteractableKind
+    {
+        public List<string> Tokens = new List<string>();
+        public List<string> Prefabs = new List<string>();
+        public List<string> SpawnCards = new List<string>();
+    }
+#pragma warning restore CS0649
+
+    /// <summary>
+    /// Interactable shuffle: every kind in the seed's list stays out of the game until its
+    /// "Interactable: X" item arrives, and the first use of each kind is a location ("use:X").
+    /// Kinds not in the list (the normal Chest, portals, the teleporter, ...) are never touched.
+    ///
+    /// Spawns are blocked in three places: the scene director's card list, DirectorCore.TrySpawnObject
+    /// (hard-coded spawns, Void Seed camps), and objects already placed in the scene, which are swept
+    /// away after the director runs and every few seconds after that. Server side; in single player
+    /// that is us.
+    /// </summary>
+    internal static class InteractableGate
+    {
+        /// <summary>Raised once per kind, the first time it is used (kind id).</summary>
+        internal static event Action<string> FirstUse;
+
+        private static readonly Dictionary<string, string> CardKinds = new Dictionary<string, string>(StringComparer.Ordinal);
+        private static readonly HashSet<string> UnknownTokens = new HashSet<string>(StringComparer.Ordinal);
+        private static float _nextSweep;
+        private static int _blockedThisStage;
+        private static readonly HashSet<GameObject> Removed = new HashSet<GameObject>();
+
+        internal static void Install()
+        {
+            SceneDirector.onGenerateInteractableCardSelection += FilterDirectorCards;
+            SceneDirector.onPostPopulateSceneServer += _ => Sweep(log: true);
+            Stage.onServerStageBegin += _ =>
+            {
+                _blockedThisStage = 0;
+                Removed.Clear();
+            };
+            On.RoR2.DirectorCore.TrySpawnObject += DirectorCore_TrySpawnObject;
+            GlobalEventManager.OnInteractionsGlobal += OnInteraction;
+            On.EntityStates.VoidCamp.Deactivate.OnEnter += VoidCampDeactivate_OnEnter;
+            On.EntityStates.Interactables.TrialGong.GongRungState.OnEnter += GongRung_OnEnter;
+            RoR2Application.onUpdate += Update;
+        }
+
+        private static ProgressStore Store => ProfileGuard.IsActive ? ProgressStore.For(ProfileGuard.ActiveProfile) : null;
+
+        private static bool Active => NetworkServer.active && Store != null && Store.InteractableKinds.Count > 0;
+
+        /// <summary>Stores the seed's interactable kinds (empty when the shuffle is off).</summary>
+        internal static void Configure(Dictionary<string, InteractableKind> kinds)
+        {
+            var store = Store;
+            if (store == null) return;
+            store.InteractableKinds = kinds;
+            store.Save();
+            CardKinds.Clear();
+        }
+
+        /// <summary>Called for each received "Interactable: X". Returns true if it was newly unlocked.</summary>
+        internal static bool Unlock(string kind)
+        {
+            var store = Store;
+            if (store == null || !store.UnlockedInteractables.Add(kind)) return false;
+            store.Save();
+            return true;
+        }
+
+        private static bool IsLocked(string kind) => kind != null && !Store.UnlockedInteractables.Contains(kind);
+
+        // ------------------------------------------------------------------ recognizing kinds
+
+        private static string KindOfCard(SpawnCard card)
+        {
+            if (!card) return null;
+            if (CardKinds.Count == 0)
+                foreach (var pair in Store.InteractableKinds)
+                    foreach (var name in pair.Value.SpawnCards)
+                        CardKinds[name] = pair.Key;
+            if (CardKinds.TryGetValue(card.name, out var kind)) return kind;
+            return card.prefab ? KindOf(card.prefab) : null;
+        }
+
+        /// <summary>"ShrineChanceSandy Variant (1)(Clone)" -> "ShrineChanceSandy".</summary>
+        private static string PrefabName(GameObject go) =>
+            Regex.Replace(go.name, @"\(Clone\)| Variant| \(\d+\)", "").Trim();
+
+        private static string KindOf(GameObject go)
+        {
+            if (!go) return null;
+            var prefab = PrefabName(go);
+            string token = null;
+            foreach (var pair in Store.InteractableKinds)
+            {
+                if (pair.Value.Prefabs.Count > 0)
+                {
+                    if (pair.Value.Prefabs.Contains(prefab)) return pair.Key;
+                    continue;
+                }
+                if (token == null) token = Dev.GameDataDump.InteractableToken(go) ?? "";
+                if (pair.Value.Tokens.Contains(token)) return pair.Key;
+            }
+            return null;
+        }
+
+        /// <summary>The kind of what the player interacted with (multishop terminals belong to their shop).</summary>
+        private static string KindOfTarget(GameObject target)
+        {
+            var terminal = target.GetComponent<ShopTerminalBehavior>();
+            if (terminal && terminal.serverMultiShopController)
+            {
+                var shopKind = KindOf(terminal.serverMultiShopController.gameObject);
+                if (shopKind != null) return shopKind;
+            }
+            return KindOf(target);
+        }
+
+        // ------------------------------------------------------------------ blocking
+
+        private static void FilterDirectorCards(SceneDirector director, DirectorCardCategorySelection selection)
+        {
+            if (!Active || !selection) return;
+            var removed = new List<string>();
+            selection.RemoveCardsThatFailFilter(card =>
+            {
+                var kind = KindOfCard(card?.GetSpawnCard());
+                if (!IsLocked(kind)) return true;
+                removed.Add(kind);
+                return false;
+            });
+            if (removed.Count > 0)
+                Log.Info($"Interactable shuffle: removed {removed.Count} director card(s) of locked kinds ({string.Join(", ", removed.Distinct())}).");
+        }
+
+        private static GameObject DirectorCore_TrySpawnObject(On.RoR2.DirectorCore.orig_TrySpawnObject orig, DirectorCore self, DirectorSpawnRequest request)
+        {
+            if (Active && request?.spawnCard is InteractableSpawnCard card)
+            {
+                var kind = KindOfCard(card);
+                if (IsLocked(kind))
+                {
+                    _blockedThisStage++;
+                    Log.Debug($"Interactable shuffle: refused to spawn {card.name} ({kind}).");
+                    return null;
+                }
+            }
+            return orig(self, request);
+        }
+
+        private static void Update()
+        {
+            if (Time.unscaledTime < _nextSweep || !Run.instance || !Stage.instance) return;
+            _nextSweep = Time.unscaledTime + 3f;
+            if (Active) Sweep(log: false);
+        }
+
+        /// <summary>Removes objects of locked kinds that are already in the scene (placed by the level, or spawned some other way).</summary>
+        private static void Sweep(bool log)
+        {
+            if (!Active) return;
+            var candidates = new HashSet<GameObject>();
+            foreach (var p in UnityEngine.Object.FindObjectsOfType<GenericDisplayNameProvider>()) candidates.Add(p.gameObject);
+            foreach (var p in UnityEngine.Object.FindObjectsOfType<PurchaseInteraction>()) candidates.Add(p.gameObject);
+            foreach (var p in UnityEngine.Object.FindObjectsOfType<MultiShopController>()) candidates.Add(p.gameObject);
+            foreach (var p in UnityEngine.Object.FindObjectsOfType<BarrelInteraction>()) candidates.Add(p.gameObject);
+            var removed = new List<string>();
+            foreach (var go in candidates)
+            {
+                if (!go || Removed.Contains(go)) continue;
+                var terminal = go.GetComponent<ShopTerminalBehavior>();
+                var kind = terminal && terminal.serverMultiShopController ? KindOf(terminal.serverMultiShopController.gameObject) : KindOf(go);
+                if (kind == null)
+                {
+                    NoteUnknown(go);
+                    continue;
+                }
+                if (!IsLocked(kind))
+                {
+                    // Charging-zone kinds (the Ancient Sepulcher) count as used once their event starts.
+                    var holdout = go.GetComponent<HoldoutZoneController>();
+                    if (holdout && holdout.enabled && holdout.charge > 0f) RecordUse(kind);
+                    continue;
+                }
+                removed.Add(kind);
+                Removed.Add(go); // destruction happens at the end of the frame
+                if (go.GetComponent<NetworkIdentity>()) NetworkServer.Destroy(go);
+                else UnityEngine.Object.Destroy(go);
+            }
+            _blockedThisStage += removed.Count;
+            if (removed.Count > 0 || log)
+                Log.Info($"Interactable shuffle: removed {removed.Count} placed interactable(s) of locked kinds" +
+                         (removed.Count > 0 ? $" ({string.Join(", ", removed.Distinct())})" : "") + $"; {_blockedThisStage} blocked this stage.");
+        }
+
+        /// <summary>Logs interactables the seed doesn't know (once per token), to find kinds the catalog misses.</summary>
+        private static void NoteUnknown(GameObject go)
+        {
+            var token = Dev.GameDataDump.InteractableToken(go);
+            if (string.IsNullOrEmpty(token) || !UnknownTokens.Add(token)) return;
+            Log.Debug($"Interactable shuffle: not a shuffled kind: {token} ({PrefabName(go)}).");
+        }
+
+        internal static IEnumerable<string> SeenUnknownTokens => UnknownTokens;
+
+        // ------------------------------------------------------------------ first uses
+
+        private static void OnInteraction(Interactor interactor, IInteractable interactable, GameObject target)
+        {
+            if (!Active || !target) return;
+            var local = LocalUserManager.GetFirstLocalUser()?.cachedBody;
+            if (!local || !interactor || interactor.gameObject != local.gameObject) return;
+            RecordUse(KindOfTarget(target));
+        }
+
+        private static void VoidCampDeactivate_OnEnter(On.EntityStates.VoidCamp.Deactivate.orig_OnEnter orig, EntityStates.VoidCamp.Deactivate self)
+        {
+            orig(self);
+            if (Active) RecordUse("VoidSeed");
+        }
+
+        private static void GongRung_OnEnter(On.EntityStates.Interactables.TrialGong.GongRungState.orig_OnEnter orig, EntityStates.Interactables.TrialGong.GongRungState self)
+        {
+            orig(self);
+            if (Active) RecordUse("RitualGong");
+        }
+
+        private static void RecordUse(string kind)
+        {
+            if (kind == null || !Store.InteractableKinds.ContainsKey(kind) || !Store.UsedInteractables.Add(kind)) return;
+            Store.Save();
+            Log.Info($"First use of interactable {kind}.");
+            FirstUse?.Invoke(kind);
+        }
+
+        /// <summary>Interactables standing in the current stage, by kind (or token when not shuffled), for ap_interactables.</summary>
+        internal static IEnumerable<string> SceneCensus()
+        {
+            if (Store == null || Store.InteractableKinds.Count == 0 || !Stage.instance) return Enumerable.Empty<string>();
+            var counts = new Dictionary<string, int>();
+            var seen = new HashSet<GameObject>();
+            foreach (var behaviour in UnityEngine.Object.FindObjectsOfType<GenericDisplayNameProvider>().Cast<Component>()
+                         .Concat(UnityEngine.Object.FindObjectsOfType<PurchaseInteraction>())
+                         .Concat(UnityEngine.Object.FindObjectsOfType<MultiShopController>())
+                         .Concat(UnityEngine.Object.FindObjectsOfType<BarrelInteraction>()))
+            {
+                var go = behaviour.gameObject;
+                if (!seen.Add(go) || go.GetComponent<ShopTerminalBehavior>()) continue;
+                var name = KindOf(go) ?? Dev.GameDataDump.InteractableToken(go) ?? PrefabName(go);
+                counts.TryGetValue(name, out var n);
+                counts[name] = n + 1;
+            }
+            return counts.OrderBy(p => p.Key).Select(p => $"{p.Key} x{p.Value}");
+        }
+
+        /// <summary>For ap_interactables.</summary>
+        internal static (List<string> Unlocked, List<string> Locked, List<string> Used) Describe()
+        {
+            var store = Store;
+            if (store == null) return (new List<string>(), new List<string>(), new List<string>());
+            var all = store.InteractableKinds.Keys.OrderBy(k => k).ToList();
+            return (all.Where(store.UnlockedInteractables.Contains).ToList(), all.Where(k => !store.UnlockedInteractables.Contains(k)).ToList(),
+                all.Where(store.UsedInteractables.Contains).ToList());
+        }
+    }
+}

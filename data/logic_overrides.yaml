@@ -54,7 +54,7 @@ alternate_path_stages:
   helminthroost: {from_tier: 4}                        # follows the existing Explore-mode graph
   # Conduit Canyon: the Access Node's portal on the third stage of a loop (the game uses the stage
   # counter here, see Known issues), or the Computational Exchange's hardware portal.
-  conduitcanyon: {from_tier: 3, from_scenes: [computationalexchange], tags: [verify]}
+  conduitcanyon: {from_tier: 3, from_scenes: [computationalexchange], interactables_any: [AccessNode], tags: [verify]}
 
 # Hidden realms and special stages: where they are entered from.
 #   from_tier: N   reachable once any stage-N environment is reachable (portal after that stage)
@@ -68,7 +68,7 @@ realms:
   arena: {from_scenes: [bazaar]}                       # Void Fields, via the Null Portal
   # Gilded Coast: the Altar of Gold spawns from the second stage on; Halcyon shrines on stage-4 and
   # stage-5 environments also open a gold portal.
-  goldshores: {from_tier: 2}
+  goldshores: {from_tier: 2, interactables_any: [AltarOfGold, HalcyonShrine]}
   # Celestial Portal: opens on the third stage of every loop after the first (stage counter).
   mysteryspace: {from_tier: 3, events: ["Can Loop"]}  # A Moment, Fractured
   # A Moment, Whole: Celestial Portal while holding Beads of Fealty, which only drops once Mercenary
@@ -86,13 +86,13 @@ realms:
   computationalexchange: {from_scenes: [nest, ironalluvium, conduitcanyon, repurposedcrater, solutionalhaunt], tags: [verify]}
   # Solutional Haunt: the Access Node's portal on the other stages. Logic uses stage 4 (what the M3
   # playtest showed); the game allows any stage except the third of a loop.
-  solutionalhaunt: {from_tier: 4, tags: [verify]}
+  solutionalhaunt: {from_tier: 4, interactables_any: [AccessNode], tags: [verify]}
   # Neural Sanctum: hand the Exchange vendor the decrypted core, which comes from the Solus Wing's drop
   # (fought in Solutional Haunt; its Eye portal leads to the Exchange).
   solusweb: {from_scenes: [solutionalhaunt], tags: [verify]}
   # Soulbound Threshold: once enough Pages are held, a Shrine of Catastrophe appears; the next
   # teleporter's overcharge opens the portal. Pages take a few stages to collect.
-  champrush: {from_tier: 3, tags: [verify]}
+  champrush: {from_tier: 3, interactables_any: [ShrineDescent], tags: [verify]}
   ultima: {from_scenes: [champrush], tags: [verify]}
   # The Winnowings (Predation, Mortality, Survival): the Anima portal from a Ritual Gong, which has
   # fixed spots in these environments (found by the user). Each trial ends with another gong (to a
@@ -100,6 +100,7 @@ realms:
   soul1:
     from_scenes: [fungal, mire, sanctum, bazaar, foggyswamp, ancientloft, wispgraveyard, dampcavesimple,
                   rootjungle, helminthroost]
+    interactables_any: [RitualGong]
 
 endings:
   mithrix: {ending: MainEnding, scene: moon2}
@@ -203,13 +204,17 @@ suffix_rules:
   ClearMeridianEvent: {scenes: [meridian]}
 
 achievements:
+  AutomationActivation: {interactables: [GunnerTurret]}
+  DrifterTornadoSlamAchievement: {interactables: [ShrineMountain]}
+  EngiBatteryDrone: {interactables: [EquipmentDrone]}
+  MaxHealingShrine: {interactables: [ShrineWoods]}
   # --- general / item unlocks ---
   CarryLunarItems: {tags: [long_run]}
   CleanupDuty: {scenes: [skymeadow]}
   Complete20Stages: {events: ["Can Loop"], tags: [long_run]}
   CompleteMainEnding: {events: ["Ending: mithrix"]}
   CompleteMainEndingHard: {events: ["Ending: mithrix"], tags: [monsoon]}
-  CompleteMultiBossShrine: {tags: [luck]}
+  CompleteMultiBossShrine: {interactables: [ShrineMountain], tags: [luck]}
   CompletePrismaticTrial: {tags: [online]}
   CompleteThreeStages: {events: ["Reached Stage 3"]}
   CompleteThreeStagesWithoutHealing: {events: ["Reached Stage 3"]}
@@ -217,10 +222,10 @@ achievements:
   CompleteVoidEnding: {events: ["Ending: voidling"]}
   DefeatFalseSon: {scenes: [meridian]}
   DefeatSuperRoboBallBoss: {scenes: [shipgraveyard], kills: [SuperRoboBallBossBody]}
-  FailShrineChance: {tags: [luck]}
+  FailShrineChance: {interactables: [ShrineChance], tags: [luck]}
   FindDevilAltar: {tags: [verify]}
-  FindTimedChest: {scenes: [frozenwall]}
-  FindUniqueNewtStatues: {events: ["Reached Stage 5"], tags: [long_run]}
+  FindTimedChest: {scenes: [frozenwall], interactables: [TimedSecurityChest]}
+  FindUniqueNewtStatues: {events: ["Reached Stage 5"], interactables: [NewtAltar], tags: [long_run]}
   FreeDrifter: {scenes: [solutionalhaunt], tags: [experimental]}
   FreeMage: {tags: [verify]}
   HardEliteBossKill: {tags: [monsoon]}
@@ -228,15 +233,15 @@ achievements:
   KillElementalLemurians: {scenes: [goolake]}
   KillGoldTitanInOneCycle: {scenes: [goldshores], kills: [TitanGoldBody]}
   LoopOnce: {events: ["Can Loop"]}
-  MultiCombatShrine: {tags: [luck]}
+  MultiCombatShrine: {interactables: [ShrineCombat], tags: [luck]}
   NeverBackDown: {events: ["Reached Stage 4"]}
-  RepeatedlyDuplicateItems: {tags: [luck]}
+  RepeatedlyDuplicateItems: {interactables: [Printer], tags: [luck]}
   RescueTreebot: {tags: [verify]}
   StayAlive1: {events: ["Reached Stage 4"], tags: [long_run]}
   SuicideHermitCrabs: {tags: [long_run]}
   UseThreePortals: {min_realms: 3}
   UnlockFalseSon: {scenes: [meridian], tags: [verify]}
-  ActivateChef: {scenes: [lemuriantemple]}
+  ActivateChef: {scenes: [lemuriantemple], interactables: [WanderingChef]}
   ChampRushRitualCompleted: {scenes: [champrush], tags: [experimental]}
   BeatArena: {scenes: [arena]}
   ObtainArtifactRebirth: {scenes: [], tags: [verify]}    # Shrine of Rebirth, not Bulwark's Ambry
@@ -322,3 +327,97 @@ custom_challenges:
     description: Defeat 20 enemies within 5 seconds.
     tracker: {type: kill_burst, count: 20, seconds: 5}
     events: ["Reached Stage 3"]
+
+# ---------------------------------------------------------------------------------------------
+# Interactable shuffle (M6, option interactable_shuffle). Each kind is an item ("Interactable: X")
+# that keeps it from spawning until received, and its first use is a location ("<verb> X").
+# The normal Chest is never shuffled. A kind is recognized by its display-name token, or by its
+# prefab name where tokens are shared or missing (3D Printers, multishops).
+#   spawn_cards: director cards; where they spawn comes from the game's interactable pools
+#   scenes:      fixed spots in these environments (scene-placed objects)
+#   anywhere:    fixed spots on most normal stages
+#   expansion:   for kinds without spawn cards
+#   void_camp:   also spawns inside Void Seed camps
+# ---------------------------------------------------------------------------------------------
+interactables:
+  # Chests
+  LargeChest: {name: Large Chest, verb: Open, tokens: [CHEST2_NAME], spawn_cards: [iscChest2]}
+  LegendaryChest: {name: Legendary Chest, verb: Open, tokens: [GOLDCHEST_NAME], spawn_cards: [iscGoldChest]}
+  ChestDamage: {name: Chest - Damage, verb: Open, tokens: [CATEGORYCHEST_DAMAGE_NAME], spawn_cards: [iscCategoryChestDamage, iscTrialCategoryChestDamage]}
+  ChestHealing: {name: Chest - Healing, verb: Open, tokens: [CATEGORYCHEST_HEALING_NAME], spawn_cards: [iscCategoryChestHealing]}
+  ChestUtility: {name: Chest - Utility, verb: Open, tokens: [CATEGORYCHEST_UTILITY_NAME], spawn_cards: [iscCategoryChestUtility]}
+  LargeChestDamage: {name: Large Chest - Damage, verb: Open, tokens: [CATEGORYCHEST2_DAMAGE_NAME], spawn_cards: [iscCategoryChest2Damage, iscTrialCategoryChest2Damage]}
+  LargeChestHealing: {name: Large Chest - Healing, verb: Open, tokens: [CATEGORYCHEST2_HEALING_NAME], spawn_cards: [iscCategoryChest2Healing]}
+  LargeChestUtility: {name: Large Chest - Utility, verb: Open, tokens: [CATEGORYCHEST2_UTILITY_NAME], spawn_cards: [iscCategoryChest2Utility]}
+  MultishopCommon: {name: Multishop Terminal (Common), verb: Use, prefabs: [TripleShop, TrialTripleShop], spawn_cards: [iscTripleShop, iscTrialTripleShop]}
+  MultishopUncommon: {name: Multishop Terminal (Uncommon), verb: Use, prefabs: [TripleShopLarge, TrialTripleShopLarge], spawn_cards: [iscTripleShopLarge, iscTrialTripleShopLarge]}
+  MultishopEquipment: {name: Multishop Terminal (Equipment), verb: Use, prefabs: [TripleShopEquipment], spawn_cards: [iscTripleShopEquipment]}
+  AdaptiveChest: {name: Adaptive Chest, verb: Open, tokens: [CASINOCHEST_NAME], spawn_cards: [iscCasinoChest]}
+  EquipmentBarrel: {name: Equipment Barrel, verb: Open, tokens: [EQUIPMENTBARREL_NAME], spawn_cards: [iscEquipmentBarrel]}
+  LunarPod: {name: Lunar Pod, verb: Open, tokens: [LUNAR_CHEST_NAME], spawn_cards: [iscLunarChest]}
+  TemporaryItemDistributor: {name: Temporary Item Distributor, verb: Use, tokens: [TEMPORARYITEMSSHOP_TERMINAL_NAME], spawn_cards: [iscTemporaryItemsShop]}
+  ConceptReliquary: {name: Concept Reliquary, verb: Open, tokens: [HOLLOWCHEST_NAME], spawn_cards: [iscHollowChest]}
+  CloakedChest: {name: Cloaked Chest, verb: Open, tokens: [CHEST1_STEALTHED_NAME], spawn_cards: [iscChest1Stealthed, iscChest1StealthedQuest]}
+  VoidCradle: {name: Void Cradle, verb: Open, tokens: [VOID_CHEST_NAME], spawn_cards: [iscVoidChest, iscVoidChestSacrificeOn], void_camp: true}
+  VoidPotential: {name: Void Potential, verb: Open, tokens: [VOID_TRIPLE_NAME], spawn_cards: [iscVoidTriple], void_camp: true}
+  # Shrines
+  ShrineBlood: {name: Shrine of Blood, verb: Use, tokens: [SHRINE_BLOOD_NAME], spawn_cards: [iscShrineBlood, iscShrineBloodSandy, iscShrineBloodSnowy]}
+  ShrineCombat: {name: Shrine of Combat, verb: Use, tokens: [SHRINE_COMBAT_NAME], spawn_cards: [iscShrineCombat, iscShrineCombatSandy, iscShrineCombatSnowy]}
+  ShrineMountain: {name: Shrine of the Mountain, verb: Use, tokens: [SHRINE_BOSS_NAME], spawn_cards: [iscShrineBoss, iscShrineBossSandy, iscShrineBossSnowy]}
+  ShrineChance: {name: Shrine of Chance, verb: Use, tokens: [SHRINE_CHANCE_NAME], spawn_cards: [iscShrineChance, iscShrineChanceSandy, iscShrineChanceSnowy]}
+  ShrineWoods: {name: Shrine of the Woods, verb: Use, tokens: [SHRINE_HEALING_NAME], spawn_cards: [iscShrineHealing]}
+  CleansingPool: {name: Cleansing Pool, verb: Use, tokens: [SHRINE_CLEANSE_NAME], spawn_cards: [iscShrineCleanse, iscShrineCleanseSandy, iscShrineCleanseSnowy]}
+  ShrineOrder: {name: Shrine of Order, verb: Use, tokens: [SHRINE_RESTACK_NAME], spawn_cards: [iscShrineRestack, iscShrineRestackSandy, iscShrineRestackSnowy, iscShrineRestackQuest]}
+  ShrineCompulsion: {name: Shrine of Compulsion, verb: Use, tokens: [SHRINE_CURSE_NAME], spawn_cards: [iscShrineCompulsion, iscShrineCompulsionRare]}
+  ShrineDescent: {name: Shrine of Descent, verb: Use, tokens: [SHRINE_CATASTROPHE_NAME], spawn_cards: [iscShrineCatastrophe], anywhere: true, expansion: DLC4, tags: [verify]}
+  HallowedShrine: {name: Hallowed Shrine, verb: Use, tokens: [HALLOWEDCAULDRON_NAME], spawn_cards: [iscHallowedShrine, iscBetterHallowedShrine], anywhere: true, expansion: DLC4, tags: [verify]}
+  AltarOfGold: {name: Altar of Gold, verb: Use, tokens: [SHRINE_GOLDSHORES_NAME], spawn_cards: [iscShrineGoldshoresAccess]}
+  ShrineShaping: {name: Shrine of Shaping, verb: Use, tokens: [SHRINE_COLOSSUS_NAME], spawn_cards: [iscShrineColossusAccess]}
+  HalcyonShrine: {name: Halcyon Shrine, verb: Use, tokens: [SHRINE_HALCYONITE_NAME], spawn_cards: [iscShrineHalcyonite, iscShrineHalcyoniteTier1]}
+  # Drones
+  GunnerDrone: {name: Gunner Drone, verb: Repair, tokens: [DRONE_GUNNER_INTERACTABLE_NAME], spawn_cards: [iscBrokenDrone1]}
+  HealingDrone: {name: Healing Drone, verb: Repair, tokens: [DRONE_HEALING_INTERACTABLE_NAME], spawn_cards: [iscBrokenDrone2]}
+  GunnerTurret: {name: Gunner Turret, verb: Repair, tokens: [TURRET1_INTERACTABLE_NAME], spawn_cards: [iscBrokenTurret1]}
+  TransportDrone: {name: Transport Drone, verb: Repair, tokens: [DRONE_HAULER_INTERACTABLE_NAME], spawn_cards: [iscBrokenHaulerDrone]}
+  JunkDrone: {name: Junk Drone, verb: Repair, tokens: [DRONE_JUNK_INTERACTABLE_NAME], spawn_cards: [iscBrokenJunkDrone]}
+  MissileDrone: {name: Missile Drone, verb: Repair, tokens: [DRONE_MISSILE_INTERACTABLE_NAME], spawn_cards: [iscBrokenMissileDrone]}
+  IncineratorDrone: {name: Incinerator Drone, verb: Repair, tokens: [FLAMEDRONE_INTERACTABLE_NAME], spawn_cards: [iscBrokenFlameDrone]}
+  EquipmentDrone: {name: Equipment Drone, verb: Repair, tokens: [EQUIPMENTDRONE_INTERACTABLE_NAME], spawn_cards: [iscBrokenEquipmentDrone]}
+  EmergencyDrone: {name: Emergency Drone, verb: Repair, tokens: [EMERGENCYDRONE_INTERACTABLE_NAME], spawn_cards: [iscBrokenEmergencyDrone]}
+  CleanupDrone: {name: Cleanup Drone, verb: Repair, tokens: [DRONE_CLEANUP_BODY_NAME], spawn_cards: [iscBrokenCleanupDrone]}
+  JailerDrone: {name: Jailer Drone, verb: Repair, tokens: [DRONE_JAILER_INTERACTABLE_NAME], spawn_cards: [iscBrokenJailerDrone]}
+  BarrierDrone: {name: Barrier Drone, verb: Repair, tokens: [DRONE_RECHARGE_INTERACTABLE_NAME], spawn_cards: [iscBrokenRechargeDrone]}
+  TC280: {name: TC-280 Prototype, verb: Repair, tokens: [DRONE_MEGA_INTERACTABLE_NAME], spawn_cards: [iscBrokenMegaDrone]}
+  BombardmentDrone: {name: Bombardment Drone, verb: Repair, tokens: [DRONE_BOMBARDMENT_INTERACTABLE_NAME], spawn_cards: [iscBrokenBombardmentDrone]}
+  FreezeDrone: {name: Freeze Drone, verb: Repair, tokens: [DRONE_COPYCAT_INTERACTABLE_NAME], spawn_cards: [iscBrokenCopycatDrone]}
+  TripleDroneShop: {name: Triple Drone Shop, verb: Use, prefabs: [TripleDroneShop], spawn_cards: [iscTripleDroneShop]}
+  # Printers
+  Printer: {name: 3D Printer, verb: Use, prefabs: [Duplicator], spawn_cards: [iscDuplicator]}
+  PrinterUncommon: {name: 3D Printer (Uncommon), verb: Use, prefabs: [DuplicatorLarge], spawn_cards: [iscDuplicatorLarge]}
+  PrinterMilitary: {name: Mili-Tech Printer, verb: Use, tokens: [DUPLICATOR_MILITARY_NAME], spawn_cards: [iscDuplicatorMilitary]}
+  PrinterWild: {name: Overgrown 3D Printer, verb: Use, tokens: [DUPLICATOR_WILD_NAME], spawn_cards: [iscDuplicatorWild]}
+  Scrapper: {name: Scrapper, verb: Use, tokens: [SCRAPPER_NAME], spawn_cards: [iscScrapper]}
+  DroneScrapper: {name: Drone Scrapper, verb: Use, tokens: [DRONE_SCRAPPER_NAME], spawn_cards: [iscDroneScrapper]}
+  DroneCombiner: {name: Drone Combiner Station, verb: Use, tokens: [DRONE_COMBINER_NAME], spawn_cards: [iscDroneCombinerStation]}
+  # Misc
+  Barrel: {name: Barrel, verb: Open, tokens: [BARREL1_NAME], spawn_cards: [iscBarrel1]}
+  RadioScanner: {name: Radio Scanner, verb: Use, tokens: [RADIOTOWER_NAME], spawn_cards: [iscRadarTower]}
+  VoidSeed: {name: Void Seed, verb: Defeat, tokens: [VOIDCAMPCENTER_NAME], spawn_cards: [iscVoidCamp]}
+  Stalk: {name: Stalk, verb: Open, tokens: [VOIDCOINBARREL_NAME], spawn_cards: [iscVoidCoinBarrel], void_camp: true}
+  # Environment-specific (placed in scenes)
+  NewtAltar: {name: Newt Altar, verb: Use, tokens: [NEWT_STATUE_NAME], anywhere: true}
+  AccessNode: {name: Access Node, verb: Use, tokens: [ACCESSCODES_NAME], anywhere: true, expansion: DLC3, tags: [verify]}
+  RitualGong: {name: Ritual Gong, verb: Use, tokens: [TRIALGONG_NAME], expansion: DLC4,
+               scenes: [fungal, mire, sanctum, bazaar, foggyswamp, ancientloft, wispgraveyard, dampcavesimple, rootjungle, helminthroost]}
+  Fan: {name: Fan, verb: Use, tokens: [FAN_NAME], anywhere: true, tags: [verify]}
+  TimedSecurityChest: {name: Timed Security Chest, verb: Open, tokens: [TIMEDCHEST_NAME], scenes: [frozenwall]}
+  Cauldron: {name: Cauldron, verb: Use, tokens: [BAZAAR_CAULDRON_NAME, BAZAAR_BETTERCAULDRON_NAME], scenes: [bazaar]}
+  WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], scenes: [lemuriantemple], expansion: DLC2, tags: [verify]}
+  AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], spawn_cards: [iscWake, iscWakePage, iscWakeController], anywhere: true, expansion: DLC4, tags: [verify]}  # a Hallowed Concepts stage event
+
+# Winning a run, and killing a final boss, needs these (with interactable shuffle).
+interactables_to_win: [LargeChest, LegendaryChest, MultishopCommon, MultishopUncommon, MultishopEquipment, EquipmentBarrel]
+
+# Monsters that a Void Seed camp spawns (from dccsVoidCampMonsters) plus the Void Infestor: with
+# interactable shuffle, the Void Seed is another way to meet them.
+void_camp_monsters: [VoidMegaCrabBody, VoidJailerBody, NullifierBody, VoidBarnacleBody, VoidInfestorBody]

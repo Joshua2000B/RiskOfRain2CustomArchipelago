@@ -18,6 +18,7 @@ LOCATIONS_BY_NAME = {location["name"]: location for location in CATALOG["locatio
 LOCATIONS_BY_KEY = {location["key"]: location for location in CATALOG["locations"]}
 SURVIVORS = {survivor["name"]: survivor for survivor in CATALOG["survivors"]}
 SURVIVOR_ITEMS = {item["survivor"]: item["name"] for item in CATALOG["items"] if item["kind"] == "survivor"}
+INTERACTABLES: dict[str, dict[str, Any]] = CATALOG["interactables"]
 FILLER_ITEM = "Lunar Coins"
 VICTORY_EVENT = "Survivor Victory"
 FINAL_BOSS_EVENT = "Final Boss Defeated"
@@ -82,6 +83,7 @@ class RoR2ChallengesWorld(World):
         "Unlocks": {i["name"] for i in CATALOG["items"] if i["kind"] in ("item", "equipment")},
         "Artifacts": {i["name"] for i in CATALOG["items"] if i["kind"] == "artifact"},
         "Environments": {i["name"] for i in CATALOG["items"] if i["kind"] == "environment"},
+        "Interactables": {i["name"] for i in CATALOG["items"] if i["kind"] == "interactable"},
     }
     location_name_groups = {
         "Challenges": {l["name"] for l in CATALOG["locations"] if l["kind"] == "challenge"},
@@ -90,6 +92,7 @@ class RoR2ChallengesWorld(World):
         "Boss Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_bosses", "special_bosses")},
         "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
         "Visits": {l["name"] for l in CATALOG["locations"] if l["kind"] == "visit"},
+        "Interactable Uses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "use"},
     }
 
     # Filled in generate_early.
@@ -106,12 +109,14 @@ class RoR2ChallengesWorld(World):
     progression_items: set[str]
     starting_environment: str | None
     random_starter: bool
+    interactable_shuffle: bool
 
     # ------------------------------------------------------------------ setup
 
     def generate_early(self) -> None:
         self.enabled_expansions = {dlc for dlc, option in EXPANSION_OPTIONS.items() if getattr(self.options, option).value}
         self.random_starter = self.options.starting_survivors == self.options.starting_survivors.option_random_single
+        self.interactable_shuffle = bool(self.options.interactable_shuffle)
         self.survivors = {name: s for name, s in SURVIVORS.items() if self.expansions_enabled([s["expansion"]])}
 
         # Environments of enabled expansions whose way in still exists (drop ones only reachable from disabled ones).
@@ -147,7 +152,7 @@ class RoR2ChallengesWorld(World):
 
         self.included_locations = [l for l in CATALOG["locations"] if self.location_included(l)]
 
-        self.progression_items = {i["name"] for i in CATALOG["items"] if i["kind"] in ("survivor", "environment")}
+        self.progression_items = {i["name"] for i in CATALOG["items"] if i["kind"] in ("survivor", "environment", "interactable")}
         for location in self.included_locations:
             for unlock in location["rules"].get("items", []):
                 self.progression_items.add(ITEMS_BY_UNLOCKABLE[unlock]["name"])
@@ -205,6 +210,9 @@ class RoR2ChallengesWorld(World):
         elif location["kind"] == "kill":
             if location["category"] not in self.options.kill_checks.value:
                 return False
+        elif location["kind"] == "use":
+            if not self.interactable_shuffle:
+                return False
         elif location["kind"] == "visit":
             if not self.options.visit_checks:
                 return False
@@ -249,7 +257,8 @@ class RoR2ChallengesWorld(World):
             self.add_event(hubs[n + 1], f"Reached Stage {n}")
         self.add_event(hubs[6], "Can Loop")
         for ending_id, ending in self.endings.items():
-            self.add_event(env_regions[ending["scene"]], f"Ending: {ending_id}")
+            event = self.add_event(env_regions[ending["scene"]], f"Ending: {ending_id}")
+            event.access_rule = self.win_interactables_rule()
 
         for location in self.included_locations:
             loc = RoR2ChallengesLocation(self.player, location["name"], location["id"], menu)
@@ -266,18 +275,32 @@ class RoR2ChallengesWorld(World):
             event.place_locked_item(RoR2ChallengesItem(FINAL_BOSS_EVENT, ItemClassification.progression, None, self.player))
             menu.locations.append(event)
 
-    def add_event(self, region: Region, name: str) -> None:
+    def add_event(self, region: Region, name: str) -> RoR2ChallengesLocation:
         location = RoR2ChallengesLocation(self.player, name, None, region)
         location.place_locked_item(RoR2ChallengesItem(name, ItemClassification.progression, None, self.player))
         region.locations.append(location)
+        return location
+
+    def interactable_item(self, kind: str) -> str:
+        return INTERACTABLES[kind]["item"]
+
+    def win_interactables_rule(self) -> Callable[[CollectionState], bool]:
+        """With interactable shuffle, a run can only be won with the big chests, multishops and equipment barrels."""
+        if not self.interactable_shuffle:
+            return lambda state: True
+        needed = [self.interactable_item(kind) for kind in CATALOG["interactables_to_win"]]
+        return lambda state: state.has_all(needed, self.player)
 
     def environment_entry_rule(self, env: dict[str, Any]) -> Callable[[CollectionState], bool]:
         needed = [env["item"]] if self.options.environment_shuffle else []
         needed += env["entry"].get("events", [])
         needed += [ITEMS_BY_UNLOCKABLE[unlock]["name"] for unlock in env["items"]]
-        if not needed:
+        # With interactable shuffle, some ways in need an interactable (Altar of Gold, Access Node, ...).
+        any_of = [self.interactable_item(kind) for kind in env["entry"].get("interactables_any", [])] \
+            if self.interactable_shuffle else []
+        if not needed and not any_of:
             return lambda state: True
-        return lambda state: state.has_all(needed, self.player)
+        return lambda state: state.has_all(needed, self.player) and (not any_of or state.has_any(any_of, self.player))
 
     # ------------------------------------------------------------------ rules
 
@@ -301,6 +324,12 @@ class RoR2ChallengesWorld(World):
         min_realms = rules.get("min_realms", 0)
         realm_regions = [env_region_name(env) for scene, env in self.environments.items() if not env["tier"] and scene != "moon2"]
         spawns = self.spawn_options(rules.get("spawns", []))
+        interactables = [self.interactable_item(kind) for kind in rules.get("interactables", [])] \
+            if self.interactable_shuffle else []
+        # A Void Seed camp is another place to meet void monsters and find Stalks, Void Potentials and
+        # Void Cradles (with interactable shuffle, once the Void Seed is received).
+        void_camp = bool(rules.get("void_camp")) and self.interactable_shuffle and "DLC1" in self.enabled_expansions
+        void_seed = self.interactable_item("VoidSeed")
         # "kills": every referenced monster must be meetable, using that monster's own spawn logic.
         kill_requirements = [self.location_rule(LOCATIONS_BY_KEY[key]["rules"]) for key in rules.get("kills", [])]
 
@@ -309,16 +338,18 @@ class RoR2ChallengesWorld(World):
                 return False
             if items and not state.has_all(items, player):
                 return False
+            if interactables and not state.has_all(interactables, player):
+                return False
             if events and not state.has_all(events, player):
                 return False
             if any_ending and not state.has_any(all_endings, player):
                 return False
-            if scene_regions and not any(state.can_reach_region(r, player) for r in scene_regions):
+            placed = (not scene_regions or any(state.can_reach_region(r, player) for r in scene_regions)) and \
+                (not spawns or any(state.can_reach_region(region, player) and (not loop or state.has("Can Loop", player))
+                                   for region, loop in spawns))
+            if not placed and not (void_camp and state.has(void_seed, player)):
                 return False
             if min_realms and sum(state.can_reach_region(r, player) for r in realm_regions) < min_realms:
-                return False
-            if spawns and not any(state.can_reach_region(region, player) and (not loop or state.has("Can Loop", player))
-                                  for region, loop in spawns):
                 return False
             if kill_requirements and not all(requirement(state) for requirement in kill_requirements):
                 return False
@@ -340,8 +371,14 @@ class RoR2ChallengesWorld(World):
             self.get_location(location["name"]).access_rule = self.win_rule(rules) if location["kind"] == "win" else self.location_rule(rules)
         for survivor in self.survivors.values():
             self.get_location(f"Victory as {survivor['display']}").access_rule = self.win_rule({"survivor": survivor["name"]})
+        win_interactables = self.win_interactables_rule()
         for boss in self.final_bosses:
-            self.get_location(f"Final boss: {boss['name']}").access_rule = self.location_rule(LOCATIONS_BY_KEY[boss["kill"]]["rules"])
+            boss_rule = self.location_rule(LOCATIONS_BY_KEY[boss["kill"]]["rules"])
+            self.get_location(f"Final boss: {boss['name']}").access_rule = \
+                lambda state, rule=boss_rule: rule(state) and win_interactables(state)
+            if boss["kill"] in {l["key"] for l in self.included_locations}:
+                kill = self.get_location(LOCATIONS_BY_KEY[boss["kill"]]["name"])
+                kill.access_rule = lambda state, rule=kill.access_rule: rule(state) and win_interactables(state)
         self.multiworld.completion_condition[self.player] = self.goal_rule()
 
     def goal_rule(self) -> Callable[[CollectionState], bool]:
@@ -371,7 +408,7 @@ class RoR2ChallengesWorld(World):
     def create_item(self, name: str) -> RoR2ChallengesItem:
         item = ITEMS_BY_NAME[name]
         progression = getattr(self, "progression_items", None)
-        if item["kind"] in ("survivor", "environment") or (progression is not None and name in progression):
+        if item["kind"] in ("survivor", "environment", "interactable") or (progression is not None and name in progression):
             classification = ItemClassification.progression
         elif item["kind"] in ("skill", "item", "equipment", "artifact"):
             classification = ItemClassification.useful
@@ -411,7 +448,10 @@ class RoR2ChallengesWorld(World):
             survivors.remove(starter)
             precollect.append(starter)
 
-        core = survivors + environments
+        # Interactables: one per "Use" location in this seed.
+        interactables = [INTERACTABLES[l["key"][len("use:"):]]["item"] for l in self.included_locations if l["kind"] == "use"]
+
+        core = survivors + environments + interactables
         optional = {kind: self.available_items(kind) for kind in ("item", "equipment", "skill", "artifact")}
         for kind in optional:
             self.random.shuffle(optional[kind])
@@ -490,6 +530,9 @@ class RoR2ChallengesWorld(World):
                                   if key in {b["kill"] for b in self.final_bosses}},
             "goal_exploration": self.exploration_targets,
             "visit_locations": self.visit_locations(),
+            "interactable_shuffle": self.interactable_shuffle,
+            "interactables": {kind: {"tokens": data["tokens"], "prefabs": data["prefabs"], "spawn_cards": data["spawn_cards"]}
+                              for kind, data in INTERACTABLES.items()} if self.interactable_shuffle else {},
             "starting_survivors": self.options.starting_survivors.current_key,
             # Every survivor that starts unlocked, also from DLCs outside the seed (they give no checks).
             "gated_survivors": sorted(s["name"] for s in CATALOG["survivors"] if s["unlockable"] is None)

@@ -155,6 +155,16 @@ class KillChecks(OptionSet):
     default = frozenset(valid_keys)
 
 
+class InteractableShuffle(Toggle):
+    """
+    Interactables other than the normal Chest (shrines, drones, printers, multishops, large and
+    legendary chests, barrels, Newt Altars, ...) are items: they don't spawn until you receive them,
+    and using each kind for the first time is a check. Winning a run needs Large and Legendary
+    Chests, the three Multishop Terminals and Equipment Barrels.
+    """
+    display_name = "Interactable Shuffle"
+
+
 class Skins(Choice):
     """
     fill: skins fill otherwise empty item slots; skins that don't fit are given at the start.
@@ -189,6 +199,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     kill_checks: KillChecks
     visit_checks: VisitChecks
     split_variants: SplitVariants
+    interactable_shuffle: InteractableShuffle
     skins: Skins
     challenge_lunar_coins: ChallengeLunarCoins
 
@@ -198,7 +209,7 @@ option_groups = [
     OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings, GoalFinalBosses, GoalExploration]),
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
                            SplitVariants]),
-    OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, Skins, ChallengeLunarCoins]),
+    OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, Skins, ChallengeLunarCoins]),
 ]
 
 # Web presets only support simple option types (no OptionSet).

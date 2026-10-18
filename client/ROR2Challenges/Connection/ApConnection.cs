@@ -23,7 +23,7 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-" };
+        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-" };
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
@@ -52,6 +52,12 @@ namespace ROR2Challenges.Connection
         {
             ChallengeInterceptor.ChallengeCompleted += id => SendLocations("ach:" + id);
             CustomChallenges.Completed += key => SendLocations(key);
+            Interactables.InteractableGate.FirstUse += kind =>
+            {
+                if (!IsConnected || !_locationIds.TryGetValue("use:" + kind, out var id) || _session.Locations.AllLocationsChecked.Contains(id)) return;
+                SendLocations("use:" + kind);
+                Notify.Chat($"Interactable check: <color=#7cf0ff>{_session.Locations.GetLocationNameFromId(id) ?? kind}</color>");
+            };
             RunOutcomeTracker.SurvivorWon += (survivor, ending) =>
             {
                 if (!IsConnected) return; // Sent on the next connect if the ending counts.
@@ -227,6 +233,10 @@ namespace ROR2Challenges.Connection
                 _explorationTargets = slotData.TryGetValue("goal_exploration", out var targets)
                     ? ((JArray)targets).Select(t => ((JArray)t).Values<string>().ToList()).ToList()
                     : new List<List<string>>();
+                // Interactable shuffle (M6); empty or missing when off.
+                Interactables.InteractableGate.Configure(slotData.TryGetValue("interactables", out var kinds)
+                    ? ((JObject)kinds).Properties().ToDictionary(p => p.Name, p => p.Value.ToObject<Interactables.InteractableKind>())
+                    : new Dictionary<string, Interactables.InteractableKind>());
                 _visitLocations = slotData.TryGetValue("visit_locations", out var visits)
                     ? ((JObject)visits).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
                     : new Dictionary<string, string>();
@@ -268,6 +278,7 @@ namespace ROR2Challenges.Connection
                 .Concat(store.CompletedCustom)
                 .Concat(store.KilledBodies.Where(_killBodies.ContainsKey).Select(body => _killBodies[body]))
                 .Concat(store.VisitedScenes.Where(_visitLocations.ContainsKey).Select(scene => _visitLocations[scene]))
+                .Concat(store.UsedInteractables.Select(kind => "use:" + kind))
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))
                 .Distinct()
                 .ToArray();
@@ -324,6 +335,11 @@ namespace ROR2Challenges.Connection
                     if (!UnlockGate.Grant(unlockable, announce: false))
                         Log.Warning($"Could not grant unlockable {unlockable}.");
                     else if (!had)
+                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                }
+                else if (payload.StartsWith("interactable:"))
+                {
+                    if (Interactables.InteractableGate.Unlock(payload.Substring("interactable:".Length)))
                         Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
                 }
                 else if (payload.StartsWith("survivor:"))

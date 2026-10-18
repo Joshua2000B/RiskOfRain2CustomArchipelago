@@ -195,6 +195,7 @@ Survivor wins in detail:
 | `visit_checks` | Toggle | off |
 | `split_variants` | Toggle (exploration goal and visit checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
+| `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
 | `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
@@ -280,6 +281,10 @@ Added in M4:
 `gated_survivors` is empty in `vanilla` mode. The client warns at run start when the run's
 expansions differ from `enabled_expansions`, or when you don't own one.
 
+M6 adds `interactable_shuffle` and `interactables` (kind → display tokens, prefab names and spawn
+cards, so the client can recognize each kind); item payloads `interactable:<kind>`, location
+keys `use:<kind>`.
+
 **Solo seeds** must have at least 3 checks doable with the starting items, or generation stops
 with an option error (for example with only skin challenges enabled, or only artifact trials and
 special bosses). In a multiworld, other games can provide those early locations.
@@ -293,7 +298,8 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 |
+| Items: interactables | 3000 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 |
 
 ## Tests
 

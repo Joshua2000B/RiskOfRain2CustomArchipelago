@@ -1,6 +1,6 @@
 # Design: interactable shuffle (M6)
 
-Status: **draft for discussion** (2026-10-17). Option `interactable_shuffle`, off by default.
+Status: **implemented** (2026-10-17), awaiting a playtest. Option `interactable_shuffle`, off by default.
 
 ## The idea
 
@@ -47,6 +47,7 @@ Names are the game's. Variants share an item (Sandy/Snowy shrines, the trial ver
 | Printers | 3D Printer, 3D Printer (Uncommon), Mili-Tech Printer, Overgrown 3D Printer, Scrapper, Drone Scrapper, Drone Combiner Station |
 | Misc | Barrel, Radio Scanner, Void Seed (special), Stalk |
 | Environment-specific | Newt Altar, Access Node, Ritual Gong, Fan, Timed Security Chest, Cauldron, Wandering CHEF |
+| Hallowed Concepts | Ancient Sepulcher |
 
 That's about 70 items and 70 locations, before question 3.
 
@@ -60,8 +61,8 @@ Resupply. Also the normal Chest (always available, so its first use isn't a loca
 
 ## Logic
 
-- **Winning a run** (every `Ending:` event) needs Large Chest, Legendary Chest, all three
-  Multishop Terminals and Equipment Barrel (see question 4 for final bosses).
+- **Winning a run** (every `Ending:` event) and **killing a final boss** need Large Chest,
+  Legendary Chest, all three Multishop Terminals and Equipment Barrel.
 - **Ways in that need an interactable:**
   - Gilded Coast: Altar of Gold, or Halcyon Shrine (it opens a gold portal on stages 4–5).
   - Conduit Canyon and Solutional Haunt: Access Node.
@@ -89,11 +90,31 @@ Resupply. Also the normal Chest (always available, so its first use isn't a loca
 - **Not-yet-received kinds are removed silently**, with one line in the log per stage. An
   `ap_interactables` command lists what's unlocked.
 
-## Open questions
+## As built
 
-1. Category chests: one item per category and size (6), per size (2), or one for all?
-2. Drones: one item each, or a few groups?
-3. Interactables in the game that aren't on the wiki list: Shrine of Malice, N'Kuhana's
-   Endowment, Collective Shrine of Combat, the poison Shrine of Combat, Drone Upgrade Station,
-   Lemurian Egg, Ancient Sepulcher and its Graves, Warp Gate, Defunct Unit. Shuffle or leave alone?
-4. The "win a run" requirement: endings only, or also the final-boss kills?
+- 67 kinds (the table above, with the decisions below), defined in `data/logic_overrides.yaml`
+  under `interactables`, with `interactables_to_win` and `void_camp_monsters`. Items
+  `Interactable: X` (ID block 3000), locations `<verb> X` such as `Use Shrine of Chance`,
+  `Open Large Chest`, `Repair Gunner Drone`, `Defeat a Void Seed` (ID block 13500).
+- Where a kind can be used comes from the game's interactable pools, like monster spawns.
+  Scene-placed kinds use fixed environments (Ritual Gong, Timed Security Chest, Cauldron,
+  Wandering CHEF) or "any stage" (Newt Altar, Access Node, Fan, Shrine of Descent, Hallowed Shrine,
+  Ancient Sepulcher, which comes from a Hallowed Concepts stage-event table).
+- An interactable's item is in the pool only when its location is in the seed.
+- Client (`Interactables/InteractableGate.cs`): removes locked cards from the director's list,
+  refuses locked spawn cards in `DirectorCore.TrySpawnObject`, and sweeps the scene after the
+  director runs and every 3 seconds. First uses come from the interaction event (multishop
+  terminals count for their shop), the Ritual Gong ringing, an Ancient Sepulcher starting to
+  charge, and a Void Seed camp being cleared. `ap_interactables` lists unlocked, locked and used
+  kinds, interactables seen that aren't shuffled, and what's standing in the current stage.
+- Checked in game (automated): on the first stage the director removed 33 locked kinds, two
+  pre-placed Newt Altars were removed, and the stage held 17 Chests, the one Shrine of Chance from
+  the starting inventory, and the teleporter.
+
+## Decisions (2026-10-17)
+
+1. Category chests: one item per category and size (6).
+2. Drones: one item per drone (15, plus the Triple Drone Shop).
+3. Of the interactables missing from the wiki list, only the **Ancient Sepulcher** is shuffled.
+   The rest are unused, needed to prevent softlocks, or spawned by items and artifacts.
+4. The "win a run" interactables are needed for the endings **and** the final-boss kills.
