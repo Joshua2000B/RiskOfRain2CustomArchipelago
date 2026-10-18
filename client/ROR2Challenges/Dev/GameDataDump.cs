@@ -68,6 +68,7 @@ namespace ROR2Challenges.Dev
                 ["spawn_tables"] = Section("spawn_tables", DumpSpawnTables),
                 ["portals"] = Section("portals", DumpPortals),
                 ["portal_spawners"] = Section("portal_spawners", DumpPortalSpawners),
+                ["interactables"] = Section("interactables", DumpInteractables),
                 ["endings"] = Section("endings", DumpEndings),
             };
             root["meta"]["problems"] = _problems;
@@ -556,6 +557,63 @@ namespace ROR2Challenges.Dev
                 catch (Exception e)
                 {
                     Problem($"portal spawner {key}", e);
+                }
+            }
+            return result;
+        }
+
+        /// <summary>The display-name token of an interactable prefab (GenericDisplayNameProvider, PurchaseInteraction, ...).</summary>
+        internal static string InteractableToken(GameObject root)
+        {
+            if (!root) return null;
+            foreach (var behaviour in root.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (!behaviour) continue;
+                foreach (var name in new[] { "displayToken", "displayNameToken" })
+                {
+                    var field = behaviour.GetType().GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (field?.FieldType == typeof(string) && field.GetValue(behaviour) is string token && !string.IsNullOrEmpty(token))
+                        return token;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Every InteractableSpawnCard: prefab, display-name token (also how scene-placed copies are
+        /// recognized), English name, interesting components, and the spawn limit per stage.
+        /// </summary>
+        private static JArray DumpInteractables()
+        {
+            var result = new JArray();
+            foreach (var key in AddressableKeys<InteractableSpawnCard>(k => k.EndsWith(".asset")))
+            {
+                try
+                {
+                    var card = Addressables.LoadAssetAsync<InteractableSpawnCard>(key).WaitForCompletion();
+                    if (!card) continue;
+                    var prefab = card.prefab;
+                    var token = InteractableToken(prefab);
+                    var purchase = prefab ? prefab.GetComponentInChildren<PurchaseInteraction>(true) : null;
+                    result.Add(new JObject
+                    {
+                        ["key"] = key,
+                        ["spawn_card"] = card.name,
+                        ["prefab"] = AssetName(prefab),
+                        ["token"] = token,
+                        ["name"] = string.IsNullOrEmpty(token) ? null : En(token),
+                        ["cost_type"] = purchase ? purchase.costType.ToString() : null,
+                        ["cost"] = purchase ? purchase.cost : 0,
+                        ["director_cost"] = card.directorCreditCost,
+                        ["max_spawns_per_stage"] = card.maxSpawnsPerStage,
+                        ["components"] = new JArray(prefab
+                            ? prefab.GetComponents<MonoBehaviour>().Where(b => b).Select(b => b.GetType().Name).Distinct()
+                            : Enumerable.Empty<string>()),
+                    });
+                }
+                catch (Exception e)
+                {
+                    Problem($"interactable {key}", e);
                 }
             }
             return result;

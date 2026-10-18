@@ -1,0 +1,99 @@
+# Design: interactable shuffle (M6)
+
+Status: **draft for discussion** (2026-10-17). Option `interactable_shuffle`, off by default.
+
+## The idea
+
+- Only the normal **Chest** spawns from the start. Every other interactable kind is an
+  Archipelago item (`Interactable: Shrine of Chance`, …) and **never spawns** until received:
+  not from the director, not from a guaranteed spot in a scene, not from a special event.
+- The **first use** of each kind is a location (`Use Shrine of Chance`, `Open Large Chest`,
+  `Repair Gunner Drone`, …). One item and one location per kind keeps the pool balanced, and
+  interactables can land in other players' worlds.
+- Some interactables stay out of it (your list, below).
+- **Void Seed** is special: it is an item, it stops spawning until received, and its location is
+  *defeating* a Void Seed (clearing its camp), not touching it.
+
+## Is it possible? Yes, in three layers
+
+| Spawn path | Examples | How it's blocked |
+|---|---|---|
+| The scene director's random picks | chests, shrines, drones, printers, barrels | `SceneDirector.onGenerateInteractableCardSelection` hands mods a copy of the card list before anything is picked; locked cards are removed. The director then spends its credits on what's left (more chests early on). |
+| Hard-coded spawns through `DirectorCore.TrySpawnObject` | Halcyon Shrine, Void Seed contents (its own card list), item-made lockboxes | A guard on `TrySpawnObject` refuses spawn cards of locked kinds. |
+| Objects placed in the scene | Newt Altars, the Ritual Gong, guaranteed Legendary Chests, Fans, the Timed Security Chest, Access Nodes, the Cauldrons | When a stage starts (after the director has populated it), and again when objects appear later, the mod finds interactables of locked kinds and removes them. |
+
+**Recognizing a kind.** Almost every interactable carries a display-name token
+(`SHRINE_CHANCE_NAME`, `CHEST2_NAME`, `DRONE_GUNNER_INTERACTABLE_NAME`, …), shared by its themed
+variants (sandy/snowy shrines) and by scene-placed copies. The new dump section
+`interactables` lists all 153 spawn cards with their tokens. Where the token isn't unique
+(the common and uncommon 3D Printers share `DUPLICATOR_NAME`) or missing (multishops), the spawn
+card or prefab name decides. Scene-only interactables (Newt Altar, Access Node, Ritual Gong,
+Fan, Timed Security Chest, Cauldron, Wandering CHEF) aren't spawn cards, so their tokens are
+confirmed in game during implementation; the mod logs any interactable it can't classify.
+
+**Location trigger.** A successful use: a purchase completing (`PurchaseInteraction`), a drone
+repaired, a shrine activated, a barrel opened, the gong rung, an Access Node activated. Void Seed:
+its camp reaching the `VoidCamp.Deactivate` state (all its monsters dead).
+
+## Proposed items (one per kind)
+
+Names are the game's. Variants share an item (Sandy/Snowy shrines, the trial versions of chests).
+
+| Group | Items |
+|---|---|
+| Chests | Large Chest, Legendary Chest, Category Chests (see question 1), Multishop Terminal (Common), Multishop Terminal (Uncommon), Multishop Terminal (Equipment), Adaptive Chest, Equipment Barrel, Lunar Pod, Temporary Item Distributor, Concept Reliquary, Cloaked Chest, Void Cradle, Void Potential |
+| Shrines | Shrine of Blood, Shrine of Combat, Shrine of the Mountain, Shrine of Chance, Shrine of the Woods, Cleansing Pool, Shrine of Order, Shrine of Compulsion, Shrine of Descent, Hallowed Shrine, Altar of Gold, Shrine of Shaping, Halcyon Shrine |
+| Drones | Gunner Drone, Healing Drone, Gunner Turret, Transport Drone, Junk Drone, Missile Drone, Incinerator Drone, Equipment Drone, Emergency Drone, Cleanup Drone, Jailer Drone, Barrier Drone, TC-280 Prototype, Bombardment Drone, Freeze Drone, Triple Drone Shop (see question 2) |
+| Printers | 3D Printer, 3D Printer (Uncommon), Mili-Tech Printer, Overgrown 3D Printer, Scrapper, Drone Scrapper, Drone Combiner Station |
+| Misc | Barrel, Radio Scanner, Void Seed (special), Stalk |
+| Environment-specific | Newt Altar, Access Node, Ritual Gong, Fan, Timed Security Chest, Cauldron, Wandering CHEF |
+
+That's about 70 items and 70 locations, before question 3.
+
+**Not shuffled** (your list): Rusty Lockbox, Encrusted Cache, Crashed Multishop Terminal,
+Scavenger Backpack, Aurelionite Fragment, Escape Pod, Pressure Plate, Broken REX, Alloy Vulture
+Nest, Compound Generator, Glass Frog, Artifact Reliquary, Lunar Buds, Lunar Shop Refresher, Lunar
+Seer, Survivor Suspended in Time, Halcyon Beacon, Altar of N'kuhana, Obelisk, Charity Shrine,
+Aurelionite Geode, Shrine of Rebirth, Teleporter (and the Primordial Teleporter), the Pillars, Cell
+Vent, Deep Void Signal, Assessment Focus, every portal, Quantum Tunnel, Vending Machine, Beacon:
+Resupply. Also the normal Chest (always available, so its first use isn't a location).
+
+## Logic
+
+- **Winning a run** (every `Ending:` event) needs Large Chest, Legendary Chest, all three
+  Multishop Terminals and Equipment Barrel (see question 4 for final bosses).
+- **Ways in that need an interactable:**
+  - Gilded Coast: Altar of Gold, or Halcyon Shrine (it opens a gold portal on stages 4–5).
+  - Conduit Canyon and Solutional Haunt: Access Node.
+  - Soulbound Threshold: Shrine of Descent.
+  - The Winnowings: Ritual Gong.
+  - The Bazaar needs nothing: the blue portal still appears at random after the teleporter (the
+    Newt Altar only guarantees it).
+  - The Path of the Colossus needs nothing either: Golden Dieback is a normal stage 3, and its
+    teleporter opens the storm portal. Halcyon Shrines only make it reachable earlier.
+- **Void Seed:** the void monsters it spawns (Void Reaver, Void Jailer, Void Devastator, Void
+  Barnacle, and Void Infestors) can also be met on normal stages once you have it, instead of only
+  in the void realms. Stalks, Void Potentials and the camp's Void Cradles spawn inside its camp (and
+  in Void Locus), so they need the Void Seed (or Void Locus) *and* their own item.
+- **Challenges:** a new rule key, `interactables: [...]`, lets a challenge need interactables
+  (e.g. a Shrine of Chance challenge needs Shrine of Chance; Cleansing Pool needs Lunar Pod for
+  lunar items). I'll fill in the obvious ones during implementation; the full pass is M10.
+- Kill checks and environments are unaffected otherwise.
+
+## Defaults I'd use unless you say otherwise
+
+- **Barrels** are shuffled like the rest. Early runs then have less gold until you receive
+  them; the director spends the freed credits on chests instead.
+- **Fans** are shuffled. On some maps a fan is how you reach a ledge; until it arrives, that
+  part of the map may be out of reach. (I'll check the affected maps during implementation.)
+- **Not-yet-received kinds are removed silently**, with one line in the log per stage. An
+  `ap_interactables` command lists what's unlocked.
+
+## Open questions
+
+1. Category chests: one item per category and size (6), per size (2), or one for all?
+2. Drones: one item each, or a few groups?
+3. Interactables in the game that aren't on the wiki list: Shrine of Malice, N'Kuhana's
+   Endowment, Collective Shrine of Combat, the poison Shrine of Combat, Drone Upgrade Station,
+   Lemurian Egg, Ancient Sepulcher and its Graves, Warp Gate, Defunct Unit. Shuffle or leave alone?
+4. The "win a run" requirement: endings only, or also the final-boss kills?

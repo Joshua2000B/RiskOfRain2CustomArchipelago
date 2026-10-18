@@ -121,7 +121,7 @@ optionally with variants counted separately. First visits are optional checks.
 
 ## M6: Interactable shuffle
 
-Optional (off by default). Details to be discussed when we get there.
+Optional (off by default). Draft design: [interactables.md](design/interactables.md).
 
 - [ ] Every interactable except default chests and the teleporter is an item: it can't spawn until
       received.
