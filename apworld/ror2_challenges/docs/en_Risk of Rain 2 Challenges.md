@@ -17,7 +17,13 @@ the items you have unlocked.
 
 ## What is the goal?
 
-Win a run with a configurable number of different survivors. Any winning ending counts.
+Up to three parts, each optional, and all enabled parts must be done:
+
+- win a run with a number of different survivors (by default with any winning ending);
+- kill a number of different final bosses (Mithrix, the Twisted Scavenger, and one per DLC);
+- visit every environment, across any number of runs.
+
+Visiting each environment for the first time can also be a check.
 
 ## Which profile is used?
 

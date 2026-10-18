@@ -1,5 +1,5 @@
 {
- "version": "m4-1",
+ "version": "m5-1",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -161,6 +161,9 @@
    "variant_expansions": [
     "DLC1"
    ],
+   "scene_expansions": {
+    "ancientloft": "DLC1"
+   },
    "entry": {
     "from_tier": 1
    },
@@ -176,6 +179,9 @@
    "tier": null,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "arena": null
+   },
    "entry": {
     "from_scenes": [
      "bazaar"
@@ -198,6 +204,12 @@
    "variant_expansions": [
     "DLC2"
    ],
+   "scene_expansions": {
+    "artifactworld": null,
+    "artifactworld01": "DLC2",
+    "artifactworld02": "DLC2",
+    "artifactworld03": "DLC2"
+   },
    "entry": {
     "from_scenes": [
      "skymeadow"
@@ -215,6 +227,9 @@
    "tier": null,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "bazaar": null
+   },
    "entry": {
     "from_tier": 1
    },
@@ -231,6 +246,10 @@
    "tier": 1,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "blackbeach": null,
+    "blackbeach2": null
+   },
    "entry": {
     "start": true
    },
@@ -248,6 +267,9 @@
    "variant_expansions": [
     "DLC4"
    ],
+   "scene_expansions": {
+    "champrush": "DLC4"
+   },
    "entry": {
     "from_tier": 3
    },
@@ -267,6 +289,9 @@
    "variant_expansions": [
     "DLC3"
    ],
+   "scene_expansions": {
+    "computationalexchange": "DLC3"
+   },
    "entry": {
     "from_scenes": [
      "nest",
@@ -292,6 +317,9 @@
    "variant_expansions": [
     "DLC3"
    ],
+   "scene_expansions": {
+    "conduitcanyon": "DLC3"
+   },
    "entry": {
     "from_tier": 3,
     "from_scenes": [
@@ -312,6 +340,9 @@
    "tier": 4,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "dampcavesimple": null
+   },
    "entry": {
     "from_tier": 3
    },
@@ -327,6 +358,9 @@
    "tier": 2,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "foggyswamp": null
+   },
    "entry": {
     "from_tier": 1
    },
@@ -342,6 +376,9 @@
    "tier": 3,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "frozenwall": null
+   },
    "entry": {
     "from_tier": 2
    },
@@ -359,6 +396,9 @@
    "variant_expansions": [
     "DLC4"
    ],
+   "scene_expansions": {
+    "fungal": "DLC4"
+   },
    "entry": {
     "from_tier": 2
    },
@@ -374,6 +414,9 @@
    "tier": null,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "goldshores": null
+   },
    "entry": {
     "from_tier": 2
    },
@@ -390,6 +433,10 @@
    "tier": 1,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "golemplains": null,
+    "golemplains2": null
+   },
    "entry": {
     "start": true
    },
@@ -405,6 +452,9 @@
    "tier": 2,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "goolake": null
+   },
    "entry": {
     "from_tier": 1
    },
@@ -423,6 +473,10 @@
    "variant_expansions": [
     "DLC2"
    ],
+   "scene_expansions": {
+    "habitat": "DLC2",
+    "habitatfall": "DLC2"
+   },
    "entry": {
     "from_tier": 2
    },
@@ -440,6 +494,9 @@
    "variant_expansions": [
     "DLC2"
    ],
+   "scene_expansions": {
+    "helminthroost": "DLC2"
+   },
    "entry": {
     "from_tier": 4
    },
@@ -458,6 +515,10 @@
    "variant_expansions": [
     "DLC3"
    ],
+   "scene_expansions": {
+    "ironalluvium": "DLC3",
+    "ironalluvium2": "DLC3"
+   },
    "entry": {
     "from_tier": 2
    },
@@ -476,6 +537,10 @@
    "variant_expansions": [
     "DLC2"
    ],
+   "scene_expansions": {
+    "lakes": null,
+    "lakesnight": "DLC2"
+   },
    "entry": {
     "start": true
    },
@@ -493,6 +558,9 @@
    "variant_expansions": [
     "DLC2"
    ],
+   "scene_expansions": {
+    "lemuriantemple": "DLC2"
+   },
    "entry": {
     "from_tier": 1
    },
@@ -508,6 +576,9 @@
    "tier": null,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "limbo": null
+   },
    "entry": {
     "from_tier": 3,
     "events": [
@@ -530,6 +601,9 @@
    "variant_expansions": [
     "DLC2"
    ],
+   "scene_expansions": {
+    "meridian": "DLC2"
+   },
    "entry": {
     "from_tier": 3
    },
@@ -547,6 +621,9 @@
    "variant_expansions": [
     "DLC4"
    ],
+   "scene_expansions": {
+    "mire": "DLC4"
+   },
    "entry": {
     "from_tier": 2
    },
@@ -562,6 +639,9 @@
    "tier": null,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "moon2": null
+   },
    "entry": {
     "from_tier": 5
    },
@@ -577,6 +657,9 @@
    "tier": null,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "mysteryspace": null
+   },
    "entry": {
     "from_tier": 3,
     "events": [
@@ -597,6 +680,9 @@
    "variant_expansions": [
     "DLC3"
    ],
+   "scene_expansions": {
+    "nest": "DLC3"
+   },
    "entry": {
     "from_tier": 1
    },
@@ -614,6 +700,9 @@
    "variant_expansions": [
     "DLC3"
    ],
+   "scene_expansions": {
+    "repurposedcrater": "DLC3"
+   },
    "entry": {
     "from_tier": 3
    },
@@ -629,6 +718,9 @@
    "tier": 4,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "rootjungle": null
+   },
    "entry": {
     "from_tier": 3
    },
@@ -646,6 +738,9 @@
    "variant_expansions": [
     "DLC4"
    ],
+   "scene_expansions": {
+    "sanctum": "DLC4"
+   },
    "entry": {
     "from_tier": 3
    },
@@ -661,6 +756,9 @@
    "tier": 4,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "shipgraveyard": null
+   },
    "entry": {
     "from_tier": 3
    },
@@ -676,6 +774,9 @@
    "tier": 5,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "skymeadow": null
+   },
    "entry": {
     "from_tier": 4
    },
@@ -693,6 +794,9 @@
    "variant_expansions": [
     "DLC1"
    ],
+   "scene_expansions": {
+    "snowyforest": "DLC1"
+   },
    "entry": {
     "start": true
    },
@@ -710,6 +814,9 @@
    "variant_expansions": [
     "DLC3"
    ],
+   "scene_expansions": {
+    "solusweb": "DLC3"
+   },
    "entry": {
     "from_scenes": [
      "solutionalhaunt"
@@ -731,6 +838,9 @@
    "variant_expansions": [
     "DLC3"
    ],
+   "scene_expansions": {
+    "solutionalhaunt": "DLC3"
+   },
    "entry": {
     "from_tier": 4
    },
@@ -752,6 +862,11 @@
    "variant_expansions": [
     "DLC4"
    ],
+   "scene_expansions": {
+    "soul1": "DLC4",
+    "sad1": "DLC4",
+    "surv2": "DLC4"
+   },
    "entry": {
     "from_scenes": [
      "fungal",
@@ -780,6 +895,9 @@
    "variant_expansions": [
     "DLC1"
    ],
+   "scene_expansions": {
+    "sulfurpools": "DLC1"
+   },
    "entry": {
     "from_tier": 2
    },
@@ -797,6 +915,9 @@
    "variant_expansions": [
     "DLC4"
    ],
+   "scene_expansions": {
+    "ultima": "DLC4"
+   },
    "entry": {
     "from_scenes": [
      "champrush"
@@ -819,6 +940,10 @@
    "variant_expansions": [
     "DLC2"
    ],
+   "scene_expansions": {
+    "village": "DLC2",
+    "villagenight": "DLC2"
+   },
    "entry": {
     "start": true
    },
@@ -836,6 +961,9 @@
    "variant_expansions": [
     "DLC1"
    ],
+   "scene_expansions": {
+    "voidraid": "DLC1"
+   },
    "entry": {
     "from_scenes": [
      "voidstage",
@@ -856,6 +984,9 @@
    "variant_expansions": [
     "DLC1"
    ],
+   "scene_expansions": {
+    "voidstage": "DLC1"
+   },
    "entry": {
     "from_scenes": [
      "arena"
@@ -873,6 +1004,9 @@
    "tier": 3,
    "expansion": null,
    "variant_expansions": [],
+   "scene_expansions": {
+    "wispgraveyard": null
+   },
    "entry": {
     "from_tier": 2
    },
@@ -1084,6 +1218,38 @@
    "seconds": 5
   }
  },
+ "final_bosses": [
+  {
+   "id": "Mithrix",
+   "name": "Mithrix",
+   "kill": "kill:Mithrix"
+  },
+  {
+   "id": "TwistedScavenger",
+   "name": "Twisted Scavenger",
+   "kill": "kill:TwistedScavenger"
+  },
+  {
+   "id": "Voidling",
+   "name": "Voidling",
+   "kill": "kill:Voidling"
+  },
+  {
+   "id": "FalseSon",
+   "name": "False Son",
+   "kill": "kill:FalseSon"
+  },
+  {
+   "id": "SolusHeart",
+   "name": "Solus Heart",
+   "kill": "kill:SolusHeart"
+  },
+  {
+   "id": "EchoOfProvidence",
+   "name": "Echo of Providence",
+   "kill": "kill:EchoOfProvidence"
+  }
+ ],
  "items": [
   {
    "key": "unlock:Characters.Mage",
@@ -12141,11 +12307,11 @@
    ],
    "rules": {
     "scenes": [
-     "champrush"
+     "ultima"
     ]
    },
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -12355,11 +12521,11 @@
    ],
    "rules": {
     "scenes": [
-     "champrush"
+     "ultima"
     ]
    },
    "tags": [
-    "experimental"
+    "verify"
    ]
   },
   {
@@ -12464,6 +12630,1008 @@
    },
    "tags": [
     "custom"
+   ]
+  },
+  {
+   "key": "visit:env:ancientloft",
+   "name": "Visit Aphelian Sanctuary",
+   "id": 13000,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "ancientloft"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "ancientloft"
+   ]
+  },
+  {
+   "key": "visit:env:arena",
+   "name": "Visit Void Fields",
+   "id": 13001,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "arena"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "arena"
+   ]
+  },
+  {
+   "key": "visit:env:artifactworld",
+   "name": "Visit Bulwark's Ambry",
+   "id": 13002,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "artifactworld",
+    "artifactworld01",
+    "artifactworld02",
+    "artifactworld03"
+   ]
+  },
+  {
+   "key": "visit:scene:artifactworld01",
+   "name": "Visit Bulwark's Ambry (2)",
+   "id": 13003,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "artifactworld01"
+   ]
+  },
+  {
+   "key": "visit:scene:artifactworld02",
+   "name": "Visit Bulwark's Ambry (3)",
+   "id": 13004,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "artifactworld02"
+   ]
+  },
+  {
+   "key": "visit:scene:artifactworld03",
+   "name": "Visit Bulwark's Ambry (4)",
+   "id": 13005,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "artifactworld"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "artifactworld03"
+   ]
+  },
+  {
+   "key": "visit:env:bazaar",
+   "name": "Visit Bazaar Between Time",
+   "id": 13006,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "bazaar"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "bazaar"
+   ]
+  },
+  {
+   "key": "visit:env:blackbeach",
+   "name": "Visit Distant Roost",
+   "id": 13007,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "blackbeach"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "blackbeach",
+    "blackbeach2"
+   ]
+  },
+  {
+   "key": "visit:scene:blackbeach2",
+   "name": "Visit Distant Roost (2)",
+   "id": 13008,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "blackbeach"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "blackbeach2"
+   ]
+  },
+  {
+   "key": "visit:env:champrush",
+   "name": "Visit Soulbound Threshold",
+   "id": 13009,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "champrush"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "champrush"
+   ]
+  },
+  {
+   "key": "visit:env:computationalexchange",
+   "name": "Visit Computational Exchange",
+   "id": 13010,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "computationalexchange"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "computationalexchange"
+   ]
+  },
+  {
+   "key": "visit:env:conduitcanyon",
+   "name": "Visit Conduit Canyon",
+   "id": 13011,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "conduitcanyon"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "conduitcanyon"
+   ]
+  },
+  {
+   "key": "visit:env:dampcavesimple",
+   "name": "Visit Abyssal Depths",
+   "id": 13012,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "dampcavesimple"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "dampcavesimple"
+   ]
+  },
+  {
+   "key": "visit:env:foggyswamp",
+   "name": "Visit Wetland Aspect",
+   "id": 13013,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "foggyswamp"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "foggyswamp"
+   ]
+  },
+  {
+   "key": "visit:env:frozenwall",
+   "name": "Visit Rallypoint Delta",
+   "id": 13014,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "frozenwall"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "frozenwall"
+   ]
+  },
+  {
+   "key": "visit:env:fungal",
+   "name": "Visit Damp Caverns",
+   "id": 13015,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "fungal"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "fungal"
+   ]
+  },
+  {
+   "key": "visit:env:goldshores",
+   "name": "Visit Gilded Coast",
+   "id": 13016,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "goldshores"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "goldshores"
+   ]
+  },
+  {
+   "key": "visit:env:golemplains",
+   "name": "Visit Titanic Plains",
+   "id": 13017,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "golemplains"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "golemplains",
+    "golemplains2"
+   ]
+  },
+  {
+   "key": "visit:scene:golemplains2",
+   "name": "Visit Titanic Plains (2)",
+   "id": 13018,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "golemplains"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "golemplains2"
+   ]
+  },
+  {
+   "key": "visit:env:goolake",
+   "name": "Visit Abandoned Aqueduct",
+   "id": 13019,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "goolake"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "goolake"
+   ]
+  },
+  {
+   "key": "visit:env:habitat",
+   "name": "Visit Treeborn Colony",
+   "id": 13020,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "habitat"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "habitat",
+    "habitatfall"
+   ]
+  },
+  {
+   "key": "visit:scene:habitatfall",
+   "name": "Visit Golden Dieback",
+   "id": 13021,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "habitat"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "habitatfall"
+   ]
+  },
+  {
+   "key": "visit:env:helminthroost",
+   "name": "Visit Helminth Hatchery",
+   "id": 13022,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "helminthroost"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "helminthroost"
+   ]
+  },
+  {
+   "key": "visit:env:ironalluvium",
+   "name": "Visit Iron Alluvium",
+   "id": 13023,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "ironalluvium"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "ironalluvium",
+    "ironalluvium2"
+   ]
+  },
+  {
+   "key": "visit:scene:ironalluvium2",
+   "name": "Visit Iron Auroras",
+   "id": 13024,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "ironalluvium"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "ironalluvium2"
+   ]
+  },
+  {
+   "key": "visit:env:lakes",
+   "name": "Visit Verdant Falls",
+   "id": 13025,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "lakes"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "lakes",
+    "lakesnight"
+   ]
+  },
+  {
+   "key": "visit:scene:lakesnight",
+   "name": "Visit Viscous Falls",
+   "id": 13026,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "lakes"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "lakesnight"
+   ]
+  },
+  {
+   "key": "visit:env:lemuriantemple",
+   "name": "Visit Reformed Altar",
+   "id": 13027,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "lemuriantemple"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "lemuriantemple"
+   ]
+  },
+  {
+   "key": "visit:env:limbo",
+   "name": "Visit A Moment, Whole",
+   "id": 13028,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "limbo"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "limbo"
+   ]
+  },
+  {
+   "key": "visit:env:meridian",
+   "name": "Visit Prime Meridian",
+   "id": 13029,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "meridian"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "meridian"
+   ]
+  },
+  {
+   "key": "visit:env:mire",
+   "name": "Visit Tenebrous Quagmire",
+   "id": 13030,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "mire"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "mire"
+   ]
+  },
+  {
+   "key": "visit:env:moon2",
+   "name": "Visit Commencement",
+   "id": 13031,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "moon2"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "moon2"
+   ]
+  },
+  {
+   "key": "visit:env:mysteryspace",
+   "name": "Visit A Moment, Fractured",
+   "id": 13032,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "mysteryspace"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "mysteryspace"
+   ]
+  },
+  {
+   "key": "visit:env:nest",
+   "name": "Visit Pretender's Precipice",
+   "id": 13033,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "nest"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "nest"
+   ]
+  },
+  {
+   "key": "visit:env:repurposedcrater",
+   "name": "Visit Repurposed Crater",
+   "id": 13034,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "repurposedcrater"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "repurposedcrater"
+   ]
+  },
+  {
+   "key": "visit:env:rootjungle",
+   "name": "Visit Sundered Grove",
+   "id": 13035,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "rootjungle"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "rootjungle"
+   ]
+  },
+  {
+   "key": "visit:env:sanctum",
+   "name": "Visit Lurid Basilica",
+   "id": 13036,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "sanctum"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "sanctum"
+   ]
+  },
+  {
+   "key": "visit:env:shipgraveyard",
+   "name": "Visit Siren's Call",
+   "id": 13037,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "shipgraveyard"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "shipgraveyard"
+   ]
+  },
+  {
+   "key": "visit:env:skymeadow",
+   "name": "Visit Sky Meadow",
+   "id": 13038,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "skymeadow"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "skymeadow"
+   ]
+  },
+  {
+   "key": "visit:env:snowyforest",
+   "name": "Visit Siphoned Forest",
+   "id": 13039,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "snowyforest"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "snowyforest"
+   ]
+  },
+  {
+   "key": "visit:env:solusweb",
+   "name": "Visit Neural Sanctum",
+   "id": 13040,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "solusweb"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "solusweb"
+   ]
+  },
+  {
+   "key": "visit:env:solutionalhaunt",
+   "name": "Visit Solutional Haunt",
+   "id": 13041,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "scenes": [
+     "solutionalhaunt"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "solutionalhaunt"
+   ]
+  },
+  {
+   "key": "visit:env:soul1",
+   "name": "Visit Winnowings",
+   "id": 13042,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "soul1"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "soul1",
+    "sad1",
+    "surv2"
+   ]
+  },
+  {
+   "key": "visit:scene:soul1",
+   "name": "Visit Winnowing of Mortality",
+   "id": 13043,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "soul1"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "soul1"
+   ]
+  },
+  {
+   "key": "visit:scene:sad1",
+   "name": "Visit Winnowing of Predation",
+   "id": 13044,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "soul1"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "sad1"
+   ]
+  },
+  {
+   "key": "visit:scene:surv2",
+   "name": "Visit Winnowing of Survival",
+   "id": 13045,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "soul1"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "surv2"
+   ]
+  },
+  {
+   "key": "visit:env:sulfurpools",
+   "name": "Visit Sulfur Pools",
+   "id": 13046,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "sulfurpools"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "sulfurpools"
+   ]
+  },
+  {
+   "key": "visit:env:ultima",
+   "name": "Visit Terminal Lucidity",
+   "id": 13047,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "scenes": [
+     "ultima"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "ultima"
+   ]
+  },
+  {
+   "key": "visit:env:village",
+   "name": "Visit Shattered Abodes",
+   "id": 13048,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "village"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "village",
+    "villagenight"
+   ]
+  },
+  {
+   "key": "visit:scene:villagenight",
+   "name": "Visit Disturbed Impact",
+   "id": 13049,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "scenes": [
+     "village"
+    ]
+   },
+   "tags": [
+    "split"
+   ],
+   "visit_scenes": [
+    "villagenight"
+   ]
+  },
+  {
+   "key": "visit:env:voidraid",
+   "name": "Visit The Planetarium",
+   "id": 13050,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "voidraid"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "voidraid"
+   ]
+  },
+  {
+   "key": "visit:env:voidstage",
+   "name": "Visit Void Locus",
+   "id": 13051,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "scenes": [
+     "voidstage"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "voidstage"
+   ]
+  },
+  {
+   "key": "visit:env:wispgraveyard",
+   "name": "Visit Scorched Acres",
+   "id": 13052,
+   "kind": "visit",
+   "category": "visits",
+   "expansions": [],
+   "rules": {
+    "scenes": [
+     "wispgraveyard"
+    ]
+   },
+   "tags": [],
+   "visit_scenes": [
+    "wispgraveyard"
    ]
   }
  ]

@@ -20,6 +20,7 @@ SURVIVORS = {survivor["name"]: survivor for survivor in CATALOG["survivors"]}
 SURVIVOR_ITEMS = {item["survivor"]: item["name"] for item in CATALOG["items"] if item["kind"] == "survivor"}
 FILLER_ITEM = "Lunar Coins"
 VICTORY_EVENT = "Survivor Victory"
+FINAL_BOSS_EVENT = "Final Boss Defeated"
 LOOP_HUB = "After Stage 5"
 
 EXPANSION_OPTIONS = {
@@ -88,6 +89,7 @@ class RoR2ChallengesWorld(World):
         "Monster Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_monsters", "special_monsters")},
         "Boss Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_bosses", "special_bosses")},
         "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
+        "Visits": {l["name"] for l in CATALOG["locations"] if l["kind"] == "visit"},
     }
 
     # Filled in generate_early.
@@ -96,7 +98,10 @@ class RoR2ChallengesWorld(World):
     environments: dict[str, dict[str, Any]]  # base scene name -> environment
     endings: dict[str, dict[str, Any]]
     accepted_endings: list[str]
-    goal: int
+    goal: int  # survivor wins needed (0: that goal part is off)
+    final_bosses: list[dict[str, Any]]  # final bosses that exist in this seed
+    boss_goal: int
+    exploration_targets: list[list[str]]  # each target: scenes, any of which counts as visiting it
     included_locations: list[dict[str, Any]]
     progression_items: set[str]
     starting_environment: str | None
@@ -127,6 +132,18 @@ class RoR2ChallengesWorld(World):
             raise OptionError(f"{self.player_name}: none of the accepted endings is available with the enabled DLCs.")
 
         self.goal = min(self.options.goal_survivor_wins.value, len(self.survivors))
+        self.final_bosses = [b for b in CATALOG["final_bosses"] if self.can_ever_meet(LOCATIONS_BY_KEY[b["kill"]])]
+        self.boss_goal = min(self.options.goal_final_bosses.value, len(self.final_bosses))
+        self.exploration_targets = []
+        if self.options.goal_exploration:
+            for base, env in sorted(self.environments.items()):
+                scenes = [scene for scene in env["scenes"] if self.expansions_enabled([env["scene_expansions"][scene]])]
+                if self.options.split_variants:
+                    self.exploration_targets += [[scene] for scene in scenes]
+                else:
+                    self.exploration_targets.append(scenes)
+        if not (self.goal or self.boss_goal or self.exploration_targets):
+            raise OptionError(f"{self.player_name}: no goal part is enabled (survivor wins, final bosses or exploration).")
 
         self.included_locations = [l for l in CATALOG["locations"] if self.location_included(l)]
 
@@ -188,6 +205,16 @@ class RoR2ChallengesWorld(World):
         elif location["kind"] == "kill":
             if location["category"] not in self.options.kill_checks.value:
                 return False
+        elif location["kind"] == "visit":
+            if not self.options.visit_checks:
+                return False
+            split_location = location["key"].startswith("visit:scene:")
+            if not self.options.split_variants:
+                return not split_location
+            # Split: every scene has its own location; an environment's base scene may use the
+            # environment's location instead.
+            if not split_location:
+                return f"visit:scene:{location['rules']['scenes'][0]}" not in LOCATIONS_BY_KEY
         for kill_key in rules.get("kills", []):
             if not self.can_ever_meet(LOCATIONS_BY_KEY[kill_key]):
                 return False
@@ -233,6 +260,10 @@ class RoR2ChallengesWorld(World):
         for survivor in self.survivors.values():
             event = RoR2ChallengesLocation(self.player, f"Victory as {survivor['display']}", None, menu)
             event.place_locked_item(RoR2ChallengesItem(VICTORY_EVENT, ItemClassification.progression, None, self.player))
+            menu.locations.append(event)
+        for boss in self.final_bosses:
+            event = RoR2ChallengesLocation(self.player, f"Final boss: {boss['name']}", None, menu)
+            event.place_locked_item(RoR2ChallengesItem(FINAL_BOSS_EVENT, ItemClassification.progression, None, self.player))
             menu.locations.append(event)
 
     def add_event(self, region: Region, name: str) -> None:
@@ -309,7 +340,26 @@ class RoR2ChallengesWorld(World):
             self.get_location(location["name"]).access_rule = self.win_rule(rules) if location["kind"] == "win" else self.location_rule(rules)
         for survivor in self.survivors.values():
             self.get_location(f"Victory as {survivor['display']}").access_rule = self.win_rule({"survivor": survivor["name"]})
-        self.multiworld.completion_condition[self.player] = lambda state: state.has(VICTORY_EVENT, self.player, self.goal)
+        for boss in self.final_bosses:
+            self.get_location(f"Final boss: {boss['name']}").access_rule = self.location_rule(LOCATIONS_BY_KEY[boss["kill"]]["rules"])
+        self.multiworld.completion_condition[self.player] = self.goal_rule()
+
+    def goal_rule(self) -> Callable[[CollectionState], bool]:
+        """Every enabled goal part: survivor wins, final bosses, exploration."""
+        player, wins, bosses = self.player, self.goal, self.boss_goal
+        regions = sorted({env_region_name(self.environments[self.base_scene(target[0])]) for target in self.exploration_targets})
+
+        def rule(state: CollectionState) -> bool:
+            if wins and not state.has(VICTORY_EVENT, player, wins):
+                return False
+            if bosses and not state.has(FINAL_BOSS_EVENT, player, bosses):
+                return False
+            return all(state.can_reach_region(region, player) for region in regions)
+
+        return rule
+
+    def base_scene(self, scene: str) -> str:
+        return next(base for base, env in self.environments.items() if scene in env["scenes"])
 
     def win_rule(self, rules: dict[str, Any]) -> Callable[[CollectionState], bool]:
         base = self.location_rule(rules)
@@ -397,6 +447,21 @@ class RoR2ChallengesWorld(World):
         for name in precollect:
             self.multiworld.push_precollected(self.create_item(name))
 
+    def visit_locations(self) -> dict[str, str]:
+        """Scene -> visit location key, for the visit checks in this seed."""
+        result = {}
+        for location in self.included_locations:
+            if location["kind"] != "visit":
+                continue
+            base = location["rules"]["scenes"][0]
+            env = self.environments[base]
+            scenes = [s for s in location["visit_scenes"] if self.expansions_enabled([env["scene_expansions"][s]])]
+            if self.options.split_variants and location["key"].startswith("visit:env:"):
+                scenes = [base]
+            for scene in scenes:
+                result[scene] = location["key"]
+        return result
+
     def pre_fill(self) -> None:
         # Solo seeds: fill needs checks that are doable with the starting items. Options that leave none
         # (for example only skins, or only artifact trials and special bosses) can't generate.
@@ -420,6 +485,11 @@ class RoR2ChallengesWorld(World):
         return {
             "catalog_version": CATALOG["version"],
             "goal_survivor_wins": self.goal,
+            "goal_final_bosses": self.boss_goal,
+            "final_boss_bodies": {body: key for body, key in CATALOG["kill_bodies"].items()
+                                  if key in {b["kill"] for b in self.final_bosses}},
+            "goal_exploration": self.exploration_targets,
+            "visit_locations": self.visit_locations(),
             "starting_survivors": self.options.starting_survivors.current_key,
             # Every survivor that starts unlocked, also from DLCs outside the seed (they give no checks).
             "gated_survivors": sorted(s["name"] for s in CATALOG["survivors"] if s["unlockable"] is None)

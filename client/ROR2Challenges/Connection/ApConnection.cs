@@ -23,12 +23,16 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal const string SupportedCatalogPrefix = "m4-";
+        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-" };
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
         private static Dictionary<long, string> _itemPayloads = new Dictionary<long, string>();
         private static int _goalSurvivorWins = int.MaxValue;
+        private static int _goalFinalBosses;
+        private static Dictionary<string, string> _finalBossBodies = new Dictionary<string, string>();
+        private static List<List<string>> _explorationTargets = new List<List<string>>();
+        private static Dictionary<string, string> _visitLocations = new Dictionary<string, string>();
         private static HashSet<string> _acceptedEndings = new HashSet<string>();
         private static Dictionary<string, string> _killBodies = new Dictionary<string, string>();
         private static bool _goalSent;
@@ -57,10 +61,28 @@ namespace ROR2Challenges.Connection
                     return;
                 }
                 SendLocations("win:" + survivor);
+                if (_goalSurvivorWins > 0 && (_goalFinalBosses > 0 || _explorationTargets.Count > 0)) ReportGoalProgress();
+                EvaluateGoal();
+            };
+            VisitTracker.SceneVisitedFirstTime += scene =>
+            {
+                if (!IsConnected) return; // Sent on the next connect.
+                if (_visitLocations.TryGetValue(scene, out var key) && _locationIds.TryGetValue(key, out var id)
+                    && !_session.Locations.AllLocationsChecked.Contains(id))
+                {
+                    SendLocations(key);
+                    Notify.Chat($"Visit check: <color=#7cf0ff>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
+                }
+                if (_explorationTargets.Any(t => t.Contains(scene))) ReportGoalProgress();
                 EvaluateGoal();
             };
             KillTracker.BodyKilledFirstTime += body =>
             {
+                if (IsConnected && _finalBossBodies.ContainsKey(body))
+                {
+                    ReportGoalProgress();
+                    EvaluateGoal();
+                }
                 if (!IsConnected || !_killBodies.TryGetValue(body, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
                 if (_session.Locations.AllLocationsChecked.Contains(id)) return; // another body of the same monster
                 SendLocations(key);
@@ -191,12 +213,23 @@ namespace ROR2Challenges.Connection
             try
             {
                 var catalog = slotData.TryGetValue("catalog_version", out var version) ? version?.ToString() : null;
-                if (catalog == null || !catalog.StartsWith(SupportedCatalogPrefix))
+                if (catalog == null || !SupportedCatalogPrefixes.Any(catalog.StartsWith))
                 {
                     Notify.Chat($"This seed was made with an incompatible apworld (catalog {catalog ?? "missing"}); update the mod or the apworld.");
                     return false;
                 }
                 _goalSurvivorWins = Convert.ToInt32(slotData["goal_survivor_wins"]);
+                // Goal parts and visit checks arrived in M5; older seeds have only survivor wins.
+                _goalFinalBosses = slotData.TryGetValue("goal_final_bosses", out var bosses) ? Convert.ToInt32(bosses) : 0;
+                _finalBossBodies = slotData.TryGetValue("final_boss_bodies", out var bossBodies)
+                    ? ((JObject)bossBodies).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
+                    : new Dictionary<string, string>();
+                _explorationTargets = slotData.TryGetValue("goal_exploration", out var targets)
+                    ? ((JArray)targets).Select(t => ((JArray)t).Values<string>().ToList()).ToList()
+                    : new List<List<string>>();
+                _visitLocations = slotData.TryGetValue("visit_locations", out var visits)
+                    ? ((JObject)visits).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
+                    : new Dictionary<string, string>();
                 _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
                 _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
                 ChallengeInterceptor.AwardLunarCoins = Convert.ToBoolean(slotData["challenge_lunar_coins"]);
@@ -234,6 +267,7 @@ namespace ROR2Challenges.Connection
             var keys = store.CompletedChallenges.Select(id => "ach:" + id)
                 .Concat(store.CompletedCustom)
                 .Concat(store.KilledBodies.Where(_killBodies.ContainsKey).Select(body => _killBodies[body]))
+                .Concat(store.VisitedScenes.Where(_visitLocations.ContainsKey).Select(scene => _visitLocations[scene]))
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))
                 .Distinct()
                 .ToArray();
@@ -328,15 +362,56 @@ namespace ROR2Challenges.Connection
             }
         }
 
+        /// <summary>Progress on each enabled goal part, e.g. "survivor wins 1/3", or null when not connected.</summary>
+        internal static List<(string Part, int Done, int Needed)> GoalProgress()
+        {
+            if (!IsConnected || ProfileGuard.ActiveProfile == null) return null;
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            var parts = new List<(string, int, int)>();
+            if (_goalSurvivorWins > 0)
+            {
+                var checkedIds = new HashSet<long>(_session.Locations.AllLocationsChecked);
+                parts.Add(("survivor wins", _locationIds.Count(p => p.Key.StartsWith("win:") && checkedIds.Contains(p.Value)), _goalSurvivorWins));
+            }
+            if (_goalFinalBosses > 0)
+            {
+                var bosses = store.KilledBodies.Where(_finalBossBodies.ContainsKey).Select(b => _finalBossBodies[b]).Distinct().Count();
+                parts.Add(("final bosses", bosses, _goalFinalBosses));
+            }
+            if (_explorationTargets.Count > 0)
+                parts.Add(("environments visited", _explorationTargets.Count(t => t.Any(store.VisitedScenes.Contains)), _explorationTargets.Count));
+            return parts;
+        }
+
+        internal static string DescribeGoal()
+        {
+            var parts = GoalProgress();
+            if (parts == null) return "not connected";
+            return string.Join(", ", parts.Select(p => $"{p.Part} {Math.Min(p.Done, p.Needed)}/{p.Needed}")) + (_goalSent ? "; goal complete" : "");
+        }
+
+        /// <summary>Unvisited exploration targets, for ap_status.</summary>
+        internal static IEnumerable<string> UnvisitedTargets()
+        {
+            if (ProfileGuard.ActiveProfile == null) return Enumerable.Empty<string>();
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            return _explorationTargets.Where(t => !t.Any(store.VisitedScenes.Contains)).Select(t => string.Join("/", t));
+        }
+
+        private static void ReportGoalProgress()
+        {
+            if (!_goalSent && GoalProgress() != null) Notify.Chat($"Goal progress: {DescribeGoal()}");
+        }
+
         private static void EvaluateGoal()
         {
             if (!IsConnected || _goalSent) return;
-            var checkedIds = new HashSet<long>(_session.Locations.AllLocationsChecked);
-            var wins = _locationIds.Count(p => p.Key.StartsWith("win:") && checkedIds.Contains(p.Value));
-            if (wins < _goalSurvivorWins) return;
+            var parts = GoalProgress();
+            if (parts == null || parts.Count == 0 || parts.Any(p => p.Done < p.Needed)) return;
+            var progress = DescribeGoal();
             _session.SetGoalAchieved();
             _goalSent = true;
-            Notify.Chat($"<color=#7cff9a>Goal complete!</color> ({wins} survivor wins checked, {_goalSurvivorWins} needed)");
+            Notify.Chat($"<color=#7cff9a>Goal complete!</color> ({progress})");
         }
     }
 }

@@ -105,10 +105,18 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
 Three goal parts, each switched on independently; the goal is reached when **every enabled part**
 is complete (at least one must be enabled).
 
-- [ ] **Survivor wins** (the current goal): win a run with *N* different survivors.
-- [ ] **Boss hunt**: kill *X* of the final bosses (*X* capped by the bosses the enabled DLCs have).
-- [ ] **Exploration**: visit every environment in the seed, across any number of runs.
-- [ ] Options, logic (completion condition), slot data, client goal tracking, tests, playtest.
+Decided 2026-10-17: the final bosses are Mithrix, the Twisted Scavenger, the Voidling, the False
+Son, the Solus Heart and the Echo of Providence. Exploration covers every environment in the seed,
+optionally with variants counted separately. First visits are optional checks.
+
+- [x] **Survivor wins** (the current goal): win a run with *N* different survivors (0 = off).
+- [x] **Boss hunt**: kill *X* of the final bosses (*X* capped by the bosses the enabled DLCs have).
+- [x] **Exploration**: visit every environment in the seed, across any number of runs; option to
+      count variants separately (`split_variants`).
+- [x] Visit checks ("Visit <environment>", or per variant), optional.
+- [x] Options, logic, slot data, client goal tracking, tests (80), fuzz (30 seeds), automated
+      end-to-end check (all three parts; the goal completed only once the last one did).
+- [ ] Playtest ([m5-playtest.md](testing/m5-playtest.md)).
 
 ## M6: Interactable shuffle
 

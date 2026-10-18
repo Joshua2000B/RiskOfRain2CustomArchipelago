@@ -30,11 +30,45 @@ class DLCHallowedConcepts(Toggle):
 
 
 class GoalSurvivorWins(Range):
-    """How many different survivors you must win a run with. Capped at the number of survivors available."""
-    display_name = "Survivor Wins for Goal"
-    range_start = 1
+    """
+    Goal part: win a run with this many different survivors (capped at the survivors available).
+    0 turns this part off. The goal is complete when every enabled part is.
+    """
+    display_name = "Goal: Survivor Wins"
+    range_start = 0
     range_end = 21
     default = 3
+
+
+class GoalFinalBosses(Range):
+    """
+    Goal part: kill this many different final bosses: Mithrix, the Twisted Scavenger, the Voidling (SotV),
+    the False Son (SotS), the Solus Heart (AC) and the Echo of Providence (HC). Capped at the ones
+    the enabled DLCs have. 0 turns this part off.
+    """
+    display_name = "Goal: Final Bosses"
+    range_start = 0
+    range_end = 6
+    default = 0
+
+
+class GoalExploration(Toggle):
+    """Goal part: visit every environment in the seed, across any number of runs."""
+    display_name = "Goal: Exploration"
+
+
+class VisitChecks(Toggle):
+    """The first visit to each environment is a check ("Visit <environment>")."""
+    display_name = "Visit Checks"
+
+
+class SplitVariants(Toggle):
+    """
+    For the exploration goal and visit checks, count environment variants separately: Titanic Plains
+    and its second layout, Treeborn Colony and Golden Dieback, the four Bulwark's Ambries, the three
+    Winnowings, and so on. Each environment is still one item.
+    """
+    display_name = "Split Environment Variants"
 
 
 class AcceptedEndings(OptionSet):
@@ -144,6 +178,8 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     dlc_alloyed_collective: DLCAlloyedCollective
     dlc_hallowed_concepts: DLCHallowedConcepts
     goal_survivor_wins: GoalSurvivorWins
+    goal_final_bosses: GoalFinalBosses
+    goal_exploration: GoalExploration
     starting_survivors: StartingSurvivors
     accepted_endings: AcceptedEndings
     environment_shuffle: EnvironmentShuffle
@@ -151,14 +187,17 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     excluded_challenge_tags: ExcludedChallengeTags
     grind_challenges: GrindChallenges
     kill_checks: KillChecks
+    visit_checks: VisitChecks
+    split_variants: SplitVariants
     skins: Skins
     challenge_lunar_coins: ChallengeLunarCoins
 
 
 option_groups = [
     OptionGroup("Content", [DLCSurvivorsOfTheVoid, DLCSeekersOfTheStorm, DLCAlloyedCollective, DLCHallowedConcepts]),
-    OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings]),
-    OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks]),
+    OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings, GoalFinalBosses, GoalExploration]),
+    OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
+                           SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, Skins, ChallengeLunarCoins]),
 ]
 

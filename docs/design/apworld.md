@@ -139,8 +139,29 @@ Menu
 
 ### Goal
 
-- Option `goal_survivor_wins` (Range 1–20, default 3). `generate_early` caps or rejects it
-  against the number of survivors available in this seed.
+Since M5 the goal has three parts. Each is switched on by its own option, and the goal is
+complete when **every enabled part** is (at least one must be on):
+
+| Part | Option | Done when |
+|---|---|---|
+| Survivor wins | `goal_survivor_wins` (Range 0–21, default 3; 0 = off) | *N* different survivors have won a run with an accepted ending |
+| Final bosses | `goal_final_bosses` (Range 0–6, default 0) | *X* different final bosses are dead: Mithrix, Twisted Scavenger, Voidling (SotV), False Son (SotS), Solus Heart (AC), Echo of Providence (HC). Capped at the ones the seed's DLCs have. |
+| Exploration | `goal_exploration` (Toggle, default off) | every environment in the seed has been visited, across any number of runs. With `split_variants`, every variant scene counts separately (Golden Dieback, the four Bulwark's Ambries, the three Winnowings, …). |
+
+Logic: `Victory as X` events (survivor wins), `Final boss: X` events (each with its kill check's
+rules), and reachability of every environment region (exploration). Slot data carries
+`goal_final_bosses`, `final_boss_bodies` (body → boss) and `goal_exploration` (a list of targets,
+each a list of scenes any of which counts). The client counts bosses from its first-kill record
+and visits from its own visit record, reports progress in chat, and shows it in `ap_status`.
+
+**Visit checks** (`visit_checks`, default off): "Visit <environment>" for each environment, or,
+with `split_variants`, one per variant scene (duplicate names are numbered: "Visit Titanic Plains
+(2)", "Visit Bulwark's Ambry (2)"…; the Winnowings use each trial's own name). Slot data
+`visit_locations` maps scene → location key.
+
+Survivor wins in detail:
+
+- `goal_survivor_wins` is capped against the number of survivors available in this seed.
 - Option `accepted_endings` (OptionSet) controls which win types count. The client gets this
   through slot data. Each win type is only offered when its DLC is enabled:
 
@@ -168,7 +189,12 @@ Menu
 |---|---|---|
 | `dlc_survivors_of_the_void` / `dlc_seekers_of_the_storm` | Toggle | off |
 | `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (paths from game code; full logic check in M10) | off |
-| `goal_survivor_wins` | Range 1–21, capped at the survivors available | 3 |
+| `goal_survivor_wins` | Range 0–21, capped at the survivors available (0 = off) | 3 |
+| `goal_final_bosses` | Range 0–6, capped at the final bosses available (0 = off) | 0 |
+| `goal_exploration` | Toggle | off |
+| `visit_checks` | Toggle | off |
+| `split_variants` | Toggle (exploration goal and visit checks count variants separately) | off |
+| `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
 | `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
@@ -267,7 +293,7 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges | 10000 / 11000 / 11200 / 12000 / 12500 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 |
 
 ## Tests
 

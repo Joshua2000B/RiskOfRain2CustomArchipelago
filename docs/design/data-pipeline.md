@@ -168,6 +168,15 @@ seeds), 65 skills, 62 skins, 44 item/equipment unlocks, 20 artifacts, 40 environ
 Coins (41 environments since the Winnowings became one); locations are 205 challenges, 6 custom
 challenges, 86 kill checks and 20 survivor wins.
 
+### Final bosses and visits (M5)
+
+`final_bosses` in the overrides lists the special-boss ids that count for the boss-hunt goal; the
+catalog's `final_bosses` table points each at its kill check. Every environment gets a
+`visit:env:<scene>` location, and each variant scene a `visit:scene:<scene>` location (also the
+base scene of an environment whose item name doesn't describe it, i.e. the Winnowings). Their
+IDs are in their own block. Environments carry `scene_expansions` so a variant from a disabled
+DLC isn't required.
+
 ### Custom challenges (M4)
 
 `custom_challenges` in the overrides defines challenges the game doesn't have, one per survivor

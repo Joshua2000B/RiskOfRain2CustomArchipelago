@@ -36,6 +36,8 @@ namespace ROR2Challenges.Dev
                       $"  managed unlocks held: {UnlockGate.ManagedUnlocksOn(profile).Count}\n" +
                       $"  first kills (bodies): {store.KilledBodies.Count}\n" +
                       $"  wins: {wins}\n" +
+                      $"  goal: {Connection.ApConnection.DescribeGoal()}\n" +
+                      $"  scenes visited: {store.VisitedScenes.Count}; exploration still needs: {string.Join(", ", Connection.ApConnection.UnvisitedTargets())}\n" +
                       $"  environments: {environments}\n" +
                       $"  dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");
         }
@@ -155,12 +157,33 @@ namespace ROR2Challenges.Dev
         }
 
         [ConCommand(commandName = "ap_dev_win", flags = ConVarFlags.None,
-            helpText = "Archipelago Challenges (dev): record a win as a survivor without playing, e.g. ap_dev_win Commando")]
+            helpText = "Archipelago Challenges (dev): record a win without playing, e.g. ap_dev_win Commando Huntress:ObliterationEnding (default ending MainEnding)")]
         private static void CCWin(ConCommandArgs args)
         {
             if (!RequireActive()) return;
             for (var i = 0; i < args.Count; i++)
-                Tracking.RunOutcomeTracker.RecordWin(args.GetArgString(i), "DevCommand");
+            {
+                var parts = args.GetArgString(i).Split(':');
+                Tracking.RunOutcomeTracker.RecordWin(parts[0], parts.Length > 1 ? parts[1] : "MainEnding");
+            }
+        }
+
+        [ConCommand(commandName = "ap_dev_kill", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): record first kills by body name without playing, e.g. ap_dev_kill BrotherHurtBody")]
+        private static void CCKill(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            for (var i = 0; i < args.Count; i++)
+                Tracking.KillTracker.Record(args.GetArgString(i));
+        }
+
+        [ConCommand(commandName = "ap_dev_visit", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): record scene visits without playing, e.g. ap_dev_visit golemplains moon2")]
+        private static void CCVisit(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            for (var i = 0; i < args.Count; i++)
+                Tracking.VisitTracker.Record(args.GetArgString(i));
         }
 
         [ConCommand(commandName = "ap_dev_block", flags = ConVarFlags.None,

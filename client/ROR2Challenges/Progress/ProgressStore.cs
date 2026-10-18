@@ -26,6 +26,9 @@ namespace ROR2Challenges.Progress
         public int ItemsApplied;
         public HashSet<string> CompletedChallenges = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> KilledBodies = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>Scenes visited in any run on this profile (exploration goal, visit checks).</summary>
+        public HashSet<string> VisitedScenes = new HashSet<string>(StringComparer.Ordinal);
         public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
 
         /// <summary>The seed's custom challenges (location key -> definition) and which are done.</summary>
@@ -92,7 +95,8 @@ namespace ROR2Challenges.Progress
         }
 
         internal bool IsEmpty =>
-            BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && SurvivorWins.Count == 0;
+            BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && SurvivorWins.Count == 0
+            && VisitedScenes.Count == 0;
 
         /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
         internal void Clear()
@@ -103,6 +107,7 @@ namespace ROR2Challenges.Progress
             ItemsApplied = 0;
             CompletedChallenges.Clear();
             KilledBodies.Clear();
+            VisitedScenes.Clear();
             SurvivorWins.Clear();
             CustomChallenges.Clear();
             CompletedCustom.Clear();

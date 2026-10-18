@@ -56,6 +56,7 @@ namespace ROR2Challenges
             SurvivorGate.Install();
             CustomChallenges.Install();
             KillTracker.Install();
+            VisitTracker.Install();
             RunOutcomeTracker.Install();
             EnvironmentGate.Install();
             ExpansionCheck.Install();

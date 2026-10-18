@@ -19,6 +19,7 @@ display_name_fixes:
   # Raw English strings from the game that contain decorative glyphs.
   "「V??oid Fiend』": "Void Fiend"
   "「Voidling」": "Voidling"
+  "’": "'"   # curly apostrophe (the DLC2 Bulwark's Ambry variants)
 
 ignored_survivors: [Heretic]
 
@@ -155,7 +156,7 @@ special_monsters:
   VoidInfestor: {name: Void Infestor, bodies: [VoidInfestorBody], scenes: [voidstage, arena], tags: [verify]}
   CoolantDistributor: {name: Coolant Distributor, bodies: [FireExtinguisherPodBody], tags: [verify]}
   HeatVent: {name: Heat Vent, bodies: [BasePodBody, BasePodBody_NoRevive, HeatSinkPodBody, HeaterPodBody, HeaterPodBodyNoRespawn, HeaterPodBodyNoRespawn_Large], tags: [verify]}
-  EchoingUmbra: {name: Echoing Umbra, bodies: [ProvidenceShadowCloneBody, ProvidenceShadowCloneLasorBody], scenes: [champrush], tags: [experimental]}
+  EchoingUmbra: {name: Echoing Umbra, bodies: [ProvidenceShadowCloneBody, ProvidenceShadowCloneLasorBody], scenes: [ultima], tags: [verify]}
 
 # Unique bosses. Only the body whose death ends the fight counts (Mithrix fired 3 times otherwise).
 special_bosses:
@@ -171,7 +172,10 @@ special_bosses:
   SolusHeart: {name: Solus Heart, bodies: [SolusHeartBody], scenes: [solusweb], tags: [experimental]}
   CorrodedWurms: {name: Corroded Wurms, bodies: [GildedWurmLaserBody, GildedWurmOrbBody], events: ["Reached Stage 3"], tags: [experimental]}
   AnimaHarvester: {name: Anima Harvester, bodies: [ReaperBossBody], scenes: [champrush], tags: [experimental]}
-  EchoOfProvidence: {name: Echo of Providence, bodies: [ProvFinalBody], scenes: [champrush], tags: [experimental]}
+  EchoOfProvidence: {name: Echo of Providence, bodies: [ProvFinalBody], scenes: [ultima], tags: [verify]}  # sets ULTIMA_COMPLETED
+
+# The boss-hunt goal: kill X of these (special boss ids above).
+final_bosses: [Mithrix, TwistedScavenger, Voidling, FalseSon, SolusHeart, EchoOfProvidence]
 
 # Champion bodies that are deliberately not checks (fight phases, logbook copies, allies). The build
 # fails if a champion body is neither a generated boss, a special boss, nor listed here.

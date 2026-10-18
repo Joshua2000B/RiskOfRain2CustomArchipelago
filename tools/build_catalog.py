@@ -24,14 +24,14 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m4-1"
+CATALOG_VERSION = "m5-1"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
                "artifact": 2300, "environment": 2400, "filler": 2900}
-LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500}
+LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000}
 BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100,
-              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500}
+              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500}
 
 # M2 IDs, kept so the registry is a strict superset of what earlier seeds used.
 M2_REGISTRY = {
@@ -148,6 +148,7 @@ def build(dump, snapshot, ov, registry):
             # The base scene's expansion gates the item; variants from other DLCs simply stay locked without it.
             "expansion": scene["expansion"],
             "variant_expansions": env_expansions,
+            "scene_expansions": {s: scenes[s]["expansion"] for s in group},
             "entry": {k: v for k, v in entry.items() if k not in ("tags", "items")},
             "items": sorted(entry.get("items", [])),
             "tags": sorted(entry.get("tags", [])),
@@ -509,6 +510,48 @@ def build(dump, snapshot, ov, registry):
         })
         custom_challenges[key] = {"name": data["name"], "description": data["description"], "theme": theme["name"], **tracker}
 
+    # ---------------- final bosses (boss-hunt goal) ----------------
+    final_bosses = []
+    for sid in ov.get("final_bosses", []):
+        if sid not in ov.get("special_bosses", {}):
+            raise BuildError(f"Final boss {sid} is not a special boss")
+        data = ov["special_bosses"][sid]
+        final_bosses.append({"id": sid, "name": data["name"], "kill": f"kill:{sid}"})
+
+    # ---------------- first visits ----------------
+    # One "Visit <environment>" per environment (any of its scenes counts). With split variants, each
+    # variant scene has its own location; the base scene keeps the environment's, except where the
+    # environment's item name doesn't describe the base scene (the Winnowings).
+    for base, env in sorted(environments.items()):
+        env_name = env["item"][len("Environment: "):]
+        key = f"visit:env:{base}"
+        locations.append({
+            "key": key, "name": f"Visit {env_name}",
+            "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["visit"]),
+            "kind": "visit", "category": "visits",
+            "expansions": [env["expansion"]] if env["expansion"] else [],
+            "rules": {"scenes": [base]}, "tags": [], "visit_scenes": env["scenes"],
+        })
+        base_display = re.sub(r"^Hidden Realm: ", "", clean(scenes[base]["display_name"], fixes))
+        seen = {base_display: 1}
+        for scene in env["scenes"]:
+            if scene == base and base not in env_names:
+                continue
+            display = re.sub(r"^Hidden Realm: ", "", clean(scenes[scene]["display_name"], fixes))
+            if scene != base:
+                seen[display] = seen.get(display, 0) + 1
+                if seen[display] > 1:
+                    display = f"{display} ({seen[display]})"
+            key = f"visit:scene:{scene}"
+            expansion = scenes[scene]["expansion"]
+            locations.append({
+                "key": key, "name": f"Visit {display}",
+                "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["visit"]),
+                "kind": "visit", "category": "visits",
+                "expansions": sorted({e for e in (env["expansion"], expansion) if e}),
+                "rules": {"scenes": [base]}, "tags": ["split"], "visit_scenes": [scene],
+            })
+
     # ---------------- survivor wins ----------------
     for survivor in survivors.values():
         key = f"win:{survivor['name']}"
@@ -540,6 +583,7 @@ def build(dump, snapshot, ov, registry):
         "endings": endings,
         "kill_bodies": dict(sorted(kill_bodies.items())),
         "custom_challenges": custom_challenges,
+        "final_bosses": final_bosses,
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }

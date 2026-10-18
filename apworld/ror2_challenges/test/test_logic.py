@@ -193,3 +193,72 @@ class TestDLCAccessPaths(RoR2ChallengesTestBase):
         self.assertFalse(self.reach("Winnowings"))
         self.collect_by_name(["Environment: Wetland Aspect"])
         self.assertTrue(self.reach("Winnowings"))
+
+
+MITHRIX_ROUTE = ["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
+                 "Environment: Siren's Call", "Environment: Sky Meadow", "Environment: Commencement"]
+
+
+class TestBossHuntGoal(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "goal_survivor_wins": 0, "goal_final_bosses": 2}
+
+    def test_needs_two_final_bosses(self) -> None:
+        self.assertEqual(self.world.boss_goal, 2)
+        self.collect_by_name(MITHRIX_ROUTE)
+        self.assertBeatable(False)
+        self.collect_by_name(["Environment: A Moment, Whole", "Survivor: Mercenary"])
+        self.assertBeatable(True)
+
+
+class TestBossHuntCappedByDLC(RoR2ChallengesTestBase):
+    options = {"goal_survivor_wins": 0, "goal_final_bosses": 6}
+
+    def test_base_game_has_two_final_bosses(self) -> None:
+        self.assertEqual(self.world.boss_goal, 2)
+
+
+class TestExplorationGoal(RoR2ChallengesTestBase):
+    options = {"goal_survivor_wins": 0, "goal_exploration": True}
+
+    def test_needs_every_environment(self) -> None:
+        environments = [item.name for item in self.multiworld.itempool if item.name.startswith("Environment: ")]
+        self.collect_by_name([name for name in environments if name != "Environment: Commencement"] + ["Survivor: Mercenary"])
+        self.assertBeatable(False)
+        self.collect_by_name(["Environment: Commencement"])
+        self.assertBeatable(True)
+
+
+class TestCombinedGoal(RoR2ChallengesTestBase):
+    options = {"goal_survivor_wins": 1, "goal_final_bosses": 1}
+
+    def test_needs_both_parts(self) -> None:
+        self.collect_by_name(MITHRIX_ROUTE)
+        # Mithrix route gives the boss and a Commando win.
+        self.assertBeatable(True)
+
+
+class TestVisitChecks(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "visit_checks": True}
+
+    def test_one_visit_per_environment(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertIn("Visit Titanic Plains", names)
+        self.assertIn("Visit Winnowings", names)
+        self.assertNotIn("Visit Titanic Plains (2)", names)
+        visits = self.world.fill_slot_data()["visit_locations"]
+        self.assertEqual(visits["golemplains2"], "visit:env:golemplains")
+
+
+class TestSplitVisitChecks(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "visit_checks": True, "split_variants": True, "goal_exploration": True}
+
+    def test_variants_are_separate(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        for name in ("Visit Titanic Plains", "Visit Titanic Plains (2)", "Visit Golden Dieback",
+                     "Visit Winnowing of Mortality", "Visit Winnowing of Predation", "Visit Bulwark's Ambry (4)"):
+            self.assertIn(name, names)
+        self.assertNotIn("Visit Winnowings", names)
+        slot_data = self.world.fill_slot_data()
+        self.assertEqual(slot_data["visit_locations"]["golemplains"], "visit:env:golemplains")
+        self.assertEqual(slot_data["visit_locations"]["golemplains2"], "visit:scene:golemplains2")
+        self.assertIn(["habitatfall"], slot_data["goal_exploration"])

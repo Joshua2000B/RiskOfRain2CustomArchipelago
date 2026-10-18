@@ -24,13 +24,44 @@ namespace ROR2Challenges.Tracking
         {
             if (!ProfileGuard.IsActive || !NetworkServer.active || report == null || report.victimTeamIndex == TeamIndex.Player) return;
             var bodyName = BodyCatalog.GetBodyName(report.victimBodyIndex);
-            if (string.IsNullOrEmpty(bodyName)) return;
+            if (!string.IsNullOrEmpty(bodyName)) Record(bodyName);
+        }
 
+        /// <summary>Records a first kill (also used by the ap_dev_kill command).</summary>
+        internal static void Record(string bodyName)
+        {
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
             if (!store.KilledBodies.Add(bodyName)) return;
             store.Save();
             Log.Info($"First kill of {bodyName}.");
             BodyKilledFirstTime?.Invoke(bodyName);
+        }
+    }
+
+    /// <summary>Records every scene entered during a run (exploration goal, visit checks).</summary>
+    internal static class VisitTracker
+    {
+        internal static event Action<string> SceneVisitedFirstTime;
+
+        internal static void Install()
+        {
+            Stage.onStageStartGlobal += OnStageStart;
+        }
+
+        private static void OnStageStart(Stage stage)
+        {
+            if (!ProfileGuard.IsActive || !Run.instance || !stage || !stage.sceneDef) return;
+            Record(stage.sceneDef.cachedName);
+        }
+
+        /// <summary>Records a scene visit (also used by the ap_dev_visit command).</summary>
+        internal static void Record(string scene)
+        {
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            if (!store.VisitedScenes.Add(scene)) return;
+            store.Save();
+            Log.Info($"First visit to {scene}.");
+            SceneVisitedFirstTime?.Invoke(scene);
         }
     }
 

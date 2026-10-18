@@ -25,8 +25,9 @@ own apworld and its own BepInEx client mod.
 Milestones M1–M4 are done and playtested: the full catalog generated from the game (205
 challenges, 6 custom challenges, 86 first-kill checks and 20 survivor wins as locations;
 survivors, skills, item unlocks, artifacts, skins and 41 environments as items), environment
-gating, all four DLCs, a DLC check, and a random starting survivor. Next: M5, extra win
-conditions (boss hunt, exploration). The [roadmap](docs/roadmap.md) lists the milestones after it.
+gating, all four DLCs, a DLC check, and a random starting survivor. M5 (goal parts: survivor wins,
+final bosses, exploration; optional visit checks) is built and awaiting a playtest. The
+[roadmap](docs/roadmap.md) lists the milestones after it.
 
 ## Documentation
 
