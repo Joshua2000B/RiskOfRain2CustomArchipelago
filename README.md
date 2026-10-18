@@ -22,12 +22,11 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Milestones M3 (full catalog, kill checks) done and playtested; M4 (DLC access paths, DLC check,
-random starting survivor, custom survivor challenges) built and awaiting a playtest. The apworld
-is generated from the game itself: 205 challenges, 6 custom challenges, 86 first-kill checks and
-20 survivor wins as locations; survivors, skills, item unlocks, artifacts, skins and 40
-environments as items. Next: the M4 playtest, and the logic pass over
-`data/logic_overrides.yaml`.
+Milestones M1–M4 are done and playtested: the full catalog generated from the game (205
+challenges, 6 custom challenges, 86 first-kill checks and 20 survivor wins as locations;
+survivors, skills, item unlocks, artifacts, skins and 41 environments as items), environment
+gating, all four DLCs, a DLC check, and a random starting survivor. Next: M5, extra win
+conditions (boss hunt, exploration). The [roadmap](docs/roadmap.md) lists the milestones after it.
 
 ## Documentation
 
@@ -40,7 +39,7 @@ environments as items. Next: the M4 playtest, and the logic pass over
 | [Design: apworld](docs/design/apworld.md) | Items, locations, logic, options, goal, slot data, IDs |
 | [Design: client mod](docs/design/client-mod.md) | The BepInEx plugin: profile strategy, hooks, checks, unlocks, stage gating, sync |
 | [Design: data pipeline](docs/design/data-pipeline.md) | Generating item and location tables from the game itself |
-| [Roadmap](docs/roadmap.md) | Milestones, future ideas, risks, decisions log |
+| [Roadmap](docs/roadmap.md) | Milestones, unscheduled ideas, known issues, risks, decisions log |
 | [Development guide](docs/development.md) | Building, deploying, launching, dumping game data, and running Archipelago locally |
 
 The challenge catalog in [`data/achievements_snapshot.csv`](data/achievements_snapshot.csv) was

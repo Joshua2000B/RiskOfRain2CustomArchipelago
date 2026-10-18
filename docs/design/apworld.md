@@ -167,7 +167,7 @@ Menu
 | Option | Type | Default |
 |---|---|---|
 | `dlc_survivors_of_the_void` / `dlc_seekers_of_the_storm` | Toggle | off |
-| `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (logic experimental until M4) | off |
+| `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (paths from game code; full logic check in M10) | off |
 | `goal_survivor_wins` | Range 1–21, capped at the survivors available | 3 |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |

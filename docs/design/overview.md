@@ -83,9 +83,9 @@ reachable (new survivors, new environments, new items that enable specific chall
 boss first-kills, survivor wins, environment gating, the N-survivors goal, single player,
 DeathLink (cheap to add).
 
-**Later:** see the [future ideas](../roadmap.md#future-ideas) in the roadmap: next-stage choice
-modes, a boss-count goal, interactable/music/stage-tier randomization, traps, and more. Co-op is
-best-effort only.
+**Later:** milestones M5–M9 in the [roadmap](../roadmap.md): extra win conditions (boss hunt,
+exploration), interactable shuffle, stage-tier shuffle, next-stage choice, music randomization,
+traps and forced Eclipse. Co-op is best-effort only.
 
 **Out of scope:** randomizing in-run item drops (that's what Classic/Explore already do), and
 modded survivors (possible later, since the data pipeline would pick up their achievements, but
@@ -96,4 +96,4 @@ not a goal).
 - [apworld design](apworld.md): items, locations, logic, options, goal
 - [client mod design](client-mod.md): how the plugin works
 - [data pipeline](data-pipeline.md): how tables are generated and IDs kept stable
-- [roadmap](../roadmap.md): milestones, future ideas, risks, decisions
+- [roadmap](../roadmap.md): milestones, unscheduled ideas, risks, decisions
