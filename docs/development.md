@@ -137,7 +137,7 @@ Risk of Rain 2 Challenges:
 In game: `ap_connect localhost:38281 Tester`.
 
 `tools/host_test_seed.ps1` does generation and hosting in one step. Extra options go in
-`-Options`, separated by semicolons:
+`-Options`, separated by semicolons; an option given there overrides `-Goal`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\host_test_seed.ps1 -Slot Player -Goal 2 -Options "starting_survivors: random_single; dlc_survivors_of_the_void: true"

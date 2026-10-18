@@ -15,7 +15,7 @@
 #>
 param(
     [string]$Slot = "Player",
-    [ValidateRange(1, 5)][int]$Goal = 2,
+    [ValidateRange(0, 21)][int]$Goal = 2,
     [int]$Port = 38281,
     [string]$Seed = "",
     [string[]]$Options = @(),
@@ -40,8 +40,17 @@ try {
     else {
         $work = Join-Path $Repo ("tools\.seeds\" + (Get-Date -Format "yyyyMMdd-HHmmss"))
         New-Item -ItemType Directory -Force (Join-Path $work "players"), (Join-Path $work "output") | Out-Null
-        $yaml = "name: $Slot`ngame: Risk of Rain 2 Challenges`nRisk of Rain 2 Challenges:`n  goal_survivor_wins: $Goal`n"
-        foreach ($option in ($Options -split ";")) { if ($option.Trim()) { $yaml += "  $($option.Trim())`n" } }
+        # -Goal sets goal_survivor_wins; an entry in -Options with the same name (or any repeated
+        # option) wins over earlier values, so the YAML never has duplicate keys.
+        $settings = [ordered]@{ "goal_survivor_wins" = "$Goal" }
+        foreach ($option in ($Options -split ";")) {
+            if (-not $option.Trim()) { continue }
+            $name, $value = $option.Split(":", 2)
+            if ($null -eq $value) { throw "Option '$($option.Trim())' must look like 'name: value'" }
+            $settings[$name.Trim()] = $value.Trim()
+        }
+        $yaml = "name: $Slot`ngame: Risk of Rain 2 Challenges`nRisk of Rain 2 Challenges:`n"
+        foreach ($entry in $settings.GetEnumerator()) { $yaml += "  $($entry.Key): $($entry.Value)`n" }
         [IO.File]::WriteAllText((Join-Path $work "players\$Slot.yaml"), $yaml, (New-Object Text.UTF8Encoding $false))
 
         & $Python Generate.py --player_files_path (Join-Path $work "players") --outputpath (Join-Path $work "output")

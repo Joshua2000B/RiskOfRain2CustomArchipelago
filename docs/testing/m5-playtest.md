@@ -29,3 +29,12 @@ or hand yourself environments with `/send` from the server window.
 ## 3. Report back
 
 Anything odd, plus whether the goal parts and visit checks feel right.
+
+## Result (2026-10-17, played by the user)
+
+All four DLCs, `goal_final_bosses: 6`, exploration and visit checks on, one survivor win: the user
+killed every final boss, visited every environment, then won by obliterating. Passed.
+
+Found on the way: `host_test_seed.ps1` wrote `goal_survivor_wins` twice when it was also given in
+`-Options` (a duplicate-key YAML error). `-Options` now overrides `-Goal`, and `-Goal` accepts
+0–21.

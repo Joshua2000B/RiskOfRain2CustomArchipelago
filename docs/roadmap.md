@@ -116,7 +116,8 @@ optionally with variants counted separately. First visits are optional checks.
 - [x] Visit checks ("Visit <environment>", or per variant), optional.
 - [x] Options, logic, slot data, client goal tracking, tests (80), fuzz (30 seeds), automated
       end-to-end check (all three parts; the goal completed only once the last one did).
-- [ ] Playtest ([m5-playtest.md](testing/m5-playtest.md)).
+- [x] Playtest ([m5-playtest.md](testing/m5-playtest.md), 2026-10-17): all four DLCs, all six
+      final bosses, every environment, then a win. Passed.
 
 ## M6: Interactable shuffle
 
