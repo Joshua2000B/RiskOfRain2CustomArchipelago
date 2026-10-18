@@ -89,3 +89,10 @@ New seed needed (the catalog changed). Same command as above.
 - [ ] Without Winnowings: a Ritual Gong's Anima portal is refused (the teleporter still works).
       With `/send Player "Environment: Winnowings"` it works.
 - [ ] Where did you find the Ritual Gong? Logic assumes any stage; tell me if it needs something.
+
+**Retest result (2026-10-17, played by the user):** Clean Shot worked (lowered to 10 s afterwards
+to make it harder). The Eye and Ritual portal softlocks are fixed, and the Anima portal is gated
+behind Environment: Winnowings. The Ritual Gong has fixed spots: Damp Caverns, Tenebrous Quagmire,
+Lurid Basilica, Bazaar Between Time, Wetland Aspect, Aphelian Sanctuary, Scorched Acres, Abyssal
+Depths, Sundered Grove and Helminth Hatchery; logic now uses those. Noticed: a monster dying by any
+cause (e.g. at a Void Seed) gives its kill check; noted for later review in the roadmap.

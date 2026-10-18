@@ -93,9 +93,12 @@ realms:
   # teleporter's overcharge opens the portal. Pages take a few stages to collect.
   champrush: {from_tier: 3, tags: [verify]}
   ultima: {from_scenes: [champrush], tags: [verify]}
-  # The Winnowings (Predation, Mortality, Survival): the Anima portal from a Ritual Gong. Each trial
-  # ends with another gong (to a different Winnowing) and an exit to the next stage.
-  soul1: {from_tier: 1, tags: [verify]}
+  # The Winnowings (Predation, Mortality, Survival): the Anima portal from a Ritual Gong, which has
+  # fixed spots in these environments (found by the user). Each trial ends with another gong (to a
+  # different Winnowing) and an exit to the next stage.
+  soul1:
+    from_scenes: [fungal, mire, sanctum, bazaar, foggyswamp, ancientloft, wispgraveyard, dampcavesimple,
+                  rootjungle, helminthroost]
 
 endings:
   mithrix: {ending: MainEnding, scene: moon2}
@@ -293,8 +296,8 @@ custom_challenges:
   RailgunnerCleanShot:
     theme: Railgunner
     name: Clean Shot
-    description: Defeat a teleporter boss within 30 seconds of it appearing.
-    tracker: {type: fast_boss, seconds: 30}
+    description: Defeat a teleporter boss within 10 seconds of it appearing.
+    tracker: {type: fast_boss, seconds: 10}
     events: ["Reached Stage 3"]
   SeekerPilgrimage:
     theme: Seeker

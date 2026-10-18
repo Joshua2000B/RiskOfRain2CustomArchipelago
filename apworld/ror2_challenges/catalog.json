@@ -753,12 +753,21 @@
     "DLC4"
    ],
    "entry": {
-    "from_tier": 1
+    "from_scenes": [
+     "fungal",
+     "mire",
+     "sanctum",
+     "bazaar",
+     "foggyswamp",
+     "ancientloft",
+     "wispgraveyard",
+     "dampcavesimple",
+     "rootjungle",
+     "helminthroost"
+    ]
    },
    "items": [],
-   "tags": [
-    "verify"
-   ]
+   "tags": []
   },
   {
    "key": "env:sulfurpools",
@@ -1043,10 +1052,10 @@
   },
   "custom:RailgunnerCleanShot": {
    "name": "Clean Shot",
-   "description": "Defeat a teleporter boss within 30 seconds of it appearing.",
+   "description": "Defeat a teleporter boss within 10 seconds of it appearing.",
    "theme": "Railgunner",
    "type": "fast_boss",
-   "seconds": 30
+   "seconds": 10
   },
   "custom:SeekerPilgrimage": {
    "name": "Pilgrimage",

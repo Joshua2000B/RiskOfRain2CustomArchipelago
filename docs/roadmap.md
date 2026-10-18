@@ -97,7 +97,8 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
       Wing) or Ritual portal (after a Shrine of Descent burns out the teleporter) was a softlock and
       now leads to the next stage; the three Winnowings are one environment item; custom challenge
       numbers retuned.
-- [ ] Retest the fixes.
+- [x] Retest the fixes (2026-10-17): Clean Shot works (now 10 s), the softlocks are fixed, the
+      Winnowings are gated. Winnowings logic now uses the Ritual Gong's fixed spots.
 
 ## M5: Polish and release
 
@@ -135,6 +136,14 @@ To add after the core works. Each would be an option, off by default unless note
   Found in M4: the Celestial Portal (third stage of a loop) and the Access Node's Conduit Canyon
   portal also use the counter. Halcyon shrines, the storm portal and the Exchange portal use the
   environment's tier or name, so they already behave.
+
+## For later review
+
+- **Kill checks credit any death.** A first-kill check fires when a monster dies by any cause,
+  not only by you: seen with a Void Seed's monsters (M4 retest). Intended so far (kills count
+  wherever they happen), but worth deciding whether the player or their allies must land the kill.
+  The custom challenges already require your own or your minions' kills.
+- **Crowd Control** overlaps the base game's "Multikill!".
 
 ## Risks
 

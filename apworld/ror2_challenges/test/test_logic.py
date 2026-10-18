@@ -187,3 +187,9 @@ class TestDLCAccessPaths(RoR2ChallengesTestBase):
         for scene in ("sad1", "soul1", "surv2"):
             self.assertIn(scene, gated)
         self.assertIn("Environment: Winnowings", {item.name for item in self.multiworld.itempool})
+
+    def test_winnowings_need_a_ritual_gong_environment(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Winnowings"])
+        self.assertFalse(self.reach("Winnowings"))
+        self.collect_by_name(["Environment: Wetland Aspect"])
+        self.assertTrue(self.reach("Winnowings"))
