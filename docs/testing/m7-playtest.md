@@ -49,3 +49,5 @@ Environment shuffle off, so every stage was open. Everything worked except one r
       A Moment, Fractured →) a tier-4 environment. The log says "next stage after tier 3 corrected"
       if the game picked something else.
 - [ ] From a tier-3 stage, Conduit Canyon leads to tier 5 (as in vanilla).
+
+**Retest result (2026-10-18, played by the user):** fixed. (No Access Node spawned on stage 2, so the Conduit Canyon portal was spawned with `spawn_interactable iscHardwareProgPortal`; the Access Node has no spawn card.)

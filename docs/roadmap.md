@@ -161,7 +161,7 @@ in every seed.
       (Conduit Canyon, then A Moment, Fractured, led back to a tier-2 stage). Fixed: Conduit Canyon
       counts as the stage after the one you came from, and exits to the next stage are checked
       against the tier.
-- [ ] Retest the fix.
+- [x] Retest the fix (2026-10-18): worked (tested with a spawned Conduit Canyon portal on a tier-2 stage).
 
 ## M8: Choosing your next stage
 
