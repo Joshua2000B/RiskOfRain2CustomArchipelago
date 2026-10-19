@@ -30,6 +30,10 @@ namespace ROR2Challenges.Progress
         /// <summary>Stage-tier shuffle: scene -> assigned tier (empty when off).</summary>
         public Dictionary<string, int> StageTiers = new Dictionary<string, int>(StringComparer.Ordinal);
 
+        /// <summary>Next-stage choice mode (default / teleporter_seers / bazaar_seers), and scene -> environment.</summary>
+        public string NextStageChoice = "default";
+        public Dictionary<string, string> EnvironmentScenes = new Dictionary<string, string>(StringComparer.Ordinal);
+
         /// <summary>Stages that take the tier after the stage you came from (Conduit Canyon).</summary>
         public HashSet<string> FloatingStages = new HashSet<string>(StringComparer.Ordinal);
 

@@ -572,6 +572,9 @@ class RoR2ChallengesWorld(World):
             # Stage-tier shuffle: every scene of a moved environment -> its tier (empty when off).
             "stage_tiers": {scene: self.tiers[base] for base, env in self.environments.items()
                             if env["shufflable"] for scene in env["scenes"]} if self.options.stage_tier_shuffle else {},
+            "next_stage_choice": self.options.next_stage_choice.current_key,
+            # Scene -> its environment's base scene: seers offer one variant per environment.
+            "environment_scenes": {scene: base for base, env in self.environments.items() for scene in env["scenes"]},
             "floating_stages": sorted(scene for env in self.environments.values() if env["floating"] for scene in env["scenes"]),
             "interactables": {kind: {"tokens": data["tokens"], "prefabs": data["prefabs"], "components": data["components"],
                                      "spawn_cards": data["spawn_cards"], "always": data["always"]}

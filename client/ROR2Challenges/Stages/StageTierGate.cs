@@ -180,7 +180,19 @@ namespace ROR2Challenges.Stages
                      $"to {(run.nextStageScene ? run.nextStageScene.cachedName : "none")}.");
         }
 
-        private static WeightedSelection<SceneDef> Choices(Run run, int tier)
+        /// <summary>The tier the next stage should be on, from here (or from the last normal-path stage, in a hidden realm).</summary>
+        internal static int NextTier
+        {
+            get
+            {
+                var current = CurrentTier;
+                return current >= 1 && current <= 5 ? current % 5 + 1 : _lastStageTier % 5 + 1;
+            }
+        }
+
+        internal static int LastStageTier => _lastStageTier;
+
+        internal static WeightedSelection<SceneDef> Choices(Run run, int tier)
         {
             var all = new WeightedSelection<SceneDef>();
             // One scene per vanilla tier lists that tier's successors (looped variants included once looped).

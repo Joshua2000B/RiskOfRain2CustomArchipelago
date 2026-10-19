@@ -203,6 +203,14 @@ namespace ROR2Challenges.Dev
                 Tracking.VisitTracker.Record(args.GetArgString(i));
         }
 
+        [ConCommand(commandName = "ap_dev_seers", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): spawn the teleporter seers now (next_stage_choice: teleporter_seers).")]
+        private static void CCSeers(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            Stages.NextStageChoice.DevSpawnTeleporterSeers();
+        }
+
         [ConCommand(commandName = "ap_dev_block", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): block environments by scene name, e.g. ap_dev_block golemplains blackbeach")]
         private static void CCBlock(ConCommandArgs args) => EditBlocklist(args, block: true);

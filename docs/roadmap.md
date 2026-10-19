@@ -165,14 +165,23 @@ in every seed.
 
 ## M8: Choosing your next stage
 
-An option with three modes:
+Option `next_stage_choice` with three modes. Decided 2026-10-18: one seer per environment
+(Titanic Plains and Distant Roost layouts stay random; day/night variants follow the loop, as the
+game's own destination lists do); leaving through the teleporter without picking a seer goes to a
+random unlocked environment; Bazaar seers are free; the Bazaar's extras are Gilded Coast and
+Commencement.
 
-- [ ] **default**: the game picks the next stage, as now.
-- [ ] **teleporter seers**: after the teleporter event, a free Lunar Seer appears for each unlocked
-      environment of the next stage, and you pick one. Bazaar seers are disabled in this mode.
-- [ ] **bazaar seers**: the Bazaar Between Time is the only place to choose. Its normal seers are
-      replaced by one seer per possible next destination, including alternate paths and hidden
-      realms you have unlocked (wherever the Bazaar can normally lead).
+- [x] **default**: the game picks the next stage, as now.
+- [x] **teleporter_seers**: when the teleporter is charged, a free Lunar Seer appears around it for
+      each unlocked environment of the next tier (when there are at least two). Bazaar seers are
+      off in this mode.
+- [x] **bazaar_seers**: the Bazaar's seers are free and offer every unlocked environment of the
+      next tier, plus Gilded Coast and (after a tier-5 stage) Commencement when unlocked. Extra
+      seers are placed in a row beside the Bazaar's own two.
+- [x] Client (`Stages/NextStageChoice.cs`), `ap_dev_seers`, tests (106). Automated in-game check:
+      both modes set up their seers without errors (four teleporter seers; five Bazaar seers
+      including Gilded Coast).
+- [ ] Playtest ([m8-playtest.md](testing/m8-playtest.md)): seer placement and buying them.
 
 ## M9: Extra stuff
 

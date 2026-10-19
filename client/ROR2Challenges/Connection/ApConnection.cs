@@ -23,7 +23,7 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-" };
+        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-" };
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
@@ -238,6 +238,11 @@ namespace ROR2Challenges.Connection
                     ? ((JObject)tiers).Properties().ToDictionary(p => p.Name, p => p.Value.Value<int>())
                     : new Dictionary<string, int>(),
                     slotData.TryGetValue("floating_stages", out var floating) ? ((JArray)floating).Values<string>() : null);
+                // Next-stage choice (M8).
+                Stages.NextStageChoice.Configure(slotData.TryGetValue("next_stage_choice", out var choiceMode) ? choiceMode?.ToString() : "default",
+                    slotData.TryGetValue("environment_scenes", out var envScenes)
+                        ? ((JObject)envScenes).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
+                        : new Dictionary<string, string>());
                 // Interactable shuffle (M6); empty or missing when off.
                 Interactables.InteractableGate.Configure(slotData.TryGetValue("interactables", out var kinds)
                     ? ((JObject)kinds).Properties().ToDictionary(p => p.Name, p => p.Value.ToObject<Interactables.InteractableKind>())

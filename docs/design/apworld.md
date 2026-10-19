@@ -198,6 +198,7 @@ Survivor wins in detail:
 | `split_variants` | Toggle (exploration goal and visit checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
+| `next_stage_choice` | Choice `default` / `teleporter_seers` / `bazaar_seers` | `default` |
 | `stage_tier_shuffle` | Toggle: normal-path environments get new tiers (counts kept; Colossus path and Conduit Canyon fixed) | off |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
@@ -283,6 +284,9 @@ Added in M4:
 
 `gated_survivors` is empty in `vanilla` mode. The client warns at run start when the run's
 expansions differ from `enabled_expansions`, or when you don't own one.
+
+M8 adds `next_stage_choice` and `environment_scenes` (scene → its environment's base scene, so
+seers offer one variant per environment).
 
 M7 adds `stage_tiers` (scene → assigned tier, variants included; empty when off).
 

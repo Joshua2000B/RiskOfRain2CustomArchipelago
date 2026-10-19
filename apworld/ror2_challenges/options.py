@@ -175,6 +175,24 @@ class StageTierShuffle(Toggle):
     display_name = "Stage-Tier Shuffle"
 
 
+class NextStageChoice(Choice):
+    """
+    How the next environment is chosen.
+    default: the game picks one of your unlocked environments of the next tier.
+    teleporter_seers: after the teleporter event, a free Lunar Seer appears for each unlocked
+    environment of the next tier; buy one to go there (or just use the teleporter for a random one).
+    The Bazaar's seers are turned off.
+    bazaar_seers: only the Bazaar Between Time lets you choose. Its seers are free, and there is one
+    for each unlocked environment of the next tier, plus Gilded Coast and Commencement when they
+    are unlocked (Commencement after a tier-5 stage).
+    """
+    display_name = "Next Stage Choice"
+    option_default = 0
+    option_teleporter_seers = 1
+    option_bazaar_seers = 2
+    default = 0
+
+
 class Skins(Choice):
     """
     fill: skins fill otherwise empty item slots; skins that don't fit are given at the start.
@@ -211,6 +229,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     split_variants: SplitVariants
     interactable_shuffle: InteractableShuffle
     stage_tier_shuffle: StageTierShuffle
+    next_stage_choice: NextStageChoice
     skins: Skins
     challenge_lunar_coins: ChallengeLunarCoins
 
@@ -221,7 +240,7 @@ option_groups = [
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
                            SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, Skins, ChallengeLunarCoins]),
-    OptionGroup("World", [StageTierShuffle]),
+    OptionGroup("World", [StageTierShuffle, NextStageChoice]),
 ]
 
 # Web presets only support simple option types (no OptionSet).

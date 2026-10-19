@@ -373,3 +373,13 @@ class TestNoStageTierShuffle(RoR2ChallengesTestBase):
         self.assertEqual(self.world.fill_slot_data()["stage_tiers"], {})
         for scene, env in self.world.environments.items():
             self.assertEqual(self.world.tiers[scene], env["tier"])
+
+
+class TestNextStageChoice(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "next_stage_choice": "bazaar_seers"}
+
+    def test_slot_data(self) -> None:
+        slot_data = self.world.fill_slot_data()
+        self.assertEqual(slot_data["next_stage_choice"], "bazaar_seers")
+        self.assertEqual(slot_data["environment_scenes"]["golemplains2"], "golemplains")
+        self.assertEqual(slot_data["environment_scenes"]["habitatfall"], "habitat")
