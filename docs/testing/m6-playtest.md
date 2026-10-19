@@ -46,3 +46,26 @@ Gong, the Ancient Sepulcher, Void Seeds).
 
 Anything odd, especially interactables that still spawn while locked, ones that never come back
 after you receive them, and missing checks.
+
+## Results (2026-10-18, played by the user)
+
+All four DLCs, interactable shuffle on.
+
+| Finding | Fix |
+|---|---|
+| Opening a normal Chest didn't send a check | It wasn't a location by design; now "Open Chest" is one (no item, the Chest is never locked) |
+| The Ritual Gong still spawned in the Bazaar and Damp Caverns | The gong has no name token or purchase component, so the sweep never saw it. Kinds can now be matched by component class, and the sweep looks at every interactable object. Checked in game: the gong (and the Bazaar's Cauldron) were removed on both. |
+| The custom survivor challenges were checks without the random starter (Clean Shot gave Damage Chests) | They only exist with `starting_survivors: random_single` now |
+| Void Potentials never appeared in a Void Seed's camp (they did in Void Locus) | A camp only gets a few picks, and the locked Void Cradles and Stalks used them up. Camps now leave locked kinds out of their list. Not seen in game yet (no Void Seed spawned during the automated check). |
+| Chest counts | Look right |
+| Fans | Can cut off parts of a map, but only chests or a Newt Altar are there: no logic effect |
+
+## Retest
+
+New seed (the catalog changed). Same command as above.
+
+- [ ] Opening the first normal Chest sends "Open Chest".
+- [ ] No Ritual Gong in the Bazaar or Damp Caverns until you have it, and it appears once you do.
+- [ ] Without `starting_survivors: random_single`, there's no Standard Issue, Clean Shot, etc.
+- [ ] With Void Seed and Void Potential (but not Void Cradle or Stalk), a cleared Void Seed camp
+      has Void Potentials in it.

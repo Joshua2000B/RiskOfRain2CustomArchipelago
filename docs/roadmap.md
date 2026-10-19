@@ -130,7 +130,12 @@ Optional (off by default). Draft design: [interactables.md](design/interactables
       Soulbound Threshold, the Winnowings), the win and final-boss requirement, the Void Seed as a
       way to meet void monsters, and the obvious challenges. Full pass in M10.
 - [x] Tests (92), fuzz (30 seeds), automated in-game check of the blocking.
-- [ ] Playtest ([m6-playtest.md](testing/m6-playtest.md)).
+- [x] Playtest ([m6-playtest.md](testing/m6-playtest.md), 2026-10-18). Fixed after it: the
+      Ritual Gong still spawned (it has no name token; now matched by component); Void Seed camps
+      rarely spawned unlocked Void Potentials; the normal Chest now has an "Open Chest" check;
+      custom survivor challenges only exist with a random starter. Fans cut off only chests or a
+      Newt Altar, so they have no logic effect.
+- [ ] Retest the fixes.
 
 ## M7: Stage-tier shuffle
 

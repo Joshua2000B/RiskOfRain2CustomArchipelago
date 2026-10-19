@@ -655,6 +655,7 @@
   "use:BarrierDrone": 13543,
   "use:BombardmentDrone": 13545,
   "use:Cauldron": 13564,
+  "use:Chest": 13567,
   "use:ChestDamage": 13502,
   "use:ChestHealing": 13503,
   "use:ChestUtility": 13504,

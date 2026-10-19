@@ -57,7 +57,8 @@ Nest, Compound Generator, Glass Frog, Artifact Reliquary, Lunar Buds, Lunar Shop
 Seer, Survivor Suspended in Time, Halcyon Beacon, Altar of N'kuhana, Obelisk, Charity Shrine,
 Aurelionite Geode, Shrine of Rebirth, Teleporter (and the Primordial Teleporter), the Pillars, Cell
 Vent, Deep Void Signal, Assessment Focus, every portal, Quantum Tunnel, Vending Machine, Beacon:
-Resupply. Also the normal Chest (always available, so its first use isn't a location).
+Resupply. The normal Chest is never locked, but its first use is a location ("Open Chest", no
+item).
 
 ## Logic
 
@@ -101,6 +102,11 @@ Resupply. Also the normal Chest (always available, so its first use isn't a loca
   Wandering CHEF) or "any stage" (Newt Altar, Access Node, Fan, Shrine of Descent, Hallowed Shrine,
   Ancient Sepulcher, which comes from a Hallowed Concepts stage-event table).
 - An interactable's item is in the pool only when its location is in the seed.
+- Kinds whose objects carry no name token are recognized by component class (`components`):
+  the Ritual Gong (`TrialGongInteraction`), the Timed Security Chest, the Wandering CHEF and the
+  Ancient Sepulcher. The scene sweep looks at every object that can be interacted with.
+- Void Seed camps drop locked kinds from their card list instead of paying for them (they only
+  get a few picks), so a camp fills with whichever void interactables you have.
 - Client (`Interactables/InteractableGate.cs`): refuses locked spawn cards in
   `DirectorCore.TrySpawnObject` (the director's own picks included, so their credits are spent as
   if they had spawned), and sweeps the scene after the director runs and every 3 seconds. First uses come from the interaction event (multishop

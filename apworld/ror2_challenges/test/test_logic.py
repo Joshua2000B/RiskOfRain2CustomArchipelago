@@ -125,12 +125,10 @@ class TestVanillaStarters(RoR2ChallengesTestBase):
         self.assertNotIn("Survivor: Operator", names)
         self.assertEqual(self.world.fill_slot_data()["gated_survivors"], [])
 
-    def test_custom_challenges_are_checks(self) -> None:
+    def test_no_custom_challenges(self) -> None:
         slot_data = self.world.fill_slot_data()
-        self.assertEqual(len(slot_data["custom_challenges"]), len(DEFAULT_SURVIVORS))
-        for key in slot_data["custom_challenges"]:
-            self.assertIn(key, slot_data["locations"])
-        self.assertIn("Standard Issue", {location.name for location in self.multiworld.get_locations(self.player)})
+        self.assertEqual(slot_data["custom_challenges"], {})
+        self.assertNotIn("Standard Issue", {location.name for location in self.multiworld.get_locations(self.player)})
 
 
 class TestRandomStarter(RoR2ChallengesTestBase):
@@ -154,6 +152,12 @@ class TestRandomStarter(RoR2ChallengesTestBase):
 
     def test_slot_data_gates_default_survivors(self) -> None:
         self.assertEqual(sorted(self.world.fill_slot_data()["gated_survivors"]), sorted(DEFAULT_SURVIVORS))
+
+    def test_custom_challenges_are_checks(self) -> None:
+        slot_data = self.world.fill_slot_data()
+        self.assertEqual(len(slot_data["custom_challenges"]), len(DEFAULT_SURVIVORS))
+        for key in slot_data["custom_challenges"]:
+            self.assertIn(key, slot_data["locations"])
 
 
 class TestDLCAccessPaths(RoR2ChallengesTestBase):
@@ -277,10 +281,15 @@ class TestInteractableShuffle(RoR2ChallengesTestBase):
         self.assertIn("Interactable: Shrine of Chance", names)
         self.assertIn("Interactable: Void Seed", names)
         self.assertNotIn("Interactable: Chest", names)
+        self.assertTrue(self.world.fill_slot_data()["interactables"]["Chest"]["always"])
         locations = {location.name for location in self.multiworld.get_locations(self.player)}
         self.assertIn("Use Shrine of Chance", locations)
         self.assertIn("Defeat a Void Seed", locations)
         self.assertIn("ShrineChance", self.world.fill_slot_data()["interactables"])
+
+    def test_normal_chest_is_a_check_without_an_item(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains"])
+        self.assertTrue(self.can_reach_location("Open Chest"))
 
     def test_use_needs_the_interactable(self) -> None:
         self.collect_by_name(["Environment: Titanic Plains"])

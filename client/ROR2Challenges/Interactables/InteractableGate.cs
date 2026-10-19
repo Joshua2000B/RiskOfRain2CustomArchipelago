@@ -17,6 +17,10 @@ namespace ROR2Challenges.Interactables
         public List<string> Tokens = new List<string>();
         public List<string> Prefabs = new List<string>();
         public List<string> SpawnCards = new List<string>();
+        /// <summary>RoR2 component class names that identify it (objects with no name token, e.g. the Ritual Gong).</summary>
+        public List<string> Components = new List<string>();
+        /// <summary>Never locked; only its first use is a location (the normal Chest).</summary>
+        public bool Always;
     }
 #pragma warning restore CS0649
 
@@ -60,6 +64,7 @@ namespace ROR2Challenges.Interactables
                 Sweep(log: true);
             };
             On.RoR2.DirectorCore.TrySpawnObject += DirectorCore_TrySpawnObject;
+            On.RoR2.CampDirector.GenerateInteractableCardSelection += CampDirector_GenerateInteractableCardSelection;
             GlobalEventManager.OnInteractionsGlobal += OnInteraction;
             On.EntityStates.VoidCamp.Deactivate.OnEnter += VoidCampDeactivate_OnEnter;
             On.EntityStates.Interactables.TrialGong.GongRungState.OnEnter += GongRung_OnEnter;
@@ -89,7 +94,21 @@ namespace ROR2Challenges.Interactables
             return true;
         }
 
-        private static bool IsLocked(string kind) => kind != null && !Store.UnlockedInteractables.Contains(kind);
+        private static bool IsLocked(string kind) =>
+            kind != null && !Store.InteractableKinds[kind].Always && !Store.UnlockedInteractables.Contains(kind);
+
+        private static readonly Dictionary<string, Type> ComponentTypes = new Dictionary<string, Type>(StringComparer.Ordinal);
+
+        private static Type ComponentType(string name)
+        {
+            if (!ComponentTypes.TryGetValue(name, out var type))
+            {
+                type = typeof(TeleporterInteraction).Assembly.GetType("RoR2." + name) ?? typeof(TeleporterInteraction).Assembly.GetType(name);
+                if (type == null) Log.Warning($"Interactable shuffle: unknown component type {name}.");
+                ComponentTypes[name] = type;
+            }
+            return type;
+        }
 
         // ------------------------------------------------------------------ recognizing kinds
 
@@ -119,6 +138,11 @@ namespace ROR2Challenges.Interactables
                 {
                     if (pair.Value.Prefabs.Contains(prefab)) return pair.Key;
                     continue;
+                }
+                foreach (var component in pair.Value.Components)
+                {
+                    var type = ComponentType(component);
+                    if (type != null && go.GetComponent(type)) return pair.Key;
                 }
                 if (token == null) token = Dev.GameDataDump.InteractableToken(go) ?? "";
                 if (pair.Value.Tokens.Contains(token)) return pair.Key;
@@ -155,6 +179,40 @@ namespace ROR2Challenges.Interactables
             return orig(self, request);
         }
 
+        /// <summary>
+        /// Void Seed camps get few picks, so they drop locked kinds from their list instead of paying for
+        /// them: a camp fills with whatever void interactables you have.
+        /// </summary>
+        private static WeightedSelection<DirectorCard> CampDirector_GenerateInteractableCardSelection(
+            On.RoR2.CampDirector.orig_GenerateInteractableCardSelection orig, CampDirector self)
+        {
+            var selection = orig(self);
+            if (!Active || selection == null) return selection;
+            var removed = new List<string>();
+            for (var i = selection.Count - 1; i >= 0; i--)
+            {
+                var kind = KindOfCard(selection.GetChoice(i).value?.GetSpawnCard());
+                if (!IsLocked(kind)) continue;
+                removed.Add(kind);
+                selection.RemoveChoice(i);
+            }
+            Log.Info($"Interactable shuffle: Void Seed camp can spawn {selection.Count} kind(s)" +
+                     (removed.Count > 0 ? $"; left out locked {string.Join(", ", removed.Distinct())}." : "."));
+            return selection;
+        }
+
+        /// <summary>Every object in the scene that can be interacted with or names an interactable.</summary>
+        private static HashSet<GameObject> InteractableObjects()
+        {
+            var result = new HashSet<GameObject>();
+            foreach (var behaviour in UnityEngine.Object.FindObjectsOfType<MonoBehaviour>())
+            {
+                if (behaviour is IInteractable || behaviour is GenericDisplayNameProvider || behaviour is MultiShopController)
+                    result.Add(behaviour.gameObject);
+            }
+            return result;
+        }
+
         private static void Update()
         {
             if (Time.unscaledTime < _nextSweep || !Run.instance || !Stage.instance) return;
@@ -166,15 +224,11 @@ namespace ROR2Challenges.Interactables
         private static void Sweep(bool log)
         {
             if (!Active) return;
-            var candidates = new HashSet<GameObject>();
-            foreach (var p in UnityEngine.Object.FindObjectsOfType<GenericDisplayNameProvider>()) candidates.Add(p.gameObject);
-            foreach (var p in UnityEngine.Object.FindObjectsOfType<PurchaseInteraction>()) candidates.Add(p.gameObject);
-            foreach (var p in UnityEngine.Object.FindObjectsOfType<MultiShopController>()) candidates.Add(p.gameObject);
-            foreach (var p in UnityEngine.Object.FindObjectsOfType<BarrelInteraction>()) candidates.Add(p.gameObject);
+            var candidates = InteractableObjects();
             var removed = new List<string>();
             foreach (var go in candidates)
             {
-                if (!go || Removed.Contains(go)) continue;
+                if (!go || Removed.Contains(go) || go.GetComponent<GenericPickupController>()) continue;
                 var terminal = go.GetComponent<ShopTerminalBehavior>();
                 var kind = terminal && terminal.serverMultiShopController ? KindOf(terminal.serverMultiShopController.gameObject) : KindOf(go);
                 if (kind == null)
@@ -245,14 +299,9 @@ namespace ROR2Challenges.Interactables
         {
             if (Store == null || Store.InteractableKinds.Count == 0 || !Stage.instance) return Enumerable.Empty<string>();
             var counts = new Dictionary<string, int>();
-            var seen = new HashSet<GameObject>();
-            foreach (var behaviour in UnityEngine.Object.FindObjectsOfType<GenericDisplayNameProvider>().Cast<Component>()
-                         .Concat(UnityEngine.Object.FindObjectsOfType<PurchaseInteraction>())
-                         .Concat(UnityEngine.Object.FindObjectsOfType<MultiShopController>())
-                         .Concat(UnityEngine.Object.FindObjectsOfType<BarrelInteraction>()))
+            foreach (var go in InteractableObjects())
             {
-                var go = behaviour.gameObject;
-                if (!seen.Add(go) || go.GetComponent<ShopTerminalBehavior>()) continue;
+                if (go.GetComponent<ShopTerminalBehavior>() || go.GetComponent<GenericPickupController>()) continue;
                 var name = KindOf(go) ?? Dev.GameDataDump.InteractableToken(go) ?? PrefabName(go);
                 counts.TryGetValue(name, out var n);
                 counts[name] = n + 1;

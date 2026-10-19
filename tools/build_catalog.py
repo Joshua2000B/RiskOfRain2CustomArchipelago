@@ -550,7 +550,8 @@ def build(dump, snapshot, ov, registry):
             if card not in dumped_cards:
                 raise BuildError(f"Interactable {kind}: spawn card {card} is not in the dump")
         spawns = minimal([s for card in data.get("spawn_cards", []) for s in spawns_by_card.get(card, [])])
-        rules = {"interactables": [kind]}
+        # A kind that is always available (the normal Chest) has a location but no item.
+        rules = {} if data.get("always") else {"interactables": [kind]}
         if data.get("scenes"):
             rules["scenes"] = data["scenes"]
         elif not data.get("anywhere"):
@@ -567,12 +568,13 @@ def build(dump, snapshot, ov, registry):
                                         for s in spawns))
             expansion = sorted(common)[0] if len(common) == 1 else None
         item_key = f"interactable:{kind}"
-        items.append({
-            "key": item_key, "name": f"Interactable: {data['name']}",
-            "id": assign_id(registry["items"], item_key, ITEM_BLOCKS["interactable"]),
-            "kind": "interactable", "payload": item_key, "survivor": None,
-            "expansions": [expansion] if expansion else [],
-        })
+        if not data.get("always"):
+            items.append({
+                "key": item_key, "name": f"Interactable: {data['name']}",
+                "id": assign_id(registry["items"], item_key, ITEM_BLOCKS["interactable"]),
+                "kind": "interactable", "payload": item_key, "survivor": None,
+                "expansions": [expansion] if expansion else [],
+            })
         location_key = f"use:{kind}"
         location_name = f"{data['verb']} a {data['name']}" if kind == "VoidSeed" else f"{data['verb']} {data['name']}"
         locations.append({
@@ -584,8 +586,10 @@ def build(dump, snapshot, ov, registry):
             "tags": sorted(data.get("tags", [])),
         })
         interactables[kind] = {
-            "name": data["name"], "item": f"Interactable: {data['name']}", "location": location_key,
+            "name": data["name"], "item": None if data.get("always") else f"Interactable: {data['name']}",
+            "location": location_key, "always": bool(data.get("always")),
             "tokens": data.get("tokens", []), "prefabs": data.get("prefabs", []),
+            "components": data.get("components", []),
             "spawn_cards": data.get("spawn_cards", []), "expansion": expansion,
         }
     for kind in ov.get("interactables_to_win", []):

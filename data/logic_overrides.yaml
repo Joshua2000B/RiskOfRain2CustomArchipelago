@@ -338,8 +338,11 @@ custom_challenges:
 #   anywhere:    fixed spots on most normal stages
 #   expansion:   for kinds without spawn cards
 #   void_camp:   also spawns inside Void Seed camps
+#   components:  component class names that identify it (for objects with no name token)
+#   always:      never locked; only its first use is a location (the normal Chest)
 # ---------------------------------------------------------------------------------------------
 interactables:
+  Chest: {name: Chest, verb: Open, tokens: [CHEST1_NAME], spawn_cards: [iscChest1, iscChest1SadObjective], always: true}
   # Chests
   LargeChest: {name: Large Chest, verb: Open, tokens: [CHEST2_NAME], spawn_cards: [iscChest2]}
   LegendaryChest: {name: Legendary Chest, verb: Open, tokens: [GOLDCHEST_NAME], spawn_cards: [iscGoldChest]}
@@ -407,13 +410,13 @@ interactables:
   # Environment-specific (placed in scenes)
   NewtAltar: {name: Newt Altar, verb: Use, tokens: [NEWT_STATUE_NAME], anywhere: true}
   AccessNode: {name: Access Node, verb: Use, tokens: [ACCESSCODES_NAME], anywhere: true, expansion: DLC3, tags: [verify]}
-  RitualGong: {name: Ritual Gong, verb: Use, tokens: [TRIALGONG_NAME], expansion: DLC4,
+  RitualGong: {name: Ritual Gong, verb: Use, tokens: [TRIALGONG_NAME], components: [TrialGongInteraction], expansion: DLC4,
                scenes: [fungal, mire, sanctum, bazaar, foggyswamp, ancientloft, wispgraveyard, dampcavesimple, rootjungle, helminthroost]}
   Fan: {name: Fan, verb: Use, tokens: [FAN_NAME], anywhere: true, tags: [verify]}
-  TimedSecurityChest: {name: Timed Security Chest, verb: Open, tokens: [TIMEDCHEST_NAME], scenes: [frozenwall]}
+  TimedSecurityChest: {name: Timed Security Chest, verb: Open, tokens: [TIMEDCHEST_NAME], components: [TimedChestController], scenes: [frozenwall]}
   Cauldron: {name: Cauldron, verb: Use, tokens: [BAZAAR_CAULDRON_NAME, BAZAAR_BETTERCAULDRON_NAME], scenes: [bazaar]}
-  WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], scenes: [lemuriantemple], expansion: DLC2, tags: [verify]}
-  AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], spawn_cards: [iscWake, iscWakePage, iscWakeController], anywhere: true, expansion: DLC4, tags: [verify]}  # a Hallowed Concepts stage event
+  WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], components: [MealPrepController], scenes: [lemuriantemple], expansion: DLC2, tags: [verify]}
+  AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], components: [WakeController], spawn_cards: [iscWake, iscWakePage, iscWakeController], anywhere: true, expansion: DLC4, tags: [verify]}  # a Hallowed Concepts stage event
 
 # Winning a run, and killing a final boss, needs these (with interactable shuffle).
 interactables_to_win: [LargeChest, LegendaryChest, MultishopCommon, MultishopUncommon, MultishopEquipment, EquipmentBarrel]

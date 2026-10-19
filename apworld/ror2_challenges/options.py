@@ -88,8 +88,8 @@ class AcceptedEndings(OptionSet):
 class StartingSurvivors(Choice):
     """
     vanilla: survivors without an unlock challenge (Commando, Huntress, and one per DLC) start unlocked.
-    random_single: you start with one random survivor, and every other survivor is an item.
-    Either way, each of those survivors has a custom challenge that is a check.
+    random_single: you start with one random survivor, and every other survivor is an item. Each
+    survivor without an unlock challenge then gets a custom challenge that is a check.
     """
     display_name = "Starting Survivors"
     option_vanilla = 0

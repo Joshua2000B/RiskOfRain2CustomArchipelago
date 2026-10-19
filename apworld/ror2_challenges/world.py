@@ -213,6 +213,10 @@ class RoR2ChallengesWorld(World):
         elif location["kind"] == "use":
             if not self.interactable_shuffle:
                 return False
+        if location["key"].startswith("custom:") and not self.random_starter:
+            # Custom challenges stand in for the unlock challenges that default survivors lack, so they
+            # only exist when those survivors are items.
+            return False
         elif location["kind"] == "visit":
             if not self.options.visit_checks:
                 return False
@@ -449,7 +453,8 @@ class RoR2ChallengesWorld(World):
             precollect.append(starter)
 
         # Interactables: one per "Use" location in this seed.
-        interactables = [INTERACTABLES[l["key"][len("use:"):]]["item"] for l in self.included_locations if l["kind"] == "use"]
+        interactables = [INTERACTABLES[l["key"][len("use:"):]]["item"] for l in self.included_locations
+                         if l["kind"] == "use" and INTERACTABLES[l["key"][len("use:"):]]["item"]]
 
         core = survivors + environments + interactables
         optional = {kind: self.available_items(kind) for kind in ("item", "equipment", "skill", "artifact")}
@@ -531,7 +536,8 @@ class RoR2ChallengesWorld(World):
             "goal_exploration": self.exploration_targets,
             "visit_locations": self.visit_locations(),
             "interactable_shuffle": self.interactable_shuffle,
-            "interactables": {kind: {"tokens": data["tokens"], "prefabs": data["prefabs"], "spawn_cards": data["spawn_cards"]}
+            "interactables": {kind: {"tokens": data["tokens"], "prefabs": data["prefabs"], "components": data["components"],
+                                     "spawn_cards": data["spawn_cards"], "always": data["always"]}
                               for kind, data in INTERACTABLES.items()} if self.interactable_shuffle else {},
             "starting_survivors": self.options.starting_survivors.current_key,
             # Every survivor that starts unlocked, also from DLCs outside the seed (they give no checks).

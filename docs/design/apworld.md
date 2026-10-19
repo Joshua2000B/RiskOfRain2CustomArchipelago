@@ -40,10 +40,12 @@ pipeline doc):
     items `Survivor: X` with payload `survivor:<SurvivorDef name>`. The client hooks
     `UserProfile.HasSurvivorUnlocked` because these survivors have no `UnlockableDef`, and
     `GetSurvivorPreference` so a locked Commando isn't preselected.
-  - In **both** modes, each default survivor has a **custom challenge** (category
-    `survivor_unlocks`, tag `custom`) that any survivor can do, so the pool stays balanced. They
-    are defined in `data/logic_overrides.yaml` (`custom_challenges`) with a tracker type and
-    parameters, and the client tracks them from slot data:
+  - With `random_single`, each default survivor has a **custom challenge** (category
+    `survivor_unlocks`, tag `custom`) that any survivor can do, so the pool stays balanced. (They
+    stand in for the unlock challenges those survivors lack, so they don't exist in `vanilla`
+    mode; until 2026-10-18 they did.) They are defined in `data/logic_overrides.yaml`
+    (`custom_challenges`) with a tracker type and parameters, and the client tracks them from
+    slot data:
 
     | Challenge | For | Task |
     |---|---|---|

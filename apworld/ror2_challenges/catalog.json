@@ -1267,14 +1267,32 @@
   }
  ],
  "interactables": {
+  "Chest": {
+   "name": "Chest",
+   "item": null,
+   "location": "use:Chest",
+   "always": true,
+   "tokens": [
+    "CHEST1_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [
+    "iscChest1",
+    "iscChest1SadObjective"
+   ],
+   "expansion": null
+  },
   "LargeChest": {
    "name": "Large Chest",
    "item": "Interactable: Large Chest",
    "location": "use:LargeChest",
+   "always": false,
    "tokens": [
     "CHEST2_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscChest2"
    ],
@@ -1284,10 +1302,12 @@
    "name": "Legendary Chest",
    "item": "Interactable: Legendary Chest",
    "location": "use:LegendaryChest",
+   "always": false,
    "tokens": [
     "GOLDCHEST_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscGoldChest"
    ],
@@ -1297,10 +1317,12 @@
    "name": "Chest - Damage",
    "item": "Interactable: Chest - Damage",
    "location": "use:ChestDamage",
+   "always": false,
    "tokens": [
     "CATEGORYCHEST_DAMAGE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscCategoryChestDamage",
     "iscTrialCategoryChestDamage"
@@ -1311,10 +1333,12 @@
    "name": "Chest - Healing",
    "item": "Interactable: Chest - Healing",
    "location": "use:ChestHealing",
+   "always": false,
    "tokens": [
     "CATEGORYCHEST_HEALING_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscCategoryChestHealing"
    ],
@@ -1324,10 +1348,12 @@
    "name": "Chest - Utility",
    "item": "Interactable: Chest - Utility",
    "location": "use:ChestUtility",
+   "always": false,
    "tokens": [
     "CATEGORYCHEST_UTILITY_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscCategoryChestUtility"
    ],
@@ -1337,10 +1363,12 @@
    "name": "Large Chest - Damage",
    "item": "Interactable: Large Chest - Damage",
    "location": "use:LargeChestDamage",
+   "always": false,
    "tokens": [
     "CATEGORYCHEST2_DAMAGE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscCategoryChest2Damage",
     "iscTrialCategoryChest2Damage"
@@ -1351,10 +1379,12 @@
    "name": "Large Chest - Healing",
    "item": "Interactable: Large Chest - Healing",
    "location": "use:LargeChestHealing",
+   "always": false,
    "tokens": [
     "CATEGORYCHEST2_HEALING_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscCategoryChest2Healing"
    ],
@@ -1364,10 +1394,12 @@
    "name": "Large Chest - Utility",
    "item": "Interactable: Large Chest - Utility",
    "location": "use:LargeChestUtility",
+   "always": false,
    "tokens": [
     "CATEGORYCHEST2_UTILITY_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscCategoryChest2Utility"
    ],
@@ -1377,11 +1409,13 @@
    "name": "Multishop Terminal (Common)",
    "item": "Interactable: Multishop Terminal (Common)",
    "location": "use:MultishopCommon",
+   "always": false,
    "tokens": [],
    "prefabs": [
     "TripleShop",
     "TrialTripleShop"
    ],
+   "components": [],
    "spawn_cards": [
     "iscTripleShop",
     "iscTrialTripleShop"
@@ -1392,11 +1426,13 @@
    "name": "Multishop Terminal (Uncommon)",
    "item": "Interactable: Multishop Terminal (Uncommon)",
    "location": "use:MultishopUncommon",
+   "always": false,
    "tokens": [],
    "prefabs": [
     "TripleShopLarge",
     "TrialTripleShopLarge"
    ],
+   "components": [],
    "spawn_cards": [
     "iscTripleShopLarge",
     "iscTrialTripleShopLarge"
@@ -1407,10 +1443,12 @@
    "name": "Multishop Terminal (Equipment)",
    "item": "Interactable: Multishop Terminal (Equipment)",
    "location": "use:MultishopEquipment",
+   "always": false,
    "tokens": [],
    "prefabs": [
     "TripleShopEquipment"
    ],
+   "components": [],
    "spawn_cards": [
     "iscTripleShopEquipment"
    ],
@@ -1420,10 +1458,12 @@
    "name": "Adaptive Chest",
    "item": "Interactable: Adaptive Chest",
    "location": "use:AdaptiveChest",
+   "always": false,
    "tokens": [
     "CASINOCHEST_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscCasinoChest"
    ],
@@ -1433,10 +1473,12 @@
    "name": "Equipment Barrel",
    "item": "Interactable: Equipment Barrel",
    "location": "use:EquipmentBarrel",
+   "always": false,
    "tokens": [
     "EQUIPMENTBARREL_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscEquipmentBarrel"
    ],
@@ -1446,10 +1488,12 @@
    "name": "Lunar Pod",
    "item": "Interactable: Lunar Pod",
    "location": "use:LunarPod",
+   "always": false,
    "tokens": [
     "LUNAR_CHEST_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscLunarChest"
    ],
@@ -1459,10 +1503,12 @@
    "name": "Temporary Item Distributor",
    "item": "Interactable: Temporary Item Distributor",
    "location": "use:TemporaryItemDistributor",
+   "always": false,
    "tokens": [
     "TEMPORARYITEMSSHOP_TERMINAL_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscTemporaryItemsShop"
    ],
@@ -1472,10 +1518,12 @@
    "name": "Concept Reliquary",
    "item": "Interactable: Concept Reliquary",
    "location": "use:ConceptReliquary",
+   "always": false,
    "tokens": [
     "HOLLOWCHEST_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscHollowChest"
    ],
@@ -1485,10 +1533,12 @@
    "name": "Cloaked Chest",
    "item": "Interactable: Cloaked Chest",
    "location": "use:CloakedChest",
+   "always": false,
    "tokens": [
     "CHEST1_STEALTHED_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscChest1Stealthed",
     "iscChest1StealthedQuest"
@@ -1499,10 +1549,12 @@
    "name": "Void Cradle",
    "item": "Interactable: Void Cradle",
    "location": "use:VoidCradle",
+   "always": false,
    "tokens": [
     "VOID_CHEST_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscVoidChest",
     "iscVoidChestSacrificeOn"
@@ -1513,10 +1565,12 @@
    "name": "Void Potential",
    "item": "Interactable: Void Potential",
    "location": "use:VoidPotential",
+   "always": false,
    "tokens": [
     "VOID_TRIPLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscVoidTriple"
    ],
@@ -1526,10 +1580,12 @@
    "name": "Shrine of Blood",
    "item": "Interactable: Shrine of Blood",
    "location": "use:ShrineBlood",
+   "always": false,
    "tokens": [
     "SHRINE_BLOOD_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineBlood",
     "iscShrineBloodSandy",
@@ -1541,10 +1597,12 @@
    "name": "Shrine of Combat",
    "item": "Interactable: Shrine of Combat",
    "location": "use:ShrineCombat",
+   "always": false,
    "tokens": [
     "SHRINE_COMBAT_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineCombat",
     "iscShrineCombatSandy",
@@ -1556,10 +1614,12 @@
    "name": "Shrine of the Mountain",
    "item": "Interactable: Shrine of the Mountain",
    "location": "use:ShrineMountain",
+   "always": false,
    "tokens": [
     "SHRINE_BOSS_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineBoss",
     "iscShrineBossSandy",
@@ -1571,10 +1631,12 @@
    "name": "Shrine of Chance",
    "item": "Interactable: Shrine of Chance",
    "location": "use:ShrineChance",
+   "always": false,
    "tokens": [
     "SHRINE_CHANCE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineChance",
     "iscShrineChanceSandy",
@@ -1586,10 +1648,12 @@
    "name": "Shrine of the Woods",
    "item": "Interactable: Shrine of the Woods",
    "location": "use:ShrineWoods",
+   "always": false,
    "tokens": [
     "SHRINE_HEALING_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineHealing"
    ],
@@ -1599,10 +1663,12 @@
    "name": "Cleansing Pool",
    "item": "Interactable: Cleansing Pool",
    "location": "use:CleansingPool",
+   "always": false,
    "tokens": [
     "SHRINE_CLEANSE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineCleanse",
     "iscShrineCleanseSandy",
@@ -1614,10 +1680,12 @@
    "name": "Shrine of Order",
    "item": "Interactable: Shrine of Order",
    "location": "use:ShrineOrder",
+   "always": false,
    "tokens": [
     "SHRINE_RESTACK_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineRestack",
     "iscShrineRestackSandy",
@@ -1630,10 +1698,12 @@
    "name": "Shrine of Compulsion",
    "item": "Interactable: Shrine of Compulsion",
    "location": "use:ShrineCompulsion",
+   "always": false,
    "tokens": [
     "SHRINE_CURSE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineCompulsion",
     "iscShrineCompulsionRare"
@@ -1644,10 +1714,12 @@
    "name": "Shrine of Descent",
    "item": "Interactable: Shrine of Descent",
    "location": "use:ShrineDescent",
+   "always": false,
    "tokens": [
     "SHRINE_CATASTROPHE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineCatastrophe"
    ],
@@ -1657,10 +1729,12 @@
    "name": "Hallowed Shrine",
    "item": "Interactable: Hallowed Shrine",
    "location": "use:HallowedShrine",
+   "always": false,
    "tokens": [
     "HALLOWEDCAULDRON_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscHallowedShrine",
     "iscBetterHallowedShrine"
@@ -1671,10 +1745,12 @@
    "name": "Altar of Gold",
    "item": "Interactable: Altar of Gold",
    "location": "use:AltarOfGold",
+   "always": false,
    "tokens": [
     "SHRINE_GOLDSHORES_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineGoldshoresAccess"
    ],
@@ -1684,10 +1760,12 @@
    "name": "Shrine of Shaping",
    "item": "Interactable: Shrine of Shaping",
    "location": "use:ShrineShaping",
+   "always": false,
    "tokens": [
     "SHRINE_COLOSSUS_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineColossusAccess"
    ],
@@ -1697,10 +1775,12 @@
    "name": "Halcyon Shrine",
    "item": "Interactable: Halcyon Shrine",
    "location": "use:HalcyonShrine",
+   "always": false,
    "tokens": [
     "SHRINE_HALCYONITE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscShrineHalcyonite",
     "iscShrineHalcyoniteTier1"
@@ -1711,10 +1791,12 @@
    "name": "Gunner Drone",
    "item": "Interactable: Gunner Drone",
    "location": "use:GunnerDrone",
+   "always": false,
    "tokens": [
     "DRONE_GUNNER_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenDrone1"
    ],
@@ -1724,10 +1806,12 @@
    "name": "Healing Drone",
    "item": "Interactable: Healing Drone",
    "location": "use:HealingDrone",
+   "always": false,
    "tokens": [
     "DRONE_HEALING_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenDrone2"
    ],
@@ -1737,10 +1821,12 @@
    "name": "Gunner Turret",
    "item": "Interactable: Gunner Turret",
    "location": "use:GunnerTurret",
+   "always": false,
    "tokens": [
     "TURRET1_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenTurret1"
    ],
@@ -1750,10 +1836,12 @@
    "name": "Transport Drone",
    "item": "Interactable: Transport Drone",
    "location": "use:TransportDrone",
+   "always": false,
    "tokens": [
     "DRONE_HAULER_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenHaulerDrone"
    ],
@@ -1763,10 +1851,12 @@
    "name": "Junk Drone",
    "item": "Interactable: Junk Drone",
    "location": "use:JunkDrone",
+   "always": false,
    "tokens": [
     "DRONE_JUNK_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenJunkDrone"
    ],
@@ -1776,10 +1866,12 @@
    "name": "Missile Drone",
    "item": "Interactable: Missile Drone",
    "location": "use:MissileDrone",
+   "always": false,
    "tokens": [
     "DRONE_MISSILE_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenMissileDrone"
    ],
@@ -1789,10 +1881,12 @@
    "name": "Incinerator Drone",
    "item": "Interactable: Incinerator Drone",
    "location": "use:IncineratorDrone",
+   "always": false,
    "tokens": [
     "FLAMEDRONE_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenFlameDrone"
    ],
@@ -1802,10 +1896,12 @@
    "name": "Equipment Drone",
    "item": "Interactable: Equipment Drone",
    "location": "use:EquipmentDrone",
+   "always": false,
    "tokens": [
     "EQUIPMENTDRONE_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenEquipmentDrone"
    ],
@@ -1815,10 +1911,12 @@
    "name": "Emergency Drone",
    "item": "Interactable: Emergency Drone",
    "location": "use:EmergencyDrone",
+   "always": false,
    "tokens": [
     "EMERGENCYDRONE_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenEmergencyDrone"
    ],
@@ -1828,10 +1926,12 @@
    "name": "Cleanup Drone",
    "item": "Interactable: Cleanup Drone",
    "location": "use:CleanupDrone",
+   "always": false,
    "tokens": [
     "DRONE_CLEANUP_BODY_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenCleanupDrone"
    ],
@@ -1841,10 +1941,12 @@
    "name": "Jailer Drone",
    "item": "Interactable: Jailer Drone",
    "location": "use:JailerDrone",
+   "always": false,
    "tokens": [
     "DRONE_JAILER_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenJailerDrone"
    ],
@@ -1854,10 +1956,12 @@
    "name": "Barrier Drone",
    "item": "Interactable: Barrier Drone",
    "location": "use:BarrierDrone",
+   "always": false,
    "tokens": [
     "DRONE_RECHARGE_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenRechargeDrone"
    ],
@@ -1867,10 +1971,12 @@
    "name": "TC-280 Prototype",
    "item": "Interactable: TC-280 Prototype",
    "location": "use:TC280",
+   "always": false,
    "tokens": [
     "DRONE_MEGA_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenMegaDrone"
    ],
@@ -1880,10 +1986,12 @@
    "name": "Bombardment Drone",
    "item": "Interactable: Bombardment Drone",
    "location": "use:BombardmentDrone",
+   "always": false,
    "tokens": [
     "DRONE_BOMBARDMENT_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenBombardmentDrone"
    ],
@@ -1893,10 +2001,12 @@
    "name": "Freeze Drone",
    "item": "Interactable: Freeze Drone",
    "location": "use:FreezeDrone",
+   "always": false,
    "tokens": [
     "DRONE_COPYCAT_INTERACTABLE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBrokenCopycatDrone"
    ],
@@ -1906,10 +2016,12 @@
    "name": "Triple Drone Shop",
    "item": "Interactable: Triple Drone Shop",
    "location": "use:TripleDroneShop",
+   "always": false,
    "tokens": [],
    "prefabs": [
     "TripleDroneShop"
    ],
+   "components": [],
    "spawn_cards": [
     "iscTripleDroneShop"
    ],
@@ -1919,10 +2031,12 @@
    "name": "3D Printer",
    "item": "Interactable: 3D Printer",
    "location": "use:Printer",
+   "always": false,
    "tokens": [],
    "prefabs": [
     "Duplicator"
    ],
+   "components": [],
    "spawn_cards": [
     "iscDuplicator"
    ],
@@ -1932,10 +2046,12 @@
    "name": "3D Printer (Uncommon)",
    "item": "Interactable: 3D Printer (Uncommon)",
    "location": "use:PrinterUncommon",
+   "always": false,
    "tokens": [],
    "prefabs": [
     "DuplicatorLarge"
    ],
+   "components": [],
    "spawn_cards": [
     "iscDuplicatorLarge"
    ],
@@ -1945,10 +2061,12 @@
    "name": "Mili-Tech Printer",
    "item": "Interactable: Mili-Tech Printer",
    "location": "use:PrinterMilitary",
+   "always": false,
    "tokens": [
     "DUPLICATOR_MILITARY_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscDuplicatorMilitary"
    ],
@@ -1958,10 +2076,12 @@
    "name": "Overgrown 3D Printer",
    "item": "Interactable: Overgrown 3D Printer",
    "location": "use:PrinterWild",
+   "always": false,
    "tokens": [
     "DUPLICATOR_WILD_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscDuplicatorWild"
    ],
@@ -1971,10 +2091,12 @@
    "name": "Scrapper",
    "item": "Interactable: Scrapper",
    "location": "use:Scrapper",
+   "always": false,
    "tokens": [
     "SCRAPPER_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscScrapper"
    ],
@@ -1984,10 +2106,12 @@
    "name": "Drone Scrapper",
    "item": "Interactable: Drone Scrapper",
    "location": "use:DroneScrapper",
+   "always": false,
    "tokens": [
     "DRONE_SCRAPPER_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscDroneScrapper"
    ],
@@ -1997,10 +2121,12 @@
    "name": "Drone Combiner Station",
    "item": "Interactable: Drone Combiner Station",
    "location": "use:DroneCombiner",
+   "always": false,
    "tokens": [
     "DRONE_COMBINER_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscDroneCombinerStation"
    ],
@@ -2010,10 +2136,12 @@
    "name": "Barrel",
    "item": "Interactable: Barrel",
    "location": "use:Barrel",
+   "always": false,
    "tokens": [
     "BARREL1_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscBarrel1"
    ],
@@ -2023,10 +2151,12 @@
    "name": "Radio Scanner",
    "item": "Interactable: Radio Scanner",
    "location": "use:RadioScanner",
+   "always": false,
    "tokens": [
     "RADIOTOWER_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscRadarTower"
    ],
@@ -2036,10 +2166,12 @@
    "name": "Void Seed",
    "item": "Interactable: Void Seed",
    "location": "use:VoidSeed",
+   "always": false,
    "tokens": [
     "VOIDCAMPCENTER_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscVoidCamp"
    ],
@@ -2049,10 +2181,12 @@
    "name": "Stalk",
    "item": "Interactable: Stalk",
    "location": "use:Stalk",
+   "always": false,
    "tokens": [
     "VOIDCOINBARREL_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [
     "iscVoidCoinBarrel"
    ],
@@ -2062,10 +2196,12 @@
    "name": "Newt Altar",
    "item": "Interactable: Newt Altar",
    "location": "use:NewtAltar",
+   "always": false,
    "tokens": [
     "NEWT_STATUE_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [],
    "expansion": null
   },
@@ -2073,10 +2209,12 @@
    "name": "Access Node",
    "item": "Interactable: Access Node",
    "location": "use:AccessNode",
+   "always": false,
    "tokens": [
     "ACCESSCODES_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [],
    "expansion": "DLC3"
   },
@@ -2084,10 +2222,14 @@
    "name": "Ritual Gong",
    "item": "Interactable: Ritual Gong",
    "location": "use:RitualGong",
+   "always": false,
    "tokens": [
     "TRIALGONG_NAME"
    ],
    "prefabs": [],
+   "components": [
+    "TrialGongInteraction"
+   ],
    "spawn_cards": [],
    "expansion": "DLC4"
   },
@@ -2095,10 +2237,12 @@
    "name": "Fan",
    "item": "Interactable: Fan",
    "location": "use:Fan",
+   "always": false,
    "tokens": [
     "FAN_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [],
    "expansion": null
   },
@@ -2106,10 +2250,14 @@
    "name": "Timed Security Chest",
    "item": "Interactable: Timed Security Chest",
    "location": "use:TimedSecurityChest",
+   "always": false,
    "tokens": [
     "TIMEDCHEST_NAME"
    ],
    "prefabs": [],
+   "components": [
+    "TimedChestController"
+   ],
    "spawn_cards": [],
    "expansion": null
   },
@@ -2117,11 +2265,13 @@
    "name": "Cauldron",
    "item": "Interactable: Cauldron",
    "location": "use:Cauldron",
+   "always": false,
    "tokens": [
     "BAZAAR_CAULDRON_NAME",
     "BAZAAR_BETTERCAULDRON_NAME"
    ],
    "prefabs": [],
+   "components": [],
    "spawn_cards": [],
    "expansion": null
   },
@@ -2129,10 +2279,14 @@
    "name": "Wandering CHEF",
    "item": "Interactable: Wandering CHEF",
    "location": "use:WanderingChef",
+   "always": false,
    "tokens": [
     "MEALPREP_NAME"
    ],
    "prefabs": [],
+   "components": [
+    "MealPrepController"
+   ],
    "spawn_cards": [],
    "expansion": "DLC2"
   },
@@ -2140,10 +2294,14 @@
    "name": "Ancient Sepulcher",
    "item": "Interactable: Ancient Sepulcher",
    "location": "use:AncientSepulcher",
+   "always": false,
    "tokens": [
     "INSPECT_WAKEALTAR_NAME"
    ],
    "prefabs": [],
+   "components": [
+    "WakeController"
+   ],
    "spawn_cards": [
     "iscWake",
     "iscWakePage",
@@ -24554,6 +24712,245 @@
    "tags": [
     "verify"
    ]
+  },
+  {
+   "key": "use:Chest",
+   "name": "Open Chest",
+   "id": 13567,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "rules": {
+    "spawns": [
+     {
+      "scene": "ancientloft",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "arena",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "artifactworld",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "blackbeach",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "conduitcanyon",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "dampcavesimple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "foggyswamp",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "frozenwall",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "fungal",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goldshores",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "golemplains",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "goolake",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "habitat",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "helminthroost",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "ironalluvium",
+      "loop": false,
+      "requires": [
+       "DLC3"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "lakes",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "lemuriantemple",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "meridian",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "mire",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "moon2",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "nest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "repurposedcrater",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "rootjungle",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sanctum",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "shipgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "skymeadow",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "snowyforest",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "solutionalhaunt",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "sulfurpools",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     },
+     {
+      "scene": "village",
+      "loop": false,
+      "requires": [
+       "DLC2"
+      ],
+      "unless": []
+     },
+     {
+      "scene": "wispgraveyard",
+      "loop": false,
+      "requires": [],
+      "unless": []
+     }
+    ]
+   },
+   "tags": []
   }
  ]
 }
