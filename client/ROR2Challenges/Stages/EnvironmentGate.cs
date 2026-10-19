@@ -153,7 +153,11 @@ namespace ROR2Challenges.Stages
                 orig(self);
                 return;
             }
-            if (self.useRunNextStageScene) RefreshNextStage();
+            if (self.useRunNextStageScene)
+            {
+                RefreshNextStage();
+                StageTierGate.CorrectNextStage(Run.instance);
+            }
             var args = new object[] { null };
             var known = (bool)TryDetermineDestinationScene.Invoke(self, args);
             var destination = args[0] as SceneDef;

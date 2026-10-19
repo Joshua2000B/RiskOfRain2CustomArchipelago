@@ -34,3 +34,18 @@ The tiers are in the spoiler (inside the seed zip, `AP_*_Spoiler.txt`, section "
 ## 3. Report back
 
 Anything odd, especially a teleporter going to the wrong tier or the wrong teleporter type.
+
+## Results (2026-10-18, played by the user)
+
+Environment shuffle off, so every stage was open. Everything worked except one route:
+
+| Finding | Fix |
+|---|---|
+| Sulfur Pools (tier 2) → Access Node → Conduit Canyon (third stage) → Celestial Portal → A Moment, Fractured → its exit led to Helminth Hatchery, a tier-2 stage | Conduit Canyon's exit was picked from its vanilla destinations (Sky Meadow, Helminth Hatchery), not by tier, and hidden realms keep the pick made before them. Now Conduit Canyon counts as the stage after the one you came from (from tier 2 it acts as tier 3, so the next stage is tier 4), and every exit to "the next stage" is checked against the tier after the last normal-path stage. |
+
+## Retest
+
+- [ ] The same kind of route: tier-2 stage → Access Node → Conduit Canyon → (Celestial Portal →
+      A Moment, Fractured →) a tier-4 environment. The log says "next stage after tier 3 corrected"
+      if the game picked something else.
+- [ ] From a tier-3 stage, Conduit Canyon leads to tier 5 (as in vanilla).

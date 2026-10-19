@@ -30,6 +30,9 @@ namespace ROR2Challenges.Progress
         /// <summary>Stage-tier shuffle: scene -> assigned tier (empty when off).</summary>
         public Dictionary<string, int> StageTiers = new Dictionary<string, int>(StringComparer.Ordinal);
 
+        /// <summary>Stages that take the tier after the stage you came from (Conduit Canyon).</summary>
+        public HashSet<string> FloatingStages = new HashSet<string>(StringComparer.Ordinal);
+
         /// <summary>Interactable shuffle: the seed's kinds (empty when off), the ones received, the ones used.</summary>
         public Dictionary<string, Interactables.InteractableKind> InteractableKinds = new Dictionary<string, Interactables.InteractableKind>(StringComparer.Ordinal);
         public HashSet<string> UnlockedInteractables = new HashSet<string>(StringComparer.Ordinal);

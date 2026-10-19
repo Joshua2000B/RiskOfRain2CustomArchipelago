@@ -32,10 +32,25 @@ namespace ROR2Challenges.Stages
         private static SpawnCard _teleporterCard, _lunarTeleporterCard;
         private static bool _pickingFirstStage;
 
+        /// <summary>Tier of the last normal-path stage stood on this run (0 before the first), and that stage.</summary>
+        private static int _lastStageTier;
+        private static string _lastStageScene;
+
+        /// <summary>Stages that take the tier after the stage you came from (slot data "floating_stages": Conduit Canyon).</summary>
+        private static readonly HashSet<string> FallbackFloating = new HashSet<string> { "conduitcanyon" };
+
         internal static void Install()
         {
             // The first stage is picked inside Run.Start, before onRunStartGlobal.
             On.RoR2.Run.Start += Run_Start;
+            Stage.onStageStartGlobal += stage =>
+            {
+                if (!stage || !stage.sceneDef) return;
+                var tier = EffectiveTier(stage.sceneDef);
+                if (tier < 1 || tier > 5) return;
+                _lastStageTier = tier;
+                _lastStageScene = stage.sceneDef.cachedName;
+            };
             On.RoR2.Run.PickNextStageScene += Run_PickNextStageScene;
             Run.onRunDestroyGlobal += _ => Restore();
             On.RoR2.Run.PickNextStageSceneFromCurrentSceneDestinations += Run_PickNextStageSceneFromCurrentSceneDestinations;
@@ -49,31 +64,38 @@ namespace ROR2Challenges.Stages
 
         private static bool Shuffled => Store != null && Store.StageTiers.Count > 0;
 
-        internal static void Configure(Dictionary<string, int> tiers)
+        internal static void Configure(Dictionary<string, int> tiers, IEnumerable<string> floating)
         {
             var store = Store;
             if (store == null) return;
             store.StageTiers = tiers;
+            store.FloatingStages = new HashSet<string>(floating ?? FallbackFloating);
             store.Save();
         }
 
-        private static int CurrentTier
+        private static bool IsFloating(SceneDef scene) =>
+            scene && (Store != null && Store.FloatingStages.Count > 0 ? Store.FloatingStages : FallbackFloating).Contains(scene.cachedName);
+
+        /// <summary>A scene's tier this run; a floating stage counts as the tier after the stage you came from.</summary>
+        private static int EffectiveTier(SceneDef scene)
         {
-            get
-            {
-                var scene = Stage.instance ? Stage.instance.sceneDef : SceneCatalog.mostRecentSceneDef;
-                return scene ? scene.stageOrder : 0;
-            }
+            if (!scene) return 0;
+            if (!IsFloating(scene) || !ProfileGuard.IsActive) return scene.stageOrder;
+            if (scene.cachedName == _lastStageScene) return _lastStageTier; // already counted on arrival
+            return _lastStageTier > 0 ? _lastStageTier % 5 + 1 : scene.stageOrder;
         }
+
+        private static int CurrentTier => EffectiveTier(Stage.instance ? Stage.instance.sceneDef : SceneCatalog.mostRecentSceneDef);
 
         // ------------------------------------------------------------------ assigned tiers
 
         private static void Apply()
         {
             Restore();
-            if (!Shuffled) return;
+            // Vanilla tiers are recorded in every seed (CorrectNextStage needs them); scenes only move with the shuffle.
             foreach (var def in SceneCatalog.allStageSceneDefs.Where(d => d && d.stageOrder >= 1 && d.stageOrder <= 5))
                 VanillaTiers[def] = def.stageOrder;
+            if (!Shuffled) return;
             var moved = new List<string>();
             foreach (var pair in Store.StageTiers)
             {
@@ -100,6 +122,8 @@ namespace ROR2Challenges.Stages
         private static void Run_Start(On.RoR2.Run.orig_Start orig, Run self)
         {
             if (ProfileGuard.IsActive) Apply();
+            _lastStageTier = 0;
+            _lastStageScene = null;
             _pickingFirstStage = true;
             try
             {
@@ -129,12 +153,31 @@ namespace ROR2Challenges.Stages
             var current = CurrentTier;
             if (!Shuffled || VanillaTiers.Count == 0 || current < 1 || current > 5)
             {
+                if (Shuffled) Log.Debug($"Stage-tier shuffle: next-stage pick on tier {current} left to the game.");
                 orig(self);
                 return;
             }
             var choices = Choices(self, current % 5 + 1);
             self.PickNextStageScene(choices); // empty: EnvironmentGate falls back to an unlocked environment
             Log.Debug($"Stage-tier shuffle: next stage after tier {current} is {(self.nextStageScene ? self.nextStageScene.cachedName : "none")} ({choices.Count} choice(s)).");
+        }
+
+        /// <summary>
+        /// Called when leaving through an exit to "the next stage" (a teleporter, a hidden realm's exit):
+        /// the destination must be on the tier after the last normal-path stage. Side paths such as Conduit
+        /// Canyon pick from their own vanilla destinations, and hidden realms keep whatever was picked
+        /// before them, so this corrects the pick when it doesn't fit.
+        /// </summary>
+        internal static void CorrectNextStage(Run run)
+        {
+            if (!ProfileGuard.IsActive || VanillaTiers.Count == 0 || !run || _lastStageTier == 0) return;
+            var expected = _lastStageTier % 5 + 1;
+            var next = run.nextStageScene;
+            if (next && next.stageOrder == expected) return;
+            var choices = Choices(run, expected);
+            run.PickNextStageScene(choices);
+            Log.Info($"Stage-tier shuffle: next stage after tier {_lastStageTier} corrected from {(next ? next.cachedName : "none")} " +
+                     $"to {(run.nextStageScene ? run.nextStageScene.cachedName : "none")}.");
         }
 
         private static WeightedSelection<SceneDef> Choices(Run run, int tier)
@@ -193,9 +236,11 @@ namespace ROR2Challenges.Stages
             var tier = CurrentTier;
             if (!ProfileGuard.IsActive || !NetworkServer.active || !run || LoopStartField == null || tier < 1 || tier > 5)
             {
+                if (ProfileGuard.IsActive) Log.Debug($"Teleporter start on tier {tier} ({(SceneCatalog.mostRecentSceneDef ? SceneCatalog.mostRecentSceneDef.cachedName : "?")}): Celestial Portal left to the game.");
                 orig(self);
                 return;
             }
+            Log.Debug($"Teleporter start on tier {tier}: Celestial Portal follows the tier.");
             var saved = (int)LoopStartField.GetValue(run);
             LoopStartField.SetValue(run, run.stageClearCount - (tier - 1));
             try

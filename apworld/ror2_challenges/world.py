@@ -271,7 +271,7 @@ class RoR2ChallengesWorld(World):
             for source in entry.get("from_scenes", []):
                 if source in env_regions:
                     env_regions[source].connect(region, f"{env_regions[source].name} -> {region.name}", rule)
-            if self.tiers[scene]:
+            if self.tiers[scene] and not env["floating"]:
                 region.connect(hubs[self.tiers[scene] + 1], f"{region.name} -> {hub_name(self.tiers[scene] + 1)}")
 
         # "Reached Stage N": you can stand on a stage-N environment, i.e. reach the hub after stage N.
@@ -572,6 +572,7 @@ class RoR2ChallengesWorld(World):
             # Stage-tier shuffle: every scene of a moved environment -> its tier (empty when off).
             "stage_tiers": {scene: self.tiers[base] for base, env in self.environments.items()
                             if env["shufflable"] for scene in env["scenes"]} if self.options.stage_tier_shuffle else {},
+            "floating_stages": sorted(scene for env in self.environments.values() if env["floating"] for scene in env["scenes"]),
             "interactables": {kind: {"tokens": data["tokens"], "prefabs": data["prefabs"], "components": data["components"],
                                      "spawn_cards": data["spawn_cards"], "always": data["always"]}
                               for kind, data in INTERACTABLES.items()} if self.interactable_shuffle else {},

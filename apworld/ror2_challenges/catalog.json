@@ -167,6 +167,7 @@
    "entry": {
     "from_tier": 1
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -188,6 +189,7 @@
      "bazaar"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -217,6 +219,7 @@
      "skymeadow"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -236,6 +239,7 @@
    "entry": {
     "from_tier": 1
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -257,6 +261,7 @@
    "entry": {
     "start": true
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -281,6 +286,7 @@
      "ShrineDescent"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": [
@@ -310,6 +316,7 @@
      "solutionalhaunt"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": [
@@ -339,6 +346,7 @@
      "AccessNode"
     ]
    },
+   "floating": true,
    "shufflable": false,
    "items": [],
    "tags": [
@@ -360,6 +368,7 @@
    "entry": {
     "from_tier": 3
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -379,6 +388,7 @@
    "entry": {
     "from_tier": 1
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -398,6 +408,7 @@
    "entry": {
     "from_tier": 2
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -419,6 +430,7 @@
    "entry": {
     "from_tier": 2
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -442,6 +454,7 @@
      "HalcyonShrine"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -463,6 +476,7 @@
    "entry": {
     "start": true
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -482,6 +496,7 @@
    "entry": {
     "from_tier": 1
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -505,6 +520,7 @@
    "entry": {
     "from_tier": 2
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -526,6 +542,7 @@
    "entry": {
     "from_tier": 4
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -549,6 +566,7 @@
    "entry": {
     "from_tier": 2
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -572,6 +590,7 @@
    "entry": {
     "start": true
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -593,6 +612,7 @@
    "entry": {
     "from_tier": 1
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -615,6 +635,7 @@
      "Can Loop"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [
     "Characters.Mercenary"
@@ -638,6 +659,7 @@
    "entry": {
     "from_tier": 3
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -659,6 +681,7 @@
    "entry": {
     "from_tier": 2
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -678,6 +701,7 @@
    "entry": {
     "from_tier": 5
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -700,6 +724,7 @@
      "Can Loop"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -721,6 +746,7 @@
    "entry": {
     "from_tier": 1
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -742,6 +768,7 @@
    "entry": {
     "from_tier": 3
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -761,6 +788,7 @@
    "entry": {
     "from_tier": 3
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -782,6 +810,7 @@
    "entry": {
     "from_tier": 3
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -801,6 +830,7 @@
    "entry": {
     "from_tier": 3
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -820,6 +850,7 @@
    "entry": {
     "from_tier": 4
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -841,6 +872,7 @@
    "entry": {
     "start": true
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -864,6 +896,7 @@
      "solutionalhaunt"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": [
@@ -890,6 +923,7 @@
      "AccessNode"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": [
@@ -931,6 +965,7 @@
      "RitualGong"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -952,6 +987,7 @@
    "entry": {
     "from_tier": 2
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -975,6 +1011,7 @@
      "champrush"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": [
@@ -1000,6 +1037,7 @@
    "entry": {
     "start": true
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []
@@ -1024,6 +1062,7 @@
      "moon2"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -1047,6 +1086,7 @@
      "arena"
     ]
    },
+   "floating": false,
    "shufflable": false,
    "items": [],
    "tags": []
@@ -1066,6 +1106,7 @@
    "entry": {
     "from_tier": 2
    },
+   "floating": false,
    "shufflable": true,
    "items": [],
    "tags": []

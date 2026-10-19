@@ -150,7 +150,9 @@ def build(dump, snapshot, ov, registry):
             "expansion": scene["expansion"],
             "variant_expansions": env_expansions,
             "scene_expansions": {s: scenes[s]["expansion"] for s in group},
-            "entry": {k: v for k, v in entry.items() if k not in ("tags", "items")},
+            "entry": {k: v for k, v in entry.items() if k not in ("tags", "items", "floating")},
+            # Takes the tier after the stage you came from (Conduit Canyon); no fixed way onward in logic.
+            "floating": bool(entry.get("floating")),
             # Normal-path stages that stage-tier shuffle may move (alternate paths stay put).
             "shufflable": is_ordered and name not in ov.get("fixed_tier_stages", []),
             "items": sorted(entry.get("items", [])),

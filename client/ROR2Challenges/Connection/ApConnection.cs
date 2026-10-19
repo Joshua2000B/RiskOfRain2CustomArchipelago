@@ -236,7 +236,8 @@ namespace ROR2Challenges.Connection
                 // Stage-tier shuffle (M7); empty or missing when off.
                 Stages.StageTierGate.Configure(slotData.TryGetValue("stage_tiers", out var tiers)
                     ? ((JObject)tiers).Properties().ToDictionary(p => p.Name, p => p.Value.Value<int>())
-                    : new Dictionary<string, int>());
+                    : new Dictionary<string, int>(),
+                    slotData.TryGetValue("floating_stages", out var floating) ? ((JArray)floating).Values<string>() : null);
                 // Interactable shuffle (M6); empty or missing when off.
                 Interactables.InteractableGate.Configure(slotData.TryGetValue("interactables", out var kinds)
                     ? ((JObject)kinds).Properties().ToDictionary(p => p.Name, p => p.Value.ToObject<Interactables.InteractableKind>())

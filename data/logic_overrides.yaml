@@ -53,7 +53,9 @@ alternate_path_stages:
   habitat: {from_tier: 2}
   # Conduit Canyon: the Access Node's portal on stages of tier 1-3 (the mod makes the game use the
   # environment's tier, not the stage counter), or the Computational Exchange's hardware portal.
-  conduitcanyon: {from_tier: 1, from_scenes: [computationalexchange], interactables_any: [AccessNode], tags: [verify]}
+  # It counts as the stage after the one you came from (floating), so in logic its exit leads nowhere
+  # in particular; every tier is reachable along the normal path anyway.
+  conduitcanyon: {from_tier: 1, from_scenes: [computationalexchange], interactables_any: [AccessNode], floating: true, tags: [verify]}
 
 # Stage-tier shuffle (M7) moves every other normal-path stage. These stay at their tier: the Path
 # of the Colossus (Reformed Altar starts it; Golden Dieback shares its item with Treeborn Colony)

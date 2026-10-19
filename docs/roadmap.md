@@ -157,7 +157,11 @@ in every seed.
 - [x] Tests (105), fuzz (30 seeds), automated in-game check: the run started on the one unlocked
       tier-1 environment, Sky Meadow on tier 3 got a normal teleporter, Verdant Falls on tier 5 the
       Primordial Teleporter.
-- [ ] Playtest ([m7-playtest.md](testing/m7-playtest.md)).
+- [x] Playtest ([m7-playtest.md](testing/m7-playtest.md), 2026-10-18): one wrong route
+      (Conduit Canyon, then A Moment, Fractured, led back to a tier-2 stage). Fixed: Conduit Canyon
+      counts as the stage after the one you came from, and exits to the next stage are checked
+      against the tier.
+- [ ] Retest the fix.
 
 ## M8: Choosing your next stage
 
