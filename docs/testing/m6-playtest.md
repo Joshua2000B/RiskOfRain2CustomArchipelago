@@ -69,3 +69,5 @@ New seed (the catalog changed). Same command as above.
 - [ ] Without `starting_survivors: random_single`, there's no Standard Issue, Clean Shot, etc.
 - [ ] With Void Seed and Void Potential (but not Void Cradle or Stalk), a cleared Void Seed camp
       has Void Potentials in it.
+
+**Retest result (2026-10-18, played by the user):** everything worked.

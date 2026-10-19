@@ -135,7 +135,7 @@ Optional (off by default). Draft design: [interactables.md](design/interactables
       rarely spawned unlocked Void Potentials; the normal Chest now has an "Open Chest" check;
       custom survivor challenges only exist with a random starter. Fans cut off only chests or a
       Newt Altar, so they have no logic effect.
-- [ ] Retest the fixes.
+- [x] Retest the fixes (2026-10-18): everything worked.
 
 ## M7: Stage-tier shuffle
 
