@@ -169,6 +169,13 @@ seeds), 65 skills, 62 skins, 44 item/equipment unlocks, 20 artifacts, 40 environ
 Coins (41 environments since the Winnowings became one); locations are 205 challenges, 6 custom
 challenges, 86 kill checks and 20 survivor wins.
 
+### Spawn stage counts and fixed tiers (M7)
+
+Spawn records (`spawns` rules of kill checks and interactable uses) keep the card's raw
+`min_stage` (minimum stages cleared) instead of a precomputed "needs the loop" flag, because
+with stage-tier shuffle the apworld only knows an environment's tier at generation. Environments
+carry `shufflable` (normal-path stages not in `fixed_tier_stages`).
+
 ### Final bosses and visits (M5)
 
 `final_bosses` in the overrides lists the special-boss ids that count for the boss-hunt goal; the

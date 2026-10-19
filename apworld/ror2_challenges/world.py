@@ -108,6 +108,7 @@ class RoR2ChallengesWorld(World):
     included_locations: list[dict[str, Any]]
     progression_items: set[str]
     starting_environment: str | None
+    tiers: dict[str, int | None]  # base scene -> stage tier in this seed (None for hidden realms)
     random_starter: bool
     interactable_shuffle: bool
 
@@ -130,6 +131,15 @@ class RoR2ChallengesWorld(World):
                     del environments[scene]
                     changed = True
         self.environments = environments
+
+        # Stage-tier shuffle: deal the movable environments' tiers out again, so each tier keeps its count.
+        self.tiers = {scene: env["tier"] for scene, env in self.environments.items()}
+        if self.options.stage_tier_shuffle:
+            movable = sorted(scene for scene, env in self.environments.items() if env["shufflable"])
+            slots = sorted(self.tiers[scene] for scene in movable)
+            self.random.shuffle(movable)
+            for scene, tier in zip(movable, slots):
+                self.tiers[scene] = tier
 
         self.endings = {e["id"]: e for e in CATALOG["endings"] if e["scene"] in self.environments}
         self.accepted_endings = [e for e in self.options.accepted_endings.value if e in self.endings]
@@ -162,8 +172,16 @@ class RoR2ChallengesWorld(World):
 
         self.starting_environment = None
         if self.options.environment_shuffle:
-            starts = sorted(env["item"] for env in self.environments.values() if env["entry"].get("start"))
+            starts = sorted(env["item"] for scene, env in self.environments.items() if self.entry(scene).get("start"))
             self.starting_environment = self.random.choice(starts)
+
+    def entry(self, scene: str) -> dict[str, Any]:
+        """How an environment is entered in this seed (a shuffled stage follows its new tier)."""
+        env = self.environments[scene]
+        if not env["shufflable"] or self.tiers[scene] == env["tier"]:
+            return env["entry"]
+        tier = self.tiers[scene]
+        return {"start": True} if tier == 1 else {"from_tier": tier - 1}
 
     def expansions_enabled(self, expansions: list[str | None]) -> bool:
         return all(e is None or e in self.enabled_expansions for e in expansions)
@@ -243,8 +261,8 @@ class RoR2ChallengesWorld(World):
 
         for scene, env in self.environments.items():
             region = env_regions[scene]
-            rule = self.environment_entry_rule(env)
-            entry = env["entry"]
+            rule = self.environment_entry_rule(scene)
+            entry = self.entry(scene)
             if entry.get("start"):
                 hubs[1].connect(region, f"Stage 1 -> {region.name}", rule)
             if "from_tier" in entry:
@@ -253,8 +271,8 @@ class RoR2ChallengesWorld(World):
             for source in entry.get("from_scenes", []):
                 if source in env_regions:
                     env_regions[source].connect(region, f"{env_regions[source].name} -> {region.name}", rule)
-            if env["tier"]:
-                region.connect(hubs[env["tier"] + 1], f"{region.name} -> {hub_name(env['tier'] + 1)}")
+            if self.tiers[scene]:
+                region.connect(hubs[self.tiers[scene] + 1], f"{region.name} -> {hub_name(self.tiers[scene] + 1)}")
 
         # "Reached Stage N": you can stand on a stage-N environment, i.e. reach the hub after stage N.
         for n in range(2, 6):
@@ -295,12 +313,13 @@ class RoR2ChallengesWorld(World):
         needed = [self.interactable_item(kind) for kind in CATALOG["interactables_to_win"]]
         return lambda state: state.has_all(needed, self.player)
 
-    def environment_entry_rule(self, env: dict[str, Any]) -> Callable[[CollectionState], bool]:
+    def environment_entry_rule(self, scene: str) -> Callable[[CollectionState], bool]:
+        env = self.environments[scene]
         needed = [env["item"]] if self.options.environment_shuffle else []
-        needed += env["entry"].get("events", [])
+        needed += self.entry(scene).get("events", [])
         needed += [ITEMS_BY_UNLOCKABLE[unlock]["name"] for unlock in env["items"]]
         # With interactable shuffle, some ways in need an interactable (Altar of Gold, Access Node, ...).
-        any_of = [self.interactable_item(kind) for kind in env["entry"].get("interactables_any", [])] \
+        any_of = [self.interactable_item(kind) for kind in self.entry(scene).get("interactables_any", [])] \
             if self.interactable_shuffle else []
         if not needed and not any_of:
             return lambda state: True
@@ -363,9 +382,14 @@ class RoR2ChallengesWorld(World):
 
     def spawn_options(self, spawns: list[dict[str, Any]]) -> list[tuple[str, bool]]:
         """(environment region, needs the loop) pairs for the spawns possible in this seed."""
-        options = {(env_region_name(self.environments[s["scene"]]), s["loop"]) for s in self.viable_spawns(spawns)}
+        options = {(env_region_name(self.environments[s["scene"]]), self.needs_loop(s)) for s in self.viable_spawns(spawns)}
         # Where a region works without the loop, the looped variant is redundant.
         return sorted((region, loop) for region, loop in options if not (loop and (region, False) in options))
+
+    def needs_loop(self, spawn: dict[str, Any]) -> bool:
+        """A spawn needs the loop if it needs more cleared stages than the first visit to its environment gives."""
+        tier = self.tiers[spawn["scene"]]
+        return spawn["min_stage"] > tier - 1 if tier else spawn["min_stage"] >= 5
 
     def set_rules(self) -> None:
         for location in self.included_locations:
@@ -507,6 +531,15 @@ class RoR2ChallengesWorld(World):
                 result[scene] = location["key"]
         return result
 
+    def write_spoiler(self, spoiler_handle) -> None:
+        if not self.options.stage_tier_shuffle:
+            return
+        spoiler_handle.write(f"\n\nStage tiers ({self.player_name}):\n")
+        for tier in range(1, 6):
+            names = sorted(env_region_name(env) + ("" if env["shufflable"] else " (fixed)")
+                           for scene, env in self.environments.items() if self.tiers[scene] == tier)
+            spoiler_handle.write(f"  {tier}: {', '.join(names)}\n")
+
     def pre_fill(self) -> None:
         # Solo seeds: fill needs checks that are doable with the starting items. Options that leave none
         # (for example only skins, or only artifact trials and special bosses) can't generate.
@@ -536,6 +569,9 @@ class RoR2ChallengesWorld(World):
             "goal_exploration": self.exploration_targets,
             "visit_locations": self.visit_locations(),
             "interactable_shuffle": self.interactable_shuffle,
+            # Stage-tier shuffle: every scene of a moved environment -> its tier (empty when off).
+            "stage_tiers": {scene: self.tiers[base] for base, env in self.environments.items()
+                            if env["shufflable"] for scene in env["scenes"]} if self.options.stage_tier_shuffle else {},
             "interactables": {kind: {"tokens": data["tokens"], "prefabs": data["prefabs"], "components": data["components"],
                                      "spawn_cards": data["spawn_cards"], "always": data["always"]}
                               for kind, data in INTERACTABLES.items()} if self.interactable_shuffle else {},

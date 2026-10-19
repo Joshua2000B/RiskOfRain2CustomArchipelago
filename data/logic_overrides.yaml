@@ -51,10 +51,14 @@ alternate_path_stages:
   # Treeborn Colony: its Golden Dieback variant is a normal stage 3, and the storm portal (a Halcyon
   # shrine on a stage-2 environment, or the Reformed Altar teleporter) leads to it.
   habitat: {from_tier: 2}
-  helminthroost: {from_tier: 4}                        # follows the existing Explore-mode graph
-  # Conduit Canyon: the Access Node's portal on the third stage of a loop (the game uses the stage
-  # counter here, see Known issues), or the Computational Exchange's hardware portal.
-  conduitcanyon: {from_tier: 3, from_scenes: [computationalexchange], interactables_any: [AccessNode], tags: [verify]}
+  # Conduit Canyon: the Access Node's portal on stages of tier 1-3 (the mod makes the game use the
+  # environment's tier, not the stage counter), or the Computational Exchange's hardware portal.
+  conduitcanyon: {from_tier: 1, from_scenes: [computationalexchange], interactables_any: [AccessNode], tags: [verify]}
+
+# Stage-tier shuffle (M7) moves every other normal-path stage. These stay at their tier: the Path
+# of the Colossus (Reformed Altar starts it; Golden Dieback shares its item with Treeborn Colony)
+# and Conduit Canyon (an Access Node path). Helminth Hatchery is a normal stage 5 and is shuffled.
+fixed_tier_stages: [lemuriantemple, habitat, conduitcanyon]
 
 # Hidden realms and special stages: where they are entered from.
 #   from_tier: N   reachable once any stage-N environment is reachable (portal after that stage)
@@ -69,7 +73,8 @@ realms:
   # Gilded Coast: the Altar of Gold spawns from the second stage on; Halcyon shrines on stage-4 and
   # stage-5 environments also open a gold portal.
   goldshores: {from_tier: 2, interactables_any: [AltarOfGold, HalcyonShrine]}
-  # Celestial Portal: opens on the third stage of every loop after the first (stage counter).
+  # Celestial Portal: opens on tier-3 environments once you have looped (the mod makes the game use
+  # the environment's tier instead of the stage counter).
   mysteryspace: {from_tier: 3, events: ["Can Loop"]}  # A Moment, Fractured
   # A Moment, Whole: Celestial Portal while holding Beads of Fealty, which only drops once Mercenary
   # is unlocked (Characters.Mercenary also unlocks Beads of Fealty).
@@ -84,8 +89,8 @@ realms:
   # Computational Exchange: the coin slot portal on Alloyed Collective stages, the Eye portal after the
   # Solus Wing (Solutional Haunt), and the Access Node once the Solus Wing is beaten.
   computationalexchange: {from_scenes: [nest, ironalluvium, conduitcanyon, repurposedcrater, solutionalhaunt], tags: [verify]}
-  # Solutional Haunt: the Access Node's portal on the other stages. Logic uses stage 4 (what the M3
-  # playtest showed); the game allows any stage except the third of a loop.
+  # Solutional Haunt: the Access Node's portal on stages of tier 4-5 (the mod makes the game use the
+  # environment's tier).
   solutionalhaunt: {from_tier: 4, interactables_any: [AccessNode], tags: [verify]}
   # Neural Sanctum: hand the Exchange vendor the decrypted core, which comes from the Solus Wing's drop
   # (fought in Solutional Haunt; its Eye portal leads to the Exchange).

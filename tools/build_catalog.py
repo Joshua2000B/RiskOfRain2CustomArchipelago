@@ -24,7 +24,7 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m6-1"
+CATALOG_VERSION = "m7-1"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -151,6 +151,8 @@ def build(dump, snapshot, ov, registry):
             "variant_expansions": env_expansions,
             "scene_expansions": {s: scenes[s]["expansion"] for s in group},
             "entry": {k: v for k, v in entry.items() if k not in ("tags", "items")},
+            # Normal-path stages that stage-tier shuffle may move (alternate paths stay put).
+            "shufflable": is_ordered and name not in ov.get("fixed_tier_stages", []),
             "items": sorted(entry.get("items", [])),
             "tags": sorted(entry.get("tags", [])),
         }
@@ -343,23 +345,21 @@ def build(dump, snapshot, ov, registry):
                         if not body or body in excluded_monsters:
                             continue
                         needed = card["min_stage_completions"]
-                        loop = needed > tier - 1 if tier else needed >= 5
                         body_exp = bodies.get(body, {}).get("expansion")
-                        record = {"scene": scene, "loop": loop,
+                        record = {"scene": scene, "min_stage": needed,
                                   "requires": sorted(set(requires) | {e for e in (body_exp, variant_expansion) if e}),
                                   "unless": unless}
                         if record not in spawns_by_body.setdefault(body, []):
                             spawns_by_body[body].append(record)
 
     def minimal(spawns):
-        """Drop spawns that need the loop where the same scene works without it under the same conditions."""
-        result = []
+        """Keep, per scene and conditions, only the spawn with the fewest stage completions needed."""
+        best = {}
         for s in spawns:
-            if s["loop"] and any(o is not s and not o["loop"] and o["scene"] == s["scene"]
-                                 and o["requires"] == s["requires"] and o["unless"] == s["unless"] for o in spawns):
-                continue
-            result.append(s)
-        return sorted(result, key=lambda s: (s["scene"], s["loop"], s["requires"], str(s["unless"])))
+            key = (s["scene"], tuple(s["requires"]), str(s["unless"]))
+            if key not in best or s["min_stage"] < best[key]["min_stage"]:
+                best[key] = s
+        return sorted(best.values(), key=lambda s: (s["scene"], s["min_stage"], s["requires"], str(s["unless"])))
 
     # Group generated monsters: by logbook entry, else by display name (joining a logged body of that name).
     def log_id(log):
@@ -536,8 +536,7 @@ def build(dump, snapshot, ov, registry):
                         name = card["spawn_card"]
                         if not name or not name.startswith("isc"):
                             continue
-                        loop = card["min_stage_completions"] > tier - 1 if tier else card["min_stage_completions"] >= 5
-                        record = {"scene": scene, "loop": loop,
+                        record = {"scene": scene, "min_stage": card["min_stage_completions"],
                                   "requires": sorted(set(requires) | ({variant_expansion} if variant_expansion else set())),
                                   "unless": unless}
                         if record not in spawns_by_card.setdefault(name, []):

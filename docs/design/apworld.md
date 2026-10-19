@@ -198,6 +198,7 @@ Survivor wins in detail:
 | `split_variants` | Toggle (exploration goal and visit checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
+| `stage_tier_shuffle` | Toggle: normal-path environments get new tiers (counts kept; Colossus path and Conduit Canyon fixed) | off |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
 | `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
@@ -282,6 +283,8 @@ Added in M4:
 
 `gated_survivors` is empty in `vanilla` mode. The client warns at run start when the run's
 expansions differ from `enabled_expansions`, or when you don't own one.
+
+M7 adds `stage_tiers` (scene → assigned tier, variants included; empty when off).
 
 M6 adds `interactable_shuffle` and `interactables` (kind → display tokens, prefab names and spawn
 cards, so the client can recognize each kind); item payloads `interactable:<kind>`, location

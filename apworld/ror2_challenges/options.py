@@ -165,6 +165,16 @@ class InteractableShuffle(Toggle):
     display_name = "Interactable Shuffle"
 
 
+class StageTierShuffle(Toggle):
+    """
+    Normal-path environments get a random stage tier (1-5); each tier keeps its usual number of
+    environments. Which monsters spawn and how early special paths open follow the new layout.
+    An environment on tier 5 gets the Primordial Teleporter. The Path of the Colossus (Reformed
+    Altar, Treeborn Colony / Golden Dieback) and Conduit Canyon stay where they are.
+    """
+    display_name = "Stage-Tier Shuffle"
+
+
 class Skins(Choice):
     """
     fill: skins fill otherwise empty item slots; skins that don't fit are given at the start.
@@ -200,6 +210,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     visit_checks: VisitChecks
     split_variants: SplitVariants
     interactable_shuffle: InteractableShuffle
+    stage_tier_shuffle: StageTierShuffle
     skins: Skins
     challenge_lunar_coins: ChallengeLunarCoins
 
@@ -210,6 +221,7 @@ option_groups = [
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
                            SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, Skins, ChallengeLunarCoins]),
+    OptionGroup("World", [StageTierShuffle]),
 ]
 
 # Web presets only support simple option types (no OptionSet).

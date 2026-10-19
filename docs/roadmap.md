@@ -139,14 +139,25 @@ Optional (off by default). Draft design: [interactables.md](design/interactables
 
 ## M7: Stage-tier shuffle
 
-Details to be discussed when we get there.
+Decided 2026-10-18: Reformed Altar, Treeborn Colony / Golden Dieback and Conduit Canyon stay at
+their tiers; everything else on the normal path (Helminth Hatchery included) is shuffled; each
+tier keeps its vanilla number of environments. The Celestial Portal opens on tier-3 environments
+(once looped), and the Access Node opens Conduit Canyon on tiers 1-3 and Solutional Haunt on 4-5,
+in every seed.
 
-- [ ] The apworld assigns each normal-path environment a stage tier, so logic knows the layout
-      (it changes which monsters can spawn and how early special paths open). Alternate paths such
-      as the Path of the Colossus keep their places.
-- [ ] The client follows the assigned tiers: the next-stage pick, the teleporter type (an
-      environment placed at stage 5 needs the Primordial Teleporter, Sky Meadow placed at stage 2 a
-      normal one), and the [stage counter vs stage tier](#known-issues) cases.
+- [x] Option `stage_tier_shuffle`: the apworld deals the movable environments' tiers out again
+      (counts kept), and logic follows the new layout: region connections, the starting
+      environment, and which spawns need the loop (spawn data now keeps the raw stage count).
+      The spoiler lists the tiers.
+- [x] Client (`Stages/StageTierGate.cs`): for a run, moved scenes take their assigned
+      `stageOrder`; the first and next stages come from the game's own destination lists filtered
+      to the assigned tier; tier 5 gets the Primordial Teleporter, other tiers a normal one.
+- [x] Stage counter vs tier: the Celestial Portal and the Access Node follow the environment's
+      tier in every seed.
+- [x] Tests (105), fuzz (30 seeds), automated in-game check: the run started on the one unlocked
+      tier-1 environment, Sky Meadow on tier 3 got a normal teleporter, Verdant Falls on tier 5 the
+      Primordial Teleporter.
+- [ ] Playtest ([m7-playtest.md](testing/m7-playtest.md)).
 
 ## M8: Choosing your next stage
 
@@ -205,7 +216,9 @@ An option with three modes:
   about making the game agree. Also needed for stage-tier shuffle (M7).
   Found in M4: the Celestial Portal (third stage of a loop) and the Access Node's Conduit Canyon
   portal also use the counter. Halcyon shrines, the storm portal and the Exchange portal use the
-  environment's tier or name, so they already behave.
+  environment's tier or name, so they already behave. **Fixed in M7** for the Celestial Portal
+  (tier 3, after looping) and the Access Node (Conduit Canyon on tiers 1-3, Solutional Haunt on
+  4-5). Spawn cards' minimum stage counts still use the counter, as in vanilla.
 
 ## For later review
 

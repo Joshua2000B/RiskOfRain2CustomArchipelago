@@ -63,6 +63,7 @@ namespace ROR2Challenges
             VisitTracker.Install();
             RunOutcomeTracker.Install();
             EnvironmentGate.Install();
+            StageTierGate.Install();
             ExpansionCheck.Install();
             ApConnection.Install();
             ApConnection.AllowNonBlankProfile = () => _allowNonBlankProfile.Value;

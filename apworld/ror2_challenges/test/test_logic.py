@@ -330,3 +330,46 @@ class TestNoInteractableShuffle(RoR2ChallengesTestBase):
         self.assertFalse(any(location.name.startswith("Use ") for location in self.multiworld.get_locations(self.player)))
         self.collect_by_name(["Environment: Titanic Plains"])
         self.assertTrue(self.can_reach_location('"Is This Bugged?"'))
+
+
+class TestStageTierShuffle(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "stage_tier_shuffle": True}
+
+    def env_item(self, scene: str) -> str:
+        return self.world.environments[scene]["item"]
+
+    def test_tiers_keep_their_counts_and_fixed_stages_stay(self) -> None:
+        world = self.world
+        movable = [s for s, e in world.environments.items() if e["shufflable"]]
+        self.assertEqual(sorted(world.tiers[s] for s in movable), sorted(world.environments[s]["tier"] for s in movable))
+        self.assertNotEqual([world.tiers[s] for s in sorted(movable)], [world.environments[s]["tier"] for s in sorted(movable)])
+        for fixed in ("lemuriantemple", "habitat", "conduitcanyon"):
+            self.assertEqual(world.tiers[fixed], world.environments[fixed]["tier"])
+
+    def test_starting_environment_is_on_tier_one(self) -> None:
+        start = next(s for s, e in self.world.environments.items() if e["item"] == self.world.starting_environment)
+        self.assertEqual(self.world.tiers[start], 1)
+
+    def test_an_environment_needs_the_tiers_before_it(self) -> None:
+        tiers = self.world.tiers
+        by_tier = {t: sorted(s for s, e in self.world.environments.items() if e["shufflable"] and tiers[s] == t) for t in range(1, 6)}
+        target = by_tier[3][0]
+        self.collect_by_name([self.env_item(target), self.env_item(by_tier[1][0])])
+        self.assertFalse(self.multiworld.state.can_reach_region(self.world.environments[target]["item"][len("Environment: "):], self.player))
+        self.collect_by_name([self.env_item(by_tier[2][0])])
+        self.assertTrue(self.multiworld.state.can_reach_region(self.world.environments[target]["item"][len("Environment: "):], self.player))
+
+    def test_slot_data_covers_variants(self) -> None:
+        tiers = self.world.fill_slot_data()["stage_tiers"]
+        self.assertEqual(tiers["golemplains2"], tiers["golemplains"])
+        self.assertNotIn("lemuriantemple", tiers)
+        self.assertIn("helminthroost", tiers)
+
+
+class TestNoStageTierShuffle(RoR2ChallengesTestBase):
+    options = dict(ALL_DLC)
+
+    def test_vanilla_tiers(self) -> None:
+        self.assertEqual(self.world.fill_slot_data()["stage_tiers"], {})
+        for scene, env in self.world.environments.items():
+            self.assertEqual(self.world.tiers[scene], env["tier"])
