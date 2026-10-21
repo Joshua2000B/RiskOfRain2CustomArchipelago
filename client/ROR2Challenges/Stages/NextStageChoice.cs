@@ -12,8 +12,9 @@ namespace ROR2Challenges.Stages
     /// <summary>
     /// Choosing the next stage (slot data "next_stage_choice"):
     ///   teleporter_seers: when the teleporter is charged, a free Lunar Seer appears around it for each
-    ///     unlocked environment of the next tier (if there are at least two); buying one sends the
-    ///     teleporter there. The Bazaar's seers are turned off.
+    ///     unlocked environment of the next tier (or of stage 1, when the run would loop back); buying one
+    ///     sends the teleporter there. Receiving an environment afterwards rebuilds them. The Bazaar's
+    ///     seers are turned off.
     ///   bazaar_seers: the Bazaar's seers are free and offer every unlocked environment of the next tier,
     ///     plus Gilded Coast and (after a tier-5 stage) Commencement when unlocked. Extra seers are placed
     ///     next to the Bazaar's own two.
@@ -26,9 +27,23 @@ namespace ROR2Challenges.Stages
         private static bool _seerSearched;
         private static GameObject _seerPrefab;
 
+        /// <summary>Teleporter seers spawned on this stage, and the exit they point at.</summary>
+        private static readonly List<GameObject> TeleporterSeers = new List<GameObject>();
+        private static SceneExitController _teleporterSeerExit;
+
         internal static void Install()
         {
             TeleporterInteraction.onTeleporterChargedGlobal += OnTeleporterCharged;
+            Stage.onServerStageBegin += _ =>
+            {
+                TeleporterSeers.Clear();
+                _teleporterSeerExit = null;
+            };
+            // An environment received after the teleporter charged: offer it too.
+            EnvironmentGate.EnvironmentsUnlocked += () =>
+            {
+                if (_teleporterSeerExit && Mode == "teleporter_seers") SpawnTeleporterSeers(_teleporterSeerExit);
+            };
             On.RoR2.BazaarController.SetUpSeerStations += BazaarController_SetUpSeerStations;
         }
 
@@ -43,6 +58,18 @@ namespace ROR2Challenges.Stages
             store.NextStageChoice = string.IsNullOrEmpty(mode) ? "default" : mode;
             store.EnvironmentScenes = environmentScenes ?? new Dictionary<string, string>();
             store.Save();
+        }
+
+        /// <summary>
+        /// What a seer can offer from here: the unlocked environments of the next tier, or, when none is
+        /// unlocked, those of stage 1 (where the run would loop back to).
+        /// </summary>
+        private static List<SceneDef> NextStageOffers(Run run, out bool loopsBack)
+        {
+            var rng = new Xoroshiro128Plus(run.stageRng.nextUlong);
+            var offers = Offers(run, StageTierGate.NextTier, rng);
+            loopsBack = offers.Count == 0 && StageTierGate.NextTier != 1;
+            return loopsBack ? Offers(run, 1, rng) : offers;
         }
 
         /// <summary>One scene per unlocked environment of the given tier, from the game's destination lists.</summary>
@@ -124,24 +151,35 @@ namespace ROR2Challenges.Stages
         {
             if (Mode != "teleporter_seers" || !NetworkServer.active || !teleporter || !Run.instance) return;
             var exit = teleporter.GetComponent<SceneExitController>();
-            if (!exit || !exit.useRunNextStageScene) return; // the Primordial Teleporter goes to Commencement
-            var offers = Offers(Run.instance, StageTierGate.NextTier, new Xoroshiro128Plus(Run.instance.stageRng.nextUlong));
-            if (offers.Count < 2)
+            if (!exit || !exit.useRunNextStageScene) return; // the Primordial Teleporter set to the moon
+            SpawnTeleporterSeers(exit);
+        }
+
+        /// <summary>(Re)places the seers around the teleporter. A seer already bought keeps its effect until another is bought.</summary>
+        private static void SpawnTeleporterSeers(SceneExitController exit)
+        {
+            foreach (var old in TeleporterSeers.Where(s => s)) NetworkServer.Destroy(old);
+            TeleporterSeers.Clear();
+            _teleporterSeerExit = exit;
+            var offers = NextStageOffers(Run.instance, out var loopsBack);
+            if (offers.Count == 0)
             {
-                Log.Info($"Next-stage choice: {offers.Count} unlocked environment(s) on the next tier; no seers.");
+                Log.Info("Next-stage choice: no unlocked environment to offer; no seers.");
                 return;
             }
-            var center = teleporter.transform.position;
+            var center = exit.transform.position;
             const float radius = 14f;
             for (var i = 0; i < offers.Count; i++)
             {
                 var angle = Mathf.PI * 2f * i / offers.Count;
                 var position = Ground(center + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius);
                 var facing = Quaternion.LookRotation(Vector3.ProjectOnPlane(center - position, Vector3.up).normalized + Vector3.forward * 1e-4f);
-                SpawnSeer(position, facing, offers[i], exit);
+                var seer = SpawnSeer(position, facing, offers[i], exit);
+                if (seer) TeleporterSeers.Add(seer.gameObject);
             }
-            Log.Info($"Next-stage choice: seers for {string.Join(", ", offers.Select(s => s.cachedName))}.");
-            Notify.Chat($"Choose your next stage: {offers.Count} Lunar Seers appeared around the teleporter.");
+            Log.Info($"Next-stage choice: seers for {string.Join(", ", offers.Select(s => s.cachedName))}{(loopsBack ? " (looping back)" : "")}.");
+            Notify.Chat($"Choose your next stage: {offers.Count} Lunar Seer(s) around the teleporter" +
+                        (loopsBack ? " (no environment of the next stage is unlocked, so these loop back to stage 1)." : "."));
         }
 
         // ------------------------------------------------------------------ Bazaar seers
@@ -166,7 +204,7 @@ namespace ROR2Challenges.Stages
 
             // bazaar_seers
             var run = Run.instance;
-            var offers = Offers(run, StageTierGate.NextTier, new Xoroshiro128Plus(run.stageRng.nextUlong));
+            var offers = NextStageOffers(run, out _);
             var goldshores = SceneCatalog.FindSceneDef("goldshores");
             if (goldshores && EnvironmentGate.IsAllowed(goldshores)) offers.Add(goldshores);
             var moon = SceneCatalog.FindSceneDef("moon2");

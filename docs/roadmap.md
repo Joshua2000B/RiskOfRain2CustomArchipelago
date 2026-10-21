@@ -173,15 +173,18 @@ Commencement.
 
 - [x] **default**: the game picks the next stage, as now.
 - [x] **teleporter_seers**: when the teleporter is charged, a free Lunar Seer appears around it for
-      each unlocked environment of the next tier (when there are at least two). Bazaar seers are
-      off in this mode.
+      each unlocked environment of the next tier (or of stage 1 when the run would loop back).
+      Bazaar seers are off in this mode.
 - [x] **bazaar_seers**: the Bazaar's seers are free and offer every unlocked environment of the
       next tier, plus Gilded Coast and (after a tier-5 stage) Commencement when unlocked. Extra
       seers are placed in a row beside the Bazaar's own two.
 - [x] Client (`Stages/NextStageChoice.cs`), `ap_dev_seers`, tests (106). Automated in-game check:
       both modes set up their seers without errors (four teleporter seers; five Bazaar seers
       including Gilded Coast).
-- [ ] Playtest ([m8-playtest.md](testing/m8-playtest.md)): seer placement and buying them.
+- [x] Playtest ([m8-playtest.md](testing/m8-playtest.md), 2026-10-21). Fixed after it: with no
+      next-stage environment unlocked, seers now offer the stage-1 loop-back choices; an environment
+      received after the teleporter charged rebuilds the seers; one choice also gets a seer.
+- [ ] Retest the fixes.
 
 ## M9: Extra stuff
 

@@ -36,6 +36,9 @@ namespace ROR2Challenges.Stages
 
         private static float _lastPortalMessageTime = -100f;
 
+        /// <summary>Raised after an Environment item unlocks something new (the next stage has been re-picked).</summary>
+        internal static event System.Action EnvironmentsUnlocked;
+
         internal static void Install()
         {
             On.RoR2.Run.CanPickStage += Run_CanPickStage;
@@ -71,6 +74,7 @@ namespace ROR2Challenges.Stages
             {
                 store.Save();
                 RefreshNextStage();
+                EnvironmentsUnlocked?.Invoke();
             }
             return added;
         }
