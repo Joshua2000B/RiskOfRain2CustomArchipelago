@@ -57,3 +57,5 @@ server sent Abandoned Aqueduct mid-stage, the seers were rebuilt for it.
 
 - [ ] Only stage-1 environments unlocked: seers for them, with the loop-back message.
 - [ ] Receive a next-stage environment after the teleporter charged: the seers update.
+
+**Retest result (2026-10-21, played by the user):** everything works as expected.

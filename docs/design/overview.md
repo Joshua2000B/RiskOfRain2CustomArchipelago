@@ -83,9 +83,9 @@ reachable (new survivors, new environments, new items that enable specific chall
 boss first-kills, survivor wins, environment gating, the N-survivors goal, single player,
 DeathLink (cheap to add).
 
-**Later:** milestones M5–M9 in the [roadmap](../roadmap.md): extra win conditions (boss hunt,
-exploration), interactable shuffle, stage-tier shuffle, next-stage choice, music randomization,
-traps and forced Eclipse. Co-op is best-effort only.
+**Later:** milestones M5–M11 in the [roadmap](../roadmap.md): extra win conditions (boss hunt,
+exploration), interactable shuffle, stage-tier shuffle, next-stage choice, default skill lock and
+shuffle, item randomization, music randomization, traps and forced Eclipse. Co-op is best-effort only.
 
 **Out of scope:** randomizing in-run item drops (that's what Classic/Explore already do), and
 modded survivors (possible later, since the data pipeline would pick up their achievements, but

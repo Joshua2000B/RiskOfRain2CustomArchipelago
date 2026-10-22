@@ -128,7 +128,7 @@ Optional (off by default). Draft design: [interactables.md](design/interactables
 - [x] The first use of each interactable is a location; the Void Seed's is defeating it.
 - [x] Logic: ways in that need an interactable (Gilded Coast, Conduit Canyon, Solutional Haunt,
       Soulbound Threshold, the Winnowings), the win and final-boss requirement, the Void Seed as a
-      way to meet void monsters, and the obvious challenges. Full pass in M10.
+      way to meet void monsters, and the obvious challenges. Full pass in M12.
 - [x] Tests (92), fuzz (30 seeds), automated in-game check of the blocking.
 - [x] Playtest ([m6-playtest.md](testing/m6-playtest.md), 2026-10-18). Fixed after it: the
       Ritual Gong still spawned (it has no name token; now matched by component); Void Seed camps
@@ -184,9 +184,46 @@ Commencement.
 - [x] Playtest ([m8-playtest.md](testing/m8-playtest.md), 2026-10-21). Fixed after it: with no
       next-stage environment unlocked, seers now offer the stage-1 loop-back choices; an environment
       received after the teleporter charged rebuilds the seers; one choice also gets a seer.
-- [ ] Retest the fixes.
+- [x] Retest the fixes (2026-10-21): everything worked as expected.
 
-## M9: Extra stuff
+## M9: Default skills (lock and shuffle)
+
+Added 2026-10-21. Two options that can be combined:
+
+- [ ] **Default skill lock**: a survivor starts with only its default primary. Its default
+      secondary, utility and special become items (`Skill: <survivor> - <skill>`), like the
+      unlockable skills already are. The client locks them the way it locks default survivors.
+- [ ] **Default skill shuffle**: each skill slot starts with a random one of that slot's skills
+      instead of the default; the others (default included) are items.
+- [ ] **Both together**: a survivor starts with one random primary (for survivors with several),
+      and the rest of its skills are items.
+- [ ] A new custom challenge per newly shuffled skill, so every new item has a location. I
+      propose them first (per survivor, per skill, doable with that survivor); you review them and
+      add your own. Built on the custom-challenge trackers from M4, with new tracker types as
+      needed.
+- [ ] Logic: a challenge that needs a skill needs its item (most skill challenges already need
+      the survivor; some need a specific skill).
+
+## M10: Item randomization
+
+Added 2026-10-21. Randomize which items are *available* (not in-run drops, which stay vanilla).
+Two possible modes; the second may be too large:
+
+- [ ] **Shuffle the unlocks**: the challenges that unlock items stay locations, but which items are
+      locked behind them is shuffled, so you always start with the same number of items. No new
+      locations needed.
+- [ ] **Small starting pool**: every item is locked except a random small set per tier (for
+      example 10 white, 5 green, 3 red, …); the rest are items. That needs a location per item or
+      bundles of items (e.g. "3 random whites") to fit the pool.
+- [ ] Look at how much room the pool has. Spare slots in a default seed (2026-10-21): base game
+      180 locations with 22 Lunar Coins and 11 skins (about 33 slots); all four DLCs 285 locations
+      with 2 Lunar Coins and 62 skins (about 64 slots, more with skins started unlocked). Visit
+      checks add 40-53 locations; interactable shuffle is about even (68 locations, 67 items). The
+      game has well over 100 items, so per-item unlocks only fit with extra locations or bundles.
+- [ ] Logic implications: challenges that need specific items (`items:` rules), item-gated
+      environments (Beads of Fealty for A Moment, Whole), and items needed by survivors' skills.
+
+## M11: Extra stuff
 
 - [ ] Music randomization: a random track per stage (cosmetic, client side).
 - [ ] Traps: RoR2-themed traps in the item pool. Proposals first, then your ideas.
@@ -194,12 +231,12 @@ Commencement.
       other side effects.
 - [ ] Everything under [For later review](#for-later-review).
 
-## M10: Logic check
+## M12: Logic check
 
 - [ ] Go through every location and item and confirm its logic against what is possible in game
       (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
 
-## M11: Polish and release
+## M13: Polish and release
 
 - [ ] Game-info and setup docs for the apworld (`docs/en_<Game>.md`, `setup_en.md`).
 - [ ] UI: connect panel, chat feedback, challenge-menu reward labels (left over from M3).
@@ -211,7 +248,6 @@ Commencement.
 | Idea | Notes |
 |---|---|
 | DeathLink | Cheap to add. |
-| Default skill lock | (Idea from 2026-10-18.) Survivors start with only their default primary; their default secondary, utility and special become items too. Each of those default skills gets a new custom challenge, so there's a matching location. Same approach as the custom survivor challenges (M4); the client would lock default skills the way it locks default survivors. |
 | PopTracker pack | A tracker for the seed's checks. |
 | More checks | Eclipse-level checks, first-visit checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
@@ -267,6 +303,6 @@ Commencement.
 | 3 | Starting survivors | Default: every challenge-less survivor starts unlocked. Option: a random single starter, with custom unlock challenges for every challenge-less survivor. |
 | 4 | Co-op | Not planned. Best-effort if it ever happens. |
 | 5 | Steam achievements | Never granted. The mod only ever acts on a profile named `Archipelago` and makes timestamped backups of every profile at startup. |
-| 6 | Extra checks and modes | Later. Scheduled as M5–M9 (2026-10-17); the rest is under [Ideas not yet scheduled](#ideas-not-yet-scheduled). |
+| 6 | Extra checks and modes | Later. Scheduled as M5–M11 (2026-10-17, extended 2026-10-21); the rest is under [Ideas not yet scheduled](#ideas-not-yet-scheduled). |
 | 8 | Milestone order (2026-10-17) | Win conditions, interactable shuffle, stage-tier shuffle, next-stage choice, extras, logic check, then polish and release. |
 | 7 | Upstream | Separate game for now. |

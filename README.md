@@ -27,8 +27,8 @@ challenges, 6 custom challenges, 86 first-kill checks and 20 survivor wins as lo
 survivors, skills, item unlocks, artifacts, skins and 41 environments as items), environment
 gating, all four DLCs, a DLC check, and a random starting survivor. M5 (goal parts: survivor wins,
 final bosses, exploration; optional visit checks) is done and playtested. M6 (interactable shuffle)
-is done and playtested. M7 (stage-tier shuffle) is done and playtested. M8 (choosing your next stage) is built and awaiting
-a playtest. The
+is done and playtested. M7 (stage-tier shuffle) is done and playtested. M8 (choosing your next stage) is done and
+playtested. Next: M9, default skill lock and shuffle. The
 [roadmap](docs/roadmap.md) lists the milestones after it.
 
 ## Documentation

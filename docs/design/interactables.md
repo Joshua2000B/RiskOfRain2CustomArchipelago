@@ -79,7 +79,7 @@ item).
   in Void Locus), so they need the Void Seed (or Void Locus) *and* their own item.
 - **Challenges:** a new rule key, `interactables: [...]`, lets a challenge need interactables
   (e.g. a Shrine of Chance challenge needs Shrine of Chance; Cleansing Pool needs Lunar Pod for
-  lunar items). I'll fill in the obvious ones during implementation; the full pass is M10.
+  lunar items). I'll fill in the obvious ones during implementation; the full pass is M12.
 - Kill checks and environments are unaffected otherwise.
 
 ## Defaults I'd use unless you say otherwise
