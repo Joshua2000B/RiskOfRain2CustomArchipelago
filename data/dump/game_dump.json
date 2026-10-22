@@ -4,7 +4,7 @@
     "game_build": "1.5.0",
     "unity_version": "2021.3.45f2",
     "mod_version": "0.1.0",
-    "dumped_at": "2026-10-18T02:25:38.6577142Z",
+    "dumped_at": "2026-10-22T01:16:58.4551319Z",
     "language": "en",
     "problems": []
   },
@@ -8637,7 +8637,87 @@
       "body": "Bandit2Body",
       "unlockable": "Characters.Bandit2",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "",
+          "family": "Bandit2BodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireShotgun2",
+              "name": "Burst",
+              "description": "Fire a shotgun burst for <style=cIsDamage>5x100% damage</style>. Can hold up to 4 shells.",
+              "unlockable": null
+            },
+            {
+              "skill": "Bandit2Rifle",
+              "name": "Blast",
+              "description": "Fire a rifle blast for <style=cIsDamage>330% damage</style>. Can hold up to 4 bullets.",
+              "unlockable": "Skills.Bandit2.Rifle"
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "",
+          "family": "Bandit2BodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "SlashBlade",
+              "name": "Serrated Dagger",
+              "description": "Lunge and slash for <style=cIsDamage>360% damage</style>. Critical Strikes also cause <style=cIsHealth>hemorrhaging</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Bandit2SerratedShivs",
+              "name": "Serrated Shiv",
+              "description": "Throw a hidden blade for <style=cIsDamage>240% damage</style>. Critical Strikes also cause <style=cIsHealth>hemorrhaging</style>.",
+              "unlockable": "Skills.Bandit2.SerratedShivs"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "",
+          "family": "Bandit2BodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "ThrowSmokebomb",
+              "name": "Smoke Bomb",
+              "description": "<style=cIsDamage>Stunning</style>. Deal <style=cIsDamage>200% damage</style>, become <style=cIsUtility>invisible</style>, then deal <style=cIsDamage>200% damage</style> again.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "",
+          "family": "Bandit2BodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Bandit2.ResetRevolver",
+              "name": "Lights Out",
+              "description": "<style=cIsDamage>Slayer</style>. Fire a revolver shot for <style=cIsDamage>600% damage</style>. Kills <style=cIsUtility>reset all your cooldowns</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Bandit2Desperado",
+              "name": "Desperado",
+              "description": "<style=cIsDamage>Slayer</style>. Fire a revolver shot for <style=cIsDamage>600% damage</style>. Kills grant <style=cIsDamage>stacking tokens</style> for <style=cIsDamage>10%</style> more Desperado damage.",
+              "unlockable": "Skills.Bandit2.SkullRevolver"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Captain",
@@ -8645,7 +8725,141 @@
       "body": "CaptainBody",
       "unlockable": "Characters.Captain",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "Primary",
+          "family": "CaptainPrimarySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CaptainShotgun",
+              "name": "Vulcan Shotgun",
+              "description": "Fire a blast of pellets that deal <style=cIsDamage>8x120% damage</style>. Charging the attack narrows the <style=cIsUtility>spread</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Secondary",
+          "family": "CaptainSecondarySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CaptainTazer",
+              "name": "Power Tazer",
+              "description": "<style=cIsDamage>Shocking</style>. Fire a fast tazer that deals <style=cIsDamage>100% damage</style>. Travels farther if bounced.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Utility",
+          "family": "CaptainUtilitySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CaptainPrepAirstrike",
+              "name": "Orbital Probe",
+              "description": "<style=cIsDamage>Stunning</style>. Request up to <style=cIsDamage>3</style> Orbital Probes from the <style=cIsDamage>UES Safe Travels</style>. Each probe deals <style=cIsDamage>1000% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "CaptainPrepAirstrike",
+              "name": "OGM-72 'DIABLO' Strike",
+              "description": "<style=cIsDamage>Stunning</style>. Request a <style=cIsDamage>kinetic strike</style> from the <style=cIsDamage>UES Safe Travels</style>. After <style=cIsUtility>20 seconds</style>, it deals <style=cIsDamage>40,000% damage</style> to ALL characters.",
+              "unlockable": "Skills.Captain.UtilityAlt1"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Special",
+          "family": "CaptainSpecialSkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CaptainPrepSupplyDrop",
+              "name": "Orbital Supply Beacon",
+              "description": "Request a <style=cIsUtility>permanent</style> Supply Beacon. Can only be requested <style=cIsUtility>twice per stage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "SupplyDrop1",
+          "generic_skill": "SupplyDrop1",
+          "family": "CaptainSupplyDrop1SkillFamily",
+          "default_index": 0,
+          "hidden": true,
+          "variants": [
+            {
+              "skill": "CaptainSupplyDropHealing",
+              "name": "Beacon: Healing",
+              "description": "<style=cIsHealing>Heal</style> all nearby allies for <style=cIsHealing>10%</style></style> of their <style=cIsHealing>maximum health</style> every second.",
+              "unlockable": null
+            },
+            {
+              "skill": "CaptainSupplyDropPlating",
+              "name": "Beacon: Shocking",
+              "description": "Periodically <style=cIsDamage>Shock</style> all nearby enemies, immobilizing them.",
+              "unlockable": null
+            },
+            {
+              "skill": "CaptainSupplyDropEquipmentRestock",
+              "name": "Beacon: Resupply",
+              "description": "<style=cIsUtility>Recharge Equipment</style> on use.",
+              "unlockable": "Skills.Captain.CaptainSupplyDropEquipmentRestock"
+            },
+            {
+              "skill": "CaptainSupplyDropHacking",
+              "name": "Beacon: Hacking",
+              "description": "<style=cIsUtility>Hack</style> all nearby purchasables to a cost of <style=cIsUtility>$0</style> over time.",
+              "unlockable": "Skills.Captain.CaptainSupplyDropHacking"
+            }
+          ]
+        },
+        {
+          "slot": "SupplyDrop2",
+          "generic_skill": "SupplyDrop2",
+          "family": "CaptainSupplyDrop2SkillFamily",
+          "default_index": 1,
+          "hidden": true,
+          "variants": [
+            {
+              "skill": "CaptainSupplyDropHealing",
+              "name": "Beacon: Healing",
+              "description": "<style=cIsHealing>Heal</style> all nearby allies for <style=cIsHealing>10%</style></style> of their <style=cIsHealing>maximum health</style> every second.",
+              "unlockable": null
+            },
+            {
+              "skill": "CaptainSupplyDropPlating",
+              "name": "Beacon: Shocking",
+              "description": "Periodically <style=cIsDamage>Shock</style> all nearby enemies, immobilizing them.",
+              "unlockable": null
+            },
+            {
+              "skill": "CaptainSupplyDropEquipmentRestock",
+              "name": "Beacon: Resupply",
+              "description": "<style=cIsUtility>Recharge Equipment</style> on use.",
+              "unlockable": "Skills.Captain.CaptainSupplyDropEquipmentRestock"
+            },
+            {
+              "skill": "CaptainSupplyDropHacking",
+              "name": "Beacon: Hacking",
+              "description": "<style=cIsUtility>Hack</style> all nearby purchasables to a cost of <style=cIsUtility>$0</style> over time.",
+              "unlockable": "Skills.Captain.CaptainSupplyDropHacking"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Commando",
@@ -8653,7 +8867,93 @@
       "body": "CommandoBody",
       "unlockable": null,
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "FirePistol",
+          "family": "CommandoBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FirePistol",
+              "name": "Double Tap",
+              "description": "Rapidly shoot an enemy for <style=cIsDamage>100% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "FireFMJ",
+          "family": "CommandoBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireFMJ",
+              "name": "Phase Round",
+              "description": "Fire a <style=cIsDamage>piercing</style> bullet for <style=cIsDamage>300% damage</style>. Deals <style=cIsDamage>40%</style> more damage every time it passes through an enemy.",
+              "unlockable": null
+            },
+            {
+              "skill": "FireShotgunBlast",
+              "name": "Phase Blast",
+              "description": "Fire two close-range blasts that deal <style=cIsDamage>8x200% damage</style> total.",
+              "unlockable": "Skills.Commando.FireShotgunBlast"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Roll",
+          "family": "CommandoBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Roll",
+              "name": "Tactical Dive",
+              "description": "<style=cIsUtility>Roll</style> a short distance.",
+              "unlockable": null
+            },
+            {
+              "skill": "Slide",
+              "name": "Tactical Slide",
+              "description": "<style=cIsUtility>Slide</style> on the ground for a short distance. You can <style=cIsDamage>fire while sliding</style>.",
+              "unlockable": "Skills.Commando.SlideJet"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Barrage",
+          "family": "CommandoBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Barrage",
+              "name": "Suppressive Fire",
+              "description": "<style=cIsDamage>Stunning</style>. Fire repeatedly for <style=cIsDamage>100% damage</style> per bullet. The number of shots increases with attack speed.",
+              "unlockable": null
+            },
+            {
+              "skill": "ThrowGrenade",
+              "name": "Frag Grenade",
+              "description": "Throw a grenade that explodes for <style=cIsDamage>700% damage</style>. Can hold up to 2.",
+              "unlockable": "Skills.Commando.ThrowGrenade"
+            },
+            {
+              "skill": "Sabotage",
+              "name": "Sabotage",
+              "description": "Throw 3 explosives that <style=cIsUtility>attach</style> to surfaces. When <style=cIsDamage>attacked</style>, they <style=cIsDamage>zap</style> enemies for <style=cIsDamage>400% damage</style>.",
+              "unlockable": "Skills.Commando.Sabotage"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Croco",
@@ -8661,7 +8961,108 @@
       "body": "CrocoBody",
       "unlockable": "Characters.Croco",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "",
+          "generic_skill": "",
+          "family": "CrocoBodyPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Poison",
+              "name": "Poison",
+              "description": "<style=cIsHealing>Poisonous</style> attacks apply a powerful damage-over-time.",
+              "unlockable": null
+            },
+            {
+              "skill": "Blight",
+              "name": "Blight",
+              "description": "Attacks that apply <style=cIsHealing>Poison</style> apply stacking <style=cIsDamage>Blight</style> instead, dealing <style=cIsDamage>60% damage per second</style>.",
+              "unlockable": "Skills.Croco.PassivePoisonLethal"
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "",
+          "family": "CrocoBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CrocoSlash",
+              "name": "Vicious Wounds",
+              "description": "Maul an enemy for <style=cIsDamage>200% damage</style>. Every 3rd hit is <style=cIsHealing>Regenerative</style> and deals <style=cIsDamage>400% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "",
+          "family": "CrocoBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CrocoSpit",
+              "name": "Neurotoxin",
+              "description": "<style=cIsHealing>Poisonous</style>. Spit toxic bile for <style=cIsDamage>240% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "CrocoBite",
+              "name": "Ravenous Bite",
+              "description": "<style=cIsHealing>Poisonous</style>. <style=cIsDamage>Slayer</style>. <style=cIsHealing>Regenerative</style>. Bite an enemy for <style=cIsDamage>310% damage</style>.",
+              "unlockable": "Skills.Croco.CrocoBite"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "",
+          "family": "CrocoBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CrocoLeap",
+              "name": "Caustic Leap",
+              "description": "<style=cIsHealing>Poisonous</style>. <style=cIsDamage>Stunning</style>. Leap in the air, dealing <style=cIsDamage>320% damage</style>. Leave acid that deals <style=cIsDamage>25% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "CrocoChainableLeap",
+              "name": "Frenzied Leap",
+              "description": "<style=cIsDamage>Stunning</style>. Leap in the air, dealing <style=cIsDamage>550% damage</style>. <style=cIsUtility>Reduce</style> the cooldown by <style=cIsUtility>2s</style> for every enemy hit.",
+              "unlockable": "Skills.Croco.ChainableLeap"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "",
+          "family": "CrocoBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CrocoDisease",
+              "name": "Epidemic",
+              "description": "<style=cIsHealing>Poisonous</style>. Release a deadly disease that deals <style=cIsDamage>100% damage</style>. The disease spreads to up to <style=cIsDamage>20</style> targets.",
+              "unlockable": null
+            },
+            {
+              "skill": "CrocoBreath",
+              "name": "Cloying Breath",
+              "description": "<style=cIsHealing>Poisonous</style>. Emit a lingering cloud of toxic breath for <style=cIsDamage>240% damage per second</style>.",
+              "unlockable": "Skills.Croco.CloyingBreath"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Engi",
@@ -8669,7 +9070,93 @@
       "body": "EngiBody",
       "unlockable": "Characters.Engineer",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "FireGrenade",
+          "family": "EngiBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireGrenade",
+              "name": "Bouncing Grenades",
+              "description": "Charge up to <style=cIsDamage>8</style> grenades that deal <style=cIsDamage>100% damage</style> each.",
+              "unlockable": null
+            },
+            {
+              "skill": "LasterCutter",
+              "name": "Laser Cutter",
+              "description": "Charge up a heavy laser that deals <style=cIsDamage>270%-630% damage per second</style>, and <style=cIsHealing>heals</style> turrets and drones.",
+              "unlockable": "Skills.Engi.LaserCutter"
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "PlaceMine",
+          "family": "EngiBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "PlaceMine",
+              "name": "Pressure Mines",
+              "description": "Place a two-stage mine that deals <style=cIsDamage>300% damage</style>, or <style=cIsDamage>900% damage</style> if fully armed. Can place up to 4.",
+              "unlockable": null
+            },
+            {
+              "skill": "PlaceSpiderMine",
+              "name": "Spider Mines",
+              "description": "Place a robot mine that deals <style=cIsDamage>600% damage</style> when an enemy walks nearby. Can place up to 4.",
+              "unlockable": "Skills.Engi.SpiderMine"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "PlaceBubbleShield",
+          "family": "EngiBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "PlaceBubbleShield",
+              "name": "Bubble Shield",
+              "description": "Place an <style=cIsUtility>impenetrable shield</style> that blocks all incoming damage.",
+              "unlockable": null
+            },
+            {
+              "skill": "EngiHarpoons",
+              "name": "Thermal Harpoons",
+              "description": "Enter <style=cIsUtility>target painting mode</style> to launch heat-seeking harpoon missiles that deal <style=cIsDamage>500% damage</style> each. Can store up to 4.",
+              "unlockable": "Skills.Engi.Harpoon"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "PlaceTurret",
+          "family": "EngiBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "PlaceTurret",
+              "name": "TR12 Gauss Auto-Turret",
+              "description": "Place a turret that <style=cIsUtility>inherits all your items.</style> Fires a cannon for <style=cIsDamage>100% damage</style>. Can place up to 2.",
+              "unlockable": null
+            },
+            {
+              "skill": "PlaceWalkerTurret",
+              "name": "TR58 Carbonizer Turret",
+              "description": "Place a <style=cIsUtility>mobile</style> turret that <style=cIsUtility>inherits all your items.</style> Fires a laser for <style=cIsDamage>200% damage per second</style> that <style=cIsUtility>slows enemies</style>. Can place up to 2.",
+              "unlockable": "Skills.Engi.WalkerTurret"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Heretic",
@@ -8677,7 +9164,69 @@
       "body": "HereticBody",
       "unlockable": null,
       "hidden": true,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "",
+          "family": "HereticPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "HereticDefaultSkill",
+              "name": "Nevermore",
+              "description": "Squawk a solemn reply.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "",
+          "family": "HereticSecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "HereticDefaultSkill",
+              "name": "Nevermore",
+              "description": "Squawk a solemn reply.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "",
+          "family": "HereticSpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "HereticDefaultSkill",
+              "name": "Nevermore",
+              "description": "Squawk a solemn reply.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "",
+          "family": "HereticUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "HereticDefaultSkill",
+              "name": "Nevermore",
+              "description": "Squawk a solemn reply.",
+              "unlockable": null
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Huntress",
@@ -8685,7 +9234,93 @@
       "body": "HuntressBody",
       "unlockable": null,
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "FireSeekingArrow",
+          "family": "HuntressBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireSeekingArrow",
+              "name": "Strafe",
+              "description": "<style=cIsUtility>Agile</style>. Quickly fire a seeking arrow for <style=cIsDamage>150% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "FireFlurrySeekingArrow",
+              "name": "Flurry",
+              "description": "<style=cIsUtility>Agile</style>. Draw back a volley of <style=cIsDamage>3</style> seeking arrows for <style=cIsDamage>3x100% damage</style>. Critical Strikes fire <style=cIsDamage>6</style> arrows.",
+              "unlockable": "Skills.Huntress.FlurryArrow"
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Glaive",
+          "family": "HuntressBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Glaive",
+              "name": "Laser Glaive",
+              "description": "Throw a seeking glaive that bounces up to <style=cIsDamage>6</style> times for <style=cIsDamage>250% damage</style>. Damage increases by <style=cIsDamage>10%</style> per bounce.",
+              "unlockable": null
+            },
+            {
+              "skill": "LaserCyclone",
+              "name": "Laser Cyclone",
+              "description": "Throw a spinning glaive for <style=cIsDamage>400% damage per second</style>. When catching the glaive, repeat the input to juggle the cyclone. Damage increases by <style=cIsDamage>+400%</style> per juggle.",
+              "unlockable": "Skills.Huntress.LaserCyclone"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Blink",
+          "family": "HuntressBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Blink",
+              "name": "Blink",
+              "description": "<style=cIsUtility>Disappear</style> and <style=cIsUtility>teleport</style> forward.",
+              "unlockable": null
+            },
+            {
+              "skill": "Blink",
+              "name": "Phase Blink",
+              "description": "<style=cIsUtility>Agile</style>. <style=cIsUtility>Disappear</style> and <style=cIsUtility>teleport</style> a short distance. Can store up to <style=cIsUtility>3</style> charges.",
+              "unlockable": "Skills.Huntress.MiniBlink"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "ArrowRain",
+          "family": "HuntressBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "ArrowRain",
+              "name": "Arrow Rain",
+              "description": "<style=cIsUtility>Teleport</style> into the sky. Target an area to rain arrows, <style=cIsUtility>slowing</style> all enemies and dealing <style=cIsDamage>225% damage per second</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "AimArrowSnipe",
+              "name": "Ballista",
+              "description": "<style=cIsUtility>Teleport</style> backwards into the sky. Fire up to <style=cIsDamage>3</style> energy bolts, dealing <style=cIsDamage>3x900% damage</style>.",
+              "unlockable": "Skills.Huntress.Snipe"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Loader",
@@ -8693,7 +9328,87 @@
       "body": "LoaderBody",
       "unlockable": "Characters.Loader",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "GroundLight",
+          "family": "LoaderBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "",
+              "name": "Knuckleboom",
+              "description": "Swing at nearby enemies for <style=cIsDamage>320% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Whirlwind",
+          "family": "LoaderBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireHook",
+              "name": "Grapple Fist",
+              "description": "Fire your gauntlet forward, <style=cIsUtility>pulling</style> you to the target.",
+              "unlockable": null
+            },
+            {
+              "skill": "FireYankHook",
+              "name": "Spiked Fist",
+              "description": "<style=cIsDamage>Stunning</style>. Fire your gauntlet forward, dealing <style=cIsDamage>320% damage</style>. <style=cIsUtility>Pulls</style> you to heavy targets. Light targets are <style=cIsUtility>pulled to YOU</style> instead.",
+              "unlockable": "Skills.Loader.YankHook"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Dash",
+          "family": "LoaderBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "ChargeFist",
+              "name": "Charged Gauntlet",
+              "description": "<style=cIsUtility>Heavy</style>. Charge up a <style=cIsUtility>piercing</style> punch for <style=cIsDamage>600%-2700% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "ChargeZapFist",
+              "name": "Thunder Gauntlet",
+              "description": "<style=cIsUtility>Heavy</style>. Charge up a <style=cIsUtility>single-target</style> punch for <style=cIsDamage>2100% damage</style> that <style=cIsDamage>shocks</style> enemies in a cone for <style=cIsDamage>1000% damage</style>.",
+              "unlockable": "Skills.Loader.ZapFist"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Evis",
+          "family": "LoaderBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireHook",
+              "name": "M551 Pylon",
+              "description": "Throw a floating pylon that <style=cIsDamage>zaps</style> up to <style=cIsDamage>6</style> nearby enemies for <style=cIsDamage>100% damage</style>. Can be <style=cIsUtility>grappled</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "",
+              "name": "Thunderslam",
+              "description": "<style=cIsDamage>Stunning</style>. Slam your fists down, dealing <style=cIsDamage>2000%</style> damage on impact.",
+              "unlockable": "Skills.Loader.Thunderslam"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Mage",
@@ -8701,7 +9416,93 @@
       "body": "MageBody",
       "unlockable": "Characters.Mage",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "FireFirebolt",
+          "family": "MageBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireFirebolt",
+              "name": "Flame Bolt",
+              "description": "<style=cIsDamage>Ignite</style>. <style=cIsUtility>Rapid</style>. Fire a bolt for <style=cIsDamage>280% damage</style> enemies. Hold up to 4.</style>",
+              "unlockable": null
+            },
+            {
+              "skill": "FireLightningBolt",
+              "name": "Plasma Bolt",
+              "description": "<style=cIsUtility>Rapid</style>. Fire a bolt for <style=cIsDamage>280% damage</style> that <style=cIsDamage>explodes</style> in a small area. Hold up to 4.</style>",
+              "unlockable": "Skills.Mage.LightningBolt"
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "NovaBomb",
+          "family": "MageBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "NovaBomb",
+              "name": "Charged Nano-Bomb",
+              "description": "<style=cIsDamage>Stunning</style>. Charge up a <style=cIsDamage>exploding</style> nano-bomb that deals <style=cIsDamage>400%-2000%</style> damage.",
+              "unlockable": null
+            },
+            {
+              "skill": "IceBomb",
+              "name": "Cast Nano-Spear",
+              "description": "<style=cIsUtility>Freezing</style>. Charge up a <style=cIsDamage>piercing</style> nano-spear that deals <style=cIsDamage>400%-1200%</style> damage.",
+              "unlockable": "Skills.Mage.IceBomb"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Wall",
+          "family": "MageBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Wall",
+              "name": "Snapfreeze",
+              "description": "<style=cIsUtility>Freezing</style>. Create a barrier that hurts enemies for <style=cIsDamage>100% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Clap",
+              "name": "Tectonic Blast",
+              "description": "Fire a spread of shards that deal <style=cIsDamage>8x100% damage</style> and <style=cIsUtility>oil</style> enemies.",
+              "unlockable": "Skills.Mage.TectonicBlast"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Flamethrower",
+          "family": "MageBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Flamethrower",
+              "name": "Flamethrower",
+              "description": "<style=cIsDamage>Ignite</style>. Burn all enemies in front of you for <style=cIsDamage>2000% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "FlyUp",
+              "name": "Ion Surge",
+              "description": "<style=cIsDamage>Stunning</style>. Burst into the sky, dealing <style=cIsDamage>800% damage</style>.",
+              "unlockable": "Skills.Mage.FlyUp"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Merc",
@@ -8709,7 +9510,87 @@
       "body": "MercBody",
       "unlockable": "Characters.Mercenary",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "GroundLight",
+          "family": "MercBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "GroundLight2",
+              "name": "Laser Sword",
+              "description": "<style=cIsUtility>Agile</style>. Slice in front for <style=cIsDamage>130% damage</style>. Every 3rd hit strikes in a greater area and <style=cIsUtility>Exposes</style> enemies.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Whirlwind",
+          "family": "MercBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Whirlwind",
+              "name": "Whirlwind",
+              "description": "Quickly slice horizontally twice, dealing <style=cIsDamage>2x200% damage</style>. If airborne, slice vertically instead.",
+              "unlockable": null
+            },
+            {
+              "skill": "Uppercut",
+              "name": "Rising Thunder",
+              "description": "Unleash a slicing uppercut, dealing <style=cIsDamage>550% damage</style> and sending you airborne.",
+              "unlockable": "Skills.Merc.Uppercut"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Dash",
+          "family": "MercBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Dash1",
+              "name": "Blinding Assault",
+              "description": "<style=cIsDamage>Stunning</style>. Dash forward, dealing <style=cIsDamage>300% damage</style>. If you hit an enemy, <style=cIsDamage>you can dash again</style>, up to <style=cIsDamage>3</style> total.",
+              "unlockable": null
+            },
+            {
+              "skill": "Dash2",
+              "name": "Focused Assault",
+              "description": "<style=cIsDamage>Stunning</style>. Dash forward, dealing <style=cIsDamage>700% damage</style> and <style=cIsUtility>Exposing</style> enemies after <style=cIsUtility>1 second</style>.",
+              "unlockable": "Skills.Merc.FocusedAssault"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Evis",
+          "family": "MercBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Evis",
+              "name": "Eviscerate",
+              "description": "Target the nearest enemy, attacking them for <style=cIsDamage>110% damage</style> repeatedly. <style=cIsUtility>You cannot be hit for the duration</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Evis",
+              "name": "Slicing Winds",
+              "description": "Fire a wind of blades that attack up to <style=cIsDamage>3</style> enemies for <style=cIsDamage>8x100% damage</style>. The last hit <style=cIsUtility>Exposes</style> enemies.",
+              "unlockable": "Skills.Merc.EvisProjectile"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Toolbot",
@@ -8717,7 +9598,126 @@
       "body": "ToolbotBody",
       "unlockable": "Characters.Toolbot",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "FireNailgun",
+          "family": "ToolbotBodyPrimary1",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireNailgun",
+              "name": "Auto-Nailgun",
+              "description": "Rapidly fire nails for <style=cIsDamage>70% damage</style>. Finishes with a blast of <style=cIsDamage>12</style> nails.",
+              "unlockable": null
+            },
+            {
+              "skill": "FireSpear",
+              "name": "Rebar Puncher",
+              "description": "Fire a piercing rebar that deals <style=cIsDamage>600% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "FireGrenadeLauncher",
+              "name": "Scrap Launcher",
+              "description": "Fire a rocket that explodes for <style=cIsDamage>360% damage</style>. Hold up to 4.",
+              "unlockable": "Skills.Toolbot.Grenade"
+            },
+            {
+              "skill": "FireBuzzsaw",
+              "name": "Power-Saw",
+              "description": "Saw nearby enemies for <style=cIsDamage>1000% damage per second</style>.",
+              "unlockable": "Skills.Toolbot.Buzzsaw"
+            }
+          ]
+        },
+        {
+          "slot": "FireSpear",
+          "generic_skill": "FireSpear",
+          "family": "ToolbotBodyPrimary2",
+          "default_index": 1,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireNailgun",
+              "name": "Auto-Nailgun",
+              "description": "Rapidly fire nails for <style=cIsDamage>70% damage</style>. Finishes with a blast of <style=cIsDamage>12</style> nails.",
+              "unlockable": null
+            },
+            {
+              "skill": "FireSpear",
+              "name": "Rebar Puncher",
+              "description": "Fire a piercing rebar that deals <style=cIsDamage>600% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "FireGrenadeLauncher",
+              "name": "Scrap Launcher",
+              "description": "Fire a rocket that explodes for <style=cIsDamage>360% damage</style>. Hold up to 4.",
+              "unlockable": "Skills.Toolbot.Grenade"
+            },
+            {
+              "skill": "FireBuzzsaw",
+              "name": "Power-Saw",
+              "description": "Saw nearby enemies for <style=cIsDamage>1000% damage per second</style>.",
+              "unlockable": "Skills.Toolbot.Buzzsaw"
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "StunDrone",
+          "family": "ToolbotBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "StunDrone",
+              "name": "Blast Canister",
+              "description": "<style=cIsDamage>Stunning</style>. Launch a canister for <style=cIsDamage>220% damage</style>. Drops <style=cIsDamage>stun</style> bomblets for <style=cIsDamage>5x44% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "ToolbotDash",
+          "family": "ToolbotBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "ToolbotDash",
+              "name": "Transport Mode",
+              "description": "<style=cIsUtility>Heavy</style>. Zoom forward, gaining <style=cIsUtility>200 armor</style> and <style=cIsUtility>220% movement speed</style>. Deals <style=cIsDamage>250% damage</style> to enemies.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Swap",
+          "family": "ToolbotBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Swap",
+              "name": "Retool",
+              "description": "Passively hold <style=cIsUtility>TWO equipment</style> at once. Activating 'Retool' switches the <style=cIsUtility>active Equipment</style> and <style=cIsDamage>MUL-T's primary attack</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "ToolbotDualWield",
+              "name": "Power Mode",
+              "description": "Enter a heavy stance, equipping both your <style=cIsDamage>primary attacks</style> at once. Gain <style=cIsUtility>100 armor</style>, but lose <style=cIsHealth>-60% movement speed</style>.",
+              "unlockable": "Skills.Toolbot.SpecialAlt"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Treebot",
@@ -8725,7 +9725,93 @@
       "body": "TreebotBody",
       "unlockable": "Characters.Treebot",
       "hidden": false,
-      "expansion": null
+      "expansion": null,
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "FireSyringe",
+          "family": "TreebotBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireSyringe",
+              "name": "DIRECTIVE: Inject",
+              "description": "Fire 3 syringes for <style=cIsDamage>3x80% damage</style>. The last syringe <style=cIsDamage>Weakens</style> and <style=cIsHealing>heals for 60% of damage dealt</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "AimMortar2",
+          "family": "TreebotBodySecondaryFamily",
+          "default_index": 1,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "AimMortarRain",
+              "name": "DIRECTIVE: Drill",
+              "description": "Launch a series of seed bullets into the sky, raining down for <style=cIsDamage>450% damage per second</style>.",
+              "unlockable": "Skills.Treebot.Barrage"
+            },
+            {
+              "skill": "AimMortar2",
+              "name": "Seed Barrage",
+              "description": "<style=cIsHealth>15% HP</style>. Launch a mortar into the sky for <style=cIsDamage>450% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "SonicBoom",
+          "family": "TreebotBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "SonicBoom",
+              "name": "DIRECTIVE: Disperse",
+              "description": "Fire a <style=cIsUtility>Sonic Boom</style> that <style=cIsDamage>Weakens</style> all enemies hit.",
+              "unlockable": null
+            },
+            {
+              "skill": "SonicBoom2",
+              "name": "Bramble Volley",
+              "description": "<style=cIsHealth>20% HP</style>. Fire a <style=cIsUtility>Sonic Boom</style> that <style=cIsDamage>damages</style> enemies for <style=cIsDamage>550% damage</style>. <style=cIsHealing>Heals for every target hit</style>. ",
+              "unlockable": "Skills.Treebot.PlantSonicBoom"
+            },
+            {
+              "skill": "Proliferation",
+              "name": "Proliferation",
+              "description": "<style=cIsHealth>20% HP</style>. Throw a flower that shoots for <style=cIsDamage>200%</style> damage. Use the <style=cIsUtility>Utility skill</style> on the flower to teleport to it, consuming it and healing for <style=cIsHealing>20% HP</style>. Can place up to two.",
+              "unlockable": "Skills.Treebot.Proliferation"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "FireFlower2",
+          "family": "TreebotBodySpecialFamily",
+          "default_index": 1,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireSeed",
+              "name": "DIRECTIVE: Harvest",
+              "description": "Fire a bolt that deals <style=cIsDamage>330% damage</style> and <style=cIsDamage>injects</style> an enemy. On death, drop multiple <style=cIsHealing>healing fruits</style> that heal for <style=cIsHealing>25% HP</style>.",
+              "unlockable": "Skills.Treebot.SpecialAlt1"
+            },
+            {
+              "skill": "FireFlower2",
+              "name": "Tangling Growth",
+              "description": "<style=cIsHealth>25% HP</style>. Fire a flower that <style=cIsDamage>roots</style> for <style=cIsDamage>200% damage</style>. <style=cIsHealing>Heals for every target hit</style>.",
+              "unlockable": null
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Railgunner",
@@ -8733,7 +9819,102 @@
       "body": "RailgunnerBody",
       "unlockable": null,
       "hidden": false,
-      "expansion": "DLC1"
+      "expansion": "DLC1",
+      "skill_slots": [
+        {
+          "slot": "PassiveConvertCrit",
+          "generic_skill": "PassiveConvertCrit",
+          "family": "RailgunnerPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "PassiveConvertCrit",
+              "name": "Magnetic Accelerator",
+              "description": "All <style=cIsDamage>Critical Strike Chance</style> is converted into <style=cIsDamage>Critical Strike Damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "FirePistol",
+          "family": "RailgunnerBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FirePistol",
+              "name": "XQR Smart Round System",
+              "description": "Fire aggressive tracking rounds for <style=cIsDamage>100% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "FireFMJ",
+          "family": "RailgunnerBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "ScopeHeavy",
+              "name": "M99 Sniper",
+              "description": "Activate your <style=cIsUtility>long-range scope</style>, highlighting <style=cIsDamage>Weak Points</style> and transforming your weapon into a piercing <style=cIsDamage>1000% damage</style> railgun.",
+              "unlockable": null
+            },
+            {
+              "skill": "ScopeLight",
+              "name": "HH44 Marksman",
+              "description": "Activate your <style=cIsUtility>short-range scope</style>, highlighting <style=cIsDamage>Weak Points</style> and transforming your weapon into a quick <style=cIsDamage>400% damage</style> railgun.",
+              "unlockable": "Skills.Railgunner.SecondaryAlt1"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Barrage",
+          "family": "RailgunnerBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "",
+              "name": "Concussion Device",
+              "description": "Throw out a device that <style=cIsUtility>pushes</style> you and all nearby enemies away. Can hold up to 2.",
+              "unlockable": null
+            },
+            {
+              "skill": "",
+              "name": "Polar Field Device",
+              "description": "Throw out a device that <style=cIsUtility>slows down</style> all nearby <style=cIsUtility>enemies and projectiles</style>.",
+              "unlockable": "Skills.Railgunner.UtilityAlt1"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Roll",
+          "family": "RailgunnerBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Supercharge",
+              "name": "Supercharge",
+              "description": "Fire a <style=cIsDamage>piercing</style> round for <style=cIsDamage>4000% damage</style> and <style=cIsDamage>150% Weak Point damage</style>. Afterwards, <style=cIsHealth>all your weapons are disabled</style> for <style=cIsHealth>5</style> seconds.",
+              "unlockable": null
+            },
+            {
+              "skill": "Cryocharge",
+              "name": "Cryocharge",
+              "description": "<style=cIsUtility>Freezing</style>.  Fire <style=cIsDamage>piercing</style> round for <style=cIsDamage>2000% damage</style>.",
+              "unlockable": "Skills.Railgunner.SpecialAlt1"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "VoidSurvivor",
@@ -8741,7 +9922,84 @@
       "body": "VoidSurvivorBody",
       "unlockable": "Characters.VoidSurvivor",
       "hidden": false,
-      "expansion": "DLC1"
+      "expansion": "DLC1",
+      "skill_slots": [
+        {
+          "slot": "",
+          "generic_skill": "",
+          "family": "VoidSurvivorPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "PassiveConvertCrit",
+              "name": "『V??oid Co??rruption】",
+              "description": "At full <style=cIsVoid>Corruption</style>, transform your abilities into more aggressive forms.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "FirePistol",
+          "family": "VoidSurvivorPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "FireBlaster",
+              "name": "【D??row?n」",
+              "description": "Fire a <style=cIsUtility>slowing</style> long-range beam for <style=cIsDamage>300% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "FireFMJ",
+          "family": "VoidSurvivorSecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CrocoDisease",
+              "name": "『Floo?d」",
+              "description": "Fire a plasma bolt for <style=cIsDamage>600% damage</style>. Fully charge it for an explosive plasma ball instead, dealing <style=cIsDamage>1100% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Roll",
+          "family": "VoidSurvivorUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Vent",
+              "name": "「?Tr?espass】",
+              "description": "<style=cIsUtility>Disappear</style> into the Void, <style=cIsUtility>cleansing all debuffs</style> while moving in an <style=cIsUtility>upward arc</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Barrage",
+          "family": "VoidSurvivorSpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "CrocoLeap",
+              "name": "【Sup??ress』",
+              "description": "Crush <style=cIsVoid>25% Corruption</style> to heal yourself for <style=cIsHealing>25% maximum health</style>.",
+              "unlockable": null
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Chef",
@@ -8749,7 +10007,102 @@
       "body": "ChefBody",
       "unlockable": "Characters.Chef",
       "hidden": false,
-      "expansion": "DLC2"
+      "expansion": "DLC2",
+      "skill_slots": [
+        {
+          "slot": "ChefsKiss",
+          "generic_skill": "ChefsKiss",
+          "family": "ChefPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Sojourn",
+              "name": "CHEF’s Kiss",
+              "description": "Killing enemies with 2 or more skills cooks them up and drops a <style=cIsHealing>healing</style> food item.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "Dice",
+          "family": "ChefPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Dice",
+              "name": "Dice",
+              "description": "<style=cIsUtility>Rapid</style>. Throw a <style=cIsDamage>piercing</style> cleaver at enemies for <style=cIsDamage>200%</style> damage. Holding the attack <style=cIsDamage>doubles recall damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Sear",
+          "family": "ChefSecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Sear",
+              "name": "Sear",
+              "description": "<style=cIsDamage>Ignite</style>. Scorch nearby enemies for <style=cIsDamage>600% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Ice Box",
+              "name": "Ice Box",
+              "description": "<style=cIsUtility>Frost</style>. Launch ice cubes for <style=cIsDamage>3x150% damage</style>.",
+              "unlockable": "Skills.Chef.IceBox"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "RolyPoly",
+          "family": "ChefUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "RolyPoly",
+              "name": "Roll",
+              "description": "<style=cIsDamage>Stunning</style>. Charge the rolling pin to <style=cIsUtility>speed</style> forward, dealing <style=cIsDamage>300%-600% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "OilSpill",
+              "name": "Oil Spill",
+              "description": "Twirl upwards then slam down, exploding with <style=cIsUtility>oil</style> for <style=cIsDamage>200% damage</style>. <style=cIsDamage>Launch again</style> by reactivating this ability before landing, up to <style=cIsDamage>4</style> total.",
+              "unlockable": "Skills.Chef.OilSpill"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Glaze",
+          "family": "ChefSpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Glaze",
+              "name": "Glaze",
+              "description": "Fire globs of <style=cIsUtility>oil</style> in quick succession, dealing <style=cIsDamage>7x250% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "YesChef",
+              "name": "Yes, CHEF!",
+              "description": "Emit a blast attack dealing <style=cIsDamage>400%</style> damage, inflicting <style=cIsDamage>Ignite</style> or <style=cIsUtility>Frost</style>. <style=cIsUtility>Boosts</style> the next Skill used.",
+              "unlockable": "Skills.Chef.YesChef"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "FalseSon",
@@ -8757,7 +10110,102 @@
       "body": "FalseSonBody",
       "unlockable": "Characters.FalseSon",
       "hidden": false,
-      "expansion": "DLC2"
+      "expansion": "DLC2",
+      "skill_slots": [
+        {
+          "slot": "LunarTampering",
+          "generic_skill": "LunarTampering",
+          "family": "FalseSonBodyPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "LunarTampering",
+              "name": "Lunar Tampering",
+              "description": "Unused Lunar Spikes give <style=cIsUtility>+5% attack speed</style> and <style=cIsUtility>+2.5 armor</style>. Used spikes give <style=cIsUtility>+5% movement speed</style> and <style=cIshealing>+2.5 health regeneration</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "ClubForsaken",
+          "family": "FalseSonBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "ClubForsaken",
+              "name": "Club of the Forsaken",
+              "description": "Swing for <style=cIsDamage>450% damage</style>. Hold the primary and secondary skills to charge a slam for <style=cIsDamage>1000% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "LunarSpikes",
+          "family": "FalseSonBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "LunarSpikes",
+              "name": "Lunar Spikes",
+              "description": "<style=cIsUtility>Lunar Ruin</style>. <style=cIsUtility>Agile</style>. Throw a Lunar Spike for <style=cIsDamage>200% damage.</style> Gain more Lunar Spikes through <style=cIsHealing>Growth</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "LunarStake",
+              "name": "Lunar Stakes",
+              "description": "<style=cIsUtility>Lunar Ruin</style>. Fire a <style=cIsDamage>piercing</style>, <style=cIsDamage>lightning</style> infused Lunar Stake for <style=cIsDamage>300% damage</style>. Gain more Lunar Stakes through <style=cIsHealing>Growth</style>. Counts as <style=cIsUtility>2</style> Lunar Spikes.",
+              "unlockable": "Skills.FalseSon.LunarStake"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "StepBrothers",
+          "family": "FalseSonBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "StepBrothers",
+              "name": "Step of the Brothers",
+              "description": "Dash a short distance, generating an explosion of <style=cIsDamage>200% damage</style> for every enemy hit. <style=cIsUtility>Two uses</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "MeridiansWill",
+              "name": "Meridian's Will",
+              "description": "<style=cIsDamage>Stunning</style>. <style=cIsUtility>Teleport</style> and explode for <style=cIsDamage>150% damage</style> and <style=cIsUtility>pull</style> enemies. Triple your passive's benefits for <style=cIsUtility>4s</style>. <style=cIsHealing>Growth</style> increases this duration.",
+              "unlockable": "Skills.FalseSon.MeridiansWill"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "LaserFather",
+          "family": "FalseSonBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "LaserFather",
+              "name": "Laser of the Father",
+              "description": "<style=cIsUtility>Charge</style> a rapidly hitting laser dealing <style=cIsDamage>240%-1400% damage</style> for <style=cIsUtility>4s</style> and <style=cIsUtility>refill</style> Lunar Spikes. Increases in <style=cIsUtility>duration</style> through <style=cIsHealing>Growth</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "LaserBurst",
+              "name": "Laser Burst",
+              "description": "Fire a piercing laser for <style=cIsDamage>1250% damage</style>, refilling <style=cIsUtility>50%</style> Lunar Spikes. Increases in stock by <style=cIsHealing>Growth</style>.",
+              "unlockable": "Skills.FalseSon.LaserBurst"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Seeker",
@@ -8765,7 +10213,102 @@
       "body": "SeekerBody",
       "unlockable": null,
       "hidden": false,
-      "expansion": "DLC2"
+      "expansion": "DLC2",
+      "skill_slots": [
+        {
+          "slot": "InnerStrength",
+          "generic_skill": "InnerStrength",
+          "family": "SeekerBodyPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Sojourn",
+              "name": "Inner Strength",
+              "description": "Abilities are enhanced with each <style=cIsUtility>Tranquility to a maximum of 7</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "SpiritPunch",
+          "family": "SeekerBodyPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "SpiritPunch",
+              "name": "Spirit Punch",
+              "description": "Fire <style=cIsDamage>piercing</style> disembodied fists at enemies for <style=cIsDamage>250% damage</style>. Every 3rd hit explodes dealing <style=cIsDamage>350% damage</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "UnseenHand",
+          "family": "SeekerBodySecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "UnseenHand",
+              "name": "Unseen Hand",
+              "description": "<style=cIsDamage>Stunning</style>. Launch a <style=cIsDamage>piercing</style> phantasmal hand from the ground, dealing <style=cIsDamage>600% damage</style>. <style=cIsHealing>Heals for 3.5% of the damage dealt</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "SoulSpiral",
+              "name": "Soul Spiral",
+              "description": "Manifest spiraling orbs dealing <style=cIsDamage>150% damage</style>. Hits grant <style=cIsHealing>temporary barrier</style>. <style=cIsUtility>Exhilarate</style> on activation at max orbs.",
+              "unlockable": "Skills.Seeker.SoulSearch"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Sojourn",
+          "family": "SeekerBodyUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Sojourn",
+              "name": "Sojourn",
+              "description": "<style=cIsDamage>Stunning</style>. Take <style=cIsUtility>flight</style> and explode, dealing <style=cIsDamage>500% damage</style>. Exchange <style=cIsHealth>25% health</style> per second for <style=cIsDamage>increased damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Reprieve",
+              "name": "Reprieve",
+              "description": "Gain <style=cIsHealing>barrier</style> and take <style=cIsUtility>flight</style>. Total <style=cIsHealing>barrier</style> loss or impact creates a <style=cIsUtility>cyclone</style>, <style=cIsHealing>healing</style> allies, and dealing <style=cIsDamage>200% damage</style> per second.",
+              "unlockable": "Skills.Seeker.Reprieve"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Meditate",
+          "family": "SeekerBodySpecialFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Meditate",
+              "name": "Meditate",
+              "description": "<style=cIsUtility>Focus your mind</style> to explode <style=cIsDamage>300% damage</style>, <style=cIsHealing>heal nearby allies</style>, and gain <style=cIsUtility>Tranquility</style>. Reaching max Tranquility <style=cIsHealing>Revives</style> and grants <style=cIsHealing>Saving Grace</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "PalmBlast",
+              "name": "Palm Blast",
+              "description": "<style=cIsUtility>Charge</style> a <style=cIsDamage>piercing</style>, spectral hand that deals <style=cIsDamage>400%-700% damage</style> and <style=cIsHealing>heals</style> allies. <style=cIsDamage>Multihit</style> three characters to gain <style=cIsUtility>Tranquility</style> and <style=cIsHealing>barrier</style>.",
+              "unlockable": "Skills.Seeker.PalmBlast"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Drifter",
@@ -8773,7 +10316,102 @@
       "body": "DrifterBody",
       "unlockable": "Characters.Drifter",
       "hidden": false,
-      "expansion": "DLC3"
+      "expansion": "DLC3",
+      "skill_slots": [
+        {
+          "slot": "Passive",
+          "generic_skill": "Passive",
+          "family": "DrifterSurvivorPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "PassiveStatsFromScrap",
+              "name": "Trash to Treasure",
+              "description": "<style=cIsUtility>Recycle</style>. Gain stackable buffs by carrying <style=cIsUtility>Item Scrap</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "Primary",
+          "family": "DrifterSurvivorPrimaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "BluntForce",
+              "name": "Blunt Force",
+              "description": "Bash enemies for <style=cIsDamage>170% damage</style>. The third hit deals <style=cIsDamage>350%</style> damage and <style=cIsUtility>stuns</style> enemies. Has a chance to drop <Style=cIsUtility>Junk.</style>",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Secondary",
+          "family": "DrifterSurvivorSecondaryFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Cleanup",
+              "name": "Cleanup",
+              "description": "Toss a volley of debris for <style=cIsDamage>4x100% damage</style>, as well as the <style=cIsUtility>random projectile</style> in your bag. Can consume <style=cIsUtility>2 Junk</style> to bypass cooldown.",
+              "unlockable": null
+            },
+            {
+              "skill": "Junk Cube",
+              "name": "Junk Cube",
+              "description": "Slam down a Junk Cube for <style=cIsDamage>400% damage</style>. Hitting a Junk Cube will launch it, impacting enemies for <style=cIsDamage>400% damage</style> up to 3 times before exploding for <style=cIsDamage>800%</style> damage. Can consume <style=cIsUtility>4 Junk</style> to bypass cooldown.",
+              "unlockable": "Skills.Drifter.JunkCube"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Utility",
+          "family": "DrifterSurvivorUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Repossess",
+              "name": "Repossess",
+              "description": "Leap forward and bag an <style=cIsDamage>enemy</style> or <style=cIsUtility>interactable</style>. Use again to throw your bag's contents. Captured objects are <style=cIsDamage>Bludgeoned</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "TornadoSlam",
+              "name": "Tornado Slam",
+              "description": "Spin forwards, smacking enemies for <style=cIsDamage>220% damage</style> per hit with a chance to drop <style=cIsUtility>Junk</style>, and then slam for <style=cIsDamage>600%</style>. <style=cIsUtility>Ricochets</style> off of heavy enemies. Cancel with Primary Skill or by jumping.",
+              "unlockable": "Skills.Drifter.Tornado"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Special",
+          "family": "DrifterSurvivorSpecial",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Salvage",
+              "name": "Salvage",
+              "description": "Consume <style=cIsUtility>8 Junk</style> to spawn <style=cIsTemporary>4 temporary items</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Tinker",
+              "name": "Tinker",
+              "description": "<style=cIsUtility>Stunning</style>. Consume <style=cIsUtility>8 Junk</style> to cast a shockwave for <style=cIsDamage>100% damage</style> that applies a <style=cIsUtility>random debuff</style> and <style=cIsUtility>tinkers</style> with item pickups and item-holding interactables. <style=cIsUtility>Effects vary based on target.</style>",
+              "unlockable": "Skills.Drifter.Tinker"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "DroneTech",
@@ -8781,7 +10419,141 @@
       "body": "DroneTechBody",
       "unlockable": null,
       "hidden": false,
-      "expansion": "DLC3"
+      "expansion": "DLC3",
+      "skill_slots": [
+        {
+          "slot": "primary",
+          "generic_skill": "Primary",
+          "family": "DroneTechPrimarySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Fire  Nano Pistol",
+              "name": "H3-11 OCR Custom",
+              "description": "<style=cIsUtility>Rapid</style>. Fire a pistol shot that deals <style=cIsDamage>150%-600% damage</style> and <style=cIsDamage>ricochets</style> on kill. <style=cIsUtility>Restores charge over time.</style>",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Secondary",
+          "family": "DroneTechSecondarySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Command: Activate",
+              "name": "ADMIN-OVERRIDE",
+              "description": "Command a drone to activate its <style=cIsDamage>Special skill</style>. Can store a charge for each drone you control.",
+              "unlockable": null
+            },
+            {
+              "skill": "Command Headbutt",
+              "name": "CMD-SWARM",
+              "description": "Enter <style=cIsUtility>target-painting mode</style> to command your drones to ram enemies for <style=cIsDamage>450%</style> damage. Critical Strikes also <style=cIsDamage>ignite</style>.",
+              "unlockable": "Skills.DroneTech.CommandHeadbutt"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Utility",
+          "family": "DroneTechUtilitySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Drone Leap",
+              "name": "Ascent Protocol",
+              "description": "Command a drone to lift you into the air for a <style=cIsUtility>controlled fall</style> to the ground. Can be <style=cIsUtility>reactivated</style> to leap to another drone.",
+              "unlockable": null
+            },
+            {
+              "skill": "Command: Shield Formation",
+              "name": "FIREWALL",
+              "description": "Command a drone to charge up a <style=cIsUtility>shield</style> that blocks damage. Release to fire it forward for <style=cIsDamage>200%-600% damage</style>.",
+              "unlockable": "Skills.DroneTech.ShieldFormation"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Special",
+          "family": "DroneTechSpecialSkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "DroneBall",
+              "name": "Ejection Core",
+              "description": "Launch a drone that knocks enemies into the air for <style=cIsDamage>300% damage</style>. Enemies are <style=cIsUtility>Nano-Bugged</style> until they hit the ground.",
+              "unlockable": null
+            },
+            {
+              "skill": "DroneBall2",
+              "name": "Amp Core",
+              "description": "Launch a drone that charges up by absorbing damage. After a short duration, it explodes, dealing <style=cIsDamage>300-2000% damage</style>.",
+              "unlockable": "Skills.DroneTech.DroneBallShootable"
+            }
+          ]
+        },
+        {
+          "slot": "Drone1",
+          "generic_skill": "Drone1",
+          "family": "DroneTechPassiveSkillFamily1",
+          "default_index": 0,
+          "hidden": true,
+          "variants": [
+            {
+              "skill": "Combat Drone",
+              "name": "Gunner Drone Mk 2",
+              "description": "A customized gunner drone will spawn with you at the start of each stage. Automatically repairs when downed.",
+              "unlockable": null
+            },
+            {
+              "skill": "Health Drone",
+              "name": "Healing Drone Mk 2",
+              "description": "A customized healing drone will spawn with you at the start of each stage. Automatically repairs when downed.",
+              "unlockable": null
+            },
+            {
+              "skill": "Health Drone",
+              "name": "Transport Drone Mk 2",
+              "description": "A customized transport drone will spawn with you at the start of each stage. Automatically repairs when downed.",
+              "unlockable": "Skills.DroneTech.DroneHauler"
+            }
+          ]
+        },
+        {
+          "slot": "Drone2",
+          "generic_skill": "Drone2",
+          "family": "DroneTechPassiveSkillFamily2",
+          "default_index": 1,
+          "hidden": true,
+          "variants": [
+            {
+              "skill": "Combat Drone",
+              "name": "Gunner Drone Mk 2",
+              "description": "A customized gunner drone will spawn with you at the start of each stage. Automatically repairs when downed.",
+              "unlockable": null
+            },
+            {
+              "skill": "Health Drone",
+              "name": "Healing Drone Mk 2",
+              "description": "A customized healing drone will spawn with you at the start of each stage. Automatically repairs when downed.",
+              "unlockable": null
+            },
+            {
+              "skill": "Health Drone",
+              "name": "Transport Drone Mk 2",
+              "description": "A customized transport drone will spawn with you at the start of each stage. Automatically repairs when downed.",
+              "unlockable": "Skills.DroneTech.DroneHauler"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Acolyte",
@@ -8789,7 +10561,123 @@
       "body": "AcolyteBody",
       "unlockable": "Characters.Acolyte",
       "hidden": false,
-      "expansion": "DLC4"
+      "expansion": "DLC4",
+      "skill_slots": [
+        {
+          "slot": "",
+          "generic_skill": "",
+          "family": "AcolytePassiveSkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "STEALBACK HEALTH",
+              "name": "N’kuhana's Grace",
+              "description": "The Acolyte <style=cIsHealth>cannot heal</style>. All healing and <style=cIsHealth>40% of damage taken</style> is converted into <style=cIsHealing>recoverable health</style> and <style=cIsDamage>attack speed</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "",
+              "name": "N’kuhana's Favor",
+              "description": "The Acolyte <style=cIsHealth>cannot heal</style>. All healing is converted into <style=cIsDamage>attack speed</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "",
+          "family": "AcolytePrimarySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "BladeSlice",
+              "name": "Blade Slice",
+              "description": "<style=cIsUtility>Rapid</style>. Strike for <style=cIsDamage>150% damage</style>. Activate <style=cIsUtility>Jump</style> or <style=cIsUtility>Sprint</style> while holding primary to <style=cIsDamage>quickstrike</style> for <style=cIsDamage>200% damage</style>, up to <style=cIsUtility>3</style> times.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "",
+          "family": "AcolyteSecondarySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Bolo",
+              "name": "Bola Throw",
+              "description": "<style=cIsUtility>Agile</style>. <Style=cIsDamage>Stunning</style>. Throw a bola that gathers up to <style=cIsDamage>5</style> enemies for <style=cIsDamage>200% damage</style>, then <style=cIsUtility>Extract</style> their souls towards you.",
+              "unlockable": null
+            },
+            {
+              "skill": "SoulJar",
+              "name": "Soul Jar",
+              "description": "<style=cIsUtility>Agile</style>. Throw a jar that deals <style=cIsDamage>150% damage</style> and <style=cIsUtility>haunts</style> enemies. <style=cIsUtility>Haunted</style> enemies take <style=cIsDamage>50% damage per second</style> and release seeking wights on death.",
+              "unlockable": "Skills.Acolyte.SoulJar"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "",
+          "family": "AcolyteUtilitySkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Blade Sling",
+              "name": "Blade Sling",
+              "description": "<style=cIsUtility>Agile</style>. <Style=cIsDamage>Stunning</style>. Throw a spinning glaive that deals <style=cIsDamage>200% damage per second</style>. Reactivate to dash to it, dealing <style=cIsDamage>300% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "Javelin",
+              "name": "Javelin",
+              "description": "<style=cIsUtility>Agile</style>. <Style=cIsDamage>Stunning</style>. Throw a piercing glaive for <style=cIsDamage>400% damage</style>. Explodes on large enemies and terrain for <style=cIsDamage>400% damage</style>. Reactivate to dash for <style=cIsDamage>300% damage</style>.",
+              "unlockable": "Skills.Acolyte.Javelin"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "",
+          "family": "AcolyteSpecialSkillFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "Sacrifice",
+              "name": "Sacrifice",
+              "description": "<style=cIsUtility>Rapid</style>. Deal <style=cIsDamage>1000% damage</style>, and gain 2 <style=cIsDamage>Convictions</style>. Kills grant an extra Conviction. At <style=cIsDamage>7</style> Convictions, invoke your <style=cIsHealth>Litany</style>.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "",
+          "generic_skill": "",
+          "family": "AcolyteTransformationSkillFamily",
+          "default_index": 0,
+          "hidden": true,
+          "variants": [
+            {
+              "skill": "EnterBodySwap",
+              "name": "Dark Summons",
+              "description": "<style=cIsDamage>Stunning</style>. Transform into the <style=cIsDamage>Anima Harvester</style>. While transformed, convert all <style=cIsHealth>missing health</style> into <style=cIsHealing>recoverable health</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "EnterBodySwap",
+              "name": "Anima Echo",
+              "description": "<style=cIsDamage>Stunning</style>. Invoke an <style=cIsDamage>Echo of Acolyte</style>. During the Litany, your melee attacks hit an extra time, and all <style=cIsHealth>missing health</style> is converted into <style=cIsHealing>recoverable health</style>.",
+              "unlockable": "Skills.Acolyte.Backpack"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Enforcer2",
@@ -8797,7 +10685,108 @@
       "body": "Enforcer2Body",
       "unlockable": null,
       "hidden": false,
-      "expansion": "DLC4"
+      "expansion": "DLC4",
+      "skill_slots": [
+        {
+          "slot": "Passive",
+          "generic_skill": "Passive",
+          "family": "EnforcerPassiveFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "ENFORCER2_PASSIVE_NAME",
+              "name": "Big Man",
+              "description": "<style=cIsUtility>Massive</style>. Enforcer takes <style=cIsUtility>reduced knockback</style>, and <style=cIsDamage>deals 400% damage</style> on high speed impact with the ground.",
+              "unlockable": null
+            }
+          ]
+        },
+        {
+          "slot": "primary",
+          "generic_skill": "Primary",
+          "family": "EnforcerPrimarySkill",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "EnforcerRiotShotgun",
+              "name": "Trenchbroom",
+              "description": "<style=cIsHealth>Tracer</style>. Fire a slug for <style=cIsDamage>350% damage</style>.\nIn <style=cIsUtility>Defensive Stance</style>, rapidly fire a <style=cIsUtility>piercing</style> shell for <style=cIsDamage>6x70% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "EnforcerClusterGrenade",
+              "name": "Shrapnel Grenade",
+              "description": "Fire an arcing grenade for <style=cIsDamage>500% damage</style>.\nIn <style=cIsUtility>Defensive Stance</style>, fire a cluster grenade for <style=cIsDamage>3x300% damage</style>.",
+              "unlockable": "Skills.Enforcer2.ClusterGrenade"
+            }
+          ]
+        },
+        {
+          "slot": "secondary",
+          "generic_skill": "Secondary",
+          "family": "EnforcerSecondarySkill",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "",
+              "name": "Steel Protection",
+              "description": "Take a <style=cIsUtility>Defensive Stance</style>. Reactivate to exit your shield, <style=cIsDamage>knocking away</style>, <Style=cIsDamage>stunning</style>, and <style=cIsUtility>parrying</style> enemies for <style=cIsDamage>300% damage</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "KineticCharge2",
+              "name": "Surge Protection",
+              "description": "Take an <style=cIsUtility>Expanded, Time-Limited, Defensive Stance</style>. On expiration, <style=cIsHealth>expend all extra health</style> into a large explosion for <style=cIsDamage>up to 1800% damage</style>.",
+              "unlockable": "Skills.Enforcer2.KineticCharge"
+            }
+          ]
+        },
+        {
+          "slot": "utility",
+          "generic_skill": "Utility",
+          "family": "EnforcerUtilityFamily",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "EnforcerShieldTackle2",
+              "name": "Shield Tackle",
+              "description": "Charge forwards, knocking enemies back for <style=cIsDamage>600% damage per second</style>. <style=cIsUtility>Hold</style> to consume more charges for <style=cIsUtility>increased distance</style>.",
+              "unlockable": null
+            },
+            {
+              "skill": "EnforcerTearGas",
+              "name": "Ripcord",
+              "description": "<style=cIsUtility>Launch</style> a remote-detonated grenade. <style=cIsUtility>Retrigger</style> to create a <style=cIsDamage>Pulling Blast</style> for <style=cIsDamage>300% damage</style>, <style=cIsHealth>Taunting</style> enemies.",
+              "unlockable": "Skills.Enforcer2.RageGas"
+            }
+          ]
+        },
+        {
+          "slot": "special",
+          "generic_skill": "Special",
+          "family": "EnforcerSpecialSkill",
+          "default_index": 0,
+          "hidden": false,
+          "variants": [
+            {
+              "skill": "",
+              "name": "Rally Point",
+              "description": "Slam for <style=cIsDamage>400% damage</style>, placing a <style=cIsUtility>Holdout Beacon</style> that grants <style=cIsHealing>Temporary Barrier</style> on kill and <style=cIsUtility>teleports stationary minions</style> to your side.",
+              "unlockable": null
+            },
+            {
+              "skill": "ShieldLeap",
+              "name": "Crash Point",
+              "description": "Leap high into the air, then crash down for <style=cIsDamage>700% damage</style>.",
+              "unlockable": "Skills.Enforcer2.ShieldLeap"
+            }
+          ]
+        }
+      ]
     }
   ],
   "scenes": [

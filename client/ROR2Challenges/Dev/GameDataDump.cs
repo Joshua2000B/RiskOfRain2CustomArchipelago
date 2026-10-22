@@ -254,6 +254,51 @@ namespace ROR2Challenges.Dev
                     ["unlockable"] = survivor.unlockableDef ? survivor.unlockableDef.cachedName : null,
                     ["hidden"] = survivor.hidden,
                     ["expansion"] = BodyExpansion(survivor.bodyPrefab),
+                    ["skill_slots"] = SkillSlots(survivor.bodyPrefab),
+                });
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// A survivor's skill slots (M9): which slot (primary/secondary/utility/special, or the GenericSkill's
+        /// own name for passives and extras), the family, its variants (with their unlockable, null for
+        /// skills you start with) and the default variant.
+        /// </summary>
+        private static JArray SkillSlots(GameObject bodyPrefab)
+        {
+            var result = new JArray();
+            if (!bodyPrefab) return result;
+            var locator = bodyPrefab.GetComponent<RoR2.SkillLocator>();
+            foreach (var skill in bodyPrefab.GetComponents<GenericSkill>())
+            {
+                var family = skill.skillFamily;
+                if (!family) continue;
+                string slot = locator && skill == locator.primary ? "primary"
+                    : locator && skill == locator.secondary ? "secondary"
+                    : locator && skill == locator.utility ? "utility"
+                    : locator && skill == locator.special ? "special"
+                    : skill.skillName;
+                var variants = new JArray();
+                foreach (var variant in family.variants ?? Array.Empty<RoR2.Skills.SkillFamily.Variant>())
+                {
+                    var def = variant.skillDef;
+                    variants.Add(new JObject
+                    {
+                        ["skill"] = def ? def.skillName : null,
+                        ["name"] = def ? En(def.skillNameToken) : null,
+                        ["description"] = def ? En(def.skillDescriptionToken) : null,
+                        ["unlockable"] = variant.unlockableDef ? variant.unlockableDef.cachedName : null,
+                    });
+                }
+                result.Add(new JObject
+                {
+                    ["slot"] = slot,
+                    ["generic_skill"] = skill.skillName,
+                    ["family"] = ((ScriptableObject)family).name,
+                    ["default_index"] = (int)family.defaultVariantIndex,
+                    ["hidden"] = skill.hideInCharacterSelect,
+                    ["variants"] = variants,
                 });
             }
             return result;

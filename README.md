@@ -42,6 +42,7 @@ playtested. Next: M9, default skill lock and shuffle. The
 | [Design: apworld](docs/design/apworld.md) | Items, locations, logic, options, goal, slot data, IDs |
 | [Design: client mod](docs/design/client-mod.md) | The BepInEx plugin: profile strategy, hooks, checks, unlocks, stage gating, sync |
 | [Design: data pipeline](docs/design/data-pipeline.md) | Generating item and location tables from the game itself |
+| [Design: default skills](docs/design/skill-challenges.md) | M9 proposals: default skill lock and shuffle, one custom challenge per default skill |
 | [Design: interactable shuffle](docs/design/interactables.md) | M6 draft: which interactables become items, how spawns are blocked, logic |
 | [Roadmap](docs/roadmap.md) | Milestones, unscheduled ideas, known issues, risks, decisions log |
 | [Development guide](docs/development.md) | Building, deploying, launching, dumping game data, and running Archipelago locally |

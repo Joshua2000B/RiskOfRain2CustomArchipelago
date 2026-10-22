@@ -188,7 +188,7 @@ Commencement.
 
 ## M9: Default skills (lock and shuffle)
 
-Added 2026-10-21. Two options that can be combined:
+Added 2026-10-21. Two options that can be combined. Proposals: [skill-challenges.md](design/skill-challenges.md).
 
 - [ ] **Default skill lock**: a survivor starts with only its default primary. Its default
       secondary, utility and special become items (`Skill: <survivor> - <skill>`), like the
