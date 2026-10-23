@@ -1,0 +1,68 @@
+using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using RoR2;
+using UnityEngine;
+using Zio;
+using Path = System.IO.Path;
+
+namespace ROR2Challenges.Safety
+{
+    /// <summary>
+    /// Recovery for a deleted profile, from one of <see cref="ProfileBackup"/>'s copies (or any .xml).
+    ///
+    /// The game lists profiles through Steam's remote storage, which only knows files it wrote itself,
+    /// so a profile copied into the UserProfiles folder by hand never shows up. This command writes it
+    /// through the game's own cloud storage instead. It only ever adds a profile that doesn't exist;
+    /// it never overwrites or changes one. The game must be restarted to list it.
+    /// </summary>
+    internal static class ProfileRestore
+    {
+        private static readonly Regex ProfileFileName = new Regex(@"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.xml$", RegexOptions.IgnoreCase);
+
+        [ConCommand(commandName = "ap_restore_profile", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges: restore a deleted profile from a backup .xml (never overwrites). ap_restore_profile <path to .xml> confirm")]
+        private static void CCRestore(ConCommandArgs args)
+        {
+            if (args.Count != 2 || args.GetArgString(1) != "confirm")
+            {
+                Debug.Log("[AP] Usage: ap_restore_profile <path to backup .xml> confirm   (use forward slashes in the path)");
+                return;
+            }
+            var source = args.GetArgString(0).Replace('/', Path.DirectorySeparatorChar);
+            var name = Path.GetFileName(source);
+            if (!ProfileFileName.IsMatch(name) || !File.Exists(source))
+            {
+                Debug.Log($"[AP] Restore: {source} is not a profile backup (expected an existing <guid>.xml).");
+                return;
+            }
+            var text = File.ReadAllText(source);
+            if (!text.Contains("<UserProfile"))
+            {
+                Debug.Log($"[AP] Restore: {name} doesn't look like a profile file.");
+                return;
+            }
+
+            var storage = RoR2Application.cloudStorage;
+            var target = new UPath("/UserProfiles/" + name);
+            try
+            {
+                if (storage.FileExists(target))
+                {
+                    Debug.Log($"[AP] Restore: a profile {name} already exists; nothing was changed.");
+                    return;
+                }
+                storage.WriteAllText(target, text);
+            }
+            catch (Exception e)
+            {
+                Debug.Log($"[AP] Restore failed: {e.Message}");
+                Log.Error(e);
+                return;
+            }
+            var profileName = Regex.Match(text, "<name>([^<]*)</name>").Groups[1].Value;
+            Debug.Log($"[AP] Restored profile \"{profileName}\" ({name}). Restart the game to see it in the profile list.");
+            Log.Info($"Restored profile {name} from {source}.");
+        }
+    }
+}
