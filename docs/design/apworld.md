@@ -202,6 +202,7 @@ Survivor wins in detail:
 | `stage_tier_shuffle` | Toggle: normal-path environments get new tiers (counts kept; Colossus path and Conduit Canyon fixed) | off |
 | `default_skill_lock` | Toggle: start with only the default primary; free skills are items (see [skill challenges](skill-challenges.md)) | off |
 | `default_skill_shuffle` | Toggle: each slot starts with a random skill; the others are items | off |
+| `music_randomization` | Choice `off` / `per_seed` / `every_stage` (cosmetic; see [music](music-randomizer.md)) | `off` |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
 | `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
@@ -286,6 +287,9 @@ Added in M4:
 
 `gated_survivors` is empty in `vanilla` mode. The client warns at run start when the run's
 expansions differ from `enabled_expansions`, or when you don't own one.
+
+M10 adds `music` (mode, each music slot with its original and assigned song, and the stage and
+boss pools; empty when off).
 
 M9 adds `default_skills` (default-skill item key → the `[skill family, variant index]` pairs
 it unlocks; empty when both skill options are off). Item payloads `defskill:<survivor>:<skill>`,

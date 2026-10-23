@@ -23,7 +23,7 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-", "m9-" };
+        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-", "m9-", "m10-" };
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
@@ -256,6 +256,11 @@ namespace ROR2Challenges.Connection
                 Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
                 ExpansionCheck.Configure(((JArray)slotData["enabled_expansions"]).Values<string>());
                 SurvivorGate.Configure(((JArray)slotData["gated_survivors"]).Values<string>());
+                // Music randomization (M10a); empty or missing when off.
+                var music = slotData.TryGetValue("music", out var musicData) ? musicData as JObject : null;
+                Music.MusicShuffle.Configure(music?["mode"]?.Value<string>() ?? "off",
+                    music?["slots"]?.ToObject<List<Music.MusicSlot>>(),
+                    music?["pools"]?.ToObject<Dictionary<string, List<string>>>());
                 // Default skill lock/shuffle (M9); empty or missing when off.
                 SkillGate.Configure(slotData.TryGetValue("default_skills", out var skills)
                     ? ((JObject)skills).Properties().ToDictionary(p => p.Name, p => ((JArray)p.Value)

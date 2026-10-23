@@ -212,6 +212,22 @@ class DefaultSkillShuffle(Toggle):
     display_name = "Default Skill Shuffle"
 
 
+class MusicRandomization(Choice):
+    """
+    Cosmetic. Every environment plays a random stage song, and a random boss song once the
+    teleporter starts. Stage and boss songs are shuffled separately; special fights (Mithrix,
+    Voidling, the Solus Wing, Shovidence) keep their music, and Prime Meridian and Neural Sanctum
+    keep theirs entirely.
+    off: the game's own music. per_seed: each environment keeps its random songs for the whole seed
+    (listed in the spoiler log). every_stage: new random songs every time you enter a stage.
+    """
+    display_name = "Music Randomization"
+    option_off = 0
+    option_per_seed = 1
+    option_every_stage = 2
+    default = 0
+
+
 class Skins(Choice):
     """
     fill: skins fill otherwise empty item slots; skins that don't fit are given at the start.
@@ -252,6 +268,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     default_skill_lock: DefaultSkillLock
     default_skill_shuffle: DefaultSkillShuffle
     skins: Skins
+    music_randomization: MusicRandomization
     challenge_lunar_coins: ChallengeLunarCoins
 
 
@@ -263,6 +280,7 @@ option_groups = [
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ChallengeLunarCoins]),
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
+    OptionGroup("Cosmetic", [MusicRandomization]),
 ]
 
 # Web presets only support simple option types (no OptionSet).

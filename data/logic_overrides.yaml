@@ -575,3 +575,23 @@ skill_challenges:
   "Enforcer2:Steel Protection": {name: Hold the Line, description: Finish a stage without taking damage., tracker: {type: event, event: stage_no_damage}}
   "Enforcer2:Shield Tackle": {name: Tank, description: "Take 2,000 damage during a single teleporter event and survive it.", tracker: {type: event, event: teleporter_damage, value: 2000}}
   "Enforcer2:Rally Point": {name: Last Stand, description: Kill a teleporter boss while below 10% health., tracker: {type: boss, below_health: 0.1}}
+
+# ---------------------------------------------------------------------------------------------
+# Music randomization (M10a, option music_randomization). See docs/design/music-randomizer.md.
+# Every environment scene has a stage slot and (if it has a boss track) a boss slot. Stage songs
+# and boss songs are shuffled separately. Tracks count as stage or boss music by the Wwise state
+# they set (Music_system Gameplay/SecretLevel or Bossfight).
+# ---------------------------------------------------------------------------------------------
+music:
+  # Stage and boss music are one piece: the whole scene keeps its music.
+  whole_scenes: [meridian, solusweb]
+  # Special fights whose boss track changes section during the fight: the boss track stays.
+  fixed_boss_scenes: [moon2, voidraid, solutionalhaunt, ultima, champrush]
+  # Layout variants that share their base scene's songs (themed alternates roll on their own).
+  shared_variants: {blackbeach2: blackbeach, golemplains2: golemplains}
+  # Boss slots outside the scenes' own tracks: the track is swapped wherever it plays, except in
+  # the listed scenes.
+  extra_boss_slots:
+    soulbinding_trial: {name: Soul-binding trial, track: muGameplayDLC4_09_SM_Boss, expansion: DLC4, except_scenes: [champrush]}
+  # Never shuffled and never picked: the Mithrix escape, the Solus Heart remix (Neural Sanctum).
+  excluded_tracks: [muEscape, muGameplayDLC3_08_RMX_SolHeart_Boss]

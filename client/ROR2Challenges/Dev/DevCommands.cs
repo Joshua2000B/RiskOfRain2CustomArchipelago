@@ -67,6 +67,16 @@ namespace ROR2Challenges.Dev
                 : "[AP] Default skills (* = equipped):\n" + string.Join("\n", lines));
         }
 
+        [ConCommand(commandName = "ap_music", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list the randomized music (music randomization).")]
+        private static void CCMusic(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var lines = Music.MusicShuffle.Describe().ToList();
+            Debug.Log(lines.Count == 0
+                ? "[AP] Music isn't randomized in this seed (or you have not connected yet)."
+                : "[AP] Music (slot: original -> song):\n" + string.Join("\n", lines));
+        }
+
         [ConCommand(commandName = "ap_interactables", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list unlocked, locked and used interactables (interactable shuffle).")]
         private static void CCInteractables(ConCommandArgs args)
         {

@@ -1,6 +1,6 @@
 # Design: music randomization (M10a)
 
-Status: **research and proposal** (2026-10-23). Nothing is built yet; questions at the end.
+Status: **built** (2026-10-23), waiting for the playtest. Decisions and as-built notes at the end.
 
 ## How the game picks music
 
@@ -141,22 +141,36 @@ Some tracks aren't any scene's stage or boss track: the Mithrix escape (`muEscap
 Heart remix, "Major Catastrophe & Champrush Intro", and the menu, logbook, intro and outro tracks.
 Those play through overrides or menus and stay untouched.
 
-## Proposal (from your notes)
+## Decisions (2026-10-23)
 
-- Each randomized environment gets a random stage song from the **stage pool** and a random boss
-  song from the **boss pool**. The two pools never mix.
-- Each environment adds its own stage and boss song to the pools. When a song is already in the
-  pool (two stages share it, like Disdrometer on Titanic Plains and Scorched Acres), a random song
-  already in the pool goes in a second time instead, so each pool has one song per stage.
-- Special fights keep their music: their override tracks are never touched, and their boss tracks
-  stay in place and aren't in the boss pool. Their stage tracks are randomized.
-- Prime Meridian isn't randomized at all, because its stage and boss music are sections of one piece.
-- By default the songs are fixed per seed: the apworld generates them and lists them in the
-  spoiler log. An option re-rolls the stage and boss song every time you enter a stage (done by
-  the client).
-- The option is cosmetic: it doesn't affect logic or the item pool.
+- **Every environment** is randomized, hidden realms included. Themed alternates roll on their
+  own (Vicious Falls, Disturbed Impact, Golden Dieback, Iron Auroras, each Bulwark's Ambry, each
+  Winnowing). Distant Roost's and Titanic Plains' second layouts share their base's roll.
+- Stage songs and boss songs are **separate pools**. Each slot adds its own song; when that song
+  is already in the pool, a **random song of the soundtrack** that isn't in the pool yet goes in
+  instead (any song once all are in), so shared songs like "The Raindrop that Fell to the Sky"
+  (Siren's Call and all four Ambries) don't dominate.
+- Scenes without a boss track (the Bazaar, Void Fields, ...) only get a stage song.
+- **Kept in place** and never picked elsewhere: Commencement's Final Boss, The Planetarium's
+  Voidling fight, Solutional Haunt's Solus Wing, Terminal Lucidity's Shovidence, Soulbound
+  Threshold's boss track. **Prime Meridian and Neural Sanctum** keep all their music.
+- The **Soul-binding trial** (after the Shrine of Descent) is one more boss slot: its song is
+  shuffled with the boss songs (except in Soulbound Threshold itself, where the same track plays
+  as an intro).
+- Untouched: the Mithrix escape, the credits and other menu music, and the teleporter hint.
 
-## Questions
+## As built
+
+- Option `music_randomization`: `off` (default), `per_seed` (fixed songs, listed in the spoiler
+  log), `every_stage` (new songs every stage visit; looping back to a stage rolls again).
+- Catalog section `music` (slots, soundtrack per kind, titles), built from dump format 4 and the
+  `music:` block in `data/logic_overrides.yaml`. Pools only use songs of the seed's DLCs.
+- Slot data `music`: mode, each slot with its original and assigned song, and the pools.
+- Client `Music/MusicShuffle.cs`: hooks the music controller's track choice after the game's own
+  overrides, and only swaps a scene's own stage or boss track (or the trial's), in runs on the
+  Archipelago profile. `ap_music` lists the songs. Checked in game (automated): `per_seed` and
+  `every_stage` both swapped the stage song on stage 1 with no errors.
+## Questions (answered above)
 
 1. **Duplicates:** I read "a random duplicate is added instead" as *one of the songs already in
    the pool is added a second time*. Or did you mean a song from the rest of the soundtrack?

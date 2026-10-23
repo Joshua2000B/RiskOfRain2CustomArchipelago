@@ -1,4 +1,5 @@
 from .bases import RoR2ChallengesTestBase
+from ..world import CATALOG
 
 
 class TestDefaults(RoR2ChallengesTestBase):
@@ -482,3 +483,44 @@ class TestNoDefaultSkills(RoR2ChallengesTestBase):
                           self.world.item_name_groups["Default Skills"]])
         self.assertNotIn("Commando: Line Them Up", {location.name for location in self.multiworld.get_locations(self.player)})
         self.assertEqual(self.world.fill_slot_data()["default_skills"], {})
+
+
+class TestMusicPerSeed(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "music_randomization": "per_seed"}
+
+    def test_every_slot_gets_a_song_of_its_kind(self) -> None:
+        music = self.world.fill_slot_data()["music"]
+        soundtrack = {kind: {t["track"] for t in tracks} for kind, tracks in CATALOG["music"]["soundtrack"].items()}
+        self.assertEqual(music["mode"], "per_seed")
+        for slot in music["slots"]:
+            self.assertIn(slot["assigned"], soundtrack[slot["kind"]], slot["id"])
+        self.assertEqual(sorted(s["assigned"] for s in music["slots"] if s["kind"] == "stage"), sorted(music["pools"]["stage"]))
+
+    def test_special_music_stays(self) -> None:
+        ids = {slot["id"] for slot in self.world.fill_slot_data()["music"]["slots"]}
+        for kept in ("boss:moon2", "boss:voidraid", "boss:solutionalhaunt", "boss:ultima", "stage:meridian",
+                     "boss:meridian", "stage:solusweb", "stage:golemplains2"):
+            self.assertNotIn(kept, ids)
+        for shuffled in ("stage:moon2", "stage:bazaar", "stage:lakesnight", "stage:artifactworld02", "boss:soulbinding_trial"):
+            self.assertIn(shuffled, ids)
+
+    def test_shared_songs_dont_dominate(self) -> None:
+        pool = self.world.fill_slot_data()["music"]["pools"]["stage"]
+        # Every stage song of the soundtrack is used before any repeats.
+        self.assertEqual(len(set(pool)), len(CATALOG["music"]["soundtrack"]["stage"]))
+
+
+class TestMusicBaseGame(RoR2ChallengesTestBase):
+    options = {"music_randomization": "every_stage"}
+
+    def test_only_base_game_songs(self) -> None:
+        music = self.world.fill_slot_data()["music"]
+        base = {t["track"] for kind in ("stage", "boss") for t in CATALOG["music"]["soundtrack"][kind] if t["expansion"] is None}
+        self.assertTrue(set(music["pools"]["stage"]) | set(music["pools"]["boss"]) <= base)
+        self.assertNotIn("boss:soulbinding_trial", {s["id"] for s in music["slots"]})
+
+
+class TestMusicOff(RoR2ChallengesTestBase):
+    def test_no_music_data(self) -> None:
+        self.assertEqual(self.world.fill_slot_data()["music"], {})
+

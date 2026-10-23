@@ -71,6 +71,11 @@ namespace ROR2Challenges.Progress
         public Dictionary<string, int> DefaultSkillStarts = new Dictionary<string, int>(StringComparer.Ordinal);
         public bool StartLoadoutApplied;
 
+        /// <summary>Music randomization: mode (off / per_seed / every_stage), slots with their songs, and the pools.</summary>
+        public string MusicMode = "off";
+        public List<Music.MusicSlot> MusicSlots = new List<Music.MusicSlot>();
+        public Dictionary<string, List<string>> MusicPools = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+
         /// <summary>Scenes this seed gates (environment shuffle) and the ones received so far.</summary>
         public HashSet<string> GatedScenes = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> UnlockedScenes = new HashSet<string>(StringComparer.Ordinal);
@@ -148,6 +153,9 @@ namespace ROR2Challenges.Progress
             GatedSurvivors.Clear();
             UnlockedSurvivors.Clear();
             DefaultSkills.Clear();
+            MusicMode = "off";
+            MusicSlots.Clear();
+            MusicPools.Clear();
             UnlockedDefaultSkills.Clear();
             DefaultSkillStarts.Clear();
             StartLoadoutApplied = false;

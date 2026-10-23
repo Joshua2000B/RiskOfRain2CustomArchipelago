@@ -220,7 +220,14 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
 
 ## M10: Extra stuff
 
-- [ ] Music randomization: a random track per stage (cosmetic, client side).
+- [x] **M10a Music randomization** ([music-randomizer.md](design/music-randomizer.md)): option
+      `music_randomization` (off / per_seed / every_stage). Stage and boss songs shuffled
+      separately across every environment; special fights, Prime Meridian and Neural Sanctum keep
+      theirs; the Soul-binding trial joins the boss songs. Catalog `m10-1`, tests (145), fuzz (30
+      seeds), automated in-game check of both modes. The teleporter "music" turned out to be part of
+      each song (the music system feeds it the teleporter's distance and direction), so it travels
+      with the song.
+- [ ] Playtest M10a ([m10a-playtest.md](testing/m10a-playtest.md)).
 - [ ] Traps: RoR2-themed traps in the item pool. Proposals first, then your ideas.
 - [ ] Force Eclipse difficulty: an option to play at an Eclipse level without Eclipse mode's
       other side effects.

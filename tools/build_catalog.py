@@ -24,7 +24,7 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m9-1"
+CATALOG_VERSION = "m10-1"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -789,6 +789,74 @@ def build(dump, snapshot, ov, registry):
             "tags": [],
         })
 
+    # ---------------- music (M10a) ----------------
+    music_cfg = ov.get("music", {}) or {}
+    tracks = {t["name"]: t for t in dump.get("music_tracks", [])}
+
+    def track_kind(name):
+        states = tracks[name]["states"] if name in tracks else []
+        if "Music_system / Bossfight" in states:
+            return "boss"
+        if "Music_system / Gameplay" in states or "Music_system / SecretLevel" in states:
+            return "stage"
+        return None
+
+    def track_title(name):
+        comment = (tracks.get(name, {}).get("comment") or "").split("\n")[0]
+        title = comment.split(" / ")[0].strip()
+        return title or name
+
+    whole = set(music_cfg.get("whole_scenes", []))
+    fixed_boss = set(music_cfg.get("fixed_boss_scenes", []))
+    shared = music_cfg.get("shared_variants", {})
+    excluded_tracks = set(music_cfg.get("excluded_tracks", []))
+    music_slots = []
+    track_expansions = {}  # track -> expansions of the scenes using it (None = base game)
+    for env in environments.values():
+        for scene_name in env["scenes"]:
+            scene = scenes[scene_name]
+            expansion = env["scene_expansions"][scene_name]
+            for kind, field in (("stage", "main_track"), ("boss", "boss_track")):
+                track = scene.get(field)
+                if track and track != "muNone":
+                    track_expansions.setdefault(track, set()).add(expansion)
+                if scene_name in whole or scene_name in shared or not track or track == "muNone":
+                    continue
+                if kind == "boss" and scene_name in fixed_boss:
+                    continue
+                if track_kind(track) != kind:
+                    raise BuildError(f"Music: {scene_name}'s {kind} track {track} isn't {kind} music")
+                group = [scene_name] + sorted(v for v, base in shared.items() if base == scene_name)
+                music_slots.append({"id": f"{kind}:{scene_name}", "kind": kind, "scenes": group, "track": track,
+                                    "name": clean(scene["display_name"], fixes).replace("Hidden Realm: ", ""),
+                                    "expansion": expansion})
+    # Scenes that share a display name (Bulwark's Ambry's variants) get their scene name added.
+    for kind in ("stage", "boss"):
+        names = [slot["name"] for slot in music_slots if slot["kind"] == kind]
+        for slot in music_slots:
+            if slot["kind"] == kind and names.count(slot["name"]) > 1:
+                slot["name"] = f"{slot['name']} ({slot['scenes'][0]})"
+    for ident, data in (music_cfg.get("extra_boss_slots") or {}).items():
+        if track_kind(data["track"]) != "boss":
+            raise BuildError(f"Music: extra boss slot {ident} track {data['track']} isn't boss music")
+        track_expansions.setdefault(data["track"], set()).add(data.get("expansion"))
+        music_slots.append({"id": f"boss:{ident}", "kind": "boss", "scenes": [], "track": data["track"], "name": data["name"],
+                            "expansion": data.get("expansion"), "except_scenes": data.get("except_scenes", [])})
+    # Tracks kept in place (whole scenes, special fights) are never picked elsewhere either.
+    kept = {scenes[s][f] for s in whole for f in ("main_track", "boss_track") if scenes[s].get(f)}
+    kept |= {scenes[s]["boss_track"] for s in fixed_boss if scenes[s].get("boss_track")}
+    kept -= {slot["track"] for slot in music_slots}  # a kept scene may use an ordinary track too
+    soundtrack = {"stage": [], "boss": []}
+    for name in sorted(track_expansions):
+        kind = track_kind(name)
+        if kind and name not in excluded_tracks and name not in kept and name != "muNone":
+            # A track used by base-game scenes needs no DLC; otherwise the first DLC that uses it.
+            used_in = track_expansions[name]
+            soundtrack[kind].append({"track": name, "title": track_title(name),
+                                     "expansion": None if None in used_in else sorted(used_in)[0]})
+    music = {"slots": music_slots, "soundtrack": soundtrack,
+             "titles": {name: track_title(name) for name in tracks}}
+
     # ---------------- uniqueness ----------------
     for label, entries in (("item", items), ("location", locations)):
         seen = {}
@@ -807,6 +875,7 @@ def build(dump, snapshot, ov, registry):
         "kill_bodies": dict(sorted(kill_bodies.items())),
         "custom_challenges": custom_challenges,
         "default_skills": default_skills,
+        "music": music,
         "final_bosses": final_bosses,
         "interactables": interactables,
         "interactables_to_win": ov.get("interactables_to_win", []),

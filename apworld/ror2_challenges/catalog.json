@@ -1,5 +1,5 @@
 {
- "version": "m9-1",
+ "version": "m10-1",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -3761,6 +3761,1138 @@
     ]
    }
   ]
+ },
+ "music": {
+  "slots": [
+   {
+    "id": "stage:ancientloft",
+    "kind": "stage",
+    "scenes": [
+     "ancientloft"
+    ],
+    "track": "muGameplayDLC1_01",
+    "name": "Aphelian Sanctuary",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "boss:ancientloft",
+    "kind": "boss",
+    "scenes": [
+     "ancientloft"
+    ],
+    "track": "muBossfightDLC1_10",
+    "name": "Aphelian Sanctuary",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "stage:arena",
+    "kind": "stage",
+    "scenes": [
+     "arena"
+    ],
+    "track": "muSong08",
+    "name": "Void Fields",
+    "expansion": null
+   },
+   {
+    "id": "stage:artifactworld",
+    "kind": "stage",
+    "scenes": [
+     "artifactworld"
+    ],
+    "track": "muSong13",
+    "name": "Bulwark's Ambry (artifactworld)",
+    "expansion": null
+   },
+   {
+    "id": "stage:artifactworld01",
+    "kind": "stage",
+    "scenes": [
+     "artifactworld01"
+    ],
+    "track": "muSong13",
+    "name": "Bulwark's Ambry (artifactworld01)",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:artifactworld02",
+    "kind": "stage",
+    "scenes": [
+     "artifactworld02"
+    ],
+    "track": "muSong13",
+    "name": "Bulwark's Ambry (artifactworld02)",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:artifactworld03",
+    "kind": "stage",
+    "scenes": [
+     "artifactworld03"
+    ],
+    "track": "muSong13",
+    "name": "Bulwark's Ambry (artifactworld03)",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:bazaar",
+    "kind": "stage",
+    "scenes": [
+     "bazaar"
+    ],
+    "track": "muSong04",
+    "name": "Bazaar Between Time",
+    "expansion": null
+   },
+   {
+    "id": "stage:blackbeach",
+    "kind": "stage",
+    "scenes": [
+     "blackbeach",
+     "blackbeach2"
+    ],
+    "track": "muFULLSong07",
+    "name": "Distant Roost",
+    "expansion": null
+   },
+   {
+    "id": "boss:blackbeach",
+    "kind": "boss",
+    "scenes": [
+     "blackbeach",
+     "blackbeach2"
+    ],
+    "track": "muSong05",
+    "name": "Distant Roost",
+    "expansion": null
+   },
+   {
+    "id": "stage:computationalexchange",
+    "kind": "stage",
+    "scenes": [
+     "computationalexchange"
+    ],
+    "track": "muGameplayDLC3_05_CE_Map",
+    "name": "Computational Exchange",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "boss:computationalexchange",
+    "kind": "boss",
+    "scenes": [
+     "computationalexchange"
+    ],
+    "track": "muBossfightDLC1_10",
+    "name": "Computational Exchange",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "stage:conduitcanyon",
+    "kind": "stage",
+    "scenes": [
+     "conduitcanyon"
+    ],
+    "track": "muGameplayDLC3_06_CC_Map",
+    "name": "Conduit Canyon",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "boss:conduitcanyon",
+    "kind": "boss",
+    "scenes": [
+     "conduitcanyon"
+    ],
+    "track": "muGameplayDLC3_07_RC_Boss",
+    "name": "Conduit Canyon",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "stage:dampcavesimple",
+    "kind": "stage",
+    "scenes": [
+     "dampcavesimple"
+    ],
+    "track": "muFULLSong19",
+    "name": "Abyssal Depths",
+    "expansion": null
+   },
+   {
+    "id": "boss:dampcavesimple",
+    "kind": "boss",
+    "scenes": [
+     "dampcavesimple"
+    ],
+    "track": "muSong16",
+    "name": "Abyssal Depths",
+    "expansion": null
+   },
+   {
+    "id": "stage:foggyswamp",
+    "kind": "stage",
+    "scenes": [
+     "foggyswamp"
+    ],
+    "track": "muFULLSong06",
+    "name": "Wetland Aspect",
+    "expansion": null
+   },
+   {
+    "id": "boss:foggyswamp",
+    "kind": "boss",
+    "scenes": [
+     "foggyswamp"
+    ],
+    "track": "muSong22",
+    "name": "Wetland Aspect",
+    "expansion": null
+   },
+   {
+    "id": "stage:frozenwall",
+    "kind": "stage",
+    "scenes": [
+     "frozenwall"
+    ],
+    "track": "muFULLSong02",
+    "name": "Rallypoint Delta",
+    "expansion": null
+   },
+   {
+    "id": "boss:frozenwall",
+    "kind": "boss",
+    "scenes": [
+     "frozenwall"
+    ],
+    "track": "muSong16",
+    "name": "Rallypoint Delta",
+    "expansion": null
+   },
+   {
+    "id": "stage:fungal",
+    "kind": "stage",
+    "scenes": [
+     "fungal"
+    ],
+    "track": "muGameplayDLC4_02_F_Map",
+    "name": "Damp Caverns",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "boss:fungal",
+    "kind": "boss",
+    "scenes": [
+     "fungal"
+    ],
+    "track": "muGameplayDLC4_08_M_Boss",
+    "name": "Damp Caverns",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "stage:goldshores",
+    "kind": "stage",
+    "scenes": [
+     "goldshores"
+    ],
+    "track": "muFULLSong02",
+    "name": "Gilded Coast",
+    "expansion": null
+   },
+   {
+    "id": "boss:goldshores",
+    "kind": "boss",
+    "scenes": [
+     "goldshores"
+    ],
+    "track": "muSong05",
+    "name": "Gilded Coast",
+    "expansion": null
+   },
+   {
+    "id": "stage:golemplains",
+    "kind": "stage",
+    "scenes": [
+     "golemplains",
+     "golemplains2"
+    ],
+    "track": "muFULLSong18",
+    "name": "Titanic Plains",
+    "expansion": null
+   },
+   {
+    "id": "boss:golemplains",
+    "kind": "boss",
+    "scenes": [
+     "golemplains",
+     "golemplains2"
+    ],
+    "track": "muSong05",
+    "name": "Titanic Plains",
+    "expansion": null
+   },
+   {
+    "id": "stage:goolake",
+    "kind": "stage",
+    "scenes": [
+     "goolake"
+    ],
+    "track": "muFULLSong19",
+    "name": "Abandoned Aqueduct",
+    "expansion": null
+   },
+   {
+    "id": "boss:goolake",
+    "kind": "boss",
+    "scenes": [
+     "goolake"
+    ],
+    "track": "muSong05",
+    "name": "Abandoned Aqueduct",
+    "expansion": null
+   },
+   {
+    "id": "stage:habitat",
+    "kind": "stage",
+    "scenes": [
+     "habitat"
+    ],
+    "track": "muSong_Habitat",
+    "name": "Treeborn Colony",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "boss:habitat",
+    "kind": "boss",
+    "scenes": [
+     "habitat"
+    ],
+    "track": "muSong_Lakes&HabitatBoss",
+    "name": "Treeborn Colony",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:habitatfall",
+    "kind": "stage",
+    "scenes": [
+     "habitatfall"
+    ],
+    "track": "muSong_Habitat",
+    "name": "Golden Dieback",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "boss:habitatfall",
+    "kind": "boss",
+    "scenes": [
+     "habitatfall"
+    ],
+    "track": "muSong_Lakes&HabitatBoss",
+    "name": "Golden Dieback",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:helminthroost",
+    "kind": "stage",
+    "scenes": [
+     "helminthroost"
+    ],
+    "track": "muSong_HelminthRoost",
+    "name": "Helminth Hatchery",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "boss:helminthroost",
+    "kind": "boss",
+    "scenes": [
+     "helminthroost"
+    ],
+    "track": "muSong_HelminthBoss",
+    "name": "Helminth Hatchery",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:ironalluvium",
+    "kind": "stage",
+    "scenes": [
+     "ironalluvium"
+    ],
+    "track": "muGameplayDLC3_03_IA_Map",
+    "name": "Iron Alluvium",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "boss:ironalluvium",
+    "kind": "boss",
+    "scenes": [
+     "ironalluvium"
+    ],
+    "track": "muGameplayDLC3_07_RC_Boss",
+    "name": "Iron Alluvium",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "stage:ironalluvium2",
+    "kind": "stage",
+    "scenes": [
+     "ironalluvium2"
+    ],
+    "track": "muGameplayDLC3_03_IA_Map",
+    "name": "Iron Auroras",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "boss:ironalluvium2",
+    "kind": "boss",
+    "scenes": [
+     "ironalluvium2"
+    ],
+    "track": "muGameplayDLC3_07_RC_Boss",
+    "name": "Iron Auroras",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "stage:lakes",
+    "kind": "stage",
+    "scenes": [
+     "lakes"
+    ],
+    "track": "muSong_LakesGameplay",
+    "name": "Verdant Falls",
+    "expansion": null
+   },
+   {
+    "id": "boss:lakes",
+    "kind": "boss",
+    "scenes": [
+     "lakes"
+    ],
+    "track": "muSong_Lakes&HabitatBoss",
+    "name": "Verdant Falls",
+    "expansion": null
+   },
+   {
+    "id": "stage:lakesnight",
+    "kind": "stage",
+    "scenes": [
+     "lakesnight"
+    ],
+    "track": "muSong_LakesGameplay",
+    "name": "Viscous Falls",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "boss:lakesnight",
+    "kind": "boss",
+    "scenes": [
+     "lakesnight"
+    ],
+    "track": "muSong_Lakes&HabitatBoss",
+    "name": "Viscous Falls",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:lemuriantemple",
+    "kind": "stage",
+    "scenes": [
+     "lemuriantemple"
+    ],
+    "track": "muSong_LemurianTemple",
+    "name": "Reformed Altar",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "boss:lemuriantemple",
+    "kind": "boss",
+    "scenes": [
+     "lemuriantemple"
+    ],
+    "track": "muSong_LemurianTempleBoss",
+    "name": "Reformed Altar",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:limbo",
+    "kind": "stage",
+    "scenes": [
+     "limbo"
+    ],
+    "track": "muSong21",
+    "name": "A Moment, Whole",
+    "expansion": null
+   },
+   {
+    "id": "stage:mire",
+    "kind": "stage",
+    "scenes": [
+     "mire"
+    ],
+    "track": "muGameplayDLC4_01_M_Map",
+    "name": "Tenebrous Quagmire",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "boss:mire",
+    "kind": "boss",
+    "scenes": [
+     "mire"
+    ],
+    "track": "muGameplayDLC4_08_M_Boss",
+    "name": "Tenebrous Quagmire",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "stage:moon2",
+    "kind": "stage",
+    "scenes": [
+     "moon2"
+    ],
+    "track": "muSong24",
+    "name": "Commencement",
+    "expansion": null
+   },
+   {
+    "id": "stage:mysteryspace",
+    "kind": "stage",
+    "scenes": [
+     "mysteryspace"
+    ],
+    "track": "muSong21",
+    "name": "A Moment, Fractured",
+    "expansion": null
+   },
+   {
+    "id": "stage:nest",
+    "kind": "stage",
+    "scenes": [
+     "nest"
+    ],
+    "track": "muGameplayDLC3_02_P_Map",
+    "name": "Pretender's Precipice",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "boss:nest",
+    "kind": "boss",
+    "scenes": [
+     "nest"
+    ],
+    "track": "muGameplayDLC3_07_RC_Boss",
+    "name": "Pretender's Precipice",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "stage:repurposedcrater",
+    "kind": "stage",
+    "scenes": [
+     "repurposedcrater"
+    ],
+    "track": "muGameplayDLC3_04_RC_Map",
+    "name": "Repurposed Crater",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "boss:repurposedcrater",
+    "kind": "boss",
+    "scenes": [
+     "repurposedcrater"
+    ],
+    "track": "muGameplayDLC3_07_RC_Boss",
+    "name": "Repurposed Crater",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "stage:rootjungle",
+    "kind": "stage",
+    "scenes": [
+     "rootjungle"
+    ],
+    "track": "muGameplayBase_09",
+    "name": "Sundered Grove",
+    "expansion": null
+   },
+   {
+    "id": "boss:rootjungle",
+    "kind": "boss",
+    "scenes": [
+     "rootjungle"
+    ],
+    "track": "muSong16",
+    "name": "Sundered Grove",
+    "expansion": null
+   },
+   {
+    "id": "stage:sanctum",
+    "kind": "stage",
+    "scenes": [
+     "sanctum"
+    ],
+    "track": "muGameplayDLC4_03_SM_Map",
+    "name": "Lurid Basilica",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "boss:sanctum",
+    "kind": "boss",
+    "scenes": [
+     "sanctum"
+    ],
+    "track": "muGameplayDLC4_08_M_Boss",
+    "name": "Lurid Basilica",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "stage:shipgraveyard",
+    "kind": "stage",
+    "scenes": [
+     "shipgraveyard"
+    ],
+    "track": "muSong13",
+    "name": "Siren's Call",
+    "expansion": null
+   },
+   {
+    "id": "boss:shipgraveyard",
+    "kind": "boss",
+    "scenes": [
+     "shipgraveyard"
+    ],
+    "track": "muSong22",
+    "name": "Siren's Call",
+    "expansion": null
+   },
+   {
+    "id": "stage:skymeadow",
+    "kind": "stage",
+    "scenes": [
+     "skymeadow"
+    ],
+    "track": "muSong14",
+    "name": "Sky Meadow",
+    "expansion": null
+   },
+   {
+    "id": "boss:skymeadow",
+    "kind": "boss",
+    "scenes": [
+     "skymeadow"
+    ],
+    "track": "muSong23",
+    "name": "Sky Meadow",
+    "expansion": null
+   },
+   {
+    "id": "stage:snowyforest",
+    "kind": "stage",
+    "scenes": [
+     "snowyforest"
+    ],
+    "track": "muGameplayDLC1_03",
+    "name": "Siphoned Forest",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "boss:snowyforest",
+    "kind": "boss",
+    "scenes": [
+     "snowyforest"
+    ],
+    "track": "muBossfightDLC1_10",
+    "name": "Siphoned Forest",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "stage:solutionalhaunt",
+    "kind": "stage",
+    "scenes": [
+     "solutionalhaunt"
+    ],
+    "track": "muGameplayDLC3_01_SH_Map",
+    "name": "Solutional Haunt",
+    "expansion": "DLC3"
+   },
+   {
+    "id": "stage:soul1",
+    "kind": "stage",
+    "scenes": [
+     "soul1"
+    ],
+    "track": "muGameplayDLC4_04_SOT_Map",
+    "name": "Winnowing of Mortality",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "boss:soul1",
+    "kind": "boss",
+    "scenes": [
+     "soul1"
+    ],
+    "track": "muSong05",
+    "name": "Winnowing of Mortality",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "stage:sad1",
+    "kind": "stage",
+    "scenes": [
+     "sad1"
+    ],
+    "track": "muGameplayDLC4_05_SAT_Map",
+    "name": "Winnowing of Predation",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "boss:sad1",
+    "kind": "boss",
+    "scenes": [
+     "sad1"
+    ],
+    "track": "muSong05",
+    "name": "Winnowing of Predation",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "stage:surv2",
+    "kind": "stage",
+    "scenes": [
+     "surv2"
+    ],
+    "track": "muGameplayDLC4_06_SUT_Map",
+    "name": "Winnowing of Survival",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "boss:surv2",
+    "kind": "boss",
+    "scenes": [
+     "surv2"
+    ],
+    "track": "muSong05",
+    "name": "Winnowing of Survival",
+    "expansion": "DLC4"
+   },
+   {
+    "id": "stage:sulfurpools",
+    "kind": "stage",
+    "scenes": [
+     "sulfurpools"
+    ],
+    "track": "muGameplayDLC1_06",
+    "name": "Sulfur Pools",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "boss:sulfurpools",
+    "kind": "boss",
+    "scenes": [
+     "sulfurpools"
+    ],
+    "track": "muBossfightDLC1_12",
+    "name": "Sulfur Pools",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "stage:village",
+    "kind": "stage",
+    "scenes": [
+     "village"
+    ],
+    "track": "muSong_Village",
+    "name": "Shattered Abodes",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "boss:village",
+    "kind": "boss",
+    "scenes": [
+     "village"
+    ],
+    "track": "muSong_VillageBoss",
+    "name": "Shattered Abodes",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:villagenight",
+    "kind": "stage",
+    "scenes": [
+     "villagenight"
+    ],
+    "track": "muSong_Village",
+    "name": "Disturbed Impact",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "boss:villagenight",
+    "kind": "boss",
+    "scenes": [
+     "villagenight"
+    ],
+    "track": "muSong_VillageBoss",
+    "name": "Disturbed Impact",
+    "expansion": "DLC2"
+   },
+   {
+    "id": "stage:voidraid",
+    "kind": "stage",
+    "scenes": [
+     "voidraid"
+    ],
+    "track": "muGameplayDLC1_08",
+    "name": "The Planetarium",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "stage:voidstage",
+    "kind": "stage",
+    "scenes": [
+     "voidstage"
+    ],
+    "track": "muGameplayDLC1_08",
+    "name": "Void Locus",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "boss:voidstage",
+    "kind": "boss",
+    "scenes": [
+     "voidstage"
+    ],
+    "track": "muBossfightDLC1_10",
+    "name": "Void Locus",
+    "expansion": "DLC1"
+   },
+   {
+    "id": "stage:wispgraveyard",
+    "kind": "stage",
+    "scenes": [
+     "wispgraveyard"
+    ],
+    "track": "muFULLSong18",
+    "name": "Scorched Acres",
+    "expansion": null
+   },
+   {
+    "id": "boss:wispgraveyard",
+    "kind": "boss",
+    "scenes": [
+     "wispgraveyard"
+    ],
+    "track": "muSong22",
+    "name": "Scorched Acres",
+    "expansion": null
+   },
+   {
+    "id": "boss:soulbinding_trial",
+    "kind": "boss",
+    "scenes": [],
+    "track": "muGameplayDLC4_09_SM_Boss",
+    "name": "Soul-binding trial",
+    "expansion": "DLC4",
+    "except_scenes": [
+     "champrush"
+    ]
+   }
+  ],
+  "soundtrack": {
+   "stage": [
+    {
+     "track": "muFULLSong02",
+     "title": "Into the Doldrums",
+     "expansion": null
+    },
+    {
+     "track": "muFULLSong06",
+     "title": "Nocturnal Emission",
+     "expansion": null
+    },
+    {
+     "track": "muFULLSong07",
+     "title": "Evapotranspiration",
+     "expansion": null
+    },
+    {
+     "track": "muFULLSong18",
+     "title": "Disdrometer",
+     "expansion": null
+    },
+    {
+     "track": "muFULLSong19",
+     "title": "Terra Pluviam",
+     "expansion": null
+    },
+    {
+     "track": "muGameplayBase_09",
+     "title": "rootjungle",
+     "expansion": null
+    },
+    {
+     "track": "muGameplayDLC1_01",
+     "title": "ancientloft",
+     "expansion": "DLC1"
+    },
+    {
+     "track": "muGameplayDLC1_03",
+     "title": "snowyforest",
+     "expansion": "DLC1"
+    },
+    {
+     "track": "muGameplayDLC1_06",
+     "title": "sulfurpools",
+     "expansion": "DLC1"
+    },
+    {
+     "track": "muGameplayDLC1_08",
+     "title": "voidstage",
+     "expansion": "DLC1"
+    },
+    {
+     "track": "muGameplayDLC3_01_SH_Map",
+     "title": "Solutional Haunt",
+     "expansion": "DLC3"
+    },
+    {
+     "track": "muGameplayDLC3_02_P_Map",
+     "title": "Pretenders Precipice",
+     "expansion": "DLC3"
+    },
+    {
+     "track": "muGameplayDLC3_03_IA_Map",
+     "title": "Iron Alluvium",
+     "expansion": "DLC3"
+    },
+    {
+     "track": "muGameplayDLC3_04_RC_Map",
+     "title": "Repurposed Crater",
+     "expansion": "DLC3"
+    },
+    {
+     "track": "muGameplayDLC3_05_CE_Map",
+     "title": "Computational Exchange",
+     "expansion": "DLC3"
+    },
+    {
+     "track": "muGameplayDLC3_06_CC_Map",
+     "title": "Conduit Canyon",
+     "expansion": "DLC3"
+    },
+    {
+     "track": "muGameplayDLC4_01_M_Map",
+     "title": "Mire",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muGameplayDLC4_02_F_Map",
+     "title": "Fungal",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muGameplayDLC4_03_SM_Map",
+     "title": "Sanctum",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muGameplayDLC4_04_SOT_Map",
+     "title": "Souls Trials",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muGameplayDLC4_05_SAT_Map",
+     "title": "Sadism Trials",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muGameplayDLC4_06_SUT_Map",
+     "title": "Survival Trials",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muSong04",
+     "title": "Parjanya",
+     "expansion": null
+    },
+    {
+     "track": "muSong08",
+     "title": "A Glacier Eventually Farts (And Don't You Listen to the Song of Life)",
+     "expansion": null
+    },
+    {
+     "track": "muSong13",
+     "title": "The Raindrop that Fell to the Sky",
+     "expansion": null
+    },
+    {
+     "track": "muSong14",
+     "title": "The Rain Previously Known as Purple",
+     "expansion": null
+    },
+    {
+     "track": "muSong21",
+     "title": "Petrichor V",
+     "expansion": null
+    },
+    {
+     "track": "muSong24",
+     "title": "Final Stage",
+     "expansion": null
+    },
+    {
+     "track": "muSong_Habitat",
+     "title": "Habitat",
+     "expansion": "DLC2"
+    },
+    {
+     "track": "muSong_HelminthRoost",
+     "title": "Helminth",
+     "expansion": "DLC2"
+    },
+    {
+     "track": "muSong_LakesGameplay",
+     "title": "Lakes/LakesNight",
+     "expansion": null
+    },
+    {
+     "track": "muSong_LemurianTemple",
+     "title": "Lemuriantemple",
+     "expansion": "DLC2"
+    },
+    {
+     "track": "muSong_Village",
+     "title": "Village",
+     "expansion": "DLC2"
+    }
+   ],
+   "boss": [
+    {
+     "track": "muBossfightDLC1_10",
+     "title": "bossfight, snowyforest + ancientloft",
+     "expansion": "DLC1"
+    },
+    {
+     "track": "muBossfightDLC1_12",
+     "title": "bossfight, sulfurpools",
+     "expansion": "DLC1"
+    },
+    {
+     "track": "muGameplayDLC3_07_RC_Boss",
+     "title": "Solus Almalgamator Boss",
+     "expansion": "DLC3"
+    },
+    {
+     "track": "muGameplayDLC4_08_M_Boss",
+     "title": "Mire, Fungal, Sanctum",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muGameplayDLC4_09_SM_Boss",
+     "title": "Major Catastrophe & Champrush Intro",
+     "expansion": "DLC4"
+    },
+    {
+     "track": "muSong05",
+     "title": "Thermodynamic Equilibrium",
+     "expansion": null
+    },
+    {
+     "track": "muSong16",
+     "title": "Hydrophobia",
+     "expansion": null
+    },
+    {
+     "track": "muSong22",
+     "title": "Köppen As Fuck",
+     "expansion": null
+    },
+    {
+     "track": "muSong23",
+     "title": "Antarctic Oscillation",
+     "expansion": null
+    },
+    {
+     "track": "muSong_HelminthBoss",
+     "title": "Helmnith Boss",
+     "expansion": "DLC2"
+    },
+    {
+     "track": "muSong_Lakes&HabitatBoss",
+     "title": "Lakes/LakesNight & Habitat/HabitatFall Boss",
+     "expansion": null
+    },
+    {
+     "track": "muSong_LemurianTempleBoss",
+     "title": "LemurianTemple Boss",
+     "expansion": "DLC2"
+    },
+    {
+     "track": "muSong_VillageBoss",
+     "title": "Village Boss",
+     "expansion": "DLC2"
+    }
+   ]
+  },
+  "titles": {
+   "muBossfightDLC1_10": "bossfight, snowyforest + ancientloft",
+   "muBossfightDLC1_12": "bossfight, sulfurpools",
+   "muEscape": "Escape",
+   "muFULLSong02": "Into the Doldrums",
+   "muFULLSong06": "Nocturnal Emission",
+   "muFULLSong07": "Evapotranspiration",
+   "muFULLSong18": "Disdrometer",
+   "muFULLSong19": "Terra Pluviam",
+   "muGameplayBase_09": "rootjungle",
+   "muGameplayDLC1_01": "ancientloft",
+   "muGameplayDLC1_03": "snowyforest",
+   "muGameplayDLC1_06": "sulfurpools",
+   "muGameplayDLC1_08": "voidstage",
+   "muGameplayDLC3_01_SH_Map": "Solutional Haunt",
+   "muGameplayDLC3_02_P_Map": "Pretenders Precipice",
+   "muGameplayDLC3_03_IA_Map": "Iron Alluvium",
+   "muGameplayDLC3_04_RC_Map": "Repurposed Crater",
+   "muGameplayDLC3_05_CE_Map": "Computational Exchange",
+   "muGameplayDLC3_06_CC_Map": "Conduit Canyon",
+   "muGameplayDLC3_07_RC_Boss": "Solus Almalgamator Boss",
+   "muGameplayDLC3_08_RMX_SolHeart_Boss": "Solus Heart Boss",
+   "muGameplayDLC3_08_SH_Boss": "Solus Wing Boss",
+   "muGameplayDLC4_01_M_Map": "Mire",
+   "muGameplayDLC4_02_F_Map": "Fungal",
+   "muGameplayDLC4_03_SM_Map": "Sanctum",
+   "muGameplayDLC4_04_SOT_Map": "Souls Trials",
+   "muGameplayDLC4_05_SAT_Map": "Sadism Trials",
+   "muGameplayDLC4_06_SUT_Map": "Survival Trials",
+   "muGameplayDLC4_07_CR_Map": "Champ Rush",
+   "muGameplayDLC4_08_M_Boss": "Mire, Fungal, Sanctum",
+   "muGameplayDLC4_09_SM_Boss": "Major Catastrophe & Champrush Intro",
+   "muGameplayDLC4_BossAlive": "Boss is Alive signal, to cue the current boss track to play. Only works in stages with no teleporter.",
+   "muGameplayDLC4_BossDied": "Boss Died signal, to cue the current boss track to end. Only works in stages with no teleporter.",
+   "muGameplayDLC4_Ultima_Boss": "Shovidence",
+   "muIntroCutscene": "No music",
+   "muLogbook": "The Dehydration of Risk of Rain 2's Main Theme by the Composer Chris Christodoulou",
+   "muMainEndingFull": "Outro Full",
+   "muMainEndingOutroA": "Outro A",
+   "muMainEndingOutroB": "Outro B",
+   "muMenu": "Risk of Rain 2",
+   "muMenuDLC1": "The Dehydration of Risk of Rain 2's Main Theme by the Composer Chris Christodoulou",
+   "muNone": "No music",
+   "muRaidfightDLC1_07": "voidstage",
+   "muSong04": "Parjanya",
+   "muSong05": "Thermodynamic Equilibrium",
+   "muSong08": "A Glacier Eventually Farts (And Don't You Listen to the Song of Life)",
+   "muSong13": "The Raindrop that Fell to the Sky",
+   "muSong14": "The Rain Previously Known as Purple",
+   "muSong16": "Hydrophobia",
+   "muSong21": "Petrichor V",
+   "muSong22": "Köppen As Fuck",
+   "muSong23": "Antarctic Oscillation",
+   "muSong24": "Final Stage",
+   "muSong25": "Final Boss",
+   "muSong_Habitat": "Habitat",
+   "muSong_HelminthBoss": "Helmnith Boss",
+   "muSong_HelminthRoost": "Helminth",
+   "muSong_Lakes&HabitatBoss": "Lakes/LakesNight & Habitat/HabitatFall Boss",
+   "muSong_LakesGameplay": "Lakes/LakesNight",
+   "muSong_LemurianTemple": "Lemuriantemple",
+   "muSong_LemurianTempleBoss": "LemurianTemple Boss",
+   "muSong_Meridian": "Meridian",
+   "muSong_MeridianFSB": "False Son Boss",
+   "muSong_Village": "Village",
+   "muSong_VillageBoss": "Village Boss"
+  }
  },
  "final_bosses": [
   {

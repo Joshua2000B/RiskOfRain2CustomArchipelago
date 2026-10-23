@@ -590,6 +590,55 @@ class RoR2ChallengesWorld(World):
                 for survivor, groups in CATALOG["default_skills"].items() if survivor in self.survivors
                 for group in groups for variant in group["variants"] if "key" in variant}
 
+    def music_slots(self) -> list[dict[str, Any]]:
+        """The music slots of this seed's environments and DLCs."""
+        scenes = {scene for env in self.environments.values() for scene in env["scenes"]
+                  if self.expansions_enabled([env["scene_expansions"][scene]])}
+        return [slot for slot in CATALOG["music"]["slots"]
+                if self.expansions_enabled([slot["expansion"]]) and (not slot["scenes"] or slot["scenes"][0] in scenes)]
+
+    def music_pools(self, slots: list[dict[str, Any]]) -> dict[str, list[str]]:
+        """
+        Per kind (stage, boss): each slot adds its own song; a song already in the pool is replaced by a
+        random song of that kind not in the pool yet (any song once all are in), so shared songs
+        don't dominate.
+        """
+        pools: dict[str, list[str]] = {}
+        for kind in ("stage", "boss"):
+            soundtrack = [t["track"] for t in CATALOG["music"]["soundtrack"][kind] if self.expansions_enabled([t["expansion"]])]
+            pool: list[str] = []
+            for slot in (s for s in slots if s["kind"] == kind):
+                if slot["track"] not in pool:
+                    pool.append(slot["track"])
+                else:
+                    fresh = [track for track in soundtrack if track not in pool]
+                    pool.append(self.random.choice(fresh or soundtrack))
+            pools[kind] = pool
+        return pools
+
+    def music_data(self) -> dict[str, Any]:
+        """Slot data "music": the mode, every slot with its assigned song, and the pools (for every_stage)."""
+        if not self.options.music_randomization:
+            return {}
+        if not hasattr(self, "music_assignment"):
+            slots = self.music_slots()
+            pools = self.music_pools(slots)
+            assignment = {}
+            for kind, pool in pools.items():
+                shuffled = list(pool)
+                self.random.shuffle(shuffled)
+                for slot, track in zip((s for s in slots if s["kind"] == kind), shuffled):
+                    assignment[slot["id"]] = track
+            self.music_assignment = {"slots": slots, "pools": pools, "assignment": assignment}
+        data = self.music_assignment
+        return {
+            "mode": self.options.music_randomization.current_key,
+            "slots": [{"id": s["id"], "kind": s["kind"], "scenes": s["scenes"], "track": s["track"],
+                       "except_scenes": s.get("except_scenes", []), "assigned": data["assignment"][s["id"]]}
+                      for s in data["slots"]],
+            "pools": data["pools"],
+        }
+
     def visit_locations(self) -> dict[str, str]:
         """Scene -> visit location key, for the visit checks in this seed."""
         result = {}
@@ -606,6 +655,12 @@ class RoR2ChallengesWorld(World):
         return result
 
     def write_spoiler(self, spoiler_handle) -> None:
+        if self.options.music_randomization == self.options.music_randomization.option_per_seed:
+            titles = CATALOG["music"]["titles"]
+            spoiler_handle.write(f"\n\nMusic ({self.player_name}):\n")
+            for slot in self.music_data()["slots"]:
+                spoiler_handle.write(f"  {slot['kind'].capitalize()} - {self.music_slot_name(slot['id'])}: "
+                                     f"{titles[slot['track']]} -> {titles[slot['assigned']]}\n")
         if not self.options.stage_tier_shuffle:
             return
         spoiler_handle.write(f"\n\nStage tiers ({self.player_name}):\n")
@@ -613,6 +668,10 @@ class RoR2ChallengesWorld(World):
             names = sorted(env_region_name(env) + ("" if env["shufflable"] else " (fixed)")
                            for scene, env in self.environments.items() if self.tiers[scene] == tier)
             spoiler_handle.write(f"  {tier}: {', '.join(names)}\n")
+
+    @staticmethod
+    def music_slot_name(slot_id: str) -> str:
+        return next(s["name"] for s in CATALOG["music"]["slots"] if s["id"] == slot_id)
 
     def pre_fill(self) -> None:
         # Solo seeds: fill needs checks that are doable with the starting items. Options that leave none
@@ -657,6 +716,7 @@ class RoR2ChallengesWorld(World):
             # Every survivor that starts unlocked, also from DLCs outside the seed (they give no checks).
             "gated_survivors": sorted(s["name"] for s in CATALOG["survivors"] if s["unlockable"] is None)
             if self.random_starter else [],
+            "music": self.music_data(),
             "default_skills": self.default_skill_slots(),
             # Skill family -> the variant it starts on (so a two-slot group starts on two skills).
             "default_skill_starts": getattr(self, "skill_starts", {}),
