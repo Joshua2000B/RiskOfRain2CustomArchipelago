@@ -28,3 +28,10 @@ Then `every_stage` if you have time. The spoiler log (in the seed's zip) lists t
 ## 3. Report back
 
 Any stage that plays silence, the wrong kind of song, or a song that cuts off oddly.
+
+## Results (2026-10-23, played by the user)
+
+Everything worked. Repurposed Crater kept both its songs in that seed: the shuffle dealt them back
+to it (about 1 in 600 for both). Stages occasionally keeping their own song is fine, so the shuffle
+stays as it is.
+
