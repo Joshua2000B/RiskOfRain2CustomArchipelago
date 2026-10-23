@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using RoR2;
 using UnityEngine;
@@ -21,21 +22,18 @@ namespace ROR2Challenges.Safety
         private static readonly Regex ProfileFileName = new Regex(@"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.xml$", RegexOptions.IgnoreCase);
 
         [ConCommand(commandName = "ap_restore_profile", flags = ConVarFlags.None,
-            helpText = "Archipelago Challenges: restore a deleted profile from a backup .xml (never overwrites). ap_restore_profile <path to .xml> confirm")]
+            helpText = "Archipelago Challenges: restore a deleted profile from a backup (never overwrites). ap_restore_profile <profile file name, or quoted path to .xml> confirm")]
         private static void CCRestore(ConCommandArgs args)
         {
             if (args.Count != 2 || args.GetArgString(1) != "confirm")
             {
-                Debug.Log("[AP] Usage: ap_restore_profile <path to backup .xml> confirm   (use forward slashes in the path)");
+                Debug.Log("[AP] Usage: ap_restore_profile <profile file name> confirm   e.g. ap_restore_profile eb6afdfc-c07a-4556-a3bc-9ced187d4cd9 confirm\n" +
+                          "      (takes the newest backup of that file; a full path also works, in double quotes)");
                 return;
             }
-            var source = args.GetArgString(0).Replace('/', Path.DirectorySeparatorChar);
+            var source = FindSource(args.GetArgString(0));
+            if (source == null) return;
             var name = Path.GetFileName(source);
-            if (!ProfileFileName.IsMatch(name) || !File.Exists(source))
-            {
-                Debug.Log($"[AP] Restore: {source} is not a profile backup (expected an existing <guid>.xml).");
-                return;
-            }
             var text = File.ReadAllText(source);
             if (!text.Contains("<UserProfile"))
             {
@@ -63,6 +61,33 @@ namespace ROR2Challenges.Safety
             var profileName = Regex.Match(text, "<name>([^<]*)</name>").Groups[1].Value;
             Debug.Log($"[AP] Restored profile \"{profileName}\" ({name}). Restart the game to see it in the profile list.");
             Log.Info($"Restored profile {name} from {source}.");
+        }
+
+        /// <summary>A path to an existing .xml, or the newest backup of a profile file name ("&lt;guid&gt;" or "&lt;guid&gt;.xml").</summary>
+        private static string FindSource(string arg)
+        {
+            var path = arg.Replace('/', Path.DirectorySeparatorChar);
+            if (File.Exists(path))
+            {
+                if (ProfileFileName.IsMatch(Path.GetFileName(path))) return path;
+                Debug.Log($"[AP] Restore: {path} is not a profile file (expected <guid>.xml).");
+                return null;
+            }
+            var name = arg.EndsWith(".xml", StringComparison.OrdinalIgnoreCase) ? arg : arg + ".xml";
+            if (!ProfileFileName.IsMatch(name))
+            {
+                Debug.Log($"[AP] Restore: {arg} is neither an existing file nor a profile file name.");
+                return null;
+            }
+            var newest = Directory.Exists(ProfileBackup.BackupRoot)
+                ? Directory.GetDirectories(ProfileBackup.BackupRoot)
+                    .OrderByDescending(d => Path.GetFileName(d), StringComparer.Ordinal)
+                    .SelectMany(d => Directory.GetFiles(d, name, SearchOption.AllDirectories))
+                    .FirstOrDefault()
+                : null;
+            if (newest == null) Debug.Log($"[AP] Restore: no backup of {name} in {ProfileBackup.BackupRoot}.");
+            else Debug.Log($"[AP] Restore: using {newest}");
+            return newest;
         }
     }
 }
