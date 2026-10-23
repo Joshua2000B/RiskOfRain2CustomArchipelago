@@ -51,6 +51,8 @@ namespace ROR2Challenges.Challenges
         private static bool _noKillsDuringTeleporter;
         private static float _damageDuringTeleporter;
         private static bool _leftTeleporterZone;
+        private static float _teleporterStart;
+        private static readonly HashSet<CharacterBody> CountedDeaths = new HashSet<CharacterBody>();
         private static readonly HashSet<EquipmentIndex> EquipmentUsed = new HashSet<EquipmentIndex>();
         private static readonly HashSet<DamageInfo> WeakPointHits = new HashSet<DamageInfo>();
         private static readonly Dictionary<string, BuffIndex> AffixBuffs = new Dictionary<string, BuffIndex>(StringComparer.Ordinal);
@@ -139,6 +141,7 @@ namespace ROR2Challenges.Challenges
             StunnedNow.Clear();
             ShockedNow.Clear();
             StunEnded.Clear();
+            CountedDeaths.Clear();
             HitsTaken.Clear();
             _turretThisStage = false;
             _pickupThisStage = false;
@@ -193,6 +196,9 @@ namespace ROR2Challenges.Challenges
             var local = CustomChallenges.LocalMaster;
             if (local && report.victimMaster == local) _diedOnStage = Stage.instance;
             if (report.victimTeamIndex == TeamIndex.Player || !report.victimBody) return;
+            // One death counts once, however the game reports it.
+            if (!CountedDeaths.Add(report.victimBody)) return;
+            if (CountedDeaths.Count > 500) CountedDeaths.RemoveWhere(b => !b);
 
             var localBody = LocalBody;
             var own = IsOwn(report.attackerMaster, report.attackerOwnerMaster);
@@ -229,6 +235,8 @@ namespace ROR2Challenges.Challenges
                 }
                 else
                     count = Add(pair.Key);
+                if (spec.Count > 1)
+                    Log.Info($"Challenge progress: {spec.Name} {count}/{spec.Count} (killed {BodyCatalog.GetBodyName(report.victimBodyIndex)}).");
                 if (count >= Math.Max(1, spec.Count)) CustomChallenges.Complete(pair.Key, spec);
             }
         }
@@ -366,6 +374,7 @@ namespace ROR2Challenges.Challenges
             _noKillsDuringTeleporter = true;
             _damageDuringTeleporter = 0;
             _leftTeleporterZone = !body;
+            _teleporterStart = Time.time;
             foreach (var pair in Active("kills").Where(p => p.Value.Scope == "teleporter")) Counts.Remove(pair.Key);
         }
 
@@ -507,9 +516,13 @@ namespace ROR2Challenges.Challenges
                 if (Active("event").Any(p => p.Value.Event == "teleporter_still" && offset.magnitude > Math.Max(0.5f, p.Value.Distance)))
                     _stillDuringTeleporter = false;
             }
-            if (alive && teleporter && teleporter.isCharging && teleporter.holdoutZoneController
+            // The zone grows from nothing when the event starts; only count leaving once it has grown.
+            if (alive && teleporter && teleporter.isCharging && teleporter.holdoutZoneController && now - _teleporterStart > 3f
                 && !teleporter.holdoutZoneController.IsBodyInChargingRadius(body))
+            {
+                if (!_leftTeleporterZone) Log.Info("Hold the Fort: left the teleporter zone.");
                 _leftTeleporterZone = true;
+            }
             if (teleporter && teleporter.isCharging && teleporter.chargeFraction >= 0.99f && _noKillsDuringTeleporter)
             {
                 CompleteEvent("teleporter_no_kills");

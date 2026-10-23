@@ -66,3 +66,11 @@ New seed needed (the start rules changed).
 - [ ] Challenges: High Roller (3 Chance wins in a row, any shrines), Short Circuit / Toxic Waste
       (spawned elites are fine), Highly Trained (any phase, both sniper secondaries), Toolbox, Hold
       the Fort.
+
+Retest results (2026-10-23): everything else worked. Short Circuit counted after 3 or 4 kills and
+Hold the Fort never counted; both fixed (see the design doc). For Short Circuit, the BepInEx log
+now shows each counted kill ("Challenge progress: Loader: Short Circuit 3/5 ...").
+
+- [ ] Short Circuit counts exactly 5 Overloading kills.
+- [ ] Hold the Fort counts when you stay in the zone the whole event.
+
