@@ -26,10 +26,14 @@ namespace ROR2Challenges.Unlocks
     /// answers from the progress file for the Archipelago profile and "unlocked" for every other
     /// profile (the game's own answer for index None as well).
     ///
-    /// The game only resets locked skills of loadouts that were changed, to the default variant; here
-    /// every survivor moves to its first unlocked variant. A slot with nothing unlocked keeps a locked
-    /// skill, which is replaced in the run by the "lost connection" skill so it can't be used; Captain's
-    /// Orbital Supply Beacon is disabled the same way while no Supply Beacon is unlocked.
+    /// The game resets a locked skill to the slot's default and announces a loadout change, which the
+    /// character select screen answers by checking again; a slot with nothing unlocked would loop
+    /// forever. So the game's own check sees the stand-ins as unlocked, and here every survivor slot
+    /// moves to its starting skill (slot data "default_skill_starts") or its first unlocked one. A slot
+    /// with nothing unlocked keeps a locked skill, which in a run is replaced by Captain's "lost
+    /// connection" skill (primary to special slots) so it can't be used. Captain's Orbital Supply
+    /// Beacon is disabled the same way while no Supply Beacon is unlocked, and Operator's drones of
+    /// locked drone slots aren't spawned (they arrive as soon as the skill is received).
     /// </summary>
     internal static class SkillGate
     {
@@ -40,14 +44,18 @@ namespace ROR2Challenges.Unlocks
         private static readonly Dictionary<string, UnlockableDef> DefsByName = new Dictionary<string, UnlockableDef>(StringComparer.Ordinal);
         private static readonly List<(SkillFamily Family, int Index)> Assigned = new List<(SkillFamily, int)>();
         private static readonly HashSet<SkillFamily> ManagedFamilies = new HashSet<SkillFamily>();
+        private static readonly Dictionary<string, SkillFamily> FamiliesByName = new Dictionary<string, SkillFamily>(StringComparer.Ordinal);
         private static readonly List<GenericSkill> Overridden = new List<GenericSkill>();
         private static SkillDef _disabledSkill;
+        private static bool _gameEnforcing;
+        private static int _loadoutChecks;
 
         internal static void Install()
         {
             On.RoR2.UserProfile.HasUnlockable_UnlockableDef += UserProfile_HasUnlockable;
             On.RoR2.UnlockableCatalog.GetUnlockableDef_string += UnlockableCatalog_GetUnlockableDef;
             On.RoR2.Loadout.EnforceUnlockables += Loadout_EnforceUnlockables;
+            On.RoR2.DroneTechRepairQueue.InternalEnsureDroneExistsOrSpawn += DroneTechRepairQueue_EnsureDrone;
             CharacterBody.onBodyStartGlobal += RefreshBody;
             ProfileGuard.Activated += _ => Apply();
             ProfileGuard.Deactivated += _ => Remove();
@@ -56,11 +64,12 @@ namespace ROR2Challenges.Unlocks
         private static ProgressStore Store => ProfileGuard.IsActive ? ProgressStore.For(ProfileGuard.ActiveProfile) : null;
 
         /// <summary>Stores the seed's default skills (empty when both options are off) and locks them.</summary>
-        internal static void Configure(Dictionary<string, List<SkillVariantRef>> skills)
+        internal static void Configure(Dictionary<string, List<SkillVariantRef>> skills, Dictionary<string, int> starts)
         {
             var store = Store;
             if (store == null) return;
             store.DefaultSkills = skills;
+            store.DefaultSkillStarts = starts;
             store.Save();
             Apply();
         }
@@ -122,6 +131,7 @@ namespace ROR2Challenges.Unlocks
                     family.variants[variant.Index].unlockableDef = def;
                     Assigned.Add((family, variant.Index));
                     ManagedFamilies.Add(family);
+                    FamiliesByName[variant.Family] = family;
                 }
             }
             Log.Info($"Default skills: {KeysByDef.Count} skill(s) managed, {store.UnlockedDefaultSkills.Count} unlocked.");
@@ -138,6 +148,7 @@ namespace ROR2Challenges.Unlocks
             }
             Assigned.Clear();
             ManagedFamilies.Clear();
+            FamiliesByName.Clear();
             KeysByDef.Clear();
             DefsByName.Clear();
             foreach (var skill in Overridden.Where(s => s))
@@ -151,7 +162,7 @@ namespace ROR2Challenges.Unlocks
         private static bool UserProfile_HasUnlockable(On.RoR2.UserProfile.orig_HasUnlockable_UnlockableDef orig, UserProfile self, UnlockableDef unlockableDef)
         {
             if (unlockableDef && KeysByDef.TryGetValue(unlockableDef, out var key))
-                return !ProfileGuard.ShouldManage(self) || ProgressStore.For(self).UnlockedDefaultSkills.Contains(key);
+                return _gameEnforcing || !ProfileGuard.ShouldManage(self) || ProgressStore.For(self).UnlockedDefaultSkills.Contains(key);
             return orig(self, unlockableDef);
         }
 
@@ -164,17 +175,35 @@ namespace ROR2Challenges.Unlocks
 
         private static void Loadout_EnforceUnlockables(On.RoR2.Loadout.orig_EnforceUnlockables orig, Loadout self, UserProfile userProfile)
         {
-            orig(self, userProfile);
+            // The game's check sees the stand-ins as unlocked (see the class comment); FixLoadout handles them.
+            _loadoutChecks++;
+            _gameEnforcing = true;
+            try
+            {
+                orig(self, userProfile);
+            }
+            finally
+            {
+                _gameEnforcing = false;
+            }
             if (ProfileGuard.ShouldManage(userProfile)) FixLoadout(self, userProfile);
         }
 
         private static bool IsLocked(UserProfile profile, SkillFamily family, int index) =>
             index >= 0 && index < family.variants.Length && !profile.HasUnlockable(family.variants[index].unlockableDef);
 
-        /// <summary>Moves every survivor slot with a locked skill to its first unlocked variant. Returns true if anything changed.</summary>
+        /// <summary>
+        /// Moves every survivor slot with a locked skill to its starting skill if that is unlocked, else to
+        /// its first unlocked one. Returns true if anything changed.
+        /// </summary>
         private static bool FixLoadout(Loadout loadout, UserProfile profile)
         {
             if (ManagedFamilies.Count == 0) return false;
+            var store = ProgressStore.For(profile);
+            var starts = store.DefaultSkillStarts;
+            // Until the starting skills have all arrived, slots move to them even from an unlocked skill
+            // (the game's defaults would put both of Captain's beacon slots on the same beacon).
+            var setStarts = !store.StartLoadoutApplied && starts.Count > 0;
             var changed = false;
             foreach (var survivor in SurvivorCatalog.allSurvivorDefs)
             {
@@ -187,8 +216,17 @@ namespace ROR2Challenges.Unlocks
                     var family = slots[slot] ? slots[slot].skillFamily : null;
                     if (!family || !ManagedFamilies.Contains(family)) continue;
                     var current = (int)loadout.bodyLoadoutManager.GetSkillVariant(bodyIndex, slot);
+                    if (setStarts && starts.TryGetValue(((ScriptableObject)family).name, out var first) && first != current
+                        && !IsLocked(profile, family, first))
+                    {
+                        loadout.bodyLoadoutManager.SetSkillVariant(bodyIndex, slot, (uint)first);
+                        changed = true;
+                        continue;
+                    }
                     if (!IsLocked(profile, family, current)) continue;
-                    for (var variant = 0; variant < family.variants.Length; variant++)
+                    var order = Enumerable.Range(0, family.variants.Length);
+                    if (starts.TryGetValue(((ScriptableObject)family).name, out var start)) order = order.Prepend(start);
+                    foreach (var variant in order)
                     {
                         if (IsLocked(profile, family, variant)) continue;
                         loadout.bodyLoadoutManager.SetSkillVariant(bodyIndex, slot, (uint)variant);
@@ -196,6 +234,11 @@ namespace ROR2Challenges.Unlocks
                         break;
                     }
                 }
+            }
+            if (setStarts && starts.All(p => FamiliesByName.TryGetValue(p.Key, out var f) && !IsLocked(profile, f, p.Value)))
+            {
+                store.StartLoadoutApplied = true;
+                store.Save();
             }
             return changed;
         }
@@ -214,6 +257,7 @@ namespace ROR2Challenges.Unlocks
         {
             var profile = ProfileGuard.ActiveProfile;
             if (profile == null || ManagedFamilies.Count == 0) yield break;
+            yield return $"  (loadout checks by the character select screen so far: {_loadoutChecks})";
             var loadout = new Loadout();
             profile.CopyLoadout(loadout);
             foreach (var survivor in SurvivorCatalog.orderedSurvivorDefs)
@@ -232,6 +276,27 @@ namespace ROR2Challenges.Unlocks
                     yield return $"  {survivor.cachedName} {((ScriptableObject)family).name}: {string.Join(", ", variants)}";
                 }
             }
+        }
+
+        /// <summary>
+        /// Operator's drone slots each request their drone; a locked slot's request waits (the queue keeps
+        /// asking), so the drone appears as soon as the skill is received.
+        /// </summary>
+        private static DroneRepairMaster DroneTechRepairQueue_EnsureDrone(On.RoR2.DroneTechRepairQueue.orig_InternalEnsureDroneExistsOrSpawn orig,
+            DroneTechRepairQueue self, GameObject masterPrefab, string requestingSkillSlot, EnsureDroneMasterSkillDef.InstanceData instanceData)
+        {
+            var profile = ProfileGuard.ActiveProfile;
+            var body = self ? self.GetComponent<CharacterBody>() : null;
+            var networkUser = body && body.master && body.master.playerCharacterMasterController ? body.master.playerCharacterMasterController.networkUser : null;
+            if (profile != null && ManagedFamilies.Count > 0 && networkUser && networkUser.isLocalPlayer)
+            {
+                var skill = body.GetComponents<GenericSkill>().FirstOrDefault(s => s.skillName == requestingSkillSlot);
+                var family = skill ? skill.skillFamily : null;
+                if (family && ManagedFamilies.Contains(family)
+                    && IsLocked(profile, family, Array.FindIndex(family.variants, v => v.skillDef == skill.baseSkill)))
+                    return null;
+            }
+            return orig(self, masterPrefab, requestingSkillSlot, instanceData);
         }
 
         private static SkillDef DisabledSkill
@@ -270,7 +335,12 @@ namespace ROR2Challenges.Unlocks
                 return IsLocked(profile, family, Array.FindIndex(family.variants, v => v.skillDef == skill.baseSkill));
             }
 
-            var disabled = body.GetComponents<GenericSkill>().Where(Locked).ToList();
+            // Only the four ability slots: passives (Acrid, Acolyte) always have one unlocked, Captain's
+            // beacon slots are covered by disabling the Orbital Supply Beacon (overriding them makes the
+            // beacon controller try to refill them every tick), and Operator's drones aren't spawned.
+            var locator = body.skillLocator;
+            var disabled = body.GetComponents<GenericSkill>()
+                .Where(s => locator && locator.FindSkillSlot(s) != SkillSlot.None && Locked(s)).ToList();
             var captain = body.GetComponent<CaptainSupplyDropController>();
             if (captain && captain.prepSupplyDropSkill && Locked(captain.supplyDrop1Skill) && Locked(captain.supplyDrop2Skill))
                 disabled.Add(captain.prepSupplyDropSkill);

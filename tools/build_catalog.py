@@ -61,7 +61,7 @@ SKILL_TRACKER_FIELDS = {
               "distinct_types"},
     "boss": {"within", "min_distance", "below_health", "after_equipment"},
     "state": {"stat", "value", "item", "bodies"},
-    "event": {"event", "count", "value", "seconds", "distance", "from"},
+    "event": {"event", "count", "value", "seconds", "distance", "from", "bodies"},
     "interactions": {"count", "tokens", "distinct"},
 }
 SKILL_TRACKER_STATS = {"attack_speed", "shield_share", "barrier_share", "items", "item", "void_items", "scrap_tiers",
@@ -69,7 +69,8 @@ SKILL_TRACKER_STATS = {"attack_speed", "shield_share", "barrier_share", "items",
 SKILL_TRACKER_EVENTS = {"fall_survive", "no_damage_after_loop", "chance_streak", "stage_no_turret", "teleporter_still",
                         "teleporter_allies", "teleporter_no_kills", "healing_total", "poison_boss", "blight_total",
                         "heal_recover", "win_no_healing_items", "stages_no_pickups", "revives", "above_health_time",
-                        "trial_complete", "stage_no_damage", "teleporter_damage", "lifted_by_transport"}
+                        "trial_complete", "stage_no_damage", "teleporter_damage", "lifted_by_transport",
+                        "distinct_equipment", "teleporter_in_zone", "weak_point_finish"}
 
 
 class BuildError(Exception):
@@ -595,15 +596,17 @@ def build(dump, snapshot, ov, registry):
                     validate_rules(rules, f"skill challenge {ckey}")
                     resolve_kills(rules, f"skill challenge {ckey}")
                     lkey = f"skillch:{ckey}"
+                    # Named like the game's survivor challenges ("Commando: Line Them Up").
+                    cname = f"{survivor['display']}: {data['name']}"
                     locations.append({
-                        "key": lkey, "name": data["name"],
+                        "key": lkey, "name": cname,
                         "id": assign_id(registry["locations"], lkey, LOCATION_BLOCKS["skill"]),
                         "kind": "challenge", "category": "default_skills",
                         "expansions": [survivor["expansion"]] if survivor["expansion"] else [],
                         "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
                         "tags": sorted(set(rules.get("tags", [])) | {"custom"}),
                     })
-                    custom_challenges[lkey] = {"name": data["name"], "description": data["description"],
+                    custom_challenges[lkey] = {"name": cname, "description": data["description"],
                                                "theme": sname, "survivor": sname, **data["tracker"]}
                 skill_variants.append(entry)
             entries.append({"group": group, "families": [sl["family"] for sl in slots], "start": start,

@@ -385,6 +385,14 @@ class TestNextStageChoice(RoR2ChallengesTestBase):
         self.assertEqual(slot_data["environment_scenes"]["habitatfall"], "habitat")
 
 
+CAPTAIN_BEACONS = ["Skill: Captain - Beacon: Healing", "Skill: Captain - Beacon: Shocking",
+                   "Skill: Captain - Beacon: Resupply", "Skill: Captain - Beacon: Hacking"]
+OPERATOR_DRONES = ["Skill: Operator - Gunner Drone Mk 2", "Skill: Operator - Healing Drone Mk 2",
+                   "Skill: Operator - Transport Drone Mk 2"]
+MULT_PRIMARIES = ["Skill: MUL-T - Auto-Nailgun", "Skill: MUL-T - Rebar Puncher", "Skill: MUL-T - Scrap Launcher",
+                  "Skill: MUL-T - Power-Saw"]
+
+
 def starting_items(test: RoR2ChallengesTestBase) -> list[str]:
     return [item.name for item in test.multiworld.precollected_items[test.player]]
 
@@ -409,19 +417,19 @@ class TestDefaultSkillLock(RoR2ChallengesTestBase):
         beacons = ["Skill: Captain - Beacon: Healing", "Skill: Captain - Beacon: Shocking",
                    "Skill: Captain - Beacon: Resupply", "Skill: Captain - Beacon: Hacking"]
         self.assertFalse(set(beacons) & set(start))
-        self.assertEqual(len({"Skill: Acrid - Poison", "Skill: Acrid - Blight"} & set(start)), 1)
-        drones = {"Skill: Operator - Gunner Drone Mk 2", "Skill: Operator - Healing Drone Mk 2"}
-        self.assertEqual(len(drones & set(start)), 1)
-        self.assertNotIn("Skill: Operator - Transport Drone Mk 2", start)
+        # Acrid starts with Poison (Blight isn't free); Operator with no drone.
+        self.assertIn("Skill: Acrid - Poison", start)
+        self.assertNotIn("Skill: Acrid - Blight", start)
+        self.assertFalse(set(OPERATOR_DRONES) & set(start))
         self.assertEqual(len({"Skill: Acolyte - N'kuhana's Grace", "Skill: Acolyte - N'kuhana's Favor"} & set(start)), 1)
 
     def test_every_skill_challenge_exists(self) -> None:
         names = {location.name for location in self.multiworld.get_locations(self.player)}
-        self.assertIn("Line Them Up", names)
-        self.assertIn("Plague Bearer", names)
+        self.assertIn("Commando: Line Them Up", names)
+        self.assertIn("Acrid: Plague Bearer", names)
 
     def test_challenge_needing_one_of_two_skills(self) -> None:
-        self.assertAccessDependency(["Highly Trained"], [["Skill: Railgunner - M99 Sniper"],
+        self.assertAccessDependency(["Railgunner: Highly Trained"], [["Skill: Railgunner - M99 Sniper"],
                                                          ["Skill: Railgunner - HH44 Marksman"]], only_check_listed=True)
 
     def test_slot_data_maps_items_to_families(self) -> None:
@@ -442,6 +450,15 @@ class TestDefaultSkillShuffle(RoR2ChallengesTestBase):
                         ["Suppressive Fire", "Frag Grenade"]):
             self.assertEqual(len({f"Skill: Commando - {o}" for o in options} & start), 1)
 
+    def test_two_slot_groups_start_with_two_different_skills(self) -> None:
+        start = set(starting_items(self))
+        self.assertEqual(len(set(CAPTAIN_BEACONS) & start), 2)
+        self.assertEqual(len(set(OPERATOR_DRONES) & start), 2)
+        self.assertEqual(len(set(MULT_PRIMARIES) & start), 2)
+        starts = self.world.fill_slot_data()["default_skill_starts"]
+        self.assertNotEqual(starts["CaptainSupplyDrop1SkillFamily"], starts["CaptainSupplyDrop2SkillFamily"])
+        self.assertNotEqual(starts["ToolbotBodyPrimary1"], starts["ToolbotBodyPrimary2"])
+
     def test_an_unlockable_start_leaves_the_pool(self) -> None:
         start, pool = set(starting_items(self)), pool_items(self)
         self.assertFalse(start & set(pool))
@@ -452,9 +469,9 @@ class TestDefaultSkillLockAndShuffle(RoR2ChallengesTestBase):
 
     def test_only_a_random_primary(self) -> None:
         start = set(starting_items(self))
-        self.assertEqual(len({"Skill: MUL-T - Auto-Nailgun", "Skill: MUL-T - Rebar Puncher",
-                              "Skill: MUL-T - Scrap Launcher", "Skill: MUL-T - Power-Saw"} & start), 1)
+        self.assertEqual(len(set(MULT_PRIMARIES) & start), 1)
         self.assertFalse({"Skill: Commando - Phase Round", "Skill: Commando - Phase Blast"} & start)
+        self.assertFalse(set(CAPTAIN_BEACONS + OPERATOR_DRONES) & start)
 
 
 class TestNoDefaultSkills(RoR2ChallengesTestBase):
@@ -463,5 +480,5 @@ class TestNoDefaultSkills(RoR2ChallengesTestBase):
     def test_nothing_changes(self) -> None:
         self.assertFalse([name for name in starting_items(self) + pool_items(self) if name in
                           self.world.item_name_groups["Default Skills"]])
-        self.assertNotIn("Line Them Up", {location.name for location in self.multiworld.get_locations(self.player)})
+        self.assertNotIn("Commando: Line Them Up", {location.name for location in self.multiworld.get_locations(self.player)})
         self.assertEqual(self.world.fill_slot_data()["default_skills"], {})

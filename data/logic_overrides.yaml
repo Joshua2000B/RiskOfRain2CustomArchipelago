@@ -455,9 +455,10 @@ default_skills:
     DroneTech: {drones: [DroneTechPassiveSkillFamily1, DroneTechPassiveSkillFamily2]}
   # Always available, never an item.
   never_locked: [CaptainSpecialSkillFamily]
-  # How the extra groups start: random (any variant), random_free (a variant that is normally free;
-  # any variant with the shuffle) or none.
-  start: {passive: random, drones: random_free, beacons: none}
+  # How the extra groups start. random_free: a skill that is normally free (any skill with the
+  # shuffle). locked: like secondary/utility/special (nothing with the lock; with only the shuffle,
+  # a random skill per slot).
+  start: {passive: random_free, drones: locked, beacons: locked}
 
 # Tracker types (client Challenges/SkillTrackers.cs; tools/build_catalog.py checks the fields):
 #   kills    count kills; scope run|stage|teleporter; window: within N seconds; filters:
@@ -475,7 +476,9 @@ default_skills:
 #            teleporter_still, teleporter_allies, teleporter_no_kills, healing_total, poison_boss,
 #            blight_total, heal_recover, win_no_healing_items, stages_no_pickups, revives,
 #            above_health_time, trial_complete, stage_no_damage, teleporter_damage,
-#            lifted_by_transport
+#            lifted_by_transport, distinct_equipment (count different equipment activated),
+#            teleporter_in_zone (never leave the zone), weak_point_finish (a weak-point hit that
+#            kills one of bodies or leaves it at value health or less)
 #   interactions  count uses of interactables by name token (distinct: different kinds)
 skill_challenges:
   # --- Commando
@@ -497,7 +500,7 @@ skill_challenges:
   "Toolbot:Rebar Puncher": {name: Pinned, description: Defeat 10 Brass Contraptions in a single run., tracker: {type: kills, count: 10, monsters: [BellBody]}, kills: [BellBody]}
   "Toolbot:Blast Canister": {name: Demolition, description: Kill a teleporter boss within 5 seconds of using your equipment., tracker: {type: boss, after_equipment: 5}}
   "Toolbot:Transport Mode": {name: Freight Train, description: Hold 5 Rose Bucklers at once., tracker: {type: state, stat: item, item: SprintArmor, value: 5}, tags: [luck]}
-  "Toolbot:Retool": {name: Multitool, description: "Carry two equipment at once, one of them Lunar.", tracker: {type: state, stat: lunar_equipment_pair, value: 1}}
+  "Toolbot:Retool": {name: Toolbox, description: Activate 4 different equipment in a single run., tracker: {type: event, event: distinct_equipment, count: 4}, interactables_any: [EquipmentBarrel, MultishopEquipment]}
   # --- Engineer
   "Engi:Bouncing Grenades": {name: If You Want Something Done..., description: Complete a stage without placing a turret., tracker: {type: event, event: stage_no_turret}}
   "Engi:Pressure Mines": {name: Minefield, description: Complete a teleporter event without moving., tracker: {type: event, event: teleporter_still, distance: 2}}
@@ -529,11 +532,11 @@ skill_challenges:
   "Captain:Power Tazer": {name: Shock Therapy, description: Kill 10 stunned or shocked monsters in a single run., tracker: {type: kills, count: 10, stunned: true}}
   "Captain:Orbital Probe": {name: Strategic Strike, description: Kill a teleporter boss from at least 50 m away., tracker: {type: boss, min_distance: 50}}
   "Captain:Beacon: Healing": {name: Medic!, description: Go from below 10% health to full health within 5 seconds., tracker: {type: event, event: heal_recover, from: 0.1, seconds: 5}}
-  "Captain:Beacon: Shocking": {name: Lockdown, description: "Have 8 enemies stunned at the same time, without a Shocking beacon.", tracker: {type: state, stat: enemies_stunned, value: 8}}
+  "Captain:Beacon: Shocking": {name: Hold the Fort, description: Finish a teleporter event without leaving the teleporter zone., tracker: {type: event, event: teleporter_in_zone}}
   # --- Railgunner
   "Railgunner:M99 Sniper": {name: Long Shot, description: Kill 10 enemies from at least 80 m away in a single run., tracker: {type: kills, count: 10, min_distance: 80}}
   "Railgunner:Concussion Device": {name: High Ground, description: Kill 20 enemies from at least 20 m above them in a single run., tracker: {type: kills, count: 20, height_above: 20}}
-  "Railgunner:Supercharge": {name: Highly Trained, description: Defeat any phase of a final boss with a weak-point hit., tracker: {type: kills, count: 1, monsters: [BrotherBody, BrotherHurtBody, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2, MiniVoidRaidCrabBodyPhase3, FalseSonBossBody, FalseSonBossBodyLunarShard, FalseSonBossBodyBrokenLunarShard, SolusHeartBody, ProvBody, ProvDesperationBody, ProvFinalBody, ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body], weak_point: true}, events: ["Any Ending"], defskills_any: ["Railgunner:M99 Sniper"], items_any: [Skills.Railgunner.SecondaryAlt1]}
+  "Railgunner:Supercharge": {name: Highly Trained, description: Finish off any phase of a final boss with a weak-point hit., tracker: {type: event, event: weak_point_finish, value: 0.05, bodies: [BrotherBody, BrotherHurtBody, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2, MiniVoidRaidCrabBodyPhase3, FalseSonBossBody, FalseSonBossBodyLunarShard, FalseSonBossBodyBrokenLunarShard, SolusHeartBody, ProvBody, ProvDesperationBody, ProvFinalBody, ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body]}, events: ["Any Ending"], defskills_any: ["Railgunner:M99 Sniper"], items_any: [Skills.Railgunner.SecondaryAlt1]}
   # --- Void Fiend
   "VoidSurvivor:Flood": {name: Payback, description: Defeat the Voidling., tracker: {type: kills, count: 1, monsters: [MiniVoidRaidCrabBodyPhase3]}, kills: [MiniVoidRaidCrabBodyPhase3]}
   "VoidSurvivor:Trespass": {name: No Pain No Gain, description: Win a run without picking up any healing items., tracker: {type: event, event: win_no_healing_items}, events: ["Any Ending"], tags: [long_run]}

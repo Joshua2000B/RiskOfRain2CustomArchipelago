@@ -114,6 +114,7 @@ class RoR2ChallengesWorld(World):
     random_starter: bool
     interactable_shuffle: bool
     default_skills: bool  # default skill lock or shuffle
+    skill_starts: dict[str, int]  # skill family -> starting variant (filled in create_items)
 
     # ------------------------------------------------------------------ setup
 
@@ -544,7 +545,11 @@ class RoR2ChallengesWorld(World):
             self.multiworld.push_precollected(self.create_item(name))
 
     def starting_skills(self) -> tuple[list[str], list[str]]:
-        """(skill items to start with, default-skill items for the pool), from the default skill options."""
+        """
+        (skill items to start with, default-skill items for the pool), from the default skill options.
+        Also fills self.skill_starts: skill family -> the variant it starts on.
+        """
+        self.skill_starts = {}
         if not self.default_skills:
             return [], []
         lock, shuffle = bool(self.options.default_skill_lock), bool(self.options.default_skill_shuffle)
@@ -554,18 +559,27 @@ class RoR2ChallengesWorld(World):
             if survivor not in self.survivors:
                 continue
             for group in groups:
-                variants = group["variants"]
-                choices = {
-                    "primary": variants if shuffle else [variants[group["default_index"]]],
-                    "locked": [] if lock else variants,
-                    "random": variants,
-                    "random_free": variants if shuffle else [v for v in variants if "key" in v],
-                }.get(group["start"], [])
-                chosen = self.random.choice(choices) if choices else None
-                if chosen:
-                    start.append(chosen["item"])
+                variants, families = group["variants"], group["families"]
+                # One pick per family of the group, or one for all of them.
+                mode = group["start"]
+                if mode == "primary" and not shuffle:
+                    picks = [variants[group["default_index"]]]
+                elif mode == "primary" and lock:
+                    picks = [self.random.choice(variants)]
+                elif mode in ("primary", "locked") and not lock:
+                    # Shuffle only: a random skill per slot, different ones where a group has two slots
+                    # (MUL-T's primaries, Captain's beacons, Operator's drones).
+                    picks = self.random.sample(variants, min(len(families), len(variants)))
+                elif mode == "random_free":
+                    picks = [self.random.choice(variants if shuffle else [v for v in variants if "key" in v])]
+                else:
+                    picks = []
+                for index, family in enumerate(families):
+                    if picks:
+                        self.skill_starts[family] = picks[min(index, len(picks) - 1)]["index"]
+                start += [pick["item"] for pick in picks]
                 # Variants with a key are free in the base game: they only exist as items here.
-                pool += [v["item"] for v in variants if "key" in v and v is not chosen]
+                pool += [v["item"] for v in variants if "key" in v and v not in picks]
         return start, pool
 
     def default_skill_slots(self) -> dict[str, list[list[Any]]]:
@@ -644,6 +658,8 @@ class RoR2ChallengesWorld(World):
             "gated_survivors": sorted(s["name"] for s in CATALOG["survivors"] if s["unlockable"] is None)
             if self.random_starter else [],
             "default_skills": self.default_skill_slots(),
+            # Skill family -> the variant it starts on (so a two-slot group starts on two skills).
+            "default_skill_starts": getattr(self, "skill_starts", {}),
             "custom_challenges": {key: spec for key, spec in CATALOG["custom_challenges"].items()
                                   if key in {l["key"] for l in self.included_locations}},
             "enabled_expansions": sorted(self.enabled_expansions),

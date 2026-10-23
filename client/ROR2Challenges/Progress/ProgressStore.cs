@@ -67,6 +67,10 @@ namespace ROR2Challenges.Progress
         public Dictionary<string, List<Unlocks.SkillVariantRef>> DefaultSkills = new Dictionary<string, List<Unlocks.SkillVariantRef>>(StringComparer.Ordinal);
         public HashSet<string> UnlockedDefaultSkills = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>Skill family -> the variant it starts on (loadouts prefer it once it is unlocked).</summary>
+        public Dictionary<string, int> DefaultSkillStarts = new Dictionary<string, int>(StringComparer.Ordinal);
+        public bool StartLoadoutApplied;
+
         /// <summary>Scenes this seed gates (environment shuffle) and the ones received so far.</summary>
         public HashSet<string> GatedScenes = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> UnlockedScenes = new HashSet<string>(StringComparer.Ordinal);
@@ -145,6 +149,8 @@ namespace ROR2Challenges.Progress
             UnlockedSurvivors.Clear();
             DefaultSkills.Clear();
             UnlockedDefaultSkills.Clear();
+            DefaultSkillStarts.Clear();
+            StartLoadoutApplied = false;
             DevBlockedScenes.Clear();
             GatedScenes.Clear();
             UnlockedScenes.Clear();

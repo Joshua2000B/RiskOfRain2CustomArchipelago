@@ -1268,7 +1268,7 @@
  },
  "custom_challenges": {
   "skillch:Acolyte:N'kuhana's Grace": {
-   "name": "Unbroken",
+   "name": "Acolyte: Unbroken",
    "description": "Go 5 minutes without dropping below 50% health.",
    "theme": "Acolyte",
    "survivor": "Acolyte",
@@ -1278,7 +1278,7 @@
    "seconds": 300
   },
   "skillch:Acolyte:N'kuhana's Favor": {
-   "name": "Hallowed",
+   "name": "Acolyte: Hallowed",
    "description": "Complete a trial in the Winnowings.",
    "theme": "Acolyte",
    "survivor": "Acolyte",
@@ -1286,7 +1286,7 @@
    "event": "trial_complete"
   },
   "skillch:Acolyte:Bola Throw": {
-   "name": "Bring Me Their Souls",
+   "name": "Acolyte: Bring Me Their Souls",
    "description": "Kill 30 Wisps in a single run.",
    "theme": "Acolyte",
    "survivor": "Acolyte",
@@ -1297,7 +1297,7 @@
    ]
   },
   "skillch:Acolyte:Blade Sling": {
-   "name": "Soul Collector",
+   "name": "Acolyte: Soul Collector",
    "description": "Kill 10 different types of monsters in a single stage.",
    "theme": "Acolyte",
    "survivor": "Acolyte",
@@ -1307,7 +1307,7 @@
    "distinct_types": true
   },
   "skillch:Acolyte:Sacrifice": {
-   "name": "Devotion",
+   "name": "Acolyte: Devotion",
    "description": "Kill 20 enemies while below 25% health in a single run.",
    "theme": "Acolyte",
    "survivor": "Acolyte",
@@ -1316,7 +1316,7 @@
    "below_health": 0.25
   },
   "skillch:Bandit2:Burst": {
-   "name": "Buckshot",
+   "name": "Bandit: Buckshot",
    "description": "Kill an enemy with an exploding pot or fuel cell.",
    "theme": "Bandit2",
    "survivor": "Bandit2",
@@ -1328,7 +1328,7 @@
    ]
   },
   "skillch:Bandit2:Serrated Dagger": {
-   "name": "Hemorrhage",
+   "name": "Bandit: Hemorrhage",
    "description": "Kill 15 enemies with damage over time in a single run.",
    "theme": "Bandit2",
    "survivor": "Bandit2",
@@ -1337,7 +1337,7 @@
    "dot": true
   },
   "skillch:Bandit2:Smoke Bomb": {
-   "name": "Backstabber",
+   "name": "Bandit: Backstabber",
    "description": "Kill 20 enemies from behind in a single run.",
    "theme": "Bandit2",
    "survivor": "Bandit2",
@@ -1346,7 +1346,7 @@
    "backstab": true
   },
   "skillch:Bandit2:Lights Out": {
-   "name": "High Roller",
+   "name": "Bandit: High Roller",
    "description": "Succeed at a Shrine of Chance 3 times in a row.",
    "theme": "Bandit2",
    "survivor": "Bandit2",
@@ -1355,7 +1355,7 @@
    "count": 3
   },
   "skillch:Captain:Power Tazer": {
-   "name": "Shock Therapy",
+   "name": "Captain: Shock Therapy",
    "description": "Kill 10 stunned or shocked monsters in a single run.",
    "theme": "Captain",
    "survivor": "Captain",
@@ -1364,7 +1364,7 @@
    "stunned": true
   },
   "skillch:Captain:Orbital Probe": {
-   "name": "Strategic Strike",
+   "name": "Captain: Strategic Strike",
    "description": "Kill a teleporter boss from at least 50 m away.",
    "theme": "Captain",
    "survivor": "Captain",
@@ -1372,7 +1372,7 @@
    "min_distance": 50
   },
   "skillch:Captain:Beacon: Healing": {
-   "name": "Medic!",
+   "name": "Captain: Medic!",
    "description": "Go from below 10% health to full health within 5 seconds.",
    "theme": "Captain",
    "survivor": "Captain",
@@ -1382,16 +1382,15 @@
    "seconds": 5
   },
   "skillch:Captain:Beacon: Shocking": {
-   "name": "Lockdown",
-   "description": "Have 8 enemies stunned at the same time, without a Shocking beacon.",
+   "name": "Captain: Hold the Fort",
+   "description": "Finish a teleporter event without leaving the teleporter zone.",
    "theme": "Captain",
    "survivor": "Captain",
-   "type": "state",
-   "stat": "enemies_stunned",
-   "value": 8
+   "type": "event",
+   "event": "teleporter_in_zone"
   },
   "skillch:Chef:Sear": {
-   "name": "Well Done",
+   "name": "CHEF: Well Done",
    "description": "Kill a boss while it's burning.",
    "theme": "Chef",
    "survivor": "Chef",
@@ -1401,7 +1400,7 @@
    "burning": true
   },
   "skillch:Chef:Roll": {
-   "name": "Dinner Rush",
+   "name": "CHEF: Dinner Rush",
    "description": "Kill 50 enemies during a single teleporter event.",
    "theme": "Chef",
    "survivor": "Chef",
@@ -1410,7 +1409,7 @@
    "scope": "teleporter"
   },
   "skillch:Chef:Glaze": {
-   "name": "Full Course",
+   "name": "CHEF: Full Course",
    "description": "Defeat 3 bosses in a single stage.",
    "theme": "Chef",
    "survivor": "Chef",
@@ -1420,7 +1419,7 @@
    "scope": "stage"
   },
   "skillch:Commando:Phase Round": {
-   "name": "Line Them Up",
+   "name": "Commando: Line Them Up",
    "description": "Kill 4 enemies within half a second.",
    "theme": "Commando",
    "survivor": "Commando",
@@ -1429,7 +1428,7 @@
    "window": 0.5
   },
   "skillch:Commando:Tactical Dive": {
-   "name": "Hit the Deck",
+   "name": "Commando: Hit the Deck",
    "description": "Take fall damage that drops you to 1 health, then survive 5 more seconds.",
    "theme": "Commando",
    "survivor": "Commando",
@@ -1438,7 +1437,7 @@
    "seconds": 5
   },
   "skillch:Commando:Suppressive Fire": {
-   "name": "Suppression",
+   "name": "Commando: Suppression",
    "description": "Have 3 different debuffs on one enemy at the same time.",
    "theme": "Commando",
    "survivor": "Commando",
@@ -1447,7 +1446,7 @@
    "value": 3
   },
   "skillch:Croco:Poison": {
-   "name": "Toxic Waste",
+   "name": "Acrid: Toxic Waste",
    "description": "Kill 5 Malachite elites in a single run.",
    "theme": "Croco",
    "survivor": "Croco",
@@ -1456,7 +1455,7 @@
    "affix": "AffixPoison"
   },
   "skillch:Croco:Neurotoxin": {
-   "name": "Plague Bearer",
+   "name": "Acrid: Plague Bearer",
    "description": "Bring a boss to 1 health using only poison.",
    "theme": "Croco",
    "survivor": "Croco",
@@ -1464,7 +1463,7 @@
    "event": "poison_boss"
   },
   "skillch:Croco:Caustic Leap": {
-   "name": "Famine",
+   "name": "Acrid: Famine",
    "description": "Inflict Blight 500 total times.",
    "theme": "Croco",
    "survivor": "Croco",
@@ -1473,7 +1472,7 @@
    "value": 500
   },
   "skillch:Croco:Epidemic": {
-   "name": "Patient Zero",
+   "name": "Acrid: Patient Zero",
    "description": "Kill a boss with damage over time.",
    "theme": "Croco",
    "survivor": "Croco",
@@ -1483,7 +1482,7 @@
    "dot": true
   },
   "skillch:Drifter:Cleanup": {
-   "name": "Tidy Up",
+   "name": "Drifter: Tidy Up",
    "description": "Open 6 different kinds of chests in a single run.",
    "theme": "Drifter",
    "survivor": "Drifter",
@@ -1509,7 +1508,7 @@
    ]
   },
   "skillch:Drifter:Repossess": {
-   "name": "Repo Man",
+   "name": "Drifter: Repo Man",
    "description": "Hold 50 items at once.",
    "theme": "Drifter",
    "survivor": "Drifter",
@@ -1518,7 +1517,7 @@
    "value": 50
   },
   "skillch:Drifter:Salvage": {
-   "name": "Scrap Value",
+   "name": "Drifter: Scrap Value",
    "description": "Hold a scrap of each tier at once (white, green, red, yellow).",
    "theme": "Drifter",
    "survivor": "Drifter",
@@ -1527,7 +1526,7 @@
    "value": 4
   },
   "skillch:DroneTech:ADMIN-OVERRIDE": {
-   "name": "Drone Strike",
+   "name": "Operator: Drone Strike",
    "description": "Recruit a legendary drone (Bombardment Drone, Freeze Drone or TC-280 Prototype).",
    "theme": "DroneTech",
    "survivor": "DroneTech",
@@ -1540,7 +1539,7 @@
    ]
   },
   "skillch:DroneTech:Ascent Protocol": {
-   "name": "Need a Lift?",
+   "name": "Operator: Need a Lift?",
    "description": "Have three enemies lifted at the same time by Transport Drones.",
    "theme": "DroneTech",
    "survivor": "DroneTech",
@@ -1549,7 +1548,7 @@
    "count": 3
   },
   "skillch:DroneTech:Ejection Core": {
-   "name": "Core Fusion",
+   "name": "Operator: Core Fusion",
    "description": "Use a Drone Combiner Station 3 times in a single run.",
    "theme": "DroneTech",
    "survivor": "DroneTech",
@@ -1560,7 +1559,7 @@
    ]
   },
   "skillch:DroneTech:Gunner Drone Mk 2": {
-   "name": "Firing Line",
+   "name": "Operator: Firing Line",
    "description": "Have your allies land the killing blow on 3 bosses in a single run.",
    "theme": "DroneTech",
    "survivor": "DroneTech",
@@ -1570,7 +1569,7 @@
    "minions_only": true
   },
   "skillch:DroneTech:Healing Drone Mk 2": {
-   "name": "Patched Up",
+   "name": "Operator: Patched Up",
    "description": "Repair 3 Healing Drones in a single run.",
    "theme": "DroneTech",
    "survivor": "DroneTech",
@@ -1581,7 +1580,7 @@
    ]
   },
   "skillch:Enforcer2:Trenchbroom": {
-   "name": "Point Blank",
+   "name": "Enforcer: Point Blank",
    "description": "Kill 30 enemies within 5 m in a single run.",
    "theme": "Enforcer2",
    "survivor": "Enforcer2",
@@ -1590,7 +1589,7 @@
    "max_distance": 5
   },
   "skillch:Enforcer2:Steel Protection": {
-   "name": "Hold the Line",
+   "name": "Enforcer: Hold the Line",
    "description": "Finish a stage without taking damage.",
    "theme": "Enforcer2",
    "survivor": "Enforcer2",
@@ -1598,7 +1597,7 @@
    "event": "stage_no_damage"
   },
   "skillch:Enforcer2:Shield Tackle": {
-   "name": "Tank",
+   "name": "Enforcer: Tank",
    "description": "Take 2,000 damage during a single teleporter event and survive it.",
    "theme": "Enforcer2",
    "survivor": "Enforcer2",
@@ -1607,7 +1606,7 @@
    "value": 2000
   },
   "skillch:Enforcer2:Rally Point": {
-   "name": "Last Stand",
+   "name": "Enforcer: Last Stand",
    "description": "Kill a teleporter boss while below 10% health.",
    "theme": "Enforcer2",
    "survivor": "Enforcer2",
@@ -1615,7 +1614,7 @@
    "below_health": 0.1
   },
   "skillch:Engi:Bouncing Grenades": {
-   "name": "If You Want Something Done...",
+   "name": "Engineer: If You Want Something Done...",
    "description": "Complete a stage without placing a turret.",
    "theme": "Engi",
    "survivor": "Engi",
@@ -1623,7 +1622,7 @@
    "event": "stage_no_turret"
   },
   "skillch:Engi:Pressure Mines": {
-   "name": "Minefield",
+   "name": "Engineer: Minefield",
    "description": "Complete a teleporter event without moving.",
    "theme": "Engi",
    "survivor": "Engi",
@@ -1632,7 +1631,7 @@
    "distance": 2
   },
   "skillch:Engi:Bubble Shield": {
-   "name": "Fortress",
+   "name": "Engineer: Fortress",
    "description": "Finish a teleporter event with 4 or more allies alive inside the zone.",
    "theme": "Engi",
    "survivor": "Engi",
@@ -1641,7 +1640,7 @@
    "count": 4
   },
   "skillch:Engi:TR12 Gauss Auto-Turret": {
-   "name": "Overwatch",
+   "name": "Engineer: Overwatch",
    "description": "Have your allies kill 100 enemies in a single run.",
    "theme": "Engi",
    "survivor": "Engi",
@@ -1650,7 +1649,7 @@
    "minions_only": true
   },
   "skillch:FalseSon:Lunar Spikes": {
-   "name": "Apostate",
+   "name": "False Son: Apostate",
    "description": "Cleanse 5 Lunar items at a Cleansing Pool in a single run.",
    "theme": "FalseSon",
    "survivor": "FalseSon",
@@ -1661,7 +1660,7 @@
    ]
   },
   "skillch:FalseSon:Step of the Brothers": {
-   "name": "Gilded",
+   "name": "False Son: Gilded",
    "description": "Hold 2 Halcyon Seeds.",
    "theme": "FalseSon",
    "survivor": "FalseSon",
@@ -1671,7 +1670,7 @@
    "value": 2
   },
   "skillch:FalseSon:Laser of the Father": {
-   "name": "Familiar",
+   "name": "False Son: Familiar",
    "description": "Defeat the False Son.",
    "theme": "FalseSon",
    "survivor": "FalseSon",
@@ -1682,7 +1681,7 @@
    ]
   },
   "skillch:Huntress:Strafe": {
-   "name": "Eagle Eye",
+   "name": "Huntress: Eagle Eye",
    "description": "Kill 3 different types of enemies within 1 second.",
    "theme": "Huntress",
    "survivor": "Huntress",
@@ -1692,7 +1691,7 @@
    "distinct_types": true
   },
   "skillch:Huntress:Laser Glaive": {
-   "name": "Ricochet",
+   "name": "Huntress: Ricochet",
    "description": "Kill 10 enemies with critical hits within 10 seconds.",
    "theme": "Huntress",
    "survivor": "Huntress",
@@ -1702,7 +1701,7 @@
    "crit": true
   },
   "skillch:Huntress:Blink": {
-   "name": "Can't Touch This",
+   "name": "Huntress: Can't Touch This",
    "description": "After looping, go 2 minutes without taking damage.",
    "theme": "Huntress",
    "survivor": "Huntress",
@@ -1711,7 +1710,7 @@
    "seconds": 120
   },
   "skillch:Huntress:Arrow Rain": {
-   "name": "Downpour",
+   "name": "Huntress: Downpour",
    "description": "Kill 25 flying enemies in a single run.",
    "theme": "Huntress",
    "survivor": "Huntress",
@@ -1720,7 +1719,7 @@
    "flying": true
   },
   "skillch:Loader:Grapple Fist": {
-   "name": "Boxing Match",
+   "name": "Loader: Boxing Match",
    "description": "Kill a Parent in a single hit.",
    "theme": "Loader",
    "survivor": "Loader",
@@ -1732,7 +1731,7 @@
    "one_hit": true
   },
   "skillch:Loader:Charged Gauntlet": {
-   "name": "Iron Will",
+   "name": "Loader: Iron Will",
    "description": "Have barrier equal to your full health.",
    "theme": "Loader",
    "survivor": "Loader",
@@ -1741,7 +1740,7 @@
    "value": 0.99
   },
   "skillch:Loader:M551 Pylon": {
-   "name": "Short Circuit",
+   "name": "Loader: Short Circuit",
    "description": "Kill 5 Overloading elites in a single run.",
    "theme": "Loader",
    "survivor": "Loader",
@@ -1750,7 +1749,7 @@
    "affix": "AffixBlue"
   },
   "skillch:Mage:Flame Bolt": {
-   "name": "Kindling",
+   "name": "Artificer: Kindling",
    "description": "Have 5 stacks of burn on one enemy.",
    "theme": "Mage",
    "survivor": "Mage",
@@ -1759,7 +1758,7 @@
    "value": 5
   },
   "skillch:Mage:Charged Nano-Bomb": {
-   "name": "Overcharged",
+   "name": "Artificer: Overcharged",
    "description": "Have shields worth at least 50% of your total health.",
    "theme": "Mage",
    "survivor": "Mage",
@@ -1768,7 +1767,7 @@
    "value": 0.5
   },
   "skillch:Mage:Snapfreeze": {
-   "name": "Cold Snap",
+   "name": "Artificer: Cold Snap",
    "description": "Fully charge the teleporter without killing a single enemy.",
    "theme": "Mage",
    "survivor": "Mage",
@@ -1776,7 +1775,7 @@
    "event": "teleporter_no_kills"
   },
   "skillch:Mage:Flamethrower": {
-   "name": "Firestorm",
+   "name": "Artificer: Firestorm",
    "description": "Have 3 enemies die to fire damage within 1 second of each other.",
    "theme": "Mage",
    "survivor": "Mage",
@@ -1790,7 +1789,7 @@
    ]
   },
   "skillch:Merc:Whirlwind": {
-   "name": "Updraft",
+   "name": "Mercenary: Updraft",
    "description": "Kill 15 enemies while airborne in a single run.",
    "theme": "Merc",
    "survivor": "Merc",
@@ -1799,7 +1798,7 @@
    "self_airborne": true
   },
   "skillch:Merc:Blinding Assault": {
-   "name": "Dash Strike",
+   "name": "Mercenary: Dash Strike",
    "description": "While sprinting and without stopping, kill 5 enemies within 5 seconds.",
    "theme": "Merc",
    "survivor": "Merc",
@@ -1809,7 +1808,7 @@
    "sprinting": true
   },
   "skillch:Merc:Eviscerate": {
-   "name": "Execution",
+   "name": "Mercenary: Execution",
    "description": "Kill 3 elite enemies within 5 seconds.",
    "theme": "Merc",
    "survivor": "Merc",
@@ -1819,7 +1818,7 @@
    "elite": true
   },
   "skillch:Railgunner:M99 Sniper": {
-   "name": "Long Shot",
+   "name": "Railgunner: Long Shot",
    "description": "Kill 10 enemies from at least 80 m away in a single run.",
    "theme": "Railgunner",
    "survivor": "Railgunner",
@@ -1828,7 +1827,7 @@
    "min_distance": 80
   },
   "skillch:Railgunner:Concussion Device": {
-   "name": "High Ground",
+   "name": "Railgunner: High Ground",
    "description": "Kill 20 enemies from at least 20 m above them in a single run.",
    "theme": "Railgunner",
    "survivor": "Railgunner",
@@ -1837,13 +1836,14 @@
    "height_above": 20
   },
   "skillch:Railgunner:Supercharge": {
-   "name": "Highly Trained",
-   "description": "Defeat any phase of a final boss with a weak-point hit.",
+   "name": "Railgunner: Highly Trained",
+   "description": "Finish off any phase of a final boss with a weak-point hit.",
    "theme": "Railgunner",
    "survivor": "Railgunner",
-   "type": "kills",
-   "count": 1,
-   "monsters": [
+   "type": "event",
+   "event": "weak_point_finish",
+   "value": 0.05,
+   "bodies": [
     "BrotherBody",
     "BrotherHurtBody",
     "MiniVoidRaidCrabBodyPhase1",
@@ -1860,11 +1860,10 @@
     "ScavLunar2Body",
     "ScavLunar3Body",
     "ScavLunar4Body"
-   ],
-   "weak_point": true
+   ]
   },
   "skillch:Seeker:Unseen Hand": {
-   "name": "Detachment",
+   "name": "Seeker: Detachment",
    "description": "Complete three stages in a row without picking up any items.",
    "theme": "Seeker",
    "survivor": "Seeker",
@@ -1873,7 +1872,7 @@
    "count": 3
   },
   "skillch:Seeker:Sojourn": {
-   "name": "Enlightenment",
+   "name": "Seeker: Enlightenment",
    "description": "Die and come back 5 times in a single run.",
    "theme": "Seeker",
    "survivor": "Seeker",
@@ -1882,7 +1881,7 @@
    "count": 5
   },
   "skillch:Seeker:Meditate": {
-   "name": "The Mission",
+   "name": "Seeker: The Mission",
    "description": "Activate 4 different Newt Altars in a single run.",
    "theme": "Seeker",
    "survivor": "Seeker",
@@ -1893,7 +1892,7 @@
    ]
   },
   "skillch:Toolbot:Auto-Nailgun": {
-   "name": "Nail Storm",
+   "name": "MUL-T: Nail Storm",
    "description": "Reach +300% attack speed.",
    "theme": "Toolbot",
    "survivor": "Toolbot",
@@ -1902,7 +1901,7 @@
    "value": 3.0
   },
   "skillch:Toolbot:Rebar Puncher": {
-   "name": "Pinned",
+   "name": "MUL-T: Pinned",
    "description": "Defeat 10 Brass Contraptions in a single run.",
    "theme": "Toolbot",
    "survivor": "Toolbot",
@@ -1913,7 +1912,7 @@
    ]
   },
   "skillch:Toolbot:Blast Canister": {
-   "name": "Demolition",
+   "name": "MUL-T: Demolition",
    "description": "Kill a teleporter boss within 5 seconds of using your equipment.",
    "theme": "Toolbot",
    "survivor": "Toolbot",
@@ -1921,7 +1920,7 @@
    "after_equipment": 5
   },
   "skillch:Toolbot:Transport Mode": {
-   "name": "Freight Train",
+   "name": "MUL-T: Freight Train",
    "description": "Hold 5 Rose Bucklers at once.",
    "theme": "Toolbot",
    "survivor": "Toolbot",
@@ -1931,16 +1930,16 @@
    "value": 5
   },
   "skillch:Toolbot:Retool": {
-   "name": "Multitool",
-   "description": "Carry two equipment at once, one of them Lunar.",
+   "name": "MUL-T: Toolbox",
+   "description": "Activate 4 different equipment in a single run.",
    "theme": "Toolbot",
    "survivor": "Toolbot",
-   "type": "state",
-   "stat": "lunar_equipment_pair",
-   "value": 1
+   "type": "event",
+   "event": "distinct_equipment",
+   "count": 4
   },
   "skillch:Treebot:Seed Barrage": {
-   "name": "Med Team",
+   "name": "REX: Med Team",
    "description": "Control 3 Healing Drones at once.",
    "theme": "Treebot",
    "survivor": "Treebot",
@@ -1952,7 +1951,7 @@
    "value": 3
   },
   "skillch:Treebot:DIRECTIVE: Disperse": {
-   "name": "Recurse",
+   "name": "REX: Recurse",
    "description": "Repair the Broken Robot with a Fuel Array.",
    "theme": "Treebot",
    "survivor": "Treebot",
@@ -1963,7 +1962,7 @@
    ]
   },
   "skillch:Treebot:Tangling Growth": {
-   "name": "Photosynthesis",
+   "name": "REX: Photosynthesis",
    "description": "Heal 20,000 health in a single run.",
    "theme": "Treebot",
    "survivor": "Treebot",
@@ -1972,7 +1971,7 @@
    "value": 20000
   },
   "skillch:VoidSurvivor:Flood": {
-   "name": "Payback",
+   "name": "Void Fiend: Payback",
    "description": "Defeat the Voidling.",
    "theme": "VoidSurvivor",
    "survivor": "VoidSurvivor",
@@ -1983,7 +1982,7 @@
    ]
   },
   "skillch:VoidSurvivor:Trespass": {
-   "name": "No Pain No Gain",
+   "name": "Void Fiend: No Pain No Gain",
    "description": "Win a run without picking up any healing items.",
    "theme": "VoidSurvivor",
    "survivor": "VoidSurvivor",
@@ -1991,7 +1990,7 @@
    "event": "win_no_healing_items"
   },
   "skillch:VoidSurvivor:Suppress": {
-   "name": "Corrupted",
+   "name": "Void Fiend: Corrupted",
    "description": "Hold 10 void items at once.",
    "theme": "VoidSurvivor",
    "survivor": "VoidSurvivor",
@@ -2055,7 +2054,7 @@
     "families": [
      "AcolytePassiveSkillFamily"
     ],
-    "start": "random",
+    "start": "random_free",
     "default_index": 0,
     "variants": [
      {
@@ -2288,7 +2287,7 @@
      "CaptainSupplyDrop1SkillFamily",
      "CaptainSupplyDrop2SkillFamily"
     ],
-    "start": "none",
+    "start": "locked",
     "default_index": 0,
     "variants": [
      {
@@ -2489,7 +2488,7 @@
     "families": [
      "CrocoBodyPassiveFamily"
     ],
-    "start": "random",
+    "start": "random_free",
     "default_index": 0,
     "variants": [
      {
@@ -2752,7 +2751,7 @@
      "DroneTechPassiveSkillFamily1",
      "DroneTechPassiveSkillFamily2"
     ],
-    "start": "random_free",
+    "start": "locked",
     "default_index": 0,
     "variants": [
      {
@@ -28127,7 +28126,7 @@
   },
   {
    "key": "skillch:Acolyte:N'kuhana's Grace",
-   "name": "Unbroken",
+   "name": "Acolyte: Unbroken",
    "id": 14000,
    "kind": "challenge",
    "category": "default_skills",
@@ -28143,7 +28142,7 @@
   },
   {
    "key": "skillch:Acolyte:N'kuhana's Favor",
-   "name": "Hallowed",
+   "name": "Acolyte: Hallowed",
    "id": 14001,
    "kind": "challenge",
    "category": "default_skills",
@@ -28163,7 +28162,7 @@
   },
   {
    "key": "skillch:Acolyte:Bola Throw",
-   "name": "Bring Me Their Souls",
+   "name": "Acolyte: Bring Me Their Souls",
    "id": 14002,
    "kind": "challenge",
    "category": "default_skills",
@@ -28182,7 +28181,7 @@
   },
   {
    "key": "skillch:Acolyte:Blade Sling",
-   "name": "Soul Collector",
+   "name": "Acolyte: Soul Collector",
    "id": 14003,
    "kind": "challenge",
    "category": "default_skills",
@@ -28198,7 +28197,7 @@
   },
   {
    "key": "skillch:Acolyte:Sacrifice",
-   "name": "Devotion",
+   "name": "Acolyte: Devotion",
    "id": 14004,
    "kind": "challenge",
    "category": "default_skills",
@@ -28214,7 +28213,7 @@
   },
   {
    "key": "skillch:Bandit2:Burst",
-   "name": "Buckshot",
+   "name": "Bandit: Buckshot",
    "id": 14005,
    "kind": "challenge",
    "category": "default_skills",
@@ -28232,7 +28231,7 @@
   },
   {
    "key": "skillch:Bandit2:Serrated Dagger",
-   "name": "Hemorrhage",
+   "name": "Bandit: Hemorrhage",
    "id": 14006,
    "kind": "challenge",
    "category": "default_skills",
@@ -28246,7 +28245,7 @@
   },
   {
    "key": "skillch:Bandit2:Smoke Bomb",
-   "name": "Backstabber",
+   "name": "Bandit: Backstabber",
    "id": 14007,
    "kind": "challenge",
    "category": "default_skills",
@@ -28260,7 +28259,7 @@
   },
   {
    "key": "skillch:Bandit2:Lights Out",
-   "name": "High Roller",
+   "name": "Bandit: High Roller",
    "id": 14008,
    "kind": "challenge",
    "category": "default_skills",
@@ -28278,7 +28277,7 @@
   },
   {
    "key": "skillch:Captain:Power Tazer",
-   "name": "Shock Therapy",
+   "name": "Captain: Shock Therapy",
    "id": 14009,
    "kind": "challenge",
    "category": "default_skills",
@@ -28292,7 +28291,7 @@
   },
   {
    "key": "skillch:Captain:Orbital Probe",
-   "name": "Strategic Strike",
+   "name": "Captain: Strategic Strike",
    "id": 14010,
    "kind": "challenge",
    "category": "default_skills",
@@ -28306,7 +28305,7 @@
   },
   {
    "key": "skillch:Captain:Beacon: Healing",
-   "name": "Medic!",
+   "name": "Captain: Medic!",
    "id": 14011,
    "kind": "challenge",
    "category": "default_skills",
@@ -28320,7 +28319,7 @@
   },
   {
    "key": "skillch:Captain:Beacon: Shocking",
-   "name": "Lockdown",
+   "name": "Captain: Hold the Fort",
    "id": 14012,
    "kind": "challenge",
    "category": "default_skills",
@@ -28334,7 +28333,7 @@
   },
   {
    "key": "skillch:Chef:Sear",
-   "name": "Well Done",
+   "name": "CHEF: Well Done",
    "id": 14013,
    "kind": "challenge",
    "category": "default_skills",
@@ -28350,7 +28349,7 @@
   },
   {
    "key": "skillch:Chef:Roll",
-   "name": "Dinner Rush",
+   "name": "CHEF: Dinner Rush",
    "id": 14014,
    "kind": "challenge",
    "category": "default_skills",
@@ -28366,7 +28365,7 @@
   },
   {
    "key": "skillch:Chef:Glaze",
-   "name": "Full Course",
+   "name": "CHEF: Full Course",
    "id": 14015,
    "kind": "challenge",
    "category": "default_skills",
@@ -28382,7 +28381,7 @@
   },
   {
    "key": "skillch:Commando:Phase Round",
-   "name": "Line Them Up",
+   "name": "Commando: Line Them Up",
    "id": 14016,
    "kind": "challenge",
    "category": "default_skills",
@@ -28396,7 +28395,7 @@
   },
   {
    "key": "skillch:Commando:Tactical Dive",
-   "name": "Hit the Deck",
+   "name": "Commando: Hit the Deck",
    "id": 14017,
    "kind": "challenge",
    "category": "default_skills",
@@ -28410,7 +28409,7 @@
   },
   {
    "key": "skillch:Commando:Suppressive Fire",
-   "name": "Suppression",
+   "name": "Commando: Suppression",
    "id": 14018,
    "kind": "challenge",
    "category": "default_skills",
@@ -28424,7 +28423,7 @@
   },
   {
    "key": "skillch:Croco:Poison",
-   "name": "Toxic Waste",
+   "name": "Acrid: Toxic Waste",
    "id": 14019,
    "kind": "challenge",
    "category": "default_skills",
@@ -28441,7 +28440,7 @@
   },
   {
    "key": "skillch:Croco:Neurotoxin",
-   "name": "Plague Bearer",
+   "name": "Acrid: Plague Bearer",
    "id": 14020,
    "kind": "challenge",
    "category": "default_skills",
@@ -28458,7 +28457,7 @@
   },
   {
    "key": "skillch:Croco:Caustic Leap",
-   "name": "Famine",
+   "name": "Acrid: Famine",
    "id": 14021,
    "kind": "challenge",
    "category": "default_skills",
@@ -28475,7 +28474,7 @@
   },
   {
    "key": "skillch:Croco:Epidemic",
-   "name": "Patient Zero",
+   "name": "Acrid: Patient Zero",
    "id": 14022,
    "kind": "challenge",
    "category": "default_skills",
@@ -28489,7 +28488,7 @@
   },
   {
    "key": "skillch:Drifter:Cleanup",
-   "name": "Tidy Up",
+   "name": "Drifter: Tidy Up",
    "id": 14023,
    "kind": "challenge",
    "category": "default_skills",
@@ -28508,7 +28507,7 @@
   },
   {
    "key": "skillch:Drifter:Repossess",
-   "name": "Repo Man",
+   "name": "Drifter: Repo Man",
    "id": 14024,
    "kind": "challenge",
    "category": "default_skills",
@@ -28527,7 +28526,7 @@
   },
   {
    "key": "skillch:Drifter:Salvage",
-   "name": "Scrap Value",
+   "name": "Drifter: Scrap Value",
    "id": 14025,
    "kind": "challenge",
    "category": "default_skills",
@@ -28546,7 +28545,7 @@
   },
   {
    "key": "skillch:DroneTech:ADMIN-OVERRIDE",
-   "name": "Drone Strike",
+   "name": "Operator: Drone Strike",
    "id": 14026,
    "kind": "challenge",
    "category": "default_skills",
@@ -28567,7 +28566,7 @@
   },
   {
    "key": "skillch:DroneTech:Ascent Protocol",
-   "name": "Need a Lift?",
+   "name": "Operator: Need a Lift?",
    "id": 14027,
    "kind": "challenge",
    "category": "default_skills",
@@ -28587,7 +28586,7 @@
   },
   {
    "key": "skillch:DroneTech:Ejection Core",
-   "name": "Core Fusion",
+   "name": "Operator: Core Fusion",
    "id": 14028,
    "kind": "challenge",
    "category": "default_skills",
@@ -28606,7 +28605,7 @@
   },
   {
    "key": "skillch:DroneTech:Gunner Drone Mk 2",
-   "name": "Firing Line",
+   "name": "Operator: Firing Line",
    "id": 14029,
    "kind": "challenge",
    "category": "default_skills",
@@ -28622,7 +28621,7 @@
   },
   {
    "key": "skillch:DroneTech:Healing Drone Mk 2",
-   "name": "Patched Up",
+   "name": "Operator: Patched Up",
    "id": 14030,
    "kind": "challenge",
    "category": "default_skills",
@@ -28641,7 +28640,7 @@
   },
   {
    "key": "skillch:Enforcer2:Trenchbroom",
-   "name": "Point Blank",
+   "name": "Enforcer: Point Blank",
    "id": 14031,
    "kind": "challenge",
    "category": "default_skills",
@@ -28657,7 +28656,7 @@
   },
   {
    "key": "skillch:Enforcer2:Steel Protection",
-   "name": "Hold the Line",
+   "name": "Enforcer: Hold the Line",
    "id": 14032,
    "kind": "challenge",
    "category": "default_skills",
@@ -28673,7 +28672,7 @@
   },
   {
    "key": "skillch:Enforcer2:Shield Tackle",
-   "name": "Tank",
+   "name": "Enforcer: Tank",
    "id": 14033,
    "kind": "challenge",
    "category": "default_skills",
@@ -28689,7 +28688,7 @@
   },
   {
    "key": "skillch:Enforcer2:Rally Point",
-   "name": "Last Stand",
+   "name": "Enforcer: Last Stand",
    "id": 14034,
    "kind": "challenge",
    "category": "default_skills",
@@ -28705,7 +28704,7 @@
   },
   {
    "key": "skillch:Engi:Bouncing Grenades",
-   "name": "If You Want Something Done...",
+   "name": "Engineer: If You Want Something Done...",
    "id": 14035,
    "kind": "challenge",
    "category": "default_skills",
@@ -28719,7 +28718,7 @@
   },
   {
    "key": "skillch:Engi:Pressure Mines",
-   "name": "Minefield",
+   "name": "Engineer: Minefield",
    "id": 14036,
    "kind": "challenge",
    "category": "default_skills",
@@ -28733,7 +28732,7 @@
   },
   {
    "key": "skillch:Engi:Bubble Shield",
-   "name": "Fortress",
+   "name": "Engineer: Fortress",
    "id": 14037,
    "kind": "challenge",
    "category": "default_skills",
@@ -28747,7 +28746,7 @@
   },
   {
    "key": "skillch:Engi:TR12 Gauss Auto-Turret",
-   "name": "Overwatch",
+   "name": "Engineer: Overwatch",
    "id": 14038,
    "kind": "challenge",
    "category": "default_skills",
@@ -28761,7 +28760,7 @@
   },
   {
    "key": "skillch:FalseSon:Lunar Spikes",
-   "name": "Apostate",
+   "name": "False Son: Apostate",
    "id": 14039,
    "kind": "challenge",
    "category": "default_skills",
@@ -28780,7 +28779,7 @@
   },
   {
    "key": "skillch:FalseSon:Step of the Brothers",
-   "name": "Gilded",
+   "name": "False Son: Gilded",
    "id": 14040,
    "kind": "challenge",
    "category": "default_skills",
@@ -28803,7 +28802,7 @@
   },
   {
    "key": "skillch:FalseSon:Laser of the Father",
-   "name": "Familiar",
+   "name": "False Son: Familiar",
    "id": 14041,
    "kind": "challenge",
    "category": "default_skills",
@@ -28822,7 +28821,7 @@
   },
   {
    "key": "skillch:Huntress:Strafe",
-   "name": "Eagle Eye",
+   "name": "Huntress: Eagle Eye",
    "id": 14042,
    "kind": "challenge",
    "category": "default_skills",
@@ -28836,7 +28835,7 @@
   },
   {
    "key": "skillch:Huntress:Laser Glaive",
-   "name": "Ricochet",
+   "name": "Huntress: Ricochet",
    "id": 14043,
    "kind": "challenge",
    "category": "default_skills",
@@ -28850,7 +28849,7 @@
   },
   {
    "key": "skillch:Huntress:Blink",
-   "name": "Can't Touch This",
+   "name": "Huntress: Can't Touch This",
    "id": 14044,
    "kind": "challenge",
    "category": "default_skills",
@@ -28867,7 +28866,7 @@
   },
   {
    "key": "skillch:Huntress:Arrow Rain",
-   "name": "Downpour",
+   "name": "Huntress: Downpour",
    "id": 14045,
    "kind": "challenge",
    "category": "default_skills",
@@ -28881,7 +28880,7 @@
   },
   {
    "key": "skillch:Loader:Grapple Fist",
-   "name": "Boxing Match",
+   "name": "Loader: Boxing Match",
    "id": 14046,
    "kind": "challenge",
    "category": "default_skills",
@@ -28898,7 +28897,7 @@
   },
   {
    "key": "skillch:Loader:Charged Gauntlet",
-   "name": "Iron Will",
+   "name": "Loader: Iron Will",
    "id": 14047,
    "kind": "challenge",
    "category": "default_skills",
@@ -28912,7 +28911,7 @@
   },
   {
    "key": "skillch:Loader:M551 Pylon",
-   "name": "Short Circuit",
+   "name": "Loader: Short Circuit",
    "id": 14048,
    "kind": "challenge",
    "category": "default_skills",
@@ -28926,7 +28925,7 @@
   },
   {
    "key": "skillch:Mage:Flame Bolt",
-   "name": "Kindling",
+   "name": "Artificer: Kindling",
    "id": 14049,
    "kind": "challenge",
    "category": "default_skills",
@@ -28940,7 +28939,7 @@
   },
   {
    "key": "skillch:Mage:Charged Nano-Bomb",
-   "name": "Overcharged",
+   "name": "Artificer: Overcharged",
    "id": 14050,
    "kind": "challenge",
    "category": "default_skills",
@@ -28954,7 +28953,7 @@
   },
   {
    "key": "skillch:Mage:Snapfreeze",
-   "name": "Cold Snap",
+   "name": "Artificer: Cold Snap",
    "id": 14051,
    "kind": "challenge",
    "category": "default_skills",
@@ -28968,7 +28967,7 @@
   },
   {
    "key": "skillch:Mage:Flamethrower",
-   "name": "Firestorm",
+   "name": "Artificer: Firestorm",
    "id": 14052,
    "kind": "challenge",
    "category": "default_skills",
@@ -28982,7 +28981,7 @@
   },
   {
    "key": "skillch:Merc:Whirlwind",
-   "name": "Updraft",
+   "name": "Mercenary: Updraft",
    "id": 14053,
    "kind": "challenge",
    "category": "default_skills",
@@ -28996,7 +28995,7 @@
   },
   {
    "key": "skillch:Merc:Blinding Assault",
-   "name": "Dash Strike",
+   "name": "Mercenary: Dash Strike",
    "id": 14054,
    "kind": "challenge",
    "category": "default_skills",
@@ -29010,7 +29009,7 @@
   },
   {
    "key": "skillch:Merc:Eviscerate",
-   "name": "Execution",
+   "name": "Mercenary: Execution",
    "id": 14055,
    "kind": "challenge",
    "category": "default_skills",
@@ -29024,7 +29023,7 @@
   },
   {
    "key": "skillch:Railgunner:M99 Sniper",
-   "name": "Long Shot",
+   "name": "Railgunner: Long Shot",
    "id": 14056,
    "kind": "challenge",
    "category": "default_skills",
@@ -29040,7 +29039,7 @@
   },
   {
    "key": "skillch:Railgunner:Concussion Device",
-   "name": "High Ground",
+   "name": "Railgunner: High Ground",
    "id": 14057,
    "kind": "challenge",
    "category": "default_skills",
@@ -29056,7 +29055,7 @@
   },
   {
    "key": "skillch:Railgunner:Supercharge",
-   "name": "Highly Trained",
+   "name": "Railgunner: Highly Trained",
    "id": 14058,
    "kind": "challenge",
    "category": "default_skills",
@@ -29079,7 +29078,7 @@
   },
   {
    "key": "skillch:Seeker:Unseen Hand",
-   "name": "Detachment",
+   "name": "Seeker: Detachment",
    "id": 14059,
    "kind": "challenge",
    "category": "default_skills",
@@ -29098,7 +29097,7 @@
   },
   {
    "key": "skillch:Seeker:Sojourn",
-   "name": "Enlightenment",
+   "name": "Seeker: Enlightenment",
    "id": 14060,
    "kind": "challenge",
    "category": "default_skills",
@@ -29115,7 +29114,7 @@
   },
   {
    "key": "skillch:Seeker:Meditate",
-   "name": "The Mission",
+   "name": "Seeker: The Mission",
    "id": 14061,
    "kind": "challenge",
    "category": "default_skills",
@@ -29134,7 +29133,7 @@
   },
   {
    "key": "skillch:Toolbot:Auto-Nailgun",
-   "name": "Nail Storm",
+   "name": "MUL-T: Nail Storm",
    "id": 14062,
    "kind": "challenge",
    "category": "default_skills",
@@ -29148,7 +29147,7 @@
   },
   {
    "key": "skillch:Toolbot:Rebar Puncher",
-   "name": "Pinned",
+   "name": "MUL-T: Pinned",
    "id": 14063,
    "kind": "challenge",
    "category": "default_skills",
@@ -29165,7 +29164,7 @@
   },
   {
    "key": "skillch:Toolbot:Blast Canister",
-   "name": "Demolition",
+   "name": "MUL-T: Demolition",
    "id": 14064,
    "kind": "challenge",
    "category": "default_skills",
@@ -29179,7 +29178,7 @@
   },
   {
    "key": "skillch:Toolbot:Transport Mode",
-   "name": "Freight Train",
+   "name": "MUL-T: Freight Train",
    "id": 14065,
    "kind": "challenge",
    "category": "default_skills",
@@ -29194,13 +29193,17 @@
   },
   {
    "key": "skillch:Toolbot:Retool",
-   "name": "Multitool",
+   "name": "MUL-T: Toolbox",
    "id": 14066,
    "kind": "challenge",
    "category": "default_skills",
    "expansions": [],
    "rules": {
-    "survivor": "Toolbot"
+    "survivor": "Toolbot",
+    "interactables_any": [
+     "EquipmentBarrel",
+     "MultishopEquipment"
+    ]
    },
    "tags": [
     "custom"
@@ -29208,7 +29211,7 @@
   },
   {
    "key": "skillch:Treebot:Seed Barrage",
-   "name": "Med Team",
+   "name": "REX: Med Team",
    "id": 14067,
    "kind": "challenge",
    "category": "default_skills",
@@ -29225,7 +29228,7 @@
   },
   {
    "key": "skillch:Treebot:DIRECTIVE: Disperse",
-   "name": "Recurse",
+   "name": "REX: Recurse",
    "id": 14068,
    "kind": "challenge",
    "category": "default_skills",
@@ -29240,7 +29243,7 @@
   },
   {
    "key": "skillch:Treebot:Tangling Growth",
-   "name": "Photosynthesis",
+   "name": "REX: Photosynthesis",
    "id": 14069,
    "kind": "challenge",
    "category": "default_skills",
@@ -29254,7 +29257,7 @@
   },
   {
    "key": "skillch:VoidSurvivor:Flood",
-   "name": "Payback",
+   "name": "Void Fiend: Payback",
    "id": 14070,
    "kind": "challenge",
    "category": "default_skills",
@@ -29273,7 +29276,7 @@
   },
   {
    "key": "skillch:VoidSurvivor:Trespass",
-   "name": "No Pain No Gain",
+   "name": "Void Fiend: No Pain No Gain",
    "id": 14071,
    "kind": "challenge",
    "category": "default_skills",
@@ -29293,7 +29296,7 @@
   },
   {
    "key": "skillch:VoidSurvivor:Suppress",
-   "name": "Corrupted",
+   "name": "Void Fiend: Corrupted",
    "id": 14072,
    "kind": "challenge",
    "category": "default_skills",

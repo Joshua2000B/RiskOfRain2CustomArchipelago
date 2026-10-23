@@ -44,3 +44,25 @@ Then shuffle (`default_skill_shuffle: true`) and both together, if you have time
 
 Anything that looked locked or unlocked when it shouldn't, and any challenge that didn't count
 (or counted too early).
+
+## Results (2026-10-23, played by the user)
+
+The lock worked in general. Fixed afterwards (details in
+[skill-challenges.md](../design/skill-challenges.md#playtest-fixes-2026-10-23)): loadout screen
+flashing and lag; Acrid started with Blight; Operator now starts with no drone under the lock;
+shuffle-only Captain, MUL-T and Operator now get two different skills; challenge names now read
+"Survivor: Challenge"; High Roller, Short Circuit, Toxic Waste and Highly Trained didn't count;
+console spam as Captain; Multitool and Lockdown replaced by Toolbox and Hold the Fort.
+
+## Retest
+
+New seed needed (the start rules changed).
+
+- [ ] Loadout screen: no flashing or lag.
+- [ ] Lock only: Acrid starts with Poison; Operator with no drone (none follows you in the run),
+      and a drone skill sent mid-run brings its drone.
+- [ ] Shuffle only: Captain, MUL-T and Operator start with two different skills, one in each slot.
+- [ ] Playing Captain: no "SupplyDrop1Skill's max stock" spam in the console.
+- [ ] Challenges: High Roller (3 Chance wins in a row, any shrines), Short Circuit / Toxic Waste
+      (spawned elites are fine), Highly Trained (any phase, both sniper secondaries), Toolbox, Hold
+      the Fort.

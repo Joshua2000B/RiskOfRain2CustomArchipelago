@@ -66,7 +66,7 @@ P = primary, S = secondary, U = utility, R = special, X = passive / extra slot.
 | P | Rebar Puncher | Pinned | Defeat 10 Brass Contraptions in a single run. | Logic: Brass Contraption's spawns. |
 | S | Blast Canister | Demolition | Kill a teleporter boss within 5 seconds of using your equipment. | Your original (kill a boss *with* an equipment) can't be told apart reliably: most equipment damage isn't marked as equipment. |
 | U | Transport Mode | Freight Train | Hold 5 Rose Bucklers at once. | |
-| R | Retool | Multitool | Carry two equipment at once, one of them Lunar. | Your original (5 different equipment in a run) is close to the base game's "Experimenting". Only MUL-T has two equipment slots. Logic: a Lunar equipment source (Lunar Pod or the Bazaar). |
+| R | Retool | Toolbox | Activate 4 different equipment in a single run. | Replaced Multitool after the playtest (two equipment needs Retool itself or a DLC3 item). Logic: an Equipment Barrel or Multishop Terminal (Equipment). |
 
 ### Engineer
 | Slot | Skill | Challenge | Task | Notes |
@@ -125,7 +125,7 @@ P = primary, S = secondary, U = utility, R = special, X = passive / extra slot.
 | U | Orbital Probe | Strategic Strike | Kill a teleporter boss from at least 50 m away. | |
 | R | Orbital Supply Beacon | N/A | Always equipped (beacons are the items). | |
 | X | Beacon: Healing | Medic! | Go from below 10% health to full health within 5 seconds. | |
-| X | Beacon: Shocking | Lockdown | Have 8 enemies stunned at the same time, without a Shocking beacon. | Shocks from the Shocking beacon don't count, so it never needs itself: Power Tazer, Stun Grenade and other stuns do. |
+| X | Beacon: Shocking | Hold the Fort | Finish a teleporter event without leaving the teleporter zone. | Replaced Lockdown after the playtest (too hard without the beacon). The Shocking beacon helps but isn't needed. |
 
 ### Railgunner
 | Slot | Skill | Challenge | Task | Notes |
@@ -133,7 +133,7 @@ P = primary, S = secondary, U = utility, R = special, X = passive / extra slot.
 | P | XQR Smart Round System | N/A | Only primary; always unlocked. | |
 | S | M99 Sniper | Long Shot | Kill 10 enemies from at least 80 m away in a single run. | |
 | U | Concussion Device | High Ground | Kill 20 enemies from at least 20 m above them in a single run. | |
-| R | Supercharge | Highly Trained | Defeat any phase of a final boss with a weak-point hit. | Weak points are only hit through Railgunner's scope, so this needs a sniper secondary (M99 or HH44): logic requires one. "Default" read as "defeat". |
+| R | Supercharge | Highly Trained | Finish off any phase of a final boss with a weak-point hit. | Weak points are only hit through Railgunner's scope, so this needs a sniper secondary (M99 or HH44): logic requires one. "Default" read as "defeat". |
 
 ### Void Fiend
 | Slot | Skill | Challenge | Task | Notes |
@@ -248,9 +248,14 @@ challenge (category `default_skills`, included whenever either option is on). St
 |---|---|---|---|
 | Primary | the default | a random primary | a random primary |
 | Secondary, utility, special | none | a random skill | none |
-| Acrid / Acolyte passive | random (Poison or Blight; Grace or Favor) | random | random |
-| Operator drones | Gunner or Healing Mk 2 | any of the three | any of the three |
-| Captain beacons | none | none | none |
+| Acrid / Acolyte passive | the free one (Poison; Grace or Favor) | random | random |
+| MUL-T's two primaries | Auto-Nailgun in both | two different random primaries | one random primary |
+| Operator's two drones | none | two different random drones | none |
+| Captain's two beacons | none | two different random beacons | none |
+
+The first loadout puts two-slot groups on their two starting skills (slot data
+`default_skill_starts`). All survivor challenges are named like the game's own:
+"Commando: Line Them Up".
 
 A random start that is an unlockable skill (Blight, Phase Blast, ...) is given as that skill's
 unlock item. Single-primary survivors always get their primary. Challenges that need another
@@ -273,7 +278,13 @@ switching to it in the loadout works from the next run.
 - *Cold Snap*: the charge reaches 99% with no kill by you or your allies.
 - *Famine*: Blight applications are a lifetime total (kept in the progress file).
 - *Need a Lift?*: enemies riding a player-team drone's seat at the same time (tagged `verify`).
-- *Shock Therapy* counts stunned or shocked kills; *Lockdown* counts only stuns.
+- *Shock Therapy* counts stunned or shocked kills.
+- *High Roller*: three successful Shrine of Chance purchases in a row, across shrines (a shrine
+  pays out at most twice).
+- *Highly Trained*: a weak-point hit (Railgunner's scoped crits included) that kills a final boss
+  body, or leaves it at 5% health or less (some phases end without dying).
+- *Hold the Fort*: you are in the zone for the whole teleporter event, from activation to full
+  charge.
 - *Firestorm*: burn DoT kills, and kills by hits that ignite.
 
 **Not in logic yet (M12):** some base-game skill challenges need a default skill: Huntress's
@@ -282,3 +293,18 @@ Finishing Touch (Laser Glaive), Bandit's Classic Man and B&E (Lights Out), Acrid
 (Meditate), Railgunner's Trickshot (Supercharge), False Son's Stare Them Down (Laser of the
 Father), Acolyte's Hit List (Sacrifice). With the lock or shuffle on, logic doesn't require those
 skills yet.
+
+## Playtest fixes (2026-10-23)
+
+| Finding | Fix |
+|---|---|
+| Loadout screen flashed and lagged | A slot with nothing unlocked made the game reset it and announce a change on every check, which the screen answered by checking again. The game's own check now sees the stand-ins as unlocked; the mod does the moving. |
+| Acrid started with Blight (lock only) | The passive starts with the free skill (Poison) unless the shuffle is on. |
+| Operator should start with no drone (lock) | Drone slots are treated like the other locked slots; the drone of a locked slot isn't spawned and appears as soon as it is received. |
+| Shuffle only: Captain, MUL-T, Operator got one or no skill for two slots | Two different random skills, and the first loadout uses both. |
+| Challenge names | "Survivor: Challenge". |
+| High Roller never counted | The game's flag means *failure*; the streak was reversed. |
+| Short Circuit, Toxic Waste never counted | Elite buffs are looked up by content name (AffixBlue) as well as asset name. |
+| Highly Trained never counted | Railgunner's weak points come from its own snipe event, not the damage type; any phase counts now. |
+| Captain: console spam about SupplyDrop1Skill max stock | Beacon slots are no longer overridden (only the Orbital Supply Beacon is disabled). |
+| MUL-T Multitool, Captain Lockdown | Replaced by Toolbox and Hold the Fort. |

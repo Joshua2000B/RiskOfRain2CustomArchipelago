@@ -260,7 +260,10 @@ namespace ROR2Challenges.Connection
                 SkillGate.Configure(slotData.TryGetValue("default_skills", out var skills)
                     ? ((JObject)skills).Properties().ToDictionary(p => p.Name, p => ((JArray)p.Value)
                         .Select(v => new SkillVariantRef { Family = v[0].Value<string>(), Index = v[1].Value<int>() }).ToList())
-                    : new Dictionary<string, List<SkillVariantRef>>());
+                    : new Dictionary<string, List<SkillVariantRef>>(),
+                    slotData.TryGetValue("default_skill_starts", out var starts)
+                        ? ((JObject)starts).Properties().ToDictionary(p => p.Name, p => p.Value.Value<int>())
+                        : new Dictionary<string, int>());
                 CustomChallenges.Configure(((JObject)slotData["custom_challenges"]).Properties()
                     .ToDictionary(p => p.Name, p => p.Value.ToObject<CustomChallengeSpec>()));
                 _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());

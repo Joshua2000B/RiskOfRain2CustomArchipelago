@@ -210,7 +210,12 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       loadout shows the right skills locked (Acrid started with Poison, Operator with the Healing
       Drone in both slots, all Captain beacons locked); in a run Commando's locked skills were
       disabled, and receiving Phase Round mid-run enabled it.
-- [ ] Playtest ([m9-playtest.md](testing/m9-playtest.md)).
+- [x] Playtest ([m9-playtest.md](testing/m9-playtest.md), 2026-10-23). Fixed after it: loadout screen
+      flashing, Acrid/Operator/Captain/MUL-T starts, survivor-prefixed names, High Roller, elite-kill
+      and weak-point trackers, Captain's console spam; Multitool and Lockdown replaced (Toolbox,
+      Hold the Fort). Automated in-game check: 2 loadout checks in 25 s of character select (was a
+      loop); lock-only and shuffle-only starts as intended.
+- [ ] Retest the fixes.
 
 ## M10: Item randomization
 

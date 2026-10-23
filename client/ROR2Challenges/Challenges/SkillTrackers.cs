@@ -50,6 +50,10 @@ namespace ROR2Challenges.Challenges
         private static bool _stillDuringTeleporter;
         private static bool _noKillsDuringTeleporter;
         private static float _damageDuringTeleporter;
+        private static bool _leftTeleporterZone;
+        private static readonly HashSet<EquipmentIndex> EquipmentUsed = new HashSet<EquipmentIndex>();
+        private static readonly HashSet<DamageInfo> WeakPointHits = new HashSet<DamageInfo>();
+        private static readonly Dictionary<string, BuffIndex> AffixBuffs = new Dictionary<string, BuffIndex>(StringComparer.Ordinal);
 
         internal static void Install()
         {
@@ -74,7 +78,39 @@ namespace ROR2Challenges.Challenges
             On.EntityStates.StunState.OnExit += (orig, self) => { SetState(StunnedNow, self.outer, false); orig(self); };
             On.EntityStates.ShockState.OnEnter += (orig, self) => { orig(self); SetState(ShockedNow, self.outer, true); };
             On.EntityStates.ShockState.OnExit += (orig, self) => { SetState(ShockedNow, self.outer, false); orig(self); };
+            EntityStates.Railgunner.Weapon.BaseFireSnipe.onWeakPointHit += info =>
+            {
+                if (WeakPointHits.Count > 256) WeakPointHits.Clear();
+                WeakPointHits.Add(info);
+            };
             RoR2Application.onUpdate += Poll;
+        }
+
+        /// <summary>
+        /// Weak-point hits: Railgunner's snipes report them through their own event (a crit on a weak
+        /// point); other attacks set the WeakPointHit damage type.
+        /// </summary>
+        private static bool IsWeakPoint(DamageInfo damage) =>
+            damage != null && (WeakPointHits.Contains(damage) || (ulong)(damage.damageType & DamageType.WeakPointHit) != 0);
+
+        /// <summary>An elite buff by its content name ("AffixBlue") or asset name ("bdEliteLightning").</summary>
+        private static BuffIndex AffixBuff(string name)
+        {
+            if (AffixBuffs.TryGetValue(name, out var index)) return index;
+            index = BuffCatalog.FindBuffIndex(name);
+            if (index == BuffIndex.None)
+            {
+                foreach (var type in new[] { typeof(RoR2Content.Buffs), typeof(DLC1Content.Buffs), typeof(DLC2Content.Buffs) })
+                {
+                    if (type.GetField(name)?.GetValue(null) is BuffDef def && def)
+                    {
+                        index = def.buffIndex;
+                        break;
+                    }
+                }
+            }
+            if (index == BuffIndex.None) Log.Warning($"Custom challenges: unknown elite buff {name}.");
+            return AffixBuffs[name] = index;
         }
 
         private static void ResetRun()
@@ -89,6 +125,7 @@ namespace ROR2Challenges.Challenges
             _healingItemThisRun = false;
             _aboveHealthSeconds = 0;
             _lastEquipmentUse = float.NegativeInfinity;
+            EquipmentUsed.Clear();
             ResetStage();
         }
 
@@ -202,7 +239,7 @@ namespace ROR2Challenges.Challenges
             var damage = report.damageInfo;
             if (spec.Boss && !report.victimIsBoss) return false;
             if (spec.Elite && !report.victimIsElite) return false;
-            if (spec.Affix != null && !victim.HasBuff(BuffCatalog.FindBuffIndex(spec.Affix))) return false;
+            if (spec.Affix != null && !victim.HasBuff(AffixBuff(spec.Affix))) return false;
             if (spec.Monsters.Count > 0 && !spec.Monsters.Contains(BodyCatalog.GetBodyName(report.victimBodyIndex))) return false;
             if (spec.Flying && !victim.isFlying) return false;
             if (spec.Burning && !victim.HasBuff(RoR2Content.Buffs.OnFire) && !victim.HasBuff(DLC1Content.Buffs.StrongerBurn)) return false;
@@ -211,7 +248,7 @@ namespace ROR2Challenges.Challenges
             if (spec.Dot && report.dotType == DotController.DotIndex.None) return false;
             if (spec.DotTypes.Count > 0 && !spec.DotTypes.Contains(report.dotType.ToString())
                 && !(spec.DotTypes.Contains("Burn") && damage != null && (ulong)(damage.damageType & DamageType.IgniteOnHit) != 0)) return false;
-            if (spec.WeakPoint && (damage == null || (ulong)(damage.damageType & DamageType.WeakPointHit) == 0)) return false;
+            if (spec.WeakPoint && !IsWeakPoint(damage)) return false;
             if (spec.OneHit && HitsTaken.TryGetValue(victim.healthComponent, out var hits) && hits > 1) return false;
             if (spec.Backstab)
             {
@@ -249,6 +286,15 @@ namespace ROR2Challenges.Challenges
                 if (report.isFallDamage && localBody.healthComponent.combinedHealth <= 1.5f) _fallTime = Time.time;
             }
 
+            // Highly Trained: a weak-point hit that kills a final boss phase or leaves it nearly dead (some
+            // phases end without dying).
+            if (IsWeakPoint(report.damageInfo) && IsOwn(report.attackerMaster, report.attackerOwnerMaster) && report.victimBody)
+            {
+                var bodyName = BodyCatalog.GetBodyName(report.victimBodyIndex);
+                CompleteEvent("weak_point_finish", spec => spec.Bodies.Contains(bodyName)
+                    && (!report.victim.alive || report.victim.combinedHealthFraction <= spec.Value));
+            }
+
             // Plague Bearer: Acrid's poison can't kill; a tick that leaves a boss at 1 health counts.
             if (report.victimIsBoss && report.dotType == DotController.DotIndex.Poison
                 && IsOwn(report.attackerMaster, report.attackerOwnerMaster) && report.victim.combinedHealth <= 1.5f)
@@ -278,7 +324,10 @@ namespace ROR2Challenges.Challenges
 
         private static void OnEquipmentActivated(EquipmentSlot slot, EquipmentIndex equipment)
         {
-            if (slot && slot.characterBody && slot.characterBody == LocalBody) _lastEquipmentUse = Time.time;
+            if (!slot || !slot.characterBody || slot.characterBody != LocalBody) return;
+            _lastEquipmentUse = Time.time;
+            if (equipment != EquipmentIndex.None && EquipmentUsed.Add(equipment))
+                CompleteEvent("distinct_equipment", spec => EquipmentUsed.Count >= spec.Count);
         }
 
         // ------------------------------------------------------------------ events
@@ -300,11 +349,12 @@ namespace ROR2Challenges.Challenges
             CompleteEvent("stages_no_pickups", spec => _noPickupStreak >= spec.Count);
         }
 
-        private static void OnShrineChance(bool success, Interactor interactor)
+        /// <summary>The game's flag is true for a failed purchase. Streaks carry over between shrines.</summary>
+        private static void OnShrineChance(bool failed, Interactor interactor)
         {
             var body = LocalBody;
             if (!body || !interactor || interactor.gameObject != body.gameObject) return;
-            _chanceStreak = success ? _chanceStreak + 1 : 0;
+            _chanceStreak = failed ? 0 : _chanceStreak + 1;
             CompleteEvent("chance_streak", spec => _chanceStreak >= spec.Count);
         }
 
@@ -315,6 +365,7 @@ namespace ROR2Challenges.Challenges
             _stillDuringTeleporter = body;
             _noKillsDuringTeleporter = true;
             _damageDuringTeleporter = 0;
+            _leftTeleporterZone = !body;
             foreach (var pair in Active("kills").Where(p => p.Value.Scope == "teleporter")) Counts.Remove(pair.Key);
         }
 
@@ -325,6 +376,7 @@ namespace ROR2Challenges.Challenges
             if (!body || !body.healthComponent.alive) return;
             CompleteEvent("teleporter_still", _ => _stillDuringTeleporter);
             CompleteEvent("teleporter_damage", spec => _damageDuringTeleporter >= spec.Value);
+            CompleteEvent("teleporter_in_zone", _ => !_leftTeleporterZone);
             var zone = teleporter ? teleporter.holdoutZoneController : null;
             if (zone)
             {
@@ -455,6 +507,9 @@ namespace ROR2Challenges.Challenges
                 if (Active("event").Any(p => p.Value.Event == "teleporter_still" && offset.magnitude > Math.Max(0.5f, p.Value.Distance)))
                     _stillDuringTeleporter = false;
             }
+            if (alive && teleporter && teleporter.isCharging && teleporter.holdoutZoneController
+                && !teleporter.holdoutZoneController.IsBodyInChargingRadius(body))
+                _leftTeleporterZone = true;
             if (teleporter && teleporter.isCharging && teleporter.chargeFraction >= 0.99f && _noKillsDuringTeleporter)
             {
                 CompleteEvent("teleporter_no_kills");
