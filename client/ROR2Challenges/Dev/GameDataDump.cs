@@ -20,7 +20,7 @@ namespace ROR2Challenges.Dev
     /// </summary>
     internal static class GameDataDump
     {
-        internal const int FormatVersion = 3;
+        internal const int FormatVersion = 4;
 
         private static JArray _problems;
 
@@ -70,6 +70,8 @@ namespace ROR2Challenges.Dev
                 ["portal_spawners"] = Section("portal_spawners", DumpPortalSpawners),
                 ["interactables"] = Section("interactables", DumpInteractables),
                 ["endings"] = Section("endings", DumpEndings),
+                ["music_tracks"] = Section("music_tracks", DumpMusicTracks),
+                ["teleporter_sounds"] = Section("teleporter_sounds", DumpTeleporterSounds),
             };
             root["meta"]["problems"] = _problems;
 
@@ -340,9 +342,100 @@ namespace ROR2Challenges.Dev
                     ["expansion"] = ExpansionName(scene.requiredExpansion),
                     ["destinations"] = SceneEntries(scene.destinationsGroup),
                     ["looped_destinations"] = SceneEntries(scene.loopedDestinationsGroup),
+                    ["main_track"] = scene.mainTrack ? scene.mainTrack.cachedName : null,
+                    ["boss_track"] = scene.bossTrack ? scene.bossTrack.cachedName : null,
                 });
             }
             return result;
+        }
+
+        /// <summary>Every music track (M10 music randomization): name, comment and the Wwise states it sets.</summary>
+        private static JArray DumpMusicTracks()
+        {
+            var result = new JArray();
+            for (var i = 0; i < MusicTrackCatalog.musicTrackCount; i++)
+            {
+                var track = MusicTrackCatalog.GetMusicTrackDef((MusicTrackIndex)i);
+                if (!track) continue;
+                result.Add(new JObject
+                {
+                    ["name"] = track.cachedName,
+                    ["type"] = track.GetType().Name,
+                    ["comment"] = track.comment,
+                    ["bank"] = WwiseName(track.soundBank),
+                    ["states"] = new JArray((track.states ?? new AK.Wwise.State[0]).Select(WwiseName)),
+                });
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Every Wwise reference (events, states, RTPCs) and sound-name string on teleporter prefabs and
+        /// their children, to find out what the teleporter plays.
+        /// </summary>
+        private static JArray DumpTeleporterSounds()
+        {
+            var result = new JArray();
+            foreach (var key in AddressableKeys<InteractableSpawnCard>(k => k.EndsWith(".asset")))
+            {
+                var card = Addressables.LoadAssetAsync<InteractableSpawnCard>(key).WaitForCompletion();
+                var prefab = card ? card.prefab : null;
+                if (!prefab || !prefab.GetComponentInChildren<TeleporterInteraction>(true)) continue;
+                var sounds = new JArray();
+                foreach (var behaviour in prefab.GetComponentsInChildren<MonoBehaviour>(true))
+                {
+                    if (!behaviour) continue;
+                    foreach (var field in behaviour.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+                    {
+                        object value;
+                        try
+                        {
+                            value = field.GetValue(behaviour);
+                        }
+                        catch
+                        {
+                            continue;
+                        }
+                        var names = new List<string>();
+                        if (value is string text && (text.StartsWith("Play_") || text.StartsWith("Stop_"))) names.Add(text);
+                        else if (value != null && value.GetType().Namespace == "AK.Wwise") names.Add(WwiseName(value));
+                        else if (value is System.Collections.IEnumerable list && !(value is string))
+                            names.AddRange(list.Cast<object>().Where(o => o != null && o.GetType().Namespace == "AK.Wwise").Select(WwiseName));
+                        foreach (var name in names.Where(n => !string.IsNullOrEmpty(n)))
+                        {
+                            sounds.Add(new JObject
+                            {
+                                ["object"] = behaviour.gameObject.name,
+                                ["component"] = behaviour.GetType().Name,
+                                ["field"] = field.Name,
+                                ["value"] = name,
+                            });
+                        }
+                    }
+                }
+                result.Add(new JObject
+                {
+                    ["spawn_card"] = card.name,
+                    ["prefab"] = prefab.name,
+                    ["sounds"] = sounds,
+                    ["music_overrides"] = new JArray(prefab.GetComponentsInChildren<MonoBehaviour>(true)
+                        .Where(b => b is MusicTrackOverride || b is BaseMusicParametersOverride).Select(b => b.GetType().Name + " on " + b.gameObject.name)),
+                });
+            }
+            return result;
+        }
+
+        private static string WwiseName(object reference)
+        {
+            if (reference == null) return null;
+            try
+            {
+                return reference.GetType().GetProperty("Name")?.GetValue(reference) as string;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         /// <summary>Every character body: monsters, bosses, survivors, allies. Logs identify logbook monsters.</summary>

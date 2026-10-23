@@ -1,10 +1,10 @@
 {
   "meta": {
-    "format_version": 3,
+    "format_version": 4,
     "game_build": "1.5.0",
     "unity_version": "2021.3.45f2",
     "mod_version": "0.1.0",
-    "dumped_at": "2026-10-22T01:16:58.4551319Z",
+    "dumped_at": "2026-10-23T20:55:46.3388714Z",
     "language": "en",
     "problems": []
   },
@@ -10802,7 +10802,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muLogbook",
+      "boss_track": null
     },
     {
       "name": "PromoVoidSurvivor",
@@ -10816,7 +10818,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC1_03",
+      "boss_track": null
     },
     {
       "name": "ancientloft",
@@ -10892,7 +10896,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC1_01",
+      "boss_track": "muBossfightDLC1_10"
     },
     {
       "name": "arena",
@@ -10906,7 +10912,9 @@
       "in_logbook": true,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong08",
+      "boss_track": null
     },
     {
       "name": "artifactworld",
@@ -10920,7 +10928,9 @@
       "in_logbook": true,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong13",
+      "boss_track": null
     },
     {
       "name": "artifactworld01",
@@ -10934,7 +10944,9 @@
       "in_logbook": true,
       "expansion": "DLC2",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong13",
+      "boss_track": null
     },
     {
       "name": "artifactworld02",
@@ -10948,7 +10960,9 @@
       "in_logbook": true,
       "expansion": "DLC2",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong13",
+      "boss_track": null
     },
     {
       "name": "artifactworld03",
@@ -10962,7 +10976,9 @@
       "in_logbook": true,
       "expansion": "DLC2",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong13",
+      "boss_track": null
     },
     {
       "name": "artreview",
@@ -10976,7 +10992,9 @@
       "in_logbook": false,
       "expansion": "DLC4",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muFULLSong18",
+      "boss_track": "muSong05"
     },
     {
       "name": "bazaar",
@@ -10990,7 +11008,9 @@
       "in_logbook": true,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong04",
+      "boss_track": null
     },
     {
       "name": "blackbeach",
@@ -11046,7 +11066,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong07",
+      "boss_track": "muSong05"
     },
     {
       "name": "blackbeach2",
@@ -11102,7 +11124,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong07",
+      "boss_track": "muSong05"
     },
     {
       "name": "champrush",
@@ -11116,7 +11140,9 @@
       "in_logbook": true,
       "expansion": "DLC4",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muNone",
+      "boss_track": "muSong23"
     },
     {
       "name": "computationalexchange",
@@ -11130,7 +11156,9 @@
       "in_logbook": true,
       "expansion": "DLC3",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC3_05_CE_Map",
+      "boss_track": "muBossfightDLC1_10"
     },
     {
       "name": "conduitcanyon",
@@ -11166,7 +11194,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC3_06_CC_Map",
+      "boss_track": "muGameplayDLC3_07_RC_Boss"
     },
     {
       "name": "crystalworld",
@@ -11180,7 +11210,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muLogbook",
+      "boss_track": null
     },
     {
       "name": "dampcavesimple",
@@ -11216,7 +11248,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong19",
+      "boss_track": "muSong16"
     },
     {
       "name": "eclipseworld",
@@ -11230,7 +11264,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muLogbook",
+      "boss_track": null
     },
     {
       "name": "foggyswamp",
@@ -11306,7 +11342,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong06",
+      "boss_track": "muSong22"
     },
     {
       "name": "frozenwall",
@@ -11372,7 +11410,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong02",
+      "boss_track": "muSong16"
     },
     {
       "name": "fungal",
@@ -11438,7 +11478,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC4_02_F_Map",
+      "boss_track": "muGameplayDLC4_08_M_Boss"
     },
     {
       "name": "goldshores",
@@ -11452,7 +11494,9 @@
       "in_logbook": true,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muFULLSong02",
+      "boss_track": "muSong05"
     },
     {
       "name": "golemplains",
@@ -11508,7 +11552,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong18",
+      "boss_track": "muSong05"
     },
     {
       "name": "golemplains2",
@@ -11564,7 +11610,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong18",
+      "boss_track": "muSong05"
     },
     {
       "name": "goolake",
@@ -11640,7 +11688,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong19",
+      "boss_track": "muSong05"
     },
     {
       "name": "habitat",
@@ -11706,7 +11756,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_Habitat",
+      "boss_track": "muSong_Lakes&HabitatBoss"
     },
     {
       "name": "habitatfall",
@@ -11772,7 +11824,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_Habitat",
+      "boss_track": "muSong_Lakes&HabitatBoss"
     },
     {
       "name": "helminthroost",
@@ -11868,7 +11922,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_HelminthRoost",
+      "boss_track": "muSong_HelminthBoss"
     },
     {
       "name": "infinitetowerworld",
@@ -11882,7 +11938,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muMenuDLC1",
+      "boss_track": null
     },
     {
       "name": "intro",
@@ -11896,7 +11954,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muIntroCutscene",
+      "boss_track": null
     },
     {
       "name": "ironalluvium",
@@ -11962,7 +12022,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC3_03_IA_Map",
+      "boss_track": "muGameplayDLC3_07_RC_Boss"
     },
     {
       "name": "ironalluvium2",
@@ -12028,7 +12090,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC3_03_IA_Map",
+      "boss_track": "muGameplayDLC3_07_RC_Boss"
     },
     {
       "name": "itancientloft",
@@ -12073,7 +12137,9 @@
           "weight": 1.0
         }
       ],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC1_01",
+      "boss_track": "muBossfightDLC1_10"
     },
     {
       "name": "itdampcave",
@@ -12118,7 +12184,9 @@
           "weight": 1.0
         }
       ],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muFULLSong19",
+      "boss_track": "muSong16"
     },
     {
       "name": "itfrozenwall",
@@ -12163,7 +12231,9 @@
           "weight": 1.0
         }
       ],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muFULLSong02",
+      "boss_track": "muSong16"
     },
     {
       "name": "itgolemplains",
@@ -12208,7 +12278,9 @@
           "weight": 1.0
         }
       ],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muFULLSong18",
+      "boss_track": "muSong05"
     },
     {
       "name": "itgoolake",
@@ -12253,7 +12325,9 @@
           "weight": 1.0
         }
       ],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC1_06",
+      "boss_track": "muSong05"
     },
     {
       "name": "itmoon",
@@ -12298,7 +12372,9 @@
           "weight": 1.0
         }
       ],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong24",
+      "boss_track": "muSong25"
     },
     {
       "name": "itskymeadow",
@@ -12343,7 +12419,9 @@
           "weight": 1.0
         }
       ],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong14",
+      "boss_track": "muSong23"
     },
     {
       "name": "lakes",
@@ -12399,7 +12477,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_LakesGameplay",
+      "boss_track": "muSong_Lakes&HabitatBoss"
     },
     {
       "name": "lakesnight",
@@ -12455,7 +12535,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_LakesGameplay",
+      "boss_track": "muSong_Lakes&HabitatBoss"
     },
     {
       "name": "lemuriantemple",
@@ -12531,7 +12613,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_LemurianTemple",
+      "boss_track": "muSong_LemurianTempleBoss"
     },
     {
       "name": "limbo",
@@ -12545,7 +12629,9 @@
       "in_logbook": true,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong21",
+      "boss_track": null
     },
     {
       "name": "loadingbasic",
@@ -12559,7 +12645,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muNone",
+      "boss_track": "muNone"
     },
     {
       "name": "lobby",
@@ -12573,7 +12661,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muLogbook",
+      "boss_track": null
     },
     {
       "name": "logbook",
@@ -12587,7 +12677,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muLogbook",
+      "boss_track": null
     },
     {
       "name": "meridian",
@@ -12601,7 +12693,9 @@
       "in_logbook": true,
       "expansion": "DLC2",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong_Meridian",
+      "boss_track": "muSong_MeridianFSB"
     },
     {
       "name": "mire",
@@ -12667,7 +12761,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC4_01_M_Map",
+      "boss_track": "muGameplayDLC4_08_M_Boss"
     },
     {
       "name": "moon",
@@ -12681,7 +12777,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong24",
+      "boss_track": "muSong25"
     },
     {
       "name": "moon2",
@@ -12695,7 +12793,9 @@
       "in_logbook": true,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong24",
+      "boss_track": "muSong25"
     },
     {
       "name": "mysteryspace",
@@ -12709,7 +12809,9 @@
       "in_logbook": true,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muSong21",
+      "boss_track": null
     },
     {
       "name": "nest",
@@ -12785,7 +12887,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC3_02_P_Map",
+      "boss_track": "muGameplayDLC3_07_RC_Boss"
     },
     {
       "name": "outro",
@@ -12799,7 +12903,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muNone",
+      "boss_track": null
     },
     {
       "name": "repurposedcrater",
@@ -12835,7 +12941,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC3_04_RC_Map",
+      "boss_track": "muGameplayDLC3_07_RC_Boss"
     },
     {
       "name": "rootjungle",
@@ -12871,7 +12979,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayBase_09",
+      "boss_track": "muSong16"
     },
     {
       "name": "sad1",
@@ -12885,7 +12995,9 @@
       "in_logbook": true,
       "expansion": "DLC4",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC4_05_SAT_Map",
+      "boss_track": "muSong05"
     },
     {
       "name": "sanctum",
@@ -12921,7 +13033,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC4_03_SM_Map",
+      "boss_track": "muGameplayDLC4_08_M_Boss"
     },
     {
       "name": "shipgraveyard",
@@ -12957,7 +13071,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong13",
+      "boss_track": "muSong22"
     },
     {
       "name": "skymeadow",
@@ -13053,7 +13169,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong14",
+      "boss_track": "muSong23"
     },
     {
       "name": "snowyforest",
@@ -13109,7 +13227,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC1_03",
+      "boss_track": "muBossfightDLC1_10"
     },
     {
       "name": "solusweb",
@@ -13123,7 +13243,9 @@
       "in_logbook": true,
       "expansion": "DLC3",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC3_02_P_Map",
+      "boss_track": "muBossfightDLC1_10"
     },
     {
       "name": "solutionalhaunt",
@@ -13137,7 +13259,9 @@
       "in_logbook": true,
       "expansion": "DLC3",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC3_01_SH_Map",
+      "boss_track": "muGameplayDLC3_08_SH_Boss"
     },
     {
       "name": "soul1",
@@ -13151,7 +13275,9 @@
       "in_logbook": true,
       "expansion": "DLC4",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC4_04_SOT_Map",
+      "boss_track": "muSong05"
     },
     {
       "name": "soul_perftest",
@@ -13165,7 +13291,9 @@
       "in_logbook": false,
       "expansion": "DLC4",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC4_04_SOT_Map",
+      "boss_track": "muSong05"
     },
     {
       "name": "splash",
@@ -13179,7 +13307,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muIntroCutscene",
+      "boss_track": null
     },
     {
       "name": "sulfurpools",
@@ -13245,7 +13375,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muGameplayDLC1_06",
+      "boss_track": "muBossfightDLC1_12"
     },
     {
       "name": "surv2",
@@ -13259,7 +13391,9 @@
       "in_logbook": true,
       "expansion": "DLC4",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC4_06_SUT_Map",
+      "boss_track": "muSong05"
     },
     {
       "name": "testotherbrother",
@@ -13273,7 +13407,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC4_03_SM_Map",
+      "boss_track": null
     },
     {
       "name": "title",
@@ -13287,7 +13423,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muMenu",
+      "boss_track": null
     },
     {
       "name": "ultima",
@@ -13301,7 +13439,9 @@
       "in_logbook": true,
       "expansion": "DLC4",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muNone",
+      "boss_track": "muGameplayDLC4_Ultima_Boss"
     },
     {
       "name": "village",
@@ -13357,7 +13497,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_Village",
+      "boss_track": "muSong_VillageBoss"
     },
     {
       "name": "villagenight",
@@ -13413,7 +13555,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muSong_Village",
+      "boss_track": "muSong_VillageBoss"
     },
     {
       "name": "voidoutro",
@@ -13427,7 +13571,9 @@
       "in_logbook": false,
       "expansion": null,
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muNone",
+      "boss_track": null
     },
     {
       "name": "voidraid",
@@ -13441,7 +13587,9 @@
       "in_logbook": true,
       "expansion": "DLC1",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC1_08",
+      "boss_track": "muRaidfightDLC1_07"
     },
     {
       "name": "voidstage",
@@ -13455,7 +13603,9 @@
       "in_logbook": true,
       "expansion": "DLC1",
       "destinations": [],
-      "looped_destinations": []
+      "looped_destinations": [],
+      "main_track": "muGameplayDLC1_08",
+      "boss_track": "muBossfightDLC1_10"
     },
     {
       "name": "wispgraveyard",
@@ -13521,7 +13671,9 @@
           "fallback": null,
           "weight": 1.0
         }
-      ]
+      ],
+      "main_track": "muFULLSong18",
+      "boss_track": "muSong22"
     }
   ],
   "bodies": [
@@ -55962,6 +56114,876 @@
       "name": "VoidEnding",
       "is_win": true,
       "text": "Fate Unknown.."
+    }
+  ],
+  "music_tracks": [
+    {
+      "name": "muBossfightDLC1_10",
+      "type": "MusicTrackDef",
+      "comment": "bossfight, snowyforest + ancientloft",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song10",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muBossfightDLC1_12",
+      "type": "MusicTrackDef",
+      "comment": "bossfight, sulfurpools",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song12",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muEscape",
+      "type": "MusicTrackDef",
+      "comment": "Escape",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / END_Escape",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muFULLSong02",
+      "type": "MusicTrackDef",
+      "comment": "Into the Doldrums\nfrozenwall",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / FULLSong02",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muFULLSong06",
+      "type": "MusicTrackDef",
+      "comment": "Nocturnal Emission\nfoggyswamp",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / FULLSong06",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muFULLSong07",
+      "type": "MusicTrackDef",
+      "comment": "Evapotranspiration\nblackbeach",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / FULLSong07",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muFULLSong18",
+      "type": "MusicTrackDef",
+      "comment": "Disdrometer\ngolemplains",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / FULLSong18",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muFULLSong19",
+      "type": "MusicTrackDef",
+      "comment": "Terra Pluviam\ngoolake",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / FULLSong19",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayBase_09",
+      "type": "MusicTrackDef",
+      "comment": "rootjungle\n",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song09",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC1_01",
+      "type": "MusicTrackDef",
+      "comment": "ancientloft",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song01",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC1_03",
+      "type": "MusicTrackDef",
+      "comment": "snowyforest",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song03",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC1_06",
+      "type": "MusicTrackDef",
+      "comment": "sulfurpools",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song06",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC1_08",
+      "type": "MusicTrackDef",
+      "comment": "voidstage",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song08",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_01_SH_Map",
+      "type": "MusicTrackDef",
+      "comment": "Solutional Haunt",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song01",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_02_P_Map",
+      "type": "MusicTrackDef",
+      "comment": "Pretenders Precipice",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song02",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_03_IA_Map",
+      "type": "MusicTrackDef",
+      "comment": "Iron Alluvium",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song03",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_04_RC_Map",
+      "type": "MusicTrackDef",
+      "comment": "Repurposed Crater",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song04",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_05_CE_Map",
+      "type": "MusicTrackDef",
+      "comment": "Computational Exchange",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song05",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_06_CC_Map",
+      "type": "MusicTrackDef",
+      "comment": "Conduit Canyon",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song06",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_07_RC_Boss",
+      "type": "MusicTrackDef",
+      "comment": "Solus Almalgamator Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song07",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_08_RMX_SolHeart_Boss",
+      "type": "MusicTrackDef",
+      "comment": "Solus Heart Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song08_RMX",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muGameplayDLC3_08_SH_Boss",
+      "type": "MusicTrackDef",
+      "comment": "Solus Wing Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC3_Song08",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_01_M_Map",
+      "type": "MusicTrackDef",
+      "comment": "Mire",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Mire",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_02_F_Map",
+      "type": "MusicTrackDef",
+      "comment": "Fungal ",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Fungal",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_03_SM_Map",
+      "type": "MusicTrackDef",
+      "comment": "Sanctum",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Sanctum",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_04_SOT_Map",
+      "type": "MusicTrackDef",
+      "comment": "Souls Trials",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Trial1",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_05_SAT_Map",
+      "type": "MusicTrackDef",
+      "comment": "Sadism Trials",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Trial2",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_06_SUT_Map",
+      "type": "MusicTrackDef",
+      "comment": "Survival Trials",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Trial3",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_07_CR_Map",
+      "type": "MusicTrackDef",
+      "comment": "Champ Rush",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_ChampRush",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_08_M_Boss",
+      "type": "MusicTrackDef",
+      "comment": "Mire, Fungal, Sanctum\nBoss music",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Boss_Mush",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_09_SM_Boss",
+      "type": "MusicTrackDef",
+      "comment": "Major Catastrophe & Champrush Intro",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Boss_LynxTotem",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_BossAlive",
+      "type": "MusicTrackDef",
+      "comment": "Boss is Alive signal, to cue the current boss track to play. Only works in stages with no teleporter.",
+      "bank": "Music",
+      "states": [
+        "bossStatus / alive"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_BossDied",
+      "type": "MusicTrackDef",
+      "comment": "Boss Died signal, to cue the current boss track to end. Only works in stages with no teleporter.",
+      "bank": "Music",
+      "states": [
+        "bossStatus / dead"
+      ]
+    },
+    {
+      "name": "muGameplayDLC4_Ultima_Boss",
+      "type": "MusicTrackDef",
+      "comment": "Shovidence",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC4_Boss_ShadowProv",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muIntroCutscene",
+      "type": "MusicTrackDef",
+      "comment": "No music\n",
+      "bank": "Music",
+      "states": [
+        "Music_system / None",
+        "Music_menu / OpeningCutScene1",
+        "Music_system / Menu"
+      ]
+    },
+    {
+      "name": "muLogbook",
+      "type": "MusicTrackDef",
+      "comment": "The Dehydration of Risk of Rain 2's Main Theme by the Composer Chris Christodoulou\nmain theme subdued",
+      "bank": "Music",
+      "states": [
+        "Music_menu / Logbook",
+        "Music_system / Menu"
+      ]
+    },
+    {
+      "name": "muMainEndingFull",
+      "type": "MusicTrackDef",
+      "comment": "Outro Full\n",
+      "bank": "Music",
+      "states": [
+        "Music_menu / OutroCutsceneFULL",
+        "Music_system / Menu"
+      ]
+    },
+    {
+      "name": "muMainEndingOutroA",
+      "type": "MusicTrackDef",
+      "comment": "Outro A",
+      "bank": "Music",
+      "states": [
+        "Music_menu / OutroCutsceneA",
+        "Music_system / Menu"
+      ]
+    },
+    {
+      "name": "muMainEndingOutroB",
+      "type": "MusicTrackDef",
+      "comment": "Outro B",
+      "bank": "Music",
+      "states": [
+        "Music_menu / OutroCutsceneB",
+        "Music_system / Menu"
+      ]
+    },
+    {
+      "name": "muMenu",
+      "type": "MusicTrackDef",
+      "comment": "Risk of Rain 2\nmain theme",
+      "bank": "Music",
+      "states": [
+        "Music_menu / Main",
+        "Music_system / Menu"
+      ]
+    },
+    {
+      "name": "muMenuDLC1",
+      "type": "MusicTrackDef",
+      "comment": "The Dehydration of Risk of Rain 2's Main Theme by the Composer Chris Christodoulou\nmain theme subdued",
+      "bank": "Music",
+      "states": [
+        "Music_menu / DLC1_Credits",
+        "Music_system / Menu"
+      ]
+    },
+    {
+      "name": "muNone",
+      "type": "MusicTrackDef",
+      "comment": "No music\n",
+      "bank": "",
+      "states": [
+        "Music_system / None"
+      ]
+    },
+    {
+      "name": "muRaidfightDLC1_07",
+      "type": "MusicTrackDef",
+      "comment": "voidstage",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC1_Song07",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong04",
+      "type": "MusicTrackDef",
+      "comment": "Parjanya\nbazaar",
+      "bank": "Music",
+      "states": [
+        "Music_system / SecretLevel"
+      ]
+    },
+    {
+      "name": "muSong05",
+      "type": "MusicTrackDef",
+      "comment": "Thermodynamic Equilibrium\nblackbeach boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song05",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong08",
+      "type": "MusicTrackDef",
+      "comment": "A Glacier Eventually Farts (And Don't You Listen to the Song of Life)\narena",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song08",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong13",
+      "type": "MusicTrackDef",
+      "comment": "The Raindrop that Fell to the Sky\nshipgraveyard",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song13",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong14",
+      "type": "MusicTrackDef",
+      "comment": "The Rain Previously Known as Purple\nskymeadow",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song14",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong16",
+      "type": "MusicTrackDef",
+      "comment": "Hydrophobia\nfrozenwall boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song16",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong21",
+      "type": "MusicTrackDef",
+      "comment": "Petrichor V\nmysteryspace",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song21",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong22",
+      "type": "MusicTrackDef",
+      "comment": "Köppen As Fuck\nwispgraveyard boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song22",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong23",
+      "type": "MusicTrackDef",
+      "comment": "Antarctic Oscillation\nskymeadow boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song23",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong24",
+      "type": "MusicTrackDef",
+      "comment": "Final Stage",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song24",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong25",
+      "type": "MusicTrackDef",
+      "comment": "Final Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / Song25",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong_Habitat",
+      "type": "MusicTrackDef",
+      "comment": "Habitat\n",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song02",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong_HelminthBoss",
+      "type": "MusicTrackDef",
+      "comment": "Helmnith Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song06",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong_HelminthRoost",
+      "type": "MusicTrackDef",
+      "comment": "Helminth",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song05",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong_Lakes&HabitatBoss",
+      "type": "MusicTrackDef",
+      "comment": "Lakes/LakesNight & Habitat/HabitatFall Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song08",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong_LakesGameplay",
+      "type": "MusicTrackDef",
+      "comment": "Lakes/LakesNight",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song07",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong_LemurianTemple",
+      "type": "MusicTrackDef",
+      "comment": "Lemuriantemple",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song01",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong_LemurianTempleBoss",
+      "type": "MusicTrackDef",
+      "comment": "LemurianTemple Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song04",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong_Meridian",
+      "type": "MusicTrackDef",
+      "comment": "Meridian",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song10",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong_MeridianFSB",
+      "type": "MusicTrackDef",
+      "comment": "False Son Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song03",
+        "Music_system / Bossfight"
+      ]
+    },
+    {
+      "name": "muSong_Village",
+      "type": "MusicTrackDef",
+      "comment": "Village\n",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song09",
+        "Music_system / Gameplay"
+      ]
+    },
+    {
+      "name": "muSong_VillageBoss",
+      "type": "MusicTrackDef",
+      "comment": "Village Boss",
+      "bank": "Music",
+      "states": [
+        "gameplaySongChoice / DLC2_Song04",
+        "Music_system / Bossfight"
+      ]
+    }
+  ],
+  "teleporter_sounds": [
+    {
+      "spawn_card": "iscLunarTeleporter",
+      "prefab": "LunarTeleporter Variant",
+      "sounds": [
+        {
+          "object": "IdleToChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_ui_teleporter_activate"
+        },
+        {
+          "object": "IdleToChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_rumble"
+        },
+        {
+          "object": "ChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "ChargedEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "ParticlesSphereInward",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_rumble"
+        },
+        {
+          "object": "ShakeEmitter",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "CatastropheIdleToChargingEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "CatastropheChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "CatastropheChargedEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "CatastropheEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_obj_itemShip_fire_loop"
+        },
+        {
+          "object": "CatastropheEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Stop_obj_itemShip_fire_loop"
+        }
+      ],
+      "music_overrides": []
+    },
+    {
+      "spawn_card": "iscLunarTeleporterSkipCharge",
+      "prefab": "LunarTeleporter Variant, SkipCharge",
+      "sounds": [
+        {
+          "object": "IdleToChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_ui_teleporter_activate"
+        },
+        {
+          "object": "IdleToChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_rumble"
+        },
+        {
+          "object": "ChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "ChargedEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "ParticlesSphereInward",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_rumble"
+        },
+        {
+          "object": "ShakeEmitter",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "CatastropheIdleToChargingEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "CatastropheChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "CatastropheChargedEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "CatastropheEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_obj_itemShip_fire_loop"
+        },
+        {
+          "object": "CatastropheEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Stop_obj_itemShip_fire_loop"
+        }
+      ],
+      "music_overrides": []
+    },
+    {
+      "spawn_card": "iscTeleporter",
+      "prefab": "Teleporter1",
+      "sounds": [
+        {
+          "object": "IdleToChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_ui_teleporter_activate"
+        },
+        {
+          "object": "IdleToChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_rumble"
+        },
+        {
+          "object": "ChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "ChargedEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "ParticlesSphereInward",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_rumble"
+        },
+        {
+          "object": "ShakeEmitter",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "CatastropheIdleToChargingEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "CatastropheChargingEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_boss_spawn_radius_appear"
+        },
+        {
+          "object": "CatastropheChargedEffect",
+          "component": "RTPCController",
+          "field": "akSoundString",
+          "value": "Play_golem_laser_fire"
+        },
+        {
+          "object": "CatastropheEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Play_obj_itemShip_fire_loop"
+        },
+        {
+          "object": "CatastropheEffect",
+          "component": "AkEvent",
+          "field": "data",
+          "value": "Stop_obj_itemShip_fire_loop"
+        }
+      ],
+      "music_overrides": []
     }
   ]
 }

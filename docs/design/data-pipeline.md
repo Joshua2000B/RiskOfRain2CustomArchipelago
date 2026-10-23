@@ -35,6 +35,8 @@ Runs after the catalogs load (`RoR2Application.onLoadFinished`) and writes JSON 
 | `survivors[].skill_slots` (M9) | each survivor's skill slots: slot (primary/secondary/utility/special, or the slot's own name for passives), family, variants with their unlockable, default variant | `SkillLocator` + `GenericSkill` |
 | `interactables` (M6) | every InteractableSpawnCard: prefab, display-name token, English name, cost, director cost, spawn limit, components | Addressables |
 | `portal_spawners` (M4) | every `PortalSpawner` on teleporters, shrines and mission prefabs: which portal, spawn chance, valid stages and stage tiers, minimum cleared stages, required and banned event flags, required expansion, and the component that drives it | Addressables |
+| `music_tracks` (M10) | every music track: name, comment (often the song title), sound bank and the Wwise states it sets; scenes also list their `main_track` and `boss_track` | `MusicTrackCatalog`, `SceneCatalog` |
+| `teleporter_sounds` (M10) | every Wwise event, state and sound name on the teleporter prefabs | Addressables |
 | `endings` | GameEndingDef cachedName, isWin | `GameEndingCatalog` |
 | `meta` | game build id, mod version, dump time | |
 
