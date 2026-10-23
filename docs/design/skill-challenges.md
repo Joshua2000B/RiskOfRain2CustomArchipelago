@@ -1,6 +1,8 @@
 # Design: default skill lock and shuffle (M9)
 
-Status: **proposals for review** (2026-10-21). Nothing here is built yet.
+Status: **second pass for review** (2026-10-22). Nothing here is built yet. Your edits from the
+first review are kept; my additions are marked **new**, and suggested replacements are marked
+**replace** with your original in the notes.
 
 ## The options
 
@@ -9,208 +11,227 @@ Status: **proposals for review** (2026-10-21). Nothing here is built yet.
 - **Default skill shuffle:** each slot starts with a random skill of that slot; every other skill of
   the slot (the default included) is an item.
 - **Both:** one random primary to start; everything else is an item.
+- Survivors with only one primary always start with it (marked N/A below).
+- Skills that already have an unlock challenge (Phase Blast, Ballista, …) keep it.
 
-Each newly shuffled skill gets a custom challenge (a location) so the pool stays balanced. With the
-lock alone that's 60 challenges (secondary, utility, special); the shuffle adds the 20 primaries
-(and MUL-T's second primary). Skills that already have an unlock challenge (Phase Blast, Ballista,
-…) keep it.
+### Special cases (decided 2026-10-22)
+
+| Survivor | Rule |
+|---|---|
+| Captain | All four Supply Beacons start locked, including Healing and Shocking (normally free). Orbital Supply Beacon is always equipped but can't be used until at least one beacon is unlocked. Healing and Shocking get challenges; Resupply and Hacking keep theirs. |
+| Acrid | The passive starts as Poison or Blight (random); the other is an item. Poison gets a challenge; Blight keeps its own. |
+| Operator | Starts with one drone (Gunner Drone Mk 2 or Healing Drone Mk 2) in both drone slots; the others are items. Gunner and Healing Mk 2 get challenges; Transport Drone Mk 2 keeps its own. |
+| Acolyte | Starts with a random one of N'kuhana's Grace / N'kuhana's Favor (the passive); the other is an item. Both get challenges. (Assumed "Misc" means this passive, see question 1.) |
+| MUL-T | The second primary always follows the default; both slots can only hold primaries you have. Retool (default special) is an item, so switching needs it, and the two primaries can only differ once a second primary is unlocked. Auto-Nailgun and Rebar Puncher are both free primaries, so both get challenges. |
+| Everyone else | Passives are left alone. |
 
 ## Rules for the challenges
 
 - Played **as that survivor**, but they never need the skill itself (you may not have it yet):
-  the skill is the theme, not the requirement.
-- Built from a small set of trackers (below), so numbers are easy to tune.
+  the skill is the theme. Where a challenge needs something else (an item, an interactable, a
+  monster, a passive), logic requires it; noted per challenge.
 - Kills by your minions count as yours unless a challenge says otherwise.
-
-### Trackers they need
-
-Existing (M4): `run_kills`, `kill_burst`, `fast_boss`, `run_interactions`. New:
-
-| Tracker | Meaning |
-|---|---|
-| kill filters | `run_kills` gains filters: in one **stage** instead of one run; `min_distance` / `max_distance` (metres between you and the victim); `airborne` (you're in the air); `flying` (the victim flies); `low_health` (you're below 50% health); `dot` (killed by damage over time: burn, bleed, poison); `frozen` (victim frozen); `one_hit` (victim went from full health to dead in one hit); `minions_only` (only your allies' kills) |
-| `no_damage_teleporter` | finish a teleporter event without taking damage |
-| `skill_uses` | use a skill slot N times in one stage |
-| `items_held` | hold N items at once |
-| `healing` | heal N times your maximum health in one run |
-| `fast_boss` | gains `low_health` (kill it while below 50% health) and `one_hit` |
 
 ## Proposals
 
-P = primary, S = secondary, U = utility, R = special. Numbers are first guesses.
+P = primary, S = secondary, U = utility, R = special, X = passive / extra slot.
 
 ### Commando
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Double Tap | N/A | No alternate primaries - will always be unlocked |
-| S | Phase Round | Line Them Up | Kill 4 enemies within half a second. |
-| U | Tactical Dive | Hit the Deck | Take fall damage down to 1 health, then survive for 5 seconds after. |
-| R | Suppressive Fire | Suppression | Apply 3 debufs to an enemy. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Double Tap | N/A | Only primary; always unlocked. | |
+| S | Phase Round | Line Them Up | Kill 4 enemies within half a second. | Only kill burst left in the list. |
+| U | Tactical Dive | Hit the Deck | Take fall damage that drops you to 1 health, then survive 5 more seconds. | Feasible: fall damage can't kill, it stops at 1 health. Needs a big enough fall for your health. |
+| R | Suppressive Fire | Suppression | Have 3 different debuffs on one enemy at the same time. | Needs debuff items (Tri-Tip Dagger, Ignition Tank, …). |
 
 ### Huntress
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Strafe | Eagle Eye | Kill 3 different types of enemies within 1 second. |
-| S | Laser Glaive | Ricochet | Kill 5 enemies within 1 second. |
-| U | Blink | Can't Touch This | Any time after looping, go 2 minutes without taking damage. |
-| R | Arrow Rain | Downpour | Kill 25 flying enemies in a single run. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Strafe | Eagle Eye | Kill 3 different types of enemies within 1 second. | |
+| S | Laser Glaive | Ricochet (**replace**) | Kill 10 enemies with critical hits within 10 seconds. | Your original (5 kills in 1 second) was the same as Commando's Line Them Up. |
+| U | Blink | Can't Touch This | After looping, go 2 minutes without taking damage. | |
+| R | Arrow Rain | Downpour | Kill 25 flying enemies in a single run. | |
 
 ### Bandit
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Burst | Buckshot | Kill an enemy with an exploding pot or barrel. |
-| S | Serrated Dagger | Hemorrhage | Kill 15 enemies with damage over time in a single run. |
-| U | Smoke Bomb | Vanishing Act | Finish a teleporter event without taking damage. |
-| R | Lights Out | Dead Man's Hand | Kill 10 boss monsters in a single run. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Burst | Buckshot | Kill an enemy with an exploding pot or fuel cell. | Verify in game: the kill has to be credited to the explosion (the pot's or cell's body). Logic needs a stage that has them (Abandoned Aqueduct's pots). |
+| S | Serrated Dagger | Hemorrhage | Kill 15 enemies with damage over time in a single run. | |
+| U | Smoke Bomb | Backstabber (**replace**) | Kill 20 enemies from behind in a single run. | Your original (teleporter event without damage) is the base game's "Flawless". Bandit's backstabs always crit, so it fits. |
+| R | Lights Out | High Roller (**replace**) | Succeed at a Shrine of Chance 3 times in a row. | Your original (10 bosses in a run) is close to the base game's "Blockade Breaker" (15). A gambler's mirror of "Is This Bugged?". Needs the Shrine of Chance. |
 
 ### MUL-T
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Auto-Nailgun | Nail Storm | Achieve an attack speed of X (you can fill in the speed). |
-| P (second) | Rebar Puncher | Pinned | Defeat 10 Brass Contraptions in a single run. |
-| S | Blast Canister | Demolition | Kill a boss using an equipment. |
-| U | Transport Mode | Freight Train | Hold 5 Rose Bucklers at once. |
-| R | Retool | Multitool | Pick up 5 different equipment throughout a run. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Auto-Nailgun | Nail Storm | Reach +300% attack speed. | The base game's "Rapidfire" is +200%, so +300% keeps it distinct. |
+| P | Rebar Puncher | Pinned | Defeat 10 Brass Contraptions in a single run. | Logic: Brass Contraption's spawns. |
+| S | Blast Canister | Demolition (**replace**) | Kill a teleporter boss within 5 seconds of using your equipment. | Your original (kill a boss *with* an equipment) can't be told apart reliably: most equipment damage isn't marked as equipment. |
+| U | Transport Mode | Freight Train | Hold 5 Rose Bucklers at once. | |
+| R | Retool | Multitool (**replace**) | Carry two equipment at once, one of them Lunar. | Your original (5 different equipment in a run) is close to the base game's "Experimenting". Only MUL-T has two equipment slots. Logic: a Lunar equipment source (Lunar Pod or the Bazaar). |
 
 ### Engineer
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Bouncing Grenades | If You Want Something Done... | Complete a stage without placing a turret. |
-| S | Pressure Mines | Minefield | Complete a teleporter event without moving. |
-| U | Bubble Shield | Fortress | Purchase 3 Gunner Turrets in a single run. |
-| R | TR12 Gauss Auto-Turret | Overwatch | Have your allies kill 100 enemies in a single run. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Bouncing Grenades | If You Want Something Done... | Complete a stage without placing a turret. | |
+| S | Pressure Mines | Minefield | Complete a teleporter event without moving (staying within 2 m of where it started). | |
+| U | Bubble Shield | Fortress (**replace**) | Finish a teleporter event with 4 or more allies alive inside the zone. | Your original (buy 3 Gunner Turrets in a run) is close to the base game's "Automation Activation" (6 turrets). |
+| R | TR12 Gauss Auto-Turret | Overwatch | Have your allies kill 100 enemies in a single run. | |
 
 ### Artificer
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Flame Bolt | Kindling | Have up to 5 stacks of burn. |
-| S | Charged Nano-Bomb | Overcharged | Have 50% or more shields. |
-| U | Snapfreeze | Cold Snap | Activate the teleporter on a stage without killing a single enemy. |
-| R | Flamethrower | Firestorm | Have three enemies die to fire damage within a second of each other. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Flame Bolt | Kindling | Have 5 stacks of burn on one enemy. | |
+| S | Charged Nano-Bomb | Overcharged | Have shields worth at least 50% of your total health. | |
+| U | Snapfreeze | Cold Snap | Fully charge the teleporter without killing a single enemy. | Changed "activate" to "fully charge": just starting it without kills would be easy. Say if you meant activate. |
+| R | Flamethrower | Firestorm | Have 3 enemies die to fire damage within 1 second of each other. | |
 
 ### Mercenary
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Laser Sword | N/A | No alternate primaries - will always be unlocked |
-| S | Whirlwind | Updraft | Kill 15 enemies while airborne in a single run. |
-| U | Blinding Assault | Dash Strike | While sprinting and without stopping, kill 5 enemies within 5 seconds. |
-| R | Eviscerate | Execution | Kill 3 elite enemies within 5 seconds. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Laser Sword | N/A | Only primary; always unlocked. | |
+| S | Whirlwind | Updraft | Kill 15 enemies while airborne in a single run. | Similar in spirit to Artificer's "Orbital Bombardment" (15 kills in one airtime), but over a whole run. Fine to keep. |
+| U | Blinding Assault | Dash Strike | While sprinting and without stopping, kill 5 enemies within 5 seconds. | |
+| R | Eviscerate | Execution | Kill 3 elite enemies within 5 seconds. | |
 
 ### REX
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | DIRECTIVE: Inject | N/A | No alternate primaries - will always be unlocked |
-| S | Seed Barrage | Med Team | Control 3 healing drones at once. |
-| U | DIRECTIVE: Disperse | Recurse | Repair the Broken Robot with a Fuel Array. |
-| R | Tangling Growth | Photosynthesis | Heal 20000 health across a single run. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | DIRECTIVE: Inject | N/A | Only primary; always unlocked. | |
+| S | Seed Barrage | Med Team | Control 3 Healing Drones at once. | Needs the Healing Drone. |
+| U | DIRECTIVE: Disperse | Uprooted (**replace**) | Kill 10 enemies while they're knocked into the air, in a single run. | Your original (repair the broken robot) is the base game's "Power Plant". Counts ground enemies killed while airborne (not flyers). |
+| R | Tangling Growth | Photosynthesis | Heal 20,000 health in a single run. | |
 
 ### Loader
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Knuckleboom | N/A | No alternate primaries - will always be unlocked |
-| S | Grapple Fist | Boxing Match | Kill a Parent in a single hit. |
-| U | Charged Gauntlet |  |  |
-| R | M551 Pylon |  |  |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Knuckleboom | N/A | Only primary; always unlocked. | |
+| S | Grapple Fist | Boxing Match | Kill a Parent in a single hit. | Needs a lot of damage; late-game. Logic: Parent's spawns. |
+| U | Charged Gauntlet | Iron Will (**new**) | Have barrier equal to your full health. | Loader's passive gives barrier on hit; Topaz Brooch and Aegis help. |
+| R | M551 Pylon | Short Circuit (**new**) | Kill 5 Overloading elites in a single run. | |
 
 ### Acrid
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Vicious Wounds | N/A | No alternate primaries - will always be unlocked |
-| S | Neurotoxin | Plague Bearer | Get a boss monster to 1 HP using only Poison and Posonous abilities |
-| U | Caustic Leap | Famine | Inflict Blight 500 total times. |
-| R | Epidemic |  |  |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Vicious Wounds | N/A | Only primary; always unlocked. | |
+| X | Poison (passive) | Toxicity (**new**) | Have 15 enemies poisoned at the same time. | |
+| S | Neurotoxin | Plague Bearer | Bring a boss to 1 health using only poison. | Feasible but tracked per boss: any non-poison damage to it disqualifies that boss. Needs the Poison passive. |
+| U | Caustic Leap | Famine | Inflict Blight 500 total times. | Needs the Blight passive. Like the base game's "Pandemic" (Poison 1000 times), but for Blight. |
+| R | Epidemic | Patient Zero (**new**) | Kill a boss with damage over time (the killing blow). | |
 
 ### Captain
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Vulcan Shotgun | N/A | No alternate primaries - will always be unlocked |
-| S | Power Tazer | Shock Therapy | Kill 10 stunned monsters in a single run. |
-| U | Orbital Probe |  |  |
-| R | Orbital Supply Beacon |  |  |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Vulcan Shotgun | N/A | Only primary; always unlocked. | |
+| S | Power Tazer | Shock Therapy | Kill 10 stunned or shocked monsters in a single run. | |
+| U | Orbital Probe | Strategic Strike (**new**) | Kill a teleporter boss from at least 50 m away. | |
+| R | Orbital Supply Beacon | N/A | Always equipped (beacons are the items). | |
+| X | Beacon: Healing | Medic! (**new**) | Go from below 10% health to full health within 5 seconds. | |
+| X | Beacon: Shocking | Lockdown (**new**) | Have 8 enemies stunned or shocked at the same time. | |
 
 ### Railgunner
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | XQR Smart Round System | N/A | No alternate primaries - will always be unlocked |
-| S | M99 Sniper | Long Shot | Kill 10 enemies from at least 80 m away in a single run. |
-| U | Concussion Device |  |  |
-| R | Supercharge | Highly Trained | Default any phase of a final boss by hitting a weak point. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | XQR Smart Round System | N/A | Only primary; always unlocked. | |
+| S | M99 Sniper | Long Shot | Kill 10 enemies from at least 80 m away in a single run. | |
+| U | Concussion Device | High Ground (**new**) | Kill 20 enemies from at least 20 m above them in a single run. | |
+| R | Supercharge | Highly Trained | Defeat any phase of a final boss with a weak-point hit. | Weak points are only hit through Railgunner's scope, so this needs a sniper secondary (M99 or HH44): logic requires one. "Default" read as "defeat". |
 
 ### Void Fiend
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Drown | N/A | No alternate primaries - will always be unlocked |
-| S | Flood | Payback | Defeat the Voidling. |
-| U | Trespass | No Pain No Gain | Complete a run without picking up any healing items. |
-| R | Suppress | Corrupted | Hold ten Void items at once. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Drown | N/A | Only primary; always unlocked. | |
+| S | Flood | Payback | Defeat the Voidling. | |
+| U | Trespass | No Pain No Gain | Win a run without picking up any healing items. | Needs a list of healing items (Medkit, Monster Tooth, Bustling Fungus, Leeching Seed, Harvester's Scythe, Rejuvenation Rack, …). Related to the base game's "Naturopath", but stricter. |
+| R | Suppress | Corrupted | Hold 10 void items at once. | |
 
 ### Seeker
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Spirit Punch | N/A | No alternate primaries - will always be unlocked |
-| S | Unseen Hand | Detachment | Complete three stages without picking up any items. |
-| U | Sojourn | Enlightenment | Die and come back 5 times in a single run. |
-| R | Meditate | The Mission | Activate 4 different Newt Altars in a single run. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Spirit Punch | N/A | Only primary; always unlocked. | |
+| S | Unseen Hand | Detachment | Complete three stages in a row without picking up any items. | |
+| U | Sojourn | Enlightenment | Die and come back 5 times in a single run. | Needs extra lives (Dio's Best Friend, Shrine of Shaping). |
+| R | Meditate | The Mission | Activate 4 different Newt Altars in a single run. | Near the base game's "Newtist" (8 unique altars over all runs); fine as a single-run version. Needs Newt Altars. |
 
 ### False Son
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Club of the Forsaken | N/A | No alternate primaries - will always be unlocked |
-| S | Lunar Spikes |  |  |
-| U | Step of the Brothers | Gilded | Hold 2 Halcyon Seeds |
-| R | Laser of the Father | Familiar | Defeat the False Son |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Club of the Forsaken | N/A | Only primary; always unlocked. | |
+| S | Lunar Spikes | Apostate (**new**) | Cleanse 5 Lunar items at a Cleansing Pool in a single run. | Needs the Cleansing Pool and Lunar items. |
+| U | Step of the Brothers | Gilded | Hold 2 Halcyon Seeds. | Two Aurelionite kills: a long run. |
+| R | Laser of the Father | Familiar | Defeat the False Son. | |
 
 ### CHEF
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Dice | N/A | No alternate primaries - will always be unlocked |
-| S | Sear |  |  |
-| U | Roll |  |  |
-| R | Glaze |  |  |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Dice | N/A | Only primary; always unlocked. | |
+| S | Sear | Well Done (**new**) | Kill a boss while it's burning. | |
+| U | Roll | Dinner Rush (**new**) | Kill 50 enemies during a single teleporter event. | |
+| R | Glaze | Full Course (**new**) | Defeat 3 bosses in a single stage. | Shrine of the Mountain makes it likely. |
 
 ### Operator
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | H3-11 OCR Custom | N/A | No alternate primaries - will always be unlocked |
-| S | ADMIN-OVERRIDE | Drone Strike | Recruit a Legendary drone |
-| U | Ascent Protocol | Need a Lift? | Have three enemies lifted at the same time by Transport drones. |
-| R | Ejection Core |  |  |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | H3-11 OCR Custom | N/A | Only primary; always unlocked. | |
+| S | ADMIN-OVERRIDE | Drone Strike | Recruit a legendary drone. | Which drones count as legendary? I'd take the TC-280 Prototype and the other most expensive drones; to confirm in game data. |
+| U | Ascent Protocol | Need a Lift? | Have three enemies lifted at the same time by Transport Drones. | Verify in game that a lifted enemy can be detected. Needs the Transport Drone. |
+| R | Ejection Core | Core Fusion (**new**) | Use a Drone Combiner Station 3 times in a single run. | Needs the Drone Combiner. |
+| X | Gunner Drone Mk 2 | Firing Line (**new**) | Have your allies land the killing blow on 3 bosses in a single run. | |
+| X | Healing Drone Mk 2 | Patched Up (**new**) | Repair 3 Healing Drones in a single run. | Needs the Healing Drone. |
 
 ### Drifter
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Blunt Force | N/A | No alternate primaries - will always be unlocked |
-| S | Cleanup | Tidy Up | Open all chest variants in a single run. |
-| U | Repossess | Repo Man | Hold 50 items at once. |
-| R | Salvage | Scrap Value | Hold a scrap of each tier at once. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Blunt Force | N/A | Only primary; always unlocked. | |
+| S | Cleanup | Tidy Up | Open 6 different kinds of chests in a single run. | Changed from "all chest variants": with the DLCs there are over a dozen, several rare. |
+| U | Repossess | Repo Man | Hold 50 items at once. | |
+| R | Salvage | Scrap Value | Hold a scrap of each tier at once (white, green, red, yellow). | Needs the Scrapper. |
 
 ### Acolyte
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Blade Slice | N/A | No alternate primaries - will always be unlocked |
-| S | Bola Throw | Bring Me Their Souls | Kill 30 Wisps in a single run |
-| U | Blade Sling |  |  |
-| R | Sacrifice | Devotion | Kill 20 enemies while below 25% health in a single run. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Blade Slice | N/A | Only primary; always unlocked. | |
+| X | N'kuhana's Grace | Unbroken (**new**) | Go 5 minutes without dropping below 50% health. | |
+| X | N'kuhana's Favor | Hallowed (**new**) | Complete a trial in the Winnowings. | Needs the Winnowings (and the Ritual Gong with interactable shuffle). |
+| S | Bola Throw | Bring Me Their Souls | Kill 30 Wisps in a single run. | Lesser Wisps (Greater Wisps too?). |
+| U | Blade Sling | Soul Collector (**new**) | Kill 10 different types of monsters in a single stage. | |
+| R | Sacrifice | Devotion | Kill 20 enemies while below 25% health in a single run. | |
 
 ### Enforcer
-| Slot | Default skill | Challenge | Task |
-|---|---|---|---|
-| P | Trenchbroom |  |  |
-| S | Steel Protection | Hold the Line | Finish a stage without taking damage. |
-| U | Shield Tackle |  |  |
-| R | Rally Point |  | Kill a teleporter boss while below 10% health. |
+| Slot | Skill | Challenge | Task | Notes |
+|---|---|---|---|---|
+| P | Trenchbroom | Point Blank (**new**) | Kill 30 enemies within 5 m in a single run. | |
+| S | Steel Protection | Hold the Line | Finish a stage without taking damage. | |
+| U | Shield Tackle | Tank (**new**) | Take 2,000 damage during a single teleporter event and survive it. | |
+| R | Rally Point | Last Stand | Kill a teleporter boss while below 10% health. | Named it from your table's blank. |
+
+## Trackers this needs
+
+Existing (M4): `run_kills`, `kill_burst`, `fast_boss`, `run_interactions`, `drones_at_once`.
+
+New, grouped:
+- **Kill filters:** per stage / per run / during a teleporter event; distance (min, and height
+  above); victim flying, airborne (knocked up), burning, poisoned, stunned or shocked, Overloading
+  elite, behind you (backstab); critical hit; damage over time; fire damage; weak-point hit; one hit
+  from full health; boss; your allies only; while you're sprinting or below some health; specific
+  monster (Brass Contraption, Wisp, Parent); different monster types.
+- **States held:** attack speed, shields share, barrier share, items held (all, of a kind, of a
+  tier, scrap per tier, void items), two equipment one Lunar, drones of a kind, debuffs on one
+  enemy, burn stacks on one enemy, enemies poisoned/stunned at once, allies alive in the zone.
+- **Events:** stage completed without placing a turret / without picking up items (3 stages) /
+  without damage; teleporter event without moving / without killing / taking N damage; fall
+  damage to 1 health then survive; time without damage after looping; from below 10% to full health
+  quickly; Shrine of Chance successes in a row; Newt Altars activated; chest kinds opened; Lunar items
+  cleansed; Drone Combiner uses; Healing Drones repaired; revives; Blight applications (lifetime);
+  boss brought to 1 health by poison only; trial completed; run won without healing items; legendary
+  drone recruited; enemies lifted by Transport Drones; boss killed within N seconds of using
+  equipment; 3 bosses in a stage; Voidling and False Son defeated; 2 Halcyon Seeds held; healing total.
+
+That's a lot of small trackers, but each is a few lines in the existing custom-challenge code.
 
 ## Open questions
 
-1. **Passive slots** (Acrid's Poison, Railgunner's Magnetic Accelerator, Void Fiend's corruption,
-   CHEF's Kiss, False Son's Lunar Tampering, Seeker's Inner Strength, Drifter's Trash to Treasure,
-   Acolyte's Grace, Enforcer's Big Man): my suggestion is to leave them alone (most have only one
-   option, and losing a passive changes a survivor more than losing a skill). Acrid's Blight already
-   has its own unlock challenge.
-2. **Free alternates** (MUL-T's Rebar Puncher in the second primary slot, Acolyte's N'kuhana's
-   Favor passive): treat them like defaults (items with a challenge each, as proposed for Rebar
-   Puncher)?
-3. **MUL-T's two primary slots:** with the lock, should MUL-T keep both default primaries (he
-   swaps between them with Retool)? My suggestion: yes.
-4. Several challenges repeat a pattern across survivors (kill bursts, distance kills, no-damage
-   teleporters). Fine as a starting point, or should every survivor's set be distinct?
+1. **Acolyte's "Misc"**: is it the passive (N'kuhana's Grace / Favor), which I assumed, or the
+   hidden transformation slot (Dark Summons, or Anima Echo, which already has an unlock challenge)?
+2. **Operator's "legendary drone"**: which drones count?
+3. The **replace** rows: keep my version or yours?
+4. Artificer's **Cold Snap**: "fully charge" (my reading) or just "activate"?
