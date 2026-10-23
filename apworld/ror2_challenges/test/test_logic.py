@@ -447,7 +447,7 @@ class TestDefaultSkillShuffle(RoR2ChallengesTestBase):
         for slot in ("Double Tap", ):
             self.assertIn(f"Skill: Commando - {slot}", start)
         for options in (["Phase Round", "Phase Blast"], ["Tactical Dive", "Tactical Slide"],
-                        ["Suppressive Fire", "Frag Grenade"]):
+                        ["Suppressive Fire", "Frag Grenade", "Sabotage"]):
             self.assertEqual(len({f"Skill: Commando - {o}" for o in options} & start), 1)
 
     def test_two_slot_groups_start_with_two_different_skills(self) -> None:

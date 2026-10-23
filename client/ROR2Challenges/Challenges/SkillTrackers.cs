@@ -601,6 +601,15 @@ namespace ROR2Challenges.Challenges
 #pragma warning restore CS0618
                     return held.Count >= 2 && held.Any(def => def.isLunar) ? 1 : 0;
                 }
+                case "drone_tier":
+                {
+                    // A drone's tier is 1 + the hidden upgrade items the Drone Combiner gives it.
+                    var local = CustomChallenges.LocalMaster;
+                    return CharacterMaster.readOnlyInstancesList
+                        .Where(m => m && local && m.minionOwnership.ownerMaster == local && m.inventory)
+                        .Select(m => 1 + m.inventory.GetItemCountEffective(DLC3Content.Items.DroneUpgradeHidden))
+                        .DefaultIfEmpty(0).Max();
+                }
                 case "drones_of":
                 {
                     var local = CustomChallenges.LocalMaster;

@@ -1549,14 +1549,12 @@
   },
   "skillch:DroneTech:Ejection Core": {
    "name": "Operator: Core Fusion",
-   "description": "Use a Drone Combiner Station 3 times in a single run.",
+   "description": "Combine a drone to Tier 3.",
    "theme": "DroneTech",
    "survivor": "DroneTech",
-   "type": "interactions",
-   "count": 3,
-   "tokens": [
-    "DRONE_COMBINER_NAME"
-   ]
+   "type": "state",
+   "stat": "drone_tier",
+   "value": 3
   },
   "skillch:DroneTech:Gunner Drone Mk 2": {
    "name": "Operator: Firing Line",
@@ -1741,11 +1739,11 @@
   },
   "skillch:Loader:M551 Pylon": {
    "name": "Loader: Short Circuit",
-   "description": "Kill 5 Overloading elites in a single run.",
+   "description": "Kill 10 Overloading elites in a single run.",
    "theme": "Loader",
    "survivor": "Loader",
    "type": "kills",
-   "count": 5,
+   "count": 10,
    "affix": "AffixBlue"
   },
   "skillch:Mage:Flame Bolt": {

@@ -308,5 +308,7 @@ skills yet.
 | Highly Trained never counted | Railgunner's weak points come from its own snipe event, not the damage type; any phase counts now. |
 | Captain: console spam about SupplyDrop1Skill max stock | Beacon slots are no longer overridden (only the Orbital Supply Beacon is disabled). |
 | MUL-T Multitool, Captain Lockdown | Replaced by Toolbox and Hold the Fort. |
+| Short Circuit: 5 kills instead of 10 | Copied wrong from this doc; now 10. |
+| Core Fusion: built the earlier version (3 Drone Combiner uses) | Now "Combine a drone to Tier 3", as agreed: a drone's tier is 1 + the times it was combined. |
 | Retest: Short Circuit counted early | A death now counts once at most; each counted kill is logged ("Challenge progress: ..."). |
 | Retest: Hold the Fort never counted | The zone grows from nothing when the event starts, so you were "outside" at once. Leaving only counts after the first 3 seconds. |

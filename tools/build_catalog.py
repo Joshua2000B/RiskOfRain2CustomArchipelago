@@ -65,7 +65,8 @@ SKILL_TRACKER_FIELDS = {
     "interactions": {"count", "tokens", "distinct"},
 }
 SKILL_TRACKER_STATS = {"attack_speed", "shield_share", "barrier_share", "items", "item", "void_items", "scrap_tiers",
-                       "lunar_equipment_pair", "drones_of", "burn_stacks", "debuffs_on_enemy", "enemies_stunned"}
+                       "lunar_equipment_pair", "drones_of", "burn_stacks", "debuffs_on_enemy", "enemies_stunned",
+                       "drone_tier"}
 SKILL_TRACKER_EVENTS = {"fall_survive", "no_damage_after_loop", "chance_streak", "stage_no_turret", "teleporter_still",
                         "teleporter_allies", "teleporter_no_kills", "healing_total", "poison_boss", "blight_total",
                         "heal_recover", "win_no_healing_items", "stages_no_pickups", "revives", "above_health_time",
