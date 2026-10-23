@@ -193,6 +193,25 @@ class NextStageChoice(Choice):
     default = 0
 
 
+class DefaultSkillLock(Toggle):
+    """
+    Survivors start with only their default primary skill. Their default secondary, utility and
+    special are items, each with its own challenge (a check). Captain also starts without any Supply
+    Beacon; Acrid starts with Poison or Blight, Operator with one random drone, Acolyte with a random
+    passive.
+    """
+    display_name = "Default Skill Lock"
+
+
+class DefaultSkillShuffle(Toggle):
+    """
+    Each skill slot starts with a random skill of that slot instead of the default one; the other
+    skills of the slot (the default included) are items. Skills that are free in the base game get
+    their own challenge. With Default Skill Lock as well, only the primary slot starts filled.
+    """
+    display_name = "Default Skill Shuffle"
+
+
 class Skins(Choice):
     """
     fill: skins fill otherwise empty item slots; skins that don't fit are given at the start.
@@ -230,6 +249,8 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     interactable_shuffle: InteractableShuffle
     stage_tier_shuffle: StageTierShuffle
     next_stage_choice: NextStageChoice
+    default_skill_lock: DefaultSkillLock
+    default_skill_shuffle: DefaultSkillShuffle
     skins: Skins
     challenge_lunar_coins: ChallengeLunarCoins
 
@@ -239,7 +260,8 @@ option_groups = [
     OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings, GoalFinalBosses, GoalExploration]),
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
                            SplitVariants]),
-    OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, Skins, ChallengeLunarCoins]),
+    OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
+                          DefaultSkillShuffle, Skins, ChallengeLunarCoins]),
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
 ]
 

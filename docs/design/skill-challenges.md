@@ -1,6 +1,7 @@
 # Design: default skill lock and shuffle (M9)
 
-Status: **agreed** (2026-10-22), ready to implement. Reviewed twice; the decisions are at the end.
+Status: **built** (2026-10-22), waiting for the playtest. Reviewed twice; the decisions and the
+as-built notes are at the end.
 
 ## The options
 
@@ -236,3 +237,48 @@ That's a lot of small trackers, but each is a few lines in the existing custom-c
 - Cold Snap: fully charged (99%) without a kill.
 - Acrid's Poison and Captain's Shocking challenges were changed so they don't need the very thing
   they unlock (Toxic Waste; Lockdown without the Shocking beacon).
+
+## As built (2026-10-22)
+
+**Generation (apworld).** Options `default_skill_lock` and `default_skill_shuffle`. Every skill
+that is free in the base game is an item (87 in all, `Skill: <survivor> - <skill>`) with its
+challenge (category `default_skills`, included whenever either option is on). Starting skills:
+
+| Slot | Lock only | Shuffle only | Both |
+|---|---|---|---|
+| Primary | the default | a random primary | a random primary |
+| Secondary, utility, special | none | a random skill | none |
+| Acrid / Acolyte passive | random (Poison or Blight; Grace or Favor) | random | random |
+| Operator drones | Gunner or Healing Mk 2 | any of the three | any of the three |
+| Captain beacons | none | none | none |
+
+A random start that is an unlockable skill (Blight, Phase Blast, ...) is given as that skill's
+unlock item. Single-primary survivors always get their primary. Challenges that need another
+skill (Plague Bearer needs Poison; Highly Trained needs M99 Sniper or HH44 Marksman) or an
+interactable (Drone Strike needs one legendary drone) have that in logic.
+
+**Client.** Free skill variants get a stand-in unlockable that only exists in memory (never in the
+game's unlockable catalog or any profile), so the loadout screen shows them locked with "Received
+from Archipelago". Every other profile sees them unlocked. Loadouts move to the first unlocked
+skill of each slot; a slot with nothing unlocked keeps a locked skill, which in a run is replaced
+by Captain's "lost connection" skill so it can't be used. Captain's Orbital Supply Beacon is
+disabled the same way until a beacon is unlocked. Receiving a skill mid-run enables it at once;
+switching to it in the loadout works from the next run.
+
+**Tracker interpretations** worth checking in the playtest:
+
+- *Plague Bearer*: a poison tick that leaves a boss at 1 health (poison can't kill).
+- *Hallowed*: leaving a Winnowing through its exit counts as completing its trial (tagged `verify`).
+- *Minefield*: moving more than 2 m sideways during the teleporter event fails it (jumping is fine).
+- *Cold Snap*: the charge reaches 99% with no kill by you or your allies.
+- *Famine*: Blight applications are a lifetime total (kept in the progress file).
+- *Need a Lift?*: enemies riding a player-team drone's seat at the same time (tagged `verify`).
+- *Shock Therapy* counts stunned or shocked kills; *Lockdown* counts only stuns.
+- *Firestorm*: burn DoT kills, and kills by hits that ignite.
+
+**Not in logic yet (M12):** some base-game skill challenges need a default skill: Huntress's
+Finishing Touch (Laser Glaive), Bandit's Classic Man and B&E (Lights Out), Acrid's Pandemic
+(Poison), Captain's Smushed (a beacon), CHEF's Barbecued Bison (Sear), Seeker's Clear Mind
+(Meditate), Railgunner's Trickshot (Supercharge), False Son's Stare Them Down (Laser of the
+Father), Acolyte's Hit List (Sacrifice). With the lock or shuffle on, logic doesn't require those
+skills yet.

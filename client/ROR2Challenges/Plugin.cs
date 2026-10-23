@@ -57,7 +57,9 @@ namespace ROR2Challenges
             ChallengeObjects.Install();
             UnlockGate.Install();
             SurvivorGate.Install();
+            SkillGate.Install();
             CustomChallenges.Install();
+            SkillTrackers.Install();
             Interactables.InteractableGate.Install();
             KillTracker.Install();
             VisitTracker.Install();

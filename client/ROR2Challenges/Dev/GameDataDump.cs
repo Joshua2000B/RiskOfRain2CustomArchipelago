@@ -215,7 +215,7 @@ namespace ROR2Challenges.Dev
                         if (!family || family.variants == null) continue;
                         foreach (var variant in family.variants)
                         {
-                            if (!variant.unlockableDef || !variant.skillDef) continue;
+                            if (!variant.unlockableDef || Unlocks.SkillGate.IsStandIn(variant.unlockableDef) || !variant.skillDef) continue;
                             Add(variant.unlockableDef, new JObject
                             {
                                 ["kind"] = "skill",
@@ -288,7 +288,7 @@ namespace ROR2Challenges.Dev
                         ["skill"] = def ? def.skillName : null,
                         ["name"] = def ? En(def.skillNameToken) : null,
                         ["description"] = def ? En(def.skillDescriptionToken) : null,
-                        ["unlockable"] = variant.unlockableDef ? variant.unlockableDef.cachedName : null,
+                        ["unlockable"] = variant.unlockableDef && !Unlocks.SkillGate.IsStandIn(variant.unlockableDef) ? variant.unlockableDef.cachedName : null,
                     });
                 }
                 result.Add(new JObject

@@ -20,6 +20,12 @@ display_name_fixes:
   "「V??oid Fiend』": "Void Fiend"
   "「Voidling」": "Voidling"
   "’": "'"   # curly apostrophe (the DLC2 Bulwark's Ambry variants)
+  # Void Fiend's skill names
+  "『V??oid Co??rruption】": "Void Corruption"
+  "【D??row?n」": "Drown"
+  "『Floo?d」": "Flood"
+  "「?Tr?espass】": "Trespass"
+  "【Sup??ress』": "Suppress"
 
 ignored_survivors: [Heretic]
 
@@ -431,3 +437,137 @@ interactables_to_win: [LargeChest, LegendaryChest, MultishopCommon, MultishopUnc
 # Monsters that a Void Seed camp spawns (from dccsVoidCampMonsters) plus the Void Infestor: with
 # interactable shuffle, the Void Seed is another way to meet them.
 void_camp_monsters: [VoidMegaCrabBody, VoidJailerBody, NullifierBody, VoidBarnacleBody, VoidInfestorBody]
+
+# ---------------------------------------------------------------------------------------------
+# Default skills (M9, options default_skill_lock / default_skill_shuffle). Every skill you get for
+# free becomes an item ("Skill: <survivor> - <skill>"), so it needs a location: a challenge below,
+# keyed "<survivor>:<skill name>". See docs/design/skill-challenges.md.
+# ---------------------------------------------------------------------------------------------
+default_skills:
+  # Slot groups by skill family. primary/secondary/utility/special come from the survivor's
+  # SkillLocator; listed here are merged slots and extra slots. Families of one group share variants
+  # (they unlock together).
+  groups:
+    Toolbot: {primary: [ToolbotBodyPrimary1, ToolbotBodyPrimary2]}
+    Croco: {passive: [CrocoBodyPassiveFamily]}
+    Acolyte: {passive: [AcolytePassiveSkillFamily]}
+    Captain: {beacons: [CaptainSupplyDrop1SkillFamily, CaptainSupplyDrop2SkillFamily]}
+    DroneTech: {drones: [DroneTechPassiveSkillFamily1, DroneTechPassiveSkillFamily2]}
+  # Always available, never an item.
+  never_locked: [CaptainSpecialSkillFamily]
+  # How the extra groups start: random (any variant), random_free (a variant that is normally free;
+  # any variant with the shuffle) or none.
+  start: {passive: random, drones: random_free, beacons: none}
+
+# Tracker types (client Challenges/SkillTrackers.cs; tools/build_catalog.py checks the fields):
+#   kills    count kills; scope run|stage|teleporter; window: within N seconds; filters:
+#            boss, elite, affix (elite buff), monsters (bodies), attackers (killer bodies), min_distance,
+#            max_distance, height_above, flying, self_airborne (you are in the air), burning,
+#            stunned (or shocked), backstab, crit, dot, dot_types (a Burn type also counts ignite hits),
+#            weak_point, one_hit, minions_only, below_health, sprinting (one unbroken sprint),
+#            distinct_types
+#   boss     the teleporter boss defeated: within (s after it appeared), min_distance, below_health,
+#            after_equipment (s after using equipment)
+#   state    a condition held at some moment: stat attack_speed | shield_share | barrier_share |
+#            items | item | void_items | scrap_tiers | lunar_equipment_pair | drones_of | burn_stacks |
+#            debuffs_on_enemy | enemies_stunned; value; item; bodies
+#   event    named: fall_survive, no_damage_after_loop, chance_streak, stage_no_turret,
+#            teleporter_still, teleporter_allies, teleporter_no_kills, healing_total, poison_boss,
+#            blight_total, heal_recover, win_no_healing_items, stages_no_pickups, revives,
+#            above_health_time, trial_complete, stage_no_damage, teleporter_damage,
+#            lifted_by_transport
+#   interactions  count uses of interactables by name token (distinct: different kinds)
+skill_challenges:
+  # --- Commando
+  "Commando:Phase Round": {name: Line Them Up, description: Kill 4 enemies within half a second., tracker: {type: kills, count: 4, window: 0.5}}
+  "Commando:Tactical Dive": {name: Hit the Deck, description: "Take fall damage that drops you to 1 health, then survive 5 more seconds.", tracker: {type: event, event: fall_survive, seconds: 5}}
+  "Commando:Suppressive Fire": {name: Suppression, description: Have 3 different debuffs on one enemy at the same time., tracker: {type: state, stat: debuffs_on_enemy, value: 3}}
+  # --- Huntress
+  "Huntress:Strafe": {name: Eagle Eye, description: Kill 3 different types of enemies within 1 second., tracker: {type: kills, count: 3, window: 1, distinct_types: true}}
+  "Huntress:Laser Glaive": {name: Ricochet, description: Kill 10 enemies with critical hits within 10 seconds., tracker: {type: kills, count: 10, window: 10, crit: true}}
+  "Huntress:Blink": {name: Can't Touch This, description: "After looping, go 2 minutes without taking damage.", tracker: {type: event, event: no_damage_after_loop, seconds: 120}, events: ["Can Loop"]}
+  "Huntress:Arrow Rain": {name: Downpour, description: Kill 25 flying enemies in a single run., tracker: {type: kills, count: 25, flying: true}}
+  # --- Bandit
+  "Bandit2:Burst": {name: Buckshot, description: Kill an enemy with an exploding pot or fuel cell., tracker: {type: kills, count: 1, attackers: [ExplosivePotDestructibleBody, FusionCellDestructibleBody]}, scenes: [goolake], tags: [verify]}
+  "Bandit2:Serrated Dagger": {name: Hemorrhage, description: Kill 15 enemies with damage over time in a single run., tracker: {type: kills, count: 15, dot: true}}
+  "Bandit2:Smoke Bomb": {name: Backstabber, description: Kill 20 enemies from behind in a single run., tracker: {type: kills, count: 20, backstab: true}}
+  "Bandit2:Lights Out": {name: High Roller, description: Succeed at a Shrine of Chance 3 times in a row., tracker: {type: event, event: chance_streak, count: 3}, interactables: [ShrineChance], tags: [luck]}
+  # --- MUL-T
+  "Toolbot:Auto-Nailgun": {name: Nail Storm, description: Reach +300% attack speed., tracker: {type: state, stat: attack_speed, value: 3.0}}
+  "Toolbot:Rebar Puncher": {name: Pinned, description: Defeat 10 Brass Contraptions in a single run., tracker: {type: kills, count: 10, monsters: [BellBody]}, kills: [BellBody]}
+  "Toolbot:Blast Canister": {name: Demolition, description: Kill a teleporter boss within 5 seconds of using your equipment., tracker: {type: boss, after_equipment: 5}}
+  "Toolbot:Transport Mode": {name: Freight Train, description: Hold 5 Rose Bucklers at once., tracker: {type: state, stat: item, item: SprintArmor, value: 5}, tags: [luck]}
+  "Toolbot:Retool": {name: Multitool, description: "Carry two equipment at once, one of them Lunar.", tracker: {type: state, stat: lunar_equipment_pair, value: 1}}
+  # --- Engineer
+  "Engi:Bouncing Grenades": {name: If You Want Something Done..., description: Complete a stage without placing a turret., tracker: {type: event, event: stage_no_turret}}
+  "Engi:Pressure Mines": {name: Minefield, description: Complete a teleporter event without moving., tracker: {type: event, event: teleporter_still, distance: 2}}
+  "Engi:Bubble Shield": {name: Fortress, description: Finish a teleporter event with 4 or more allies alive inside the zone., tracker: {type: event, event: teleporter_allies, count: 4}}
+  "Engi:TR12 Gauss Auto-Turret": {name: Overwatch, description: Have your allies kill 100 enemies in a single run., tracker: {type: kills, count: 100, minions_only: true}}
+  # --- Artificer
+  "Mage:Flame Bolt": {name: Kindling, description: Have 5 stacks of burn on one enemy., tracker: {type: state, stat: burn_stacks, value: 5}}
+  "Mage:Charged Nano-Bomb": {name: Overcharged, description: Have shields worth at least 50% of your total health., tracker: {type: state, stat: shield_share, value: 0.5}}
+  "Mage:Snapfreeze": {name: Cold Snap, description: Fully charge the teleporter without killing a single enemy., tracker: {type: event, event: teleporter_no_kills}}
+  "Mage:Flamethrower": {name: Firestorm, description: Have 3 enemies die to fire damage within 1 second of each other., tracker: {type: kills, count: 3, window: 1, dot_types: [Burn, StrongerBurn, PercentBurn]}}
+  # --- Mercenary
+  "Merc:Whirlwind": {name: Updraft, description: Kill 15 enemies while airborne in a single run., tracker: {type: kills, count: 15, self_airborne: true}}
+  "Merc:Blinding Assault": {name: Dash Strike, description: "While sprinting and without stopping, kill 5 enemies within 5 seconds.", tracker: {type: kills, count: 5, window: 5, sprinting: true}}
+  "Merc:Eviscerate": {name: Execution, description: Kill 3 elite enemies within 5 seconds., tracker: {type: kills, count: 3, window: 5, elite: true}}
+  # --- REX
+  "Treebot:Seed Barrage": {name: Med Team, description: Control 3 Healing Drones at once., tracker: {type: state, stat: drones_of, bodies: [Drone2Body], value: 3}, interactables: [HealingDrone]}
+  "Treebot:DIRECTIVE: Disperse": {name: Recurse, description: Repair the Broken Robot with a Fuel Array., tracker: {type: interactions, count: 1, tokens: [LOCKEDTREEBOT_NAME]}, tags: [verify]}
+  "Treebot:Tangling Growth": {name: Photosynthesis, description: "Heal 20,000 health in a single run.", tracker: {type: event, event: healing_total, value: 20000}}
+  # --- Loader
+  "Loader:Grapple Fist": {name: Boxing Match, description: Kill a Parent in a single hit., tracker: {type: kills, count: 1, monsters: [ParentBody], one_hit: true}, kills: [ParentBody]}
+  "Loader:Charged Gauntlet": {name: Iron Will, description: Have barrier equal to your full health., tracker: {type: state, stat: barrier_share, value: 0.99}}
+  "Loader:M551 Pylon": {name: Short Circuit, description: Kill 5 Overloading elites in a single run., tracker: {type: kills, count: 5, affix: AffixBlue}}
+  # --- Acrid
+  "Croco:Poison": {name: Toxic Waste, description: Kill 5 Malachite elites in a single run., tracker: {type: kills, count: 5, affix: AffixPoison}, events: ["Can Loop"]}
+  "Croco:Neurotoxin": {name: Plague Bearer, description: Bring a boss to 1 health using only poison., tracker: {type: event, event: poison_boss}, defskills: ["Croco:Poison"]}
+  "Croco:Caustic Leap": {name: Famine, description: Inflict Blight 500 total times., tracker: {type: event, event: blight_total, value: 500}, items: [Skills.Croco.PassivePoisonLethal]}
+  "Croco:Epidemic": {name: Patient Zero, description: Kill a boss with damage over time., tracker: {type: kills, count: 1, boss: true, dot: true}}
+  # --- Captain
+  "Captain:Power Tazer": {name: Shock Therapy, description: Kill 10 stunned or shocked monsters in a single run., tracker: {type: kills, count: 10, stunned: true}}
+  "Captain:Orbital Probe": {name: Strategic Strike, description: Kill a teleporter boss from at least 50 m away., tracker: {type: boss, min_distance: 50}}
+  "Captain:Beacon: Healing": {name: Medic!, description: Go from below 10% health to full health within 5 seconds., tracker: {type: event, event: heal_recover, from: 0.1, seconds: 5}}
+  "Captain:Beacon: Shocking": {name: Lockdown, description: "Have 8 enemies stunned at the same time, without a Shocking beacon.", tracker: {type: state, stat: enemies_stunned, value: 8}}
+  # --- Railgunner
+  "Railgunner:M99 Sniper": {name: Long Shot, description: Kill 10 enemies from at least 80 m away in a single run., tracker: {type: kills, count: 10, min_distance: 80}}
+  "Railgunner:Concussion Device": {name: High Ground, description: Kill 20 enemies from at least 20 m above them in a single run., tracker: {type: kills, count: 20, height_above: 20}}
+  "Railgunner:Supercharge": {name: Highly Trained, description: Defeat any phase of a final boss with a weak-point hit., tracker: {type: kills, count: 1, monsters: [BrotherBody, BrotherHurtBody, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2, MiniVoidRaidCrabBodyPhase3, FalseSonBossBody, FalseSonBossBodyLunarShard, FalseSonBossBodyBrokenLunarShard, SolusHeartBody, ProvBody, ProvDesperationBody, ProvFinalBody, ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body], weak_point: true}, events: ["Any Ending"], defskills_any: ["Railgunner:M99 Sniper"], items_any: [Skills.Railgunner.SecondaryAlt1]}
+  # --- Void Fiend
+  "VoidSurvivor:Flood": {name: Payback, description: Defeat the Voidling., tracker: {type: kills, count: 1, monsters: [MiniVoidRaidCrabBodyPhase3]}, kills: [MiniVoidRaidCrabBodyPhase3]}
+  "VoidSurvivor:Trespass": {name: No Pain No Gain, description: Win a run without picking up any healing items., tracker: {type: event, event: win_no_healing_items}, events: ["Any Ending"], tags: [long_run]}
+  "VoidSurvivor:Suppress": {name: Corrupted, description: Hold 10 void items at once., tracker: {type: state, stat: void_items, value: 10}}
+  # --- Seeker
+  "Seeker:Unseen Hand": {name: Detachment, description: Complete three stages in a row without picking up any items., tracker: {type: event, event: stages_no_pickups, count: 3}, events: ["Reached Stage 3"]}
+  "Seeker:Sojourn": {name: Enlightenment, description: Die and come back 5 times in a single run., tracker: {type: event, event: revives, count: 5}, tags: [luck]}
+  "Seeker:Meditate": {name: The Mission, description: Activate 4 different Newt Altars in a single run., tracker: {type: interactions, count: 4, tokens: [NEWT_STATUE_NAME]}, interactables: [NewtAltar]}
+  # --- False Son
+  "FalseSon:Lunar Spikes": {name: Apostate, description: Cleanse 5 Lunar items at a Cleansing Pool in a single run., tracker: {type: interactions, count: 5, tokens: [SHRINE_CLEANSE_NAME]}, interactables: [CleansingPool]}
+  "FalseSon:Step of the Brothers": {name: Gilded, description: Hold 2 Halcyon Seeds., tracker: {type: state, stat: item, item: TitanGoldDuringTP, value: 2}, kills: [TitanGoldBody], events: ["Can Loop"], tags: [long_run]}
+  "FalseSon:Laser of the Father": {name: Familiar, description: Defeat the False Son., tracker: {type: kills, count: 1, monsters: [FalseSonBossBodyBrokenLunarShard]}, kills: [FalseSonBossBodyBrokenLunarShard]}
+  # --- CHEF
+  "Chef:Sear": {name: Well Done, description: Kill a boss while it's burning., tracker: {type: kills, count: 1, boss: true, burning: true}}
+  "Chef:Roll": {name: Dinner Rush, description: Kill 50 enemies during a single teleporter event., tracker: {type: kills, count: 50, scope: teleporter}}
+  "Chef:Glaze": {name: Full Course, description: Defeat 3 bosses in a single stage., tracker: {type: kills, count: 3, boss: true, scope: stage}}
+  # --- Operator
+  "DroneTech:ADMIN-OVERRIDE": {name: Drone Strike, description: "Recruit a legendary drone (Bombardment Drone, Freeze Drone or TC-280 Prototype).", tracker: {type: interactions, count: 1, tokens: [DRONE_BOMBARDMENT_INTERACTABLE_NAME, DRONE_COPYCAT_INTERACTABLE_NAME, DRONE_MEGA_INTERACTABLE_NAME]}, interactables_any: [BombardmentDrone, FreezeDrone, TC280]}
+  "DroneTech:Ascent Protocol": {name: "Need a Lift?", description: Have three enemies lifted at the same time by Transport Drones., tracker: {type: event, event: lifted_by_transport, count: 3}, interactables: [TransportDrone], tags: [verify]}
+  "DroneTech:Ejection Core": {name: Core Fusion, description: Use a Drone Combiner Station 3 times in a single run., tracker: {type: interactions, count: 3, tokens: [DRONE_COMBINER_NAME]}, interactables: [DroneCombiner]}
+  "DroneTech:Gunner Drone Mk 2": {name: Firing Line, description: Have your allies land the killing blow on 3 bosses in a single run., tracker: {type: kills, count: 3, boss: true, minions_only: true}}
+  "DroneTech:Healing Drone Mk 2": {name: Patched Up, description: Repair 3 Healing Drones in a single run., tracker: {type: interactions, count: 3, tokens: [DRONE_HEALING_INTERACTABLE_NAME]}, interactables: [HealingDrone]}
+  # --- Drifter
+  "Drifter:Cleanup": {name: Tidy Up, description: Open 6 different kinds of chests in a single run., tracker: {type: interactions, count: 6, distinct: true, tokens: [CHEST1_NAME, CHEST2_NAME, GOLDCHEST_NAME, CATEGORYCHEST_DAMAGE_NAME, CATEGORYCHEST_HEALING_NAME, CATEGORYCHEST_UTILITY_NAME, CATEGORYCHEST2_DAMAGE_NAME, CATEGORYCHEST2_HEALING_NAME, CATEGORYCHEST2_UTILITY_NAME, CASINOCHEST_NAME, LUNAR_CHEST_NAME, CHEST1_STEALTHED_NAME, VOID_CHEST_NAME, HOLLOWCHEST_NAME, TIMEDCHEST_NAME]}, events: ["Reached Stage 3"]}
+  "Drifter:Repossess": {name: Repo Man, description: Hold 50 items at once., tracker: {type: state, stat: items, value: 50}, events: ["Can Loop"]}
+  "Drifter:Salvage": {name: Scrap Value, description: "Hold a scrap of each tier at once (white, green, red, yellow).", tracker: {type: state, stat: scrap_tiers, value: 4}, interactables: [Scrapper]}
+  # --- Acolyte
+  "Acolyte:N'kuhana's Grace": {name: Unbroken, description: Go 5 minutes without dropping below 50% health., tracker: {type: event, event: above_health_time, from: 0.5, seconds: 300}}
+  "Acolyte:N'kuhana's Favor": {name: Hallowed, description: Complete a trial in the Winnowings., tracker: {type: event, event: trial_complete}, scenes: [soul1], tags: [verify]}
+  "Acolyte:Bola Throw": {name: Bring Me Their Souls, description: Kill 30 Wisps in a single run., tracker: {type: kills, count: 30, monsters: [WispBody]}, kills: [WispBody]}
+  "Acolyte:Blade Sling": {name: Soul Collector, description: Kill 10 different types of monsters in a single stage., tracker: {type: kills, count: 10, scope: stage, distinct_types: true}}
+  "Acolyte:Sacrifice": {name: Devotion, description: Kill 20 enemies while below 25% health in a single run., tracker: {type: kills, count: 20, below_health: 0.25}}
+  # --- Enforcer
+  "Enforcer2:Trenchbroom": {name: Point Blank, description: Kill 30 enemies within 5 m in a single run., tracker: {type: kills, count: 30, max_distance: 5}}
+  "Enforcer2:Steel Protection": {name: Hold the Line, description: Finish a stage without taking damage., tracker: {type: event, event: stage_no_damage}}
+  "Enforcer2:Shield Tackle": {name: Tank, description: "Take 2,000 damage during a single teleporter event and survive it.", tracker: {type: event, event: teleporter_damage, value: 2000}}
+  "Enforcer2:Rally Point": {name: Last Stand, description: Kill a teleporter boss while below 10% health., tracker: {type: boss, below_health: 0.1}}

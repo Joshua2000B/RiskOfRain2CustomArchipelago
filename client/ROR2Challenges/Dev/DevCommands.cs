@@ -57,6 +57,16 @@ namespace ROR2Challenges.Dev
             Debug.Log("[AP] Survivors:\n" + string.Join("\n", lines));
         }
 
+        [ConCommand(commandName = "ap_skills", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list locked and unlocked default skills (default skill lock/shuffle).")]
+        private static void CCSkills(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var lines = Unlocks.SkillGate.Describe().ToList();
+            Debug.Log(lines.Count == 0
+                ? "[AP] Default skills are not locked in this seed (or you have not connected yet)."
+                : "[AP] Default skills (* = equipped):\n" + string.Join("\n", lines));
+        }
+
         [ConCommand(commandName = "ap_interactables", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list unlocked, locked and used interactables (interactable shuffle).")]
         private static void CCInteractables(ConCommandArgs args)
         {

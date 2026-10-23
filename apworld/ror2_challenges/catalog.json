@@ -1,5 +1,5 @@
 {
- "version": "m8-1",
+ "version": "m9-1",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -1267,6 +1267,738 @@
   "WorkerUnitBody": "kill:WorkerUnitBody"
  },
  "custom_challenges": {
+  "skillch:Acolyte:N'kuhana's Grace": {
+   "name": "Unbroken",
+   "description": "Go 5 minutes without dropping below 50% health.",
+   "theme": "Acolyte",
+   "survivor": "Acolyte",
+   "type": "event",
+   "event": "above_health_time",
+   "from": 0.5,
+   "seconds": 300
+  },
+  "skillch:Acolyte:N'kuhana's Favor": {
+   "name": "Hallowed",
+   "description": "Complete a trial in the Winnowings.",
+   "theme": "Acolyte",
+   "survivor": "Acolyte",
+   "type": "event",
+   "event": "trial_complete"
+  },
+  "skillch:Acolyte:Bola Throw": {
+   "name": "Bring Me Their Souls",
+   "description": "Kill 30 Wisps in a single run.",
+   "theme": "Acolyte",
+   "survivor": "Acolyte",
+   "type": "kills",
+   "count": 30,
+   "monsters": [
+    "WispBody"
+   ]
+  },
+  "skillch:Acolyte:Blade Sling": {
+   "name": "Soul Collector",
+   "description": "Kill 10 different types of monsters in a single stage.",
+   "theme": "Acolyte",
+   "survivor": "Acolyte",
+   "type": "kills",
+   "count": 10,
+   "scope": "stage",
+   "distinct_types": true
+  },
+  "skillch:Acolyte:Sacrifice": {
+   "name": "Devotion",
+   "description": "Kill 20 enemies while below 25% health in a single run.",
+   "theme": "Acolyte",
+   "survivor": "Acolyte",
+   "type": "kills",
+   "count": 20,
+   "below_health": 0.25
+  },
+  "skillch:Bandit2:Burst": {
+   "name": "Buckshot",
+   "description": "Kill an enemy with an exploding pot or fuel cell.",
+   "theme": "Bandit2",
+   "survivor": "Bandit2",
+   "type": "kills",
+   "count": 1,
+   "attackers": [
+    "ExplosivePotDestructibleBody",
+    "FusionCellDestructibleBody"
+   ]
+  },
+  "skillch:Bandit2:Serrated Dagger": {
+   "name": "Hemorrhage",
+   "description": "Kill 15 enemies with damage over time in a single run.",
+   "theme": "Bandit2",
+   "survivor": "Bandit2",
+   "type": "kills",
+   "count": 15,
+   "dot": true
+  },
+  "skillch:Bandit2:Smoke Bomb": {
+   "name": "Backstabber",
+   "description": "Kill 20 enemies from behind in a single run.",
+   "theme": "Bandit2",
+   "survivor": "Bandit2",
+   "type": "kills",
+   "count": 20,
+   "backstab": true
+  },
+  "skillch:Bandit2:Lights Out": {
+   "name": "High Roller",
+   "description": "Succeed at a Shrine of Chance 3 times in a row.",
+   "theme": "Bandit2",
+   "survivor": "Bandit2",
+   "type": "event",
+   "event": "chance_streak",
+   "count": 3
+  },
+  "skillch:Captain:Power Tazer": {
+   "name": "Shock Therapy",
+   "description": "Kill 10 stunned or shocked monsters in a single run.",
+   "theme": "Captain",
+   "survivor": "Captain",
+   "type": "kills",
+   "count": 10,
+   "stunned": true
+  },
+  "skillch:Captain:Orbital Probe": {
+   "name": "Strategic Strike",
+   "description": "Kill a teleporter boss from at least 50 m away.",
+   "theme": "Captain",
+   "survivor": "Captain",
+   "type": "boss",
+   "min_distance": 50
+  },
+  "skillch:Captain:Beacon: Healing": {
+   "name": "Medic!",
+   "description": "Go from below 10% health to full health within 5 seconds.",
+   "theme": "Captain",
+   "survivor": "Captain",
+   "type": "event",
+   "event": "heal_recover",
+   "from": 0.1,
+   "seconds": 5
+  },
+  "skillch:Captain:Beacon: Shocking": {
+   "name": "Lockdown",
+   "description": "Have 8 enemies stunned at the same time, without a Shocking beacon.",
+   "theme": "Captain",
+   "survivor": "Captain",
+   "type": "state",
+   "stat": "enemies_stunned",
+   "value": 8
+  },
+  "skillch:Chef:Sear": {
+   "name": "Well Done",
+   "description": "Kill a boss while it's burning.",
+   "theme": "Chef",
+   "survivor": "Chef",
+   "type": "kills",
+   "count": 1,
+   "boss": true,
+   "burning": true
+  },
+  "skillch:Chef:Roll": {
+   "name": "Dinner Rush",
+   "description": "Kill 50 enemies during a single teleporter event.",
+   "theme": "Chef",
+   "survivor": "Chef",
+   "type": "kills",
+   "count": 50,
+   "scope": "teleporter"
+  },
+  "skillch:Chef:Glaze": {
+   "name": "Full Course",
+   "description": "Defeat 3 bosses in a single stage.",
+   "theme": "Chef",
+   "survivor": "Chef",
+   "type": "kills",
+   "count": 3,
+   "boss": true,
+   "scope": "stage"
+  },
+  "skillch:Commando:Phase Round": {
+   "name": "Line Them Up",
+   "description": "Kill 4 enemies within half a second.",
+   "theme": "Commando",
+   "survivor": "Commando",
+   "type": "kills",
+   "count": 4,
+   "window": 0.5
+  },
+  "skillch:Commando:Tactical Dive": {
+   "name": "Hit the Deck",
+   "description": "Take fall damage that drops you to 1 health, then survive 5 more seconds.",
+   "theme": "Commando",
+   "survivor": "Commando",
+   "type": "event",
+   "event": "fall_survive",
+   "seconds": 5
+  },
+  "skillch:Commando:Suppressive Fire": {
+   "name": "Suppression",
+   "description": "Have 3 different debuffs on one enemy at the same time.",
+   "theme": "Commando",
+   "survivor": "Commando",
+   "type": "state",
+   "stat": "debuffs_on_enemy",
+   "value": 3
+  },
+  "skillch:Croco:Poison": {
+   "name": "Toxic Waste",
+   "description": "Kill 5 Malachite elites in a single run.",
+   "theme": "Croco",
+   "survivor": "Croco",
+   "type": "kills",
+   "count": 5,
+   "affix": "AffixPoison"
+  },
+  "skillch:Croco:Neurotoxin": {
+   "name": "Plague Bearer",
+   "description": "Bring a boss to 1 health using only poison.",
+   "theme": "Croco",
+   "survivor": "Croco",
+   "type": "event",
+   "event": "poison_boss"
+  },
+  "skillch:Croco:Caustic Leap": {
+   "name": "Famine",
+   "description": "Inflict Blight 500 total times.",
+   "theme": "Croco",
+   "survivor": "Croco",
+   "type": "event",
+   "event": "blight_total",
+   "value": 500
+  },
+  "skillch:Croco:Epidemic": {
+   "name": "Patient Zero",
+   "description": "Kill a boss with damage over time.",
+   "theme": "Croco",
+   "survivor": "Croco",
+   "type": "kills",
+   "count": 1,
+   "boss": true,
+   "dot": true
+  },
+  "skillch:Drifter:Cleanup": {
+   "name": "Tidy Up",
+   "description": "Open 6 different kinds of chests in a single run.",
+   "theme": "Drifter",
+   "survivor": "Drifter",
+   "type": "interactions",
+   "count": 6,
+   "distinct": true,
+   "tokens": [
+    "CHEST1_NAME",
+    "CHEST2_NAME",
+    "GOLDCHEST_NAME",
+    "CATEGORYCHEST_DAMAGE_NAME",
+    "CATEGORYCHEST_HEALING_NAME",
+    "CATEGORYCHEST_UTILITY_NAME",
+    "CATEGORYCHEST2_DAMAGE_NAME",
+    "CATEGORYCHEST2_HEALING_NAME",
+    "CATEGORYCHEST2_UTILITY_NAME",
+    "CASINOCHEST_NAME",
+    "LUNAR_CHEST_NAME",
+    "CHEST1_STEALTHED_NAME",
+    "VOID_CHEST_NAME",
+    "HOLLOWCHEST_NAME",
+    "TIMEDCHEST_NAME"
+   ]
+  },
+  "skillch:Drifter:Repossess": {
+   "name": "Repo Man",
+   "description": "Hold 50 items at once.",
+   "theme": "Drifter",
+   "survivor": "Drifter",
+   "type": "state",
+   "stat": "items",
+   "value": 50
+  },
+  "skillch:Drifter:Salvage": {
+   "name": "Scrap Value",
+   "description": "Hold a scrap of each tier at once (white, green, red, yellow).",
+   "theme": "Drifter",
+   "survivor": "Drifter",
+   "type": "state",
+   "stat": "scrap_tiers",
+   "value": 4
+  },
+  "skillch:DroneTech:ADMIN-OVERRIDE": {
+   "name": "Drone Strike",
+   "description": "Recruit a legendary drone (Bombardment Drone, Freeze Drone or TC-280 Prototype).",
+   "theme": "DroneTech",
+   "survivor": "DroneTech",
+   "type": "interactions",
+   "count": 1,
+   "tokens": [
+    "DRONE_BOMBARDMENT_INTERACTABLE_NAME",
+    "DRONE_COPYCAT_INTERACTABLE_NAME",
+    "DRONE_MEGA_INTERACTABLE_NAME"
+   ]
+  },
+  "skillch:DroneTech:Ascent Protocol": {
+   "name": "Need a Lift?",
+   "description": "Have three enemies lifted at the same time by Transport Drones.",
+   "theme": "DroneTech",
+   "survivor": "DroneTech",
+   "type": "event",
+   "event": "lifted_by_transport",
+   "count": 3
+  },
+  "skillch:DroneTech:Ejection Core": {
+   "name": "Core Fusion",
+   "description": "Use a Drone Combiner Station 3 times in a single run.",
+   "theme": "DroneTech",
+   "survivor": "DroneTech",
+   "type": "interactions",
+   "count": 3,
+   "tokens": [
+    "DRONE_COMBINER_NAME"
+   ]
+  },
+  "skillch:DroneTech:Gunner Drone Mk 2": {
+   "name": "Firing Line",
+   "description": "Have your allies land the killing blow on 3 bosses in a single run.",
+   "theme": "DroneTech",
+   "survivor": "DroneTech",
+   "type": "kills",
+   "count": 3,
+   "boss": true,
+   "minions_only": true
+  },
+  "skillch:DroneTech:Healing Drone Mk 2": {
+   "name": "Patched Up",
+   "description": "Repair 3 Healing Drones in a single run.",
+   "theme": "DroneTech",
+   "survivor": "DroneTech",
+   "type": "interactions",
+   "count": 3,
+   "tokens": [
+    "DRONE_HEALING_INTERACTABLE_NAME"
+   ]
+  },
+  "skillch:Enforcer2:Trenchbroom": {
+   "name": "Point Blank",
+   "description": "Kill 30 enemies within 5 m in a single run.",
+   "theme": "Enforcer2",
+   "survivor": "Enforcer2",
+   "type": "kills",
+   "count": 30,
+   "max_distance": 5
+  },
+  "skillch:Enforcer2:Steel Protection": {
+   "name": "Hold the Line",
+   "description": "Finish a stage without taking damage.",
+   "theme": "Enforcer2",
+   "survivor": "Enforcer2",
+   "type": "event",
+   "event": "stage_no_damage"
+  },
+  "skillch:Enforcer2:Shield Tackle": {
+   "name": "Tank",
+   "description": "Take 2,000 damage during a single teleporter event and survive it.",
+   "theme": "Enforcer2",
+   "survivor": "Enforcer2",
+   "type": "event",
+   "event": "teleporter_damage",
+   "value": 2000
+  },
+  "skillch:Enforcer2:Rally Point": {
+   "name": "Last Stand",
+   "description": "Kill a teleporter boss while below 10% health.",
+   "theme": "Enforcer2",
+   "survivor": "Enforcer2",
+   "type": "boss",
+   "below_health": 0.1
+  },
+  "skillch:Engi:Bouncing Grenades": {
+   "name": "If You Want Something Done...",
+   "description": "Complete a stage without placing a turret.",
+   "theme": "Engi",
+   "survivor": "Engi",
+   "type": "event",
+   "event": "stage_no_turret"
+  },
+  "skillch:Engi:Pressure Mines": {
+   "name": "Minefield",
+   "description": "Complete a teleporter event without moving.",
+   "theme": "Engi",
+   "survivor": "Engi",
+   "type": "event",
+   "event": "teleporter_still",
+   "distance": 2
+  },
+  "skillch:Engi:Bubble Shield": {
+   "name": "Fortress",
+   "description": "Finish a teleporter event with 4 or more allies alive inside the zone.",
+   "theme": "Engi",
+   "survivor": "Engi",
+   "type": "event",
+   "event": "teleporter_allies",
+   "count": 4
+  },
+  "skillch:Engi:TR12 Gauss Auto-Turret": {
+   "name": "Overwatch",
+   "description": "Have your allies kill 100 enemies in a single run.",
+   "theme": "Engi",
+   "survivor": "Engi",
+   "type": "kills",
+   "count": 100,
+   "minions_only": true
+  },
+  "skillch:FalseSon:Lunar Spikes": {
+   "name": "Apostate",
+   "description": "Cleanse 5 Lunar items at a Cleansing Pool in a single run.",
+   "theme": "FalseSon",
+   "survivor": "FalseSon",
+   "type": "interactions",
+   "count": 5,
+   "tokens": [
+    "SHRINE_CLEANSE_NAME"
+   ]
+  },
+  "skillch:FalseSon:Step of the Brothers": {
+   "name": "Gilded",
+   "description": "Hold 2 Halcyon Seeds.",
+   "theme": "FalseSon",
+   "survivor": "FalseSon",
+   "type": "state",
+   "stat": "item",
+   "item": "TitanGoldDuringTP",
+   "value": 2
+  },
+  "skillch:FalseSon:Laser of the Father": {
+   "name": "Familiar",
+   "description": "Defeat the False Son.",
+   "theme": "FalseSon",
+   "survivor": "FalseSon",
+   "type": "kills",
+   "count": 1,
+   "monsters": [
+    "FalseSonBossBodyBrokenLunarShard"
+   ]
+  },
+  "skillch:Huntress:Strafe": {
+   "name": "Eagle Eye",
+   "description": "Kill 3 different types of enemies within 1 second.",
+   "theme": "Huntress",
+   "survivor": "Huntress",
+   "type": "kills",
+   "count": 3,
+   "window": 1,
+   "distinct_types": true
+  },
+  "skillch:Huntress:Laser Glaive": {
+   "name": "Ricochet",
+   "description": "Kill 10 enemies with critical hits within 10 seconds.",
+   "theme": "Huntress",
+   "survivor": "Huntress",
+   "type": "kills",
+   "count": 10,
+   "window": 10,
+   "crit": true
+  },
+  "skillch:Huntress:Blink": {
+   "name": "Can't Touch This",
+   "description": "After looping, go 2 minutes without taking damage.",
+   "theme": "Huntress",
+   "survivor": "Huntress",
+   "type": "event",
+   "event": "no_damage_after_loop",
+   "seconds": 120
+  },
+  "skillch:Huntress:Arrow Rain": {
+   "name": "Downpour",
+   "description": "Kill 25 flying enemies in a single run.",
+   "theme": "Huntress",
+   "survivor": "Huntress",
+   "type": "kills",
+   "count": 25,
+   "flying": true
+  },
+  "skillch:Loader:Grapple Fist": {
+   "name": "Boxing Match",
+   "description": "Kill a Parent in a single hit.",
+   "theme": "Loader",
+   "survivor": "Loader",
+   "type": "kills",
+   "count": 1,
+   "monsters": [
+    "ParentBody"
+   ],
+   "one_hit": true
+  },
+  "skillch:Loader:Charged Gauntlet": {
+   "name": "Iron Will",
+   "description": "Have barrier equal to your full health.",
+   "theme": "Loader",
+   "survivor": "Loader",
+   "type": "state",
+   "stat": "barrier_share",
+   "value": 0.99
+  },
+  "skillch:Loader:M551 Pylon": {
+   "name": "Short Circuit",
+   "description": "Kill 5 Overloading elites in a single run.",
+   "theme": "Loader",
+   "survivor": "Loader",
+   "type": "kills",
+   "count": 5,
+   "affix": "AffixBlue"
+  },
+  "skillch:Mage:Flame Bolt": {
+   "name": "Kindling",
+   "description": "Have 5 stacks of burn on one enemy.",
+   "theme": "Mage",
+   "survivor": "Mage",
+   "type": "state",
+   "stat": "burn_stacks",
+   "value": 5
+  },
+  "skillch:Mage:Charged Nano-Bomb": {
+   "name": "Overcharged",
+   "description": "Have shields worth at least 50% of your total health.",
+   "theme": "Mage",
+   "survivor": "Mage",
+   "type": "state",
+   "stat": "shield_share",
+   "value": 0.5
+  },
+  "skillch:Mage:Snapfreeze": {
+   "name": "Cold Snap",
+   "description": "Fully charge the teleporter without killing a single enemy.",
+   "theme": "Mage",
+   "survivor": "Mage",
+   "type": "event",
+   "event": "teleporter_no_kills"
+  },
+  "skillch:Mage:Flamethrower": {
+   "name": "Firestorm",
+   "description": "Have 3 enemies die to fire damage within 1 second of each other.",
+   "theme": "Mage",
+   "survivor": "Mage",
+   "type": "kills",
+   "count": 3,
+   "window": 1,
+   "dot_types": [
+    "Burn",
+    "StrongerBurn",
+    "PercentBurn"
+   ]
+  },
+  "skillch:Merc:Whirlwind": {
+   "name": "Updraft",
+   "description": "Kill 15 enemies while airborne in a single run.",
+   "theme": "Merc",
+   "survivor": "Merc",
+   "type": "kills",
+   "count": 15,
+   "self_airborne": true
+  },
+  "skillch:Merc:Blinding Assault": {
+   "name": "Dash Strike",
+   "description": "While sprinting and without stopping, kill 5 enemies within 5 seconds.",
+   "theme": "Merc",
+   "survivor": "Merc",
+   "type": "kills",
+   "count": 5,
+   "window": 5,
+   "sprinting": true
+  },
+  "skillch:Merc:Eviscerate": {
+   "name": "Execution",
+   "description": "Kill 3 elite enemies within 5 seconds.",
+   "theme": "Merc",
+   "survivor": "Merc",
+   "type": "kills",
+   "count": 3,
+   "window": 5,
+   "elite": true
+  },
+  "skillch:Railgunner:M99 Sniper": {
+   "name": "Long Shot",
+   "description": "Kill 10 enemies from at least 80 m away in a single run.",
+   "theme": "Railgunner",
+   "survivor": "Railgunner",
+   "type": "kills",
+   "count": 10,
+   "min_distance": 80
+  },
+  "skillch:Railgunner:Concussion Device": {
+   "name": "High Ground",
+   "description": "Kill 20 enemies from at least 20 m above them in a single run.",
+   "theme": "Railgunner",
+   "survivor": "Railgunner",
+   "type": "kills",
+   "count": 20,
+   "height_above": 20
+  },
+  "skillch:Railgunner:Supercharge": {
+   "name": "Highly Trained",
+   "description": "Defeat any phase of a final boss with a weak-point hit.",
+   "theme": "Railgunner",
+   "survivor": "Railgunner",
+   "type": "kills",
+   "count": 1,
+   "monsters": [
+    "BrotherBody",
+    "BrotherHurtBody",
+    "MiniVoidRaidCrabBodyPhase1",
+    "MiniVoidRaidCrabBodyPhase2",
+    "MiniVoidRaidCrabBodyPhase3",
+    "FalseSonBossBody",
+    "FalseSonBossBodyLunarShard",
+    "FalseSonBossBodyBrokenLunarShard",
+    "SolusHeartBody",
+    "ProvBody",
+    "ProvDesperationBody",
+    "ProvFinalBody",
+    "ScavLunar1Body",
+    "ScavLunar2Body",
+    "ScavLunar3Body",
+    "ScavLunar4Body"
+   ],
+   "weak_point": true
+  },
+  "skillch:Seeker:Unseen Hand": {
+   "name": "Detachment",
+   "description": "Complete three stages in a row without picking up any items.",
+   "theme": "Seeker",
+   "survivor": "Seeker",
+   "type": "event",
+   "event": "stages_no_pickups",
+   "count": 3
+  },
+  "skillch:Seeker:Sojourn": {
+   "name": "Enlightenment",
+   "description": "Die and come back 5 times in a single run.",
+   "theme": "Seeker",
+   "survivor": "Seeker",
+   "type": "event",
+   "event": "revives",
+   "count": 5
+  },
+  "skillch:Seeker:Meditate": {
+   "name": "The Mission",
+   "description": "Activate 4 different Newt Altars in a single run.",
+   "theme": "Seeker",
+   "survivor": "Seeker",
+   "type": "interactions",
+   "count": 4,
+   "tokens": [
+    "NEWT_STATUE_NAME"
+   ]
+  },
+  "skillch:Toolbot:Auto-Nailgun": {
+   "name": "Nail Storm",
+   "description": "Reach +300% attack speed.",
+   "theme": "Toolbot",
+   "survivor": "Toolbot",
+   "type": "state",
+   "stat": "attack_speed",
+   "value": 3.0
+  },
+  "skillch:Toolbot:Rebar Puncher": {
+   "name": "Pinned",
+   "description": "Defeat 10 Brass Contraptions in a single run.",
+   "theme": "Toolbot",
+   "survivor": "Toolbot",
+   "type": "kills",
+   "count": 10,
+   "monsters": [
+    "BellBody"
+   ]
+  },
+  "skillch:Toolbot:Blast Canister": {
+   "name": "Demolition",
+   "description": "Kill a teleporter boss within 5 seconds of using your equipment.",
+   "theme": "Toolbot",
+   "survivor": "Toolbot",
+   "type": "boss",
+   "after_equipment": 5
+  },
+  "skillch:Toolbot:Transport Mode": {
+   "name": "Freight Train",
+   "description": "Hold 5 Rose Bucklers at once.",
+   "theme": "Toolbot",
+   "survivor": "Toolbot",
+   "type": "state",
+   "stat": "item",
+   "item": "SprintArmor",
+   "value": 5
+  },
+  "skillch:Toolbot:Retool": {
+   "name": "Multitool",
+   "description": "Carry two equipment at once, one of them Lunar.",
+   "theme": "Toolbot",
+   "survivor": "Toolbot",
+   "type": "state",
+   "stat": "lunar_equipment_pair",
+   "value": 1
+  },
+  "skillch:Treebot:Seed Barrage": {
+   "name": "Med Team",
+   "description": "Control 3 Healing Drones at once.",
+   "theme": "Treebot",
+   "survivor": "Treebot",
+   "type": "state",
+   "stat": "drones_of",
+   "bodies": [
+    "Drone2Body"
+   ],
+   "value": 3
+  },
+  "skillch:Treebot:DIRECTIVE: Disperse": {
+   "name": "Recurse",
+   "description": "Repair the Broken Robot with a Fuel Array.",
+   "theme": "Treebot",
+   "survivor": "Treebot",
+   "type": "interactions",
+   "count": 1,
+   "tokens": [
+    "LOCKEDTREEBOT_NAME"
+   ]
+  },
+  "skillch:Treebot:Tangling Growth": {
+   "name": "Photosynthesis",
+   "description": "Heal 20,000 health in a single run.",
+   "theme": "Treebot",
+   "survivor": "Treebot",
+   "type": "event",
+   "event": "healing_total",
+   "value": 20000
+  },
+  "skillch:VoidSurvivor:Flood": {
+   "name": "Payback",
+   "description": "Defeat the Voidling.",
+   "theme": "VoidSurvivor",
+   "survivor": "VoidSurvivor",
+   "type": "kills",
+   "count": 1,
+   "monsters": [
+    "MiniVoidRaidCrabBodyPhase3"
+   ]
+  },
+  "skillch:VoidSurvivor:Trespass": {
+   "name": "No Pain No Gain",
+   "description": "Win a run without picking up any healing items.",
+   "theme": "VoidSurvivor",
+   "survivor": "VoidSurvivor",
+   "type": "event",
+   "event": "win_no_healing_items"
+  },
+  "skillch:VoidSurvivor:Suppress": {
+   "name": "Corrupted",
+   "description": "Hold 10 void items at once.",
+   "theme": "VoidSurvivor",
+   "survivor": "VoidSurvivor",
+   "type": "state",
+   "stat": "void_items",
+   "value": 10
+  },
   "custom:CommandoStandardIssue": {
    "name": "Standard Issue",
    "description": "Defeat 100 enemies in a single run.",
@@ -1315,6 +2047,1723 @@
    "count": 20,
    "seconds": 5
   }
+ },
+ "default_skills": {
+  "Acolyte": [
+   {
+    "group": "passive",
+    "families": [
+     "AcolytePassiveSkillFamily"
+    ],
+    "start": "random",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "N'kuhana's Grace",
+      "index": 0,
+      "item": "Skill: Acolyte - N'kuhana's Grace",
+      "key": "defskill:Acolyte:N'kuhana's Grace"
+     },
+     {
+      "name": "N'kuhana's Favor",
+      "index": 1,
+      "item": "Skill: Acolyte - N'kuhana's Favor",
+      "key": "defskill:Acolyte:N'kuhana's Favor"
+     }
+    ]
+   },
+   {
+    "group": "primary",
+    "families": [
+     "AcolytePrimarySkillFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Blade Slice",
+      "index": 0,
+      "item": "Skill: Acolyte - Blade Slice",
+      "key": "defskill:Acolyte:Blade Slice"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "AcolyteSecondarySkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Bola Throw",
+      "index": 0,
+      "item": "Skill: Acolyte - Bola Throw",
+      "key": "defskill:Acolyte:Bola Throw"
+     },
+     {
+      "name": "Soul Jar",
+      "index": 1,
+      "item": "Skill: Acolyte - Soul Jar"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "AcolyteUtilitySkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Blade Sling",
+      "index": 0,
+      "item": "Skill: Acolyte - Blade Sling",
+      "key": "defskill:Acolyte:Blade Sling"
+     },
+     {
+      "name": "Javelin",
+      "index": 1,
+      "item": "Skill: Acolyte - Javelin"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "AcolyteSpecialSkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Sacrifice",
+      "index": 0,
+      "item": "Skill: Acolyte - Sacrifice",
+      "key": "defskill:Acolyte:Sacrifice"
+     }
+    ]
+   }
+  ],
+  "Bandit2": [
+   {
+    "group": "primary",
+    "families": [
+     "Bandit2BodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Burst",
+      "index": 0,
+      "item": "Skill: Bandit - Burst",
+      "key": "defskill:Bandit2:Burst"
+     },
+     {
+      "name": "Blast",
+      "index": 1,
+      "item": "Skill: Bandit - Blast"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "Bandit2BodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Serrated Dagger",
+      "index": 0,
+      "item": "Skill: Bandit - Serrated Dagger",
+      "key": "defskill:Bandit2:Serrated Dagger"
+     },
+     {
+      "name": "Serrated Shiv",
+      "index": 1,
+      "item": "Skill: Bandit - Serrated Shiv"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "Bandit2BodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Smoke Bomb",
+      "index": 0,
+      "item": "Skill: Bandit - Smoke Bomb",
+      "key": "defskill:Bandit2:Smoke Bomb"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "Bandit2BodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Lights Out",
+      "index": 0,
+      "item": "Skill: Bandit - Lights Out",
+      "key": "defskill:Bandit2:Lights Out"
+     },
+     {
+      "name": "Desperado",
+      "index": 1,
+      "item": "Skill: Bandit - Desperado"
+     }
+    ]
+   }
+  ],
+  "Captain": [
+   {
+    "group": "primary",
+    "families": [
+     "CaptainPrimarySkillFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Vulcan Shotgun",
+      "index": 0,
+      "item": "Skill: Captain - Vulcan Shotgun",
+      "key": "defskill:Captain:Vulcan Shotgun"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "CaptainSecondarySkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Power Tazer",
+      "index": 0,
+      "item": "Skill: Captain - Power Tazer",
+      "key": "defskill:Captain:Power Tazer"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "CaptainUtilitySkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Orbital Probe",
+      "index": 0,
+      "item": "Skill: Captain - Orbital Probe",
+      "key": "defskill:Captain:Orbital Probe"
+     },
+     {
+      "name": "OGM-72 'DIABLO' Strike",
+      "index": 1,
+      "item": "Skill: Captain - OGM-72 'DIABLO' Strike"
+     }
+    ]
+   },
+   {
+    "group": "beacons",
+    "families": [
+     "CaptainSupplyDrop1SkillFamily",
+     "CaptainSupplyDrop2SkillFamily"
+    ],
+    "start": "none",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Beacon: Healing",
+      "index": 0,
+      "item": "Skill: Captain - Beacon: Healing",
+      "key": "defskill:Captain:Beacon: Healing"
+     },
+     {
+      "name": "Beacon: Shocking",
+      "index": 1,
+      "item": "Skill: Captain - Beacon: Shocking",
+      "key": "defskill:Captain:Beacon: Shocking"
+     },
+     {
+      "name": "Beacon: Resupply",
+      "index": 2,
+      "item": "Skill: Captain - Beacon: Resupply"
+     },
+     {
+      "name": "Beacon: Hacking",
+      "index": 3,
+      "item": "Skill: Captain - Beacon: Hacking"
+     }
+    ]
+   }
+  ],
+  "Chef": [
+   {
+    "group": "primary",
+    "families": [
+     "ChefPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Dice",
+      "index": 0,
+      "item": "Skill: CHEF - Dice",
+      "key": "defskill:Chef:Dice"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "ChefSecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Sear",
+      "index": 0,
+      "item": "Skill: CHEF - Sear",
+      "key": "defskill:Chef:Sear"
+     },
+     {
+      "name": "Ice Box",
+      "index": 1,
+      "item": "Skill: CHEF - Ice Box"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "ChefUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Roll",
+      "index": 0,
+      "item": "Skill: CHEF - Roll",
+      "key": "defskill:Chef:Roll"
+     },
+     {
+      "name": "Oil Spill",
+      "index": 1,
+      "item": "Skill: CHEF - Oil Spill"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "ChefSpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Glaze",
+      "index": 0,
+      "item": "Skill: CHEF - Glaze",
+      "key": "defskill:Chef:Glaze"
+     },
+     {
+      "name": "Yes, CHEF!",
+      "index": 1,
+      "item": "Skill: CHEF - Yes, CHEF!"
+     }
+    ]
+   }
+  ],
+  "Commando": [
+   {
+    "group": "primary",
+    "families": [
+     "CommandoBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Double Tap",
+      "index": 0,
+      "item": "Skill: Commando - Double Tap",
+      "key": "defskill:Commando:Double Tap"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "CommandoBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Phase Round",
+      "index": 0,
+      "item": "Skill: Commando - Phase Round",
+      "key": "defskill:Commando:Phase Round"
+     },
+     {
+      "name": "Phase Blast",
+      "index": 1,
+      "item": "Skill: Commando - Phase Blast"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "CommandoBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Tactical Dive",
+      "index": 0,
+      "item": "Skill: Commando - Tactical Dive",
+      "key": "defskill:Commando:Tactical Dive"
+     },
+     {
+      "name": "Tactical Slide",
+      "index": 1,
+      "item": "Skill: Commando - Tactical Slide"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "CommandoBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Suppressive Fire",
+      "index": 0,
+      "item": "Skill: Commando - Suppressive Fire",
+      "key": "defskill:Commando:Suppressive Fire"
+     },
+     {
+      "name": "Frag Grenade",
+      "index": 1,
+      "item": "Skill: Commando - Frag Grenade"
+     },
+     {
+      "name": "Sabotage",
+      "index": 2,
+      "item": "Skill: Commando - Sabotage"
+     }
+    ]
+   }
+  ],
+  "Croco": [
+   {
+    "group": "passive",
+    "families": [
+     "CrocoBodyPassiveFamily"
+    ],
+    "start": "random",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Poison",
+      "index": 0,
+      "item": "Skill: Acrid - Poison",
+      "key": "defskill:Croco:Poison"
+     },
+     {
+      "name": "Blight",
+      "index": 1,
+      "item": "Skill: Acrid - Blight"
+     }
+    ]
+   },
+   {
+    "group": "primary",
+    "families": [
+     "CrocoBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Vicious Wounds",
+      "index": 0,
+      "item": "Skill: Acrid - Vicious Wounds",
+      "key": "defskill:Croco:Vicious Wounds"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "CrocoBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Neurotoxin",
+      "index": 0,
+      "item": "Skill: Acrid - Neurotoxin",
+      "key": "defskill:Croco:Neurotoxin"
+     },
+     {
+      "name": "Ravenous Bite",
+      "index": 1,
+      "item": "Skill: Acrid - Ravenous Bite"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "CrocoBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Caustic Leap",
+      "index": 0,
+      "item": "Skill: Acrid - Caustic Leap",
+      "key": "defskill:Croco:Caustic Leap"
+     },
+     {
+      "name": "Frenzied Leap",
+      "index": 1,
+      "item": "Skill: Acrid - Frenzied Leap"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "CrocoBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Epidemic",
+      "index": 0,
+      "item": "Skill: Acrid - Epidemic",
+      "key": "defskill:Croco:Epidemic"
+     },
+     {
+      "name": "Cloying Breath",
+      "index": 1,
+      "item": "Skill: Acrid - Cloying Breath"
+     }
+    ]
+   }
+  ],
+  "Drifter": [
+   {
+    "group": "primary",
+    "families": [
+     "DrifterSurvivorPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Blunt Force",
+      "index": 0,
+      "item": "Skill: Drifter - Blunt Force",
+      "key": "defskill:Drifter:Blunt Force"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "DrifterSurvivorSecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Cleanup",
+      "index": 0,
+      "item": "Skill: Drifter - Cleanup",
+      "key": "defskill:Drifter:Cleanup"
+     },
+     {
+      "name": "Junk Cube",
+      "index": 1,
+      "item": "Skill: Drifter - Junk Cube"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "DrifterSurvivorUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Repossess",
+      "index": 0,
+      "item": "Skill: Drifter - Repossess",
+      "key": "defskill:Drifter:Repossess"
+     },
+     {
+      "name": "Tornado Slam",
+      "index": 1,
+      "item": "Skill: Drifter - Tornado Slam"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "DrifterSurvivorSpecial"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Salvage",
+      "index": 0,
+      "item": "Skill: Drifter - Salvage",
+      "key": "defskill:Drifter:Salvage"
+     },
+     {
+      "name": "Tinker",
+      "index": 1,
+      "item": "Skill: Drifter - Tinker"
+     }
+    ]
+   }
+  ],
+  "DroneTech": [
+   {
+    "group": "primary",
+    "families": [
+     "DroneTechPrimarySkillFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "H3-11 OCR Custom",
+      "index": 0,
+      "item": "Skill: Operator - H3-11 OCR Custom",
+      "key": "defskill:DroneTech:H3-11 OCR Custom"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "DroneTechSecondarySkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "ADMIN-OVERRIDE",
+      "index": 0,
+      "item": "Skill: Operator - ADMIN-OVERRIDE",
+      "key": "defskill:DroneTech:ADMIN-OVERRIDE"
+     },
+     {
+      "name": "CMD-SWARM",
+      "index": 1,
+      "item": "Skill: Operator - CMD-SWARM"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "DroneTechUtilitySkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Ascent Protocol",
+      "index": 0,
+      "item": "Skill: Operator - Ascent Protocol",
+      "key": "defskill:DroneTech:Ascent Protocol"
+     },
+     {
+      "name": "FIREWALL",
+      "index": 1,
+      "item": "Skill: Operator - FIREWALL"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "DroneTechSpecialSkillFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Ejection Core",
+      "index": 0,
+      "item": "Skill: Operator - Ejection Core",
+      "key": "defskill:DroneTech:Ejection Core"
+     },
+     {
+      "name": "Amp Core",
+      "index": 1,
+      "item": "Skill: Operator - Amp Core"
+     }
+    ]
+   },
+   {
+    "group": "drones",
+    "families": [
+     "DroneTechPassiveSkillFamily1",
+     "DroneTechPassiveSkillFamily2"
+    ],
+    "start": "random_free",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Gunner Drone Mk 2",
+      "index": 0,
+      "item": "Skill: Operator - Gunner Drone Mk 2",
+      "key": "defskill:DroneTech:Gunner Drone Mk 2"
+     },
+     {
+      "name": "Healing Drone Mk 2",
+      "index": 1,
+      "item": "Skill: Operator - Healing Drone Mk 2",
+      "key": "defskill:DroneTech:Healing Drone Mk 2"
+     },
+     {
+      "name": "Transport Drone Mk 2",
+      "index": 2,
+      "item": "Skill: Operator - Transport Drone Mk 2"
+     }
+    ]
+   }
+  ],
+  "Enforcer2": [
+   {
+    "group": "primary",
+    "families": [
+     "EnforcerPrimarySkill"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Trenchbroom",
+      "index": 0,
+      "item": "Skill: Enforcer - Trenchbroom",
+      "key": "defskill:Enforcer2:Trenchbroom"
+     },
+     {
+      "name": "Shrapnel Grenade",
+      "index": 1,
+      "item": "Skill: Enforcer - Shrapnel Grenade"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "EnforcerSecondarySkill"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Steel Protection",
+      "index": 0,
+      "item": "Skill: Enforcer - Steel Protection",
+      "key": "defskill:Enforcer2:Steel Protection"
+     },
+     {
+      "name": "Surge Protection",
+      "index": 1,
+      "item": "Skill: Enforcer - Surge Protection"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "EnforcerUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Shield Tackle",
+      "index": 0,
+      "item": "Skill: Enforcer - Shield Tackle",
+      "key": "defskill:Enforcer2:Shield Tackle"
+     },
+     {
+      "name": "Ripcord",
+      "index": 1,
+      "item": "Skill: Enforcer - Ripcord"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "EnforcerSpecialSkill"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Rally Point",
+      "index": 0,
+      "item": "Skill: Enforcer - Rally Point",
+      "key": "defskill:Enforcer2:Rally Point"
+     },
+     {
+      "name": "Crash Point",
+      "index": 1,
+      "item": "Skill: Enforcer - Crash Point"
+     }
+    ]
+   }
+  ],
+  "Engi": [
+   {
+    "group": "primary",
+    "families": [
+     "EngiBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Bouncing Grenades",
+      "index": 0,
+      "item": "Skill: Engineer - Bouncing Grenades",
+      "key": "defskill:Engi:Bouncing Grenades"
+     },
+     {
+      "name": "Laser Cutter",
+      "index": 1,
+      "item": "Skill: Engineer - Laser Cutter"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "EngiBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Pressure Mines",
+      "index": 0,
+      "item": "Skill: Engineer - Pressure Mines",
+      "key": "defskill:Engi:Pressure Mines"
+     },
+     {
+      "name": "Spider Mines",
+      "index": 1,
+      "item": "Skill: Engineer - Spider Mines"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "EngiBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Bubble Shield",
+      "index": 0,
+      "item": "Skill: Engineer - Bubble Shield",
+      "key": "defskill:Engi:Bubble Shield"
+     },
+     {
+      "name": "Thermal Harpoons",
+      "index": 1,
+      "item": "Skill: Engineer - Thermal Harpoons"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "EngiBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "TR12 Gauss Auto-Turret",
+      "index": 0,
+      "item": "Skill: Engineer - TR12 Gauss Auto-Turret",
+      "key": "defskill:Engi:TR12 Gauss Auto-Turret"
+     },
+     {
+      "name": "TR58 Carbonizer Turret",
+      "index": 1,
+      "item": "Skill: Engineer - TR58 Carbonizer Turret"
+     }
+    ]
+   }
+  ],
+  "FalseSon": [
+   {
+    "group": "primary",
+    "families": [
+     "FalseSonBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Club of the Forsaken",
+      "index": 0,
+      "item": "Skill: False Son - Club of the Forsaken",
+      "key": "defskill:FalseSon:Club of the Forsaken"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "FalseSonBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Lunar Spikes",
+      "index": 0,
+      "item": "Skill: False Son - Lunar Spikes",
+      "key": "defskill:FalseSon:Lunar Spikes"
+     },
+     {
+      "name": "Lunar Stakes",
+      "index": 1,
+      "item": "Skill: False Son - Lunar Stakes"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "FalseSonBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Step of the Brothers",
+      "index": 0,
+      "item": "Skill: False Son - Step of the Brothers",
+      "key": "defskill:FalseSon:Step of the Brothers"
+     },
+     {
+      "name": "Meridian's Will",
+      "index": 1,
+      "item": "Skill: False Son - Meridian's Will"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "FalseSonBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Laser of the Father",
+      "index": 0,
+      "item": "Skill: False Son - Laser of the Father",
+      "key": "defskill:FalseSon:Laser of the Father"
+     },
+     {
+      "name": "Laser Burst",
+      "index": 1,
+      "item": "Skill: False Son - Laser Burst"
+     }
+    ]
+   }
+  ],
+  "Huntress": [
+   {
+    "group": "primary",
+    "families": [
+     "HuntressBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Strafe",
+      "index": 0,
+      "item": "Skill: Huntress - Strafe",
+      "key": "defskill:Huntress:Strafe"
+     },
+     {
+      "name": "Flurry",
+      "index": 1,
+      "item": "Skill: Huntress - Flurry"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "HuntressBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Laser Glaive",
+      "index": 0,
+      "item": "Skill: Huntress - Laser Glaive",
+      "key": "defskill:Huntress:Laser Glaive"
+     },
+     {
+      "name": "Laser Cyclone",
+      "index": 1,
+      "item": "Skill: Huntress - Laser Cyclone"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "HuntressBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Blink",
+      "index": 0,
+      "item": "Skill: Huntress - Blink",
+      "key": "defskill:Huntress:Blink"
+     },
+     {
+      "name": "Phase Blink",
+      "index": 1,
+      "item": "Skill: Huntress - Phase Blink"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "HuntressBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Arrow Rain",
+      "index": 0,
+      "item": "Skill: Huntress - Arrow Rain",
+      "key": "defskill:Huntress:Arrow Rain"
+     },
+     {
+      "name": "Ballista",
+      "index": 1,
+      "item": "Skill: Huntress - Ballista"
+     }
+    ]
+   }
+  ],
+  "Loader": [
+   {
+    "group": "primary",
+    "families": [
+     "LoaderBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Knuckleboom",
+      "index": 0,
+      "item": "Skill: Loader - Knuckleboom",
+      "key": "defskill:Loader:Knuckleboom"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "LoaderBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Grapple Fist",
+      "index": 0,
+      "item": "Skill: Loader - Grapple Fist",
+      "key": "defskill:Loader:Grapple Fist"
+     },
+     {
+      "name": "Spiked Fist",
+      "index": 1,
+      "item": "Skill: Loader - Spiked Fist"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "LoaderBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Charged Gauntlet",
+      "index": 0,
+      "item": "Skill: Loader - Charged Gauntlet",
+      "key": "defskill:Loader:Charged Gauntlet"
+     },
+     {
+      "name": "Thunder Gauntlet",
+      "index": 1,
+      "item": "Skill: Loader - Thunder Gauntlet"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "LoaderBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "M551 Pylon",
+      "index": 0,
+      "item": "Skill: Loader - M551 Pylon",
+      "key": "defskill:Loader:M551 Pylon"
+     },
+     {
+      "name": "Thunderslam",
+      "index": 1,
+      "item": "Skill: Loader - Thunderslam"
+     }
+    ]
+   }
+  ],
+  "Mage": [
+   {
+    "group": "primary",
+    "families": [
+     "MageBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Flame Bolt",
+      "index": 0,
+      "item": "Skill: Artificer - Flame Bolt",
+      "key": "defskill:Mage:Flame Bolt"
+     },
+     {
+      "name": "Plasma Bolt",
+      "index": 1,
+      "item": "Skill: Artificer - Plasma Bolt"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "MageBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Charged Nano-Bomb",
+      "index": 0,
+      "item": "Skill: Artificer - Charged Nano-Bomb",
+      "key": "defskill:Mage:Charged Nano-Bomb"
+     },
+     {
+      "name": "Cast Nano-Spear",
+      "index": 1,
+      "item": "Skill: Artificer - Cast Nano-Spear"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "MageBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Snapfreeze",
+      "index": 0,
+      "item": "Skill: Artificer - Snapfreeze",
+      "key": "defskill:Mage:Snapfreeze"
+     },
+     {
+      "name": "Tectonic Blast",
+      "index": 1,
+      "item": "Skill: Artificer - Tectonic Blast"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "MageBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Flamethrower",
+      "index": 0,
+      "item": "Skill: Artificer - Flamethrower",
+      "key": "defskill:Mage:Flamethrower"
+     },
+     {
+      "name": "Ion Surge",
+      "index": 1,
+      "item": "Skill: Artificer - Ion Surge"
+     }
+    ]
+   }
+  ],
+  "Merc": [
+   {
+    "group": "primary",
+    "families": [
+     "MercBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Laser Sword",
+      "index": 0,
+      "item": "Skill: Mercenary - Laser Sword",
+      "key": "defskill:Merc:Laser Sword"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "MercBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Whirlwind",
+      "index": 0,
+      "item": "Skill: Mercenary - Whirlwind",
+      "key": "defskill:Merc:Whirlwind"
+     },
+     {
+      "name": "Rising Thunder",
+      "index": 1,
+      "item": "Skill: Mercenary - Rising Thunder"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "MercBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Blinding Assault",
+      "index": 0,
+      "item": "Skill: Mercenary - Blinding Assault",
+      "key": "defskill:Merc:Blinding Assault"
+     },
+     {
+      "name": "Focused Assault",
+      "index": 1,
+      "item": "Skill: Mercenary - Focused Assault"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "MercBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Eviscerate",
+      "index": 0,
+      "item": "Skill: Mercenary - Eviscerate",
+      "key": "defskill:Merc:Eviscerate"
+     },
+     {
+      "name": "Slicing Winds",
+      "index": 1,
+      "item": "Skill: Mercenary - Slicing Winds"
+     }
+    ]
+   }
+  ],
+  "Railgunner": [
+   {
+    "group": "primary",
+    "families": [
+     "RailgunnerBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "XQR Smart Round System",
+      "index": 0,
+      "item": "Skill: Railgunner - XQR Smart Round System",
+      "key": "defskill:Railgunner:XQR Smart Round System"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "RailgunnerBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "M99 Sniper",
+      "index": 0,
+      "item": "Skill: Railgunner - M99 Sniper",
+      "key": "defskill:Railgunner:M99 Sniper"
+     },
+     {
+      "name": "HH44 Marksman",
+      "index": 1,
+      "item": "Skill: Railgunner - HH44 Marksman"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "RailgunnerBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Concussion Device",
+      "index": 0,
+      "item": "Skill: Railgunner - Concussion Device",
+      "key": "defskill:Railgunner:Concussion Device"
+     },
+     {
+      "name": "Polar Field Device",
+      "index": 1,
+      "item": "Skill: Railgunner - Polar Field Device"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "RailgunnerBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Supercharge",
+      "index": 0,
+      "item": "Skill: Railgunner - Supercharge",
+      "key": "defskill:Railgunner:Supercharge"
+     },
+     {
+      "name": "Cryocharge",
+      "index": 1,
+      "item": "Skill: Railgunner - Cryocharge"
+     }
+    ]
+   }
+  ],
+  "Seeker": [
+   {
+    "group": "primary",
+    "families": [
+     "SeekerBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Spirit Punch",
+      "index": 0,
+      "item": "Skill: Seeker - Spirit Punch",
+      "key": "defskill:Seeker:Spirit Punch"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "SeekerBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Unseen Hand",
+      "index": 0,
+      "item": "Skill: Seeker - Unseen Hand",
+      "key": "defskill:Seeker:Unseen Hand"
+     },
+     {
+      "name": "Soul Spiral",
+      "index": 1,
+      "item": "Skill: Seeker - Soul Spiral"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "SeekerBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Sojourn",
+      "index": 0,
+      "item": "Skill: Seeker - Sojourn",
+      "key": "defskill:Seeker:Sojourn"
+     },
+     {
+      "name": "Reprieve",
+      "index": 1,
+      "item": "Skill: Seeker - Reprieve"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "SeekerBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Meditate",
+      "index": 0,
+      "item": "Skill: Seeker - Meditate",
+      "key": "defskill:Seeker:Meditate"
+     },
+     {
+      "name": "Palm Blast",
+      "index": 1,
+      "item": "Skill: Seeker - Palm Blast"
+     }
+    ]
+   }
+  ],
+  "Toolbot": [
+   {
+    "group": "primary",
+    "families": [
+     "ToolbotBodyPrimary1",
+     "ToolbotBodyPrimary2"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Auto-Nailgun",
+      "index": 0,
+      "item": "Skill: MUL-T - Auto-Nailgun",
+      "key": "defskill:Toolbot:Auto-Nailgun"
+     },
+     {
+      "name": "Rebar Puncher",
+      "index": 1,
+      "item": "Skill: MUL-T - Rebar Puncher",
+      "key": "defskill:Toolbot:Rebar Puncher"
+     },
+     {
+      "name": "Scrap Launcher",
+      "index": 2,
+      "item": "Skill: MUL-T - Scrap Launcher"
+     },
+     {
+      "name": "Power-Saw",
+      "index": 3,
+      "item": "Skill: MUL-T - Power-Saw"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "ToolbotBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Blast Canister",
+      "index": 0,
+      "item": "Skill: MUL-T - Blast Canister",
+      "key": "defskill:Toolbot:Blast Canister"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "ToolbotBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Transport Mode",
+      "index": 0,
+      "item": "Skill: MUL-T - Transport Mode",
+      "key": "defskill:Toolbot:Transport Mode"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "ToolbotBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Retool",
+      "index": 0,
+      "item": "Skill: MUL-T - Retool",
+      "key": "defskill:Toolbot:Retool"
+     },
+     {
+      "name": "Power Mode",
+      "index": 1,
+      "item": "Skill: MUL-T - Power Mode"
+     }
+    ]
+   }
+  ],
+  "Treebot": [
+   {
+    "group": "primary",
+    "families": [
+     "TreebotBodyPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "DIRECTIVE: Inject",
+      "index": 0,
+      "item": "Skill: REX - DIRECTIVE: Inject",
+      "key": "defskill:Treebot:DIRECTIVE: Inject"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "TreebotBodySecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 1,
+    "variants": [
+     {
+      "name": "DIRECTIVE: Drill",
+      "index": 0,
+      "item": "Skill: REX - DIRECTIVE: Drill"
+     },
+     {
+      "name": "Seed Barrage",
+      "index": 1,
+      "item": "Skill: REX - Seed Barrage",
+      "key": "defskill:Treebot:Seed Barrage"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "TreebotBodyUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "DIRECTIVE: Disperse",
+      "index": 0,
+      "item": "Skill: REX - DIRECTIVE: Disperse",
+      "key": "defskill:Treebot:DIRECTIVE: Disperse"
+     },
+     {
+      "name": "Bramble Volley",
+      "index": 1,
+      "item": "Skill: REX - Bramble Volley"
+     },
+     {
+      "name": "Proliferation",
+      "index": 2,
+      "item": "Skill: REX - Proliferation"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "TreebotBodySpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 1,
+    "variants": [
+     {
+      "name": "DIRECTIVE: Harvest",
+      "index": 0,
+      "item": "Skill: REX - DIRECTIVE: Harvest"
+     },
+     {
+      "name": "Tangling Growth",
+      "index": 1,
+      "item": "Skill: REX - Tangling Growth",
+      "key": "defskill:Treebot:Tangling Growth"
+     }
+    ]
+   }
+  ],
+  "VoidSurvivor": [
+   {
+    "group": "primary",
+    "families": [
+     "VoidSurvivorPrimaryFamily"
+    ],
+    "start": "primary",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Drown",
+      "index": 0,
+      "item": "Skill: Void Fiend - Drown",
+      "key": "defskill:VoidSurvivor:Drown"
+     }
+    ]
+   },
+   {
+    "group": "secondary",
+    "families": [
+     "VoidSurvivorSecondaryFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Flood",
+      "index": 0,
+      "item": "Skill: Void Fiend - Flood",
+      "key": "defskill:VoidSurvivor:Flood"
+     }
+    ]
+   },
+   {
+    "group": "utility",
+    "families": [
+     "VoidSurvivorUtilityFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Trespass",
+      "index": 0,
+      "item": "Skill: Void Fiend - Trespass",
+      "key": "defskill:VoidSurvivor:Trespass"
+     }
+    ]
+   },
+   {
+    "group": "special",
+    "families": [
+     "VoidSurvivorSpecialFamily"
+    ],
+    "start": "locked",
+    "default_index": 0,
+    "variants": [
+     {
+      "name": "Suppress",
+      "index": 0,
+      "item": "Skill: Void Fiend - Suppress",
+      "key": "defskill:VoidSurvivor:Suppress"
+     }
+    ]
+   }
+  ]
  },
  "final_bosses": [
   {
@@ -5556,6 +8005,869 @@
    "survivor": null,
    "expansions": [
     "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Acolyte:N'kuhana's Grace",
+   "name": "Skill: Acolyte - N'kuhana's Grace",
+   "id": 3200,
+   "kind": "default_skill",
+   "payload": "defskill:Acolyte:N'kuhana's Grace",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Acolyte:N'kuhana's Favor",
+   "name": "Skill: Acolyte - N'kuhana's Favor",
+   "id": 3201,
+   "kind": "default_skill",
+   "payload": "defskill:Acolyte:N'kuhana's Favor",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Acolyte:Blade Slice",
+   "name": "Skill: Acolyte - Blade Slice",
+   "id": 3202,
+   "kind": "default_skill",
+   "payload": "defskill:Acolyte:Blade Slice",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Acolyte:Bola Throw",
+   "name": "Skill: Acolyte - Bola Throw",
+   "id": 3203,
+   "kind": "default_skill",
+   "payload": "defskill:Acolyte:Bola Throw",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Acolyte:Blade Sling",
+   "name": "Skill: Acolyte - Blade Sling",
+   "id": 3204,
+   "kind": "default_skill",
+   "payload": "defskill:Acolyte:Blade Sling",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Acolyte:Sacrifice",
+   "name": "Skill: Acolyte - Sacrifice",
+   "id": 3205,
+   "kind": "default_skill",
+   "payload": "defskill:Acolyte:Sacrifice",
+   "survivor": "Acolyte",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Bandit2:Burst",
+   "name": "Skill: Bandit - Burst",
+   "id": 3206,
+   "kind": "default_skill",
+   "payload": "defskill:Bandit2:Burst",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Bandit2:Serrated Dagger",
+   "name": "Skill: Bandit - Serrated Dagger",
+   "id": 3207,
+   "kind": "default_skill",
+   "payload": "defskill:Bandit2:Serrated Dagger",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Bandit2:Smoke Bomb",
+   "name": "Skill: Bandit - Smoke Bomb",
+   "id": 3208,
+   "kind": "default_skill",
+   "payload": "defskill:Bandit2:Smoke Bomb",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Bandit2:Lights Out",
+   "name": "Skill: Bandit - Lights Out",
+   "id": 3209,
+   "kind": "default_skill",
+   "payload": "defskill:Bandit2:Lights Out",
+   "survivor": "Bandit2",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Captain:Vulcan Shotgun",
+   "name": "Skill: Captain - Vulcan Shotgun",
+   "id": 3210,
+   "kind": "default_skill",
+   "payload": "defskill:Captain:Vulcan Shotgun",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Captain:Power Tazer",
+   "name": "Skill: Captain - Power Tazer",
+   "id": 3211,
+   "kind": "default_skill",
+   "payload": "defskill:Captain:Power Tazer",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Captain:Orbital Probe",
+   "name": "Skill: Captain - Orbital Probe",
+   "id": 3212,
+   "kind": "default_skill",
+   "payload": "defskill:Captain:Orbital Probe",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Captain:Beacon: Healing",
+   "name": "Skill: Captain - Beacon: Healing",
+   "id": 3213,
+   "kind": "default_skill",
+   "payload": "defskill:Captain:Beacon: Healing",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Captain:Beacon: Shocking",
+   "name": "Skill: Captain - Beacon: Shocking",
+   "id": 3214,
+   "kind": "default_skill",
+   "payload": "defskill:Captain:Beacon: Shocking",
+   "survivor": "Captain",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Chef:Dice",
+   "name": "Skill: CHEF - Dice",
+   "id": 3215,
+   "kind": "default_skill",
+   "payload": "defskill:Chef:Dice",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Chef:Sear",
+   "name": "Skill: CHEF - Sear",
+   "id": 3216,
+   "kind": "default_skill",
+   "payload": "defskill:Chef:Sear",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Chef:Roll",
+   "name": "Skill: CHEF - Roll",
+   "id": 3217,
+   "kind": "default_skill",
+   "payload": "defskill:Chef:Roll",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Chef:Glaze",
+   "name": "Skill: CHEF - Glaze",
+   "id": 3218,
+   "kind": "default_skill",
+   "payload": "defskill:Chef:Glaze",
+   "survivor": "Chef",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Commando:Double Tap",
+   "name": "Skill: Commando - Double Tap",
+   "id": 3219,
+   "kind": "default_skill",
+   "payload": "defskill:Commando:Double Tap",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Commando:Phase Round",
+   "name": "Skill: Commando - Phase Round",
+   "id": 3220,
+   "kind": "default_skill",
+   "payload": "defskill:Commando:Phase Round",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Commando:Tactical Dive",
+   "name": "Skill: Commando - Tactical Dive",
+   "id": 3221,
+   "kind": "default_skill",
+   "payload": "defskill:Commando:Tactical Dive",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Commando:Suppressive Fire",
+   "name": "Skill: Commando - Suppressive Fire",
+   "id": 3222,
+   "kind": "default_skill",
+   "payload": "defskill:Commando:Suppressive Fire",
+   "survivor": "Commando",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Croco:Poison",
+   "name": "Skill: Acrid - Poison",
+   "id": 3223,
+   "kind": "default_skill",
+   "payload": "defskill:Croco:Poison",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Croco:Vicious Wounds",
+   "name": "Skill: Acrid - Vicious Wounds",
+   "id": 3224,
+   "kind": "default_skill",
+   "payload": "defskill:Croco:Vicious Wounds",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Croco:Neurotoxin",
+   "name": "Skill: Acrid - Neurotoxin",
+   "id": 3225,
+   "kind": "default_skill",
+   "payload": "defskill:Croco:Neurotoxin",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Croco:Caustic Leap",
+   "name": "Skill: Acrid - Caustic Leap",
+   "id": 3226,
+   "kind": "default_skill",
+   "payload": "defskill:Croco:Caustic Leap",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Croco:Epidemic",
+   "name": "Skill: Acrid - Epidemic",
+   "id": 3227,
+   "kind": "default_skill",
+   "payload": "defskill:Croco:Epidemic",
+   "survivor": "Croco",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Drifter:Blunt Force",
+   "name": "Skill: Drifter - Blunt Force",
+   "id": 3228,
+   "kind": "default_skill",
+   "payload": "defskill:Drifter:Blunt Force",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:Drifter:Cleanup",
+   "name": "Skill: Drifter - Cleanup",
+   "id": 3229,
+   "kind": "default_skill",
+   "payload": "defskill:Drifter:Cleanup",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:Drifter:Repossess",
+   "name": "Skill: Drifter - Repossess",
+   "id": 3230,
+   "kind": "default_skill",
+   "payload": "defskill:Drifter:Repossess",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:Drifter:Salvage",
+   "name": "Skill: Drifter - Salvage",
+   "id": 3231,
+   "kind": "default_skill",
+   "payload": "defskill:Drifter:Salvage",
+   "survivor": "Drifter",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:DroneTech:H3-11 OCR Custom",
+   "name": "Skill: Operator - H3-11 OCR Custom",
+   "id": 3232,
+   "kind": "default_skill",
+   "payload": "defskill:DroneTech:H3-11 OCR Custom",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:DroneTech:ADMIN-OVERRIDE",
+   "name": "Skill: Operator - ADMIN-OVERRIDE",
+   "id": 3233,
+   "kind": "default_skill",
+   "payload": "defskill:DroneTech:ADMIN-OVERRIDE",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:DroneTech:Ascent Protocol",
+   "name": "Skill: Operator - Ascent Protocol",
+   "id": 3234,
+   "kind": "default_skill",
+   "payload": "defskill:DroneTech:Ascent Protocol",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:DroneTech:Ejection Core",
+   "name": "Skill: Operator - Ejection Core",
+   "id": 3235,
+   "kind": "default_skill",
+   "payload": "defskill:DroneTech:Ejection Core",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:DroneTech:Gunner Drone Mk 2",
+   "name": "Skill: Operator - Gunner Drone Mk 2",
+   "id": 3236,
+   "kind": "default_skill",
+   "payload": "defskill:DroneTech:Gunner Drone Mk 2",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:DroneTech:Healing Drone Mk 2",
+   "name": "Skill: Operator - Healing Drone Mk 2",
+   "id": 3237,
+   "kind": "default_skill",
+   "payload": "defskill:DroneTech:Healing Drone Mk 2",
+   "survivor": "DroneTech",
+   "expansions": [
+    "DLC3"
+   ]
+  },
+  {
+   "key": "defskill:Enforcer2:Trenchbroom",
+   "name": "Skill: Enforcer - Trenchbroom",
+   "id": 3238,
+   "kind": "default_skill",
+   "payload": "defskill:Enforcer2:Trenchbroom",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Enforcer2:Steel Protection",
+   "name": "Skill: Enforcer - Steel Protection",
+   "id": 3239,
+   "kind": "default_skill",
+   "payload": "defskill:Enforcer2:Steel Protection",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Enforcer2:Shield Tackle",
+   "name": "Skill: Enforcer - Shield Tackle",
+   "id": 3240,
+   "kind": "default_skill",
+   "payload": "defskill:Enforcer2:Shield Tackle",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Enforcer2:Rally Point",
+   "name": "Skill: Enforcer - Rally Point",
+   "id": 3241,
+   "kind": "default_skill",
+   "payload": "defskill:Enforcer2:Rally Point",
+   "survivor": "Enforcer2",
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "defskill:Engi:Bouncing Grenades",
+   "name": "Skill: Engineer - Bouncing Grenades",
+   "id": 3242,
+   "kind": "default_skill",
+   "payload": "defskill:Engi:Bouncing Grenades",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Engi:Pressure Mines",
+   "name": "Skill: Engineer - Pressure Mines",
+   "id": 3243,
+   "kind": "default_skill",
+   "payload": "defskill:Engi:Pressure Mines",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Engi:Bubble Shield",
+   "name": "Skill: Engineer - Bubble Shield",
+   "id": 3244,
+   "kind": "default_skill",
+   "payload": "defskill:Engi:Bubble Shield",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Engi:TR12 Gauss Auto-Turret",
+   "name": "Skill: Engineer - TR12 Gauss Auto-Turret",
+   "id": 3245,
+   "kind": "default_skill",
+   "payload": "defskill:Engi:TR12 Gauss Auto-Turret",
+   "survivor": "Engi",
+   "expansions": []
+  },
+  {
+   "key": "defskill:FalseSon:Club of the Forsaken",
+   "name": "Skill: False Son - Club of the Forsaken",
+   "id": 3246,
+   "kind": "default_skill",
+   "payload": "defskill:FalseSon:Club of the Forsaken",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:FalseSon:Lunar Spikes",
+   "name": "Skill: False Son - Lunar Spikes",
+   "id": 3247,
+   "kind": "default_skill",
+   "payload": "defskill:FalseSon:Lunar Spikes",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:FalseSon:Step of the Brothers",
+   "name": "Skill: False Son - Step of the Brothers",
+   "id": 3248,
+   "kind": "default_skill",
+   "payload": "defskill:FalseSon:Step of the Brothers",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:FalseSon:Laser of the Father",
+   "name": "Skill: False Son - Laser of the Father",
+   "id": 3249,
+   "kind": "default_skill",
+   "payload": "defskill:FalseSon:Laser of the Father",
+   "survivor": "FalseSon",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Huntress:Strafe",
+   "name": "Skill: Huntress - Strafe",
+   "id": 3250,
+   "kind": "default_skill",
+   "payload": "defskill:Huntress:Strafe",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Huntress:Laser Glaive",
+   "name": "Skill: Huntress - Laser Glaive",
+   "id": 3251,
+   "kind": "default_skill",
+   "payload": "defskill:Huntress:Laser Glaive",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Huntress:Blink",
+   "name": "Skill: Huntress - Blink",
+   "id": 3252,
+   "kind": "default_skill",
+   "payload": "defskill:Huntress:Blink",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Huntress:Arrow Rain",
+   "name": "Skill: Huntress - Arrow Rain",
+   "id": 3253,
+   "kind": "default_skill",
+   "payload": "defskill:Huntress:Arrow Rain",
+   "survivor": "Huntress",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Loader:Knuckleboom",
+   "name": "Skill: Loader - Knuckleboom",
+   "id": 3254,
+   "kind": "default_skill",
+   "payload": "defskill:Loader:Knuckleboom",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Loader:Grapple Fist",
+   "name": "Skill: Loader - Grapple Fist",
+   "id": 3255,
+   "kind": "default_skill",
+   "payload": "defskill:Loader:Grapple Fist",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Loader:Charged Gauntlet",
+   "name": "Skill: Loader - Charged Gauntlet",
+   "id": 3256,
+   "kind": "default_skill",
+   "payload": "defskill:Loader:Charged Gauntlet",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Loader:M551 Pylon",
+   "name": "Skill: Loader - M551 Pylon",
+   "id": 3257,
+   "kind": "default_skill",
+   "payload": "defskill:Loader:M551 Pylon",
+   "survivor": "Loader",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Mage:Flame Bolt",
+   "name": "Skill: Artificer - Flame Bolt",
+   "id": 3258,
+   "kind": "default_skill",
+   "payload": "defskill:Mage:Flame Bolt",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Mage:Charged Nano-Bomb",
+   "name": "Skill: Artificer - Charged Nano-Bomb",
+   "id": 3259,
+   "kind": "default_skill",
+   "payload": "defskill:Mage:Charged Nano-Bomb",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Mage:Snapfreeze",
+   "name": "Skill: Artificer - Snapfreeze",
+   "id": 3260,
+   "kind": "default_skill",
+   "payload": "defskill:Mage:Snapfreeze",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Mage:Flamethrower",
+   "name": "Skill: Artificer - Flamethrower",
+   "id": 3261,
+   "kind": "default_skill",
+   "payload": "defskill:Mage:Flamethrower",
+   "survivor": "Mage",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Merc:Laser Sword",
+   "name": "Skill: Mercenary - Laser Sword",
+   "id": 3262,
+   "kind": "default_skill",
+   "payload": "defskill:Merc:Laser Sword",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Merc:Whirlwind",
+   "name": "Skill: Mercenary - Whirlwind",
+   "id": 3263,
+   "kind": "default_skill",
+   "payload": "defskill:Merc:Whirlwind",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Merc:Blinding Assault",
+   "name": "Skill: Mercenary - Blinding Assault",
+   "id": 3264,
+   "kind": "default_skill",
+   "payload": "defskill:Merc:Blinding Assault",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Merc:Eviscerate",
+   "name": "Skill: Mercenary - Eviscerate",
+   "id": 3265,
+   "kind": "default_skill",
+   "payload": "defskill:Merc:Eviscerate",
+   "survivor": "Merc",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Railgunner:XQR Smart Round System",
+   "name": "Skill: Railgunner - XQR Smart Round System",
+   "id": 3266,
+   "kind": "default_skill",
+   "payload": "defskill:Railgunner:XQR Smart Round System",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "defskill:Railgunner:M99 Sniper",
+   "name": "Skill: Railgunner - M99 Sniper",
+   "id": 3267,
+   "kind": "default_skill",
+   "payload": "defskill:Railgunner:M99 Sniper",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "defskill:Railgunner:Concussion Device",
+   "name": "Skill: Railgunner - Concussion Device",
+   "id": 3268,
+   "kind": "default_skill",
+   "payload": "defskill:Railgunner:Concussion Device",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "defskill:Railgunner:Supercharge",
+   "name": "Skill: Railgunner - Supercharge",
+   "id": 3269,
+   "kind": "default_skill",
+   "payload": "defskill:Railgunner:Supercharge",
+   "survivor": "Railgunner",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "defskill:Seeker:Spirit Punch",
+   "name": "Skill: Seeker - Spirit Punch",
+   "id": 3270,
+   "kind": "default_skill",
+   "payload": "defskill:Seeker:Spirit Punch",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Seeker:Unseen Hand",
+   "name": "Skill: Seeker - Unseen Hand",
+   "id": 3271,
+   "kind": "default_skill",
+   "payload": "defskill:Seeker:Unseen Hand",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Seeker:Sojourn",
+   "name": "Skill: Seeker - Sojourn",
+   "id": 3272,
+   "kind": "default_skill",
+   "payload": "defskill:Seeker:Sojourn",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Seeker:Meditate",
+   "name": "Skill: Seeker - Meditate",
+   "id": 3273,
+   "kind": "default_skill",
+   "payload": "defskill:Seeker:Meditate",
+   "survivor": "Seeker",
+   "expansions": [
+    "DLC2"
+   ]
+  },
+  {
+   "key": "defskill:Toolbot:Auto-Nailgun",
+   "name": "Skill: MUL-T - Auto-Nailgun",
+   "id": 3274,
+   "kind": "default_skill",
+   "payload": "defskill:Toolbot:Auto-Nailgun",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Toolbot:Rebar Puncher",
+   "name": "Skill: MUL-T - Rebar Puncher",
+   "id": 3275,
+   "kind": "default_skill",
+   "payload": "defskill:Toolbot:Rebar Puncher",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Toolbot:Blast Canister",
+   "name": "Skill: MUL-T - Blast Canister",
+   "id": 3276,
+   "kind": "default_skill",
+   "payload": "defskill:Toolbot:Blast Canister",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Toolbot:Transport Mode",
+   "name": "Skill: MUL-T - Transport Mode",
+   "id": 3277,
+   "kind": "default_skill",
+   "payload": "defskill:Toolbot:Transport Mode",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Toolbot:Retool",
+   "name": "Skill: MUL-T - Retool",
+   "id": 3278,
+   "kind": "default_skill",
+   "payload": "defskill:Toolbot:Retool",
+   "survivor": "Toolbot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Treebot:DIRECTIVE: Inject",
+   "name": "Skill: REX - DIRECTIVE: Inject",
+   "id": 3279,
+   "kind": "default_skill",
+   "payload": "defskill:Treebot:DIRECTIVE: Inject",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Treebot:Seed Barrage",
+   "name": "Skill: REX - Seed Barrage",
+   "id": 3280,
+   "kind": "default_skill",
+   "payload": "defskill:Treebot:Seed Barrage",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Treebot:DIRECTIVE: Disperse",
+   "name": "Skill: REX - DIRECTIVE: Disperse",
+   "id": 3281,
+   "kind": "default_skill",
+   "payload": "defskill:Treebot:DIRECTIVE: Disperse",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:Treebot:Tangling Growth",
+   "name": "Skill: REX - Tangling Growth",
+   "id": 3282,
+   "kind": "default_skill",
+   "payload": "defskill:Treebot:Tangling Growth",
+   "survivor": "Treebot",
+   "expansions": []
+  },
+  {
+   "key": "defskill:VoidSurvivor:Drown",
+   "name": "Skill: Void Fiend - Drown",
+   "id": 3283,
+   "kind": "default_skill",
+   "payload": "defskill:VoidSurvivor:Drown",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "defskill:VoidSurvivor:Flood",
+   "name": "Skill: Void Fiend - Flood",
+   "id": 3284,
+   "kind": "default_skill",
+   "payload": "defskill:VoidSurvivor:Flood",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "defskill:VoidSurvivor:Trespass",
+   "name": "Skill: Void Fiend - Trespass",
+   "id": 3285,
+   "kind": "default_skill",
+   "payload": "defskill:VoidSurvivor:Trespass",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "defskill:VoidSurvivor:Suppress",
+   "name": "Skill: Void Fiend - Suppress",
+   "id": 3286,
+   "kind": "default_skill",
+   "payload": "defskill:VoidSurvivor:Suppress",
+   "survivor": "VoidSurvivor",
+   "expansions": [
+    "DLC1"
    ]
   }
  ],
@@ -24812,6 +28124,1188 @@
     ]
    },
    "tags": []
+  },
+  {
+   "key": "skillch:Acolyte:N'kuhana's Grace",
+   "name": "Unbroken",
+   "id": 14000,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Acolyte:N'kuhana's Favor",
+   "name": "Hallowed",
+   "id": 14001,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte",
+    "scenes": [
+     "soul1"
+    ]
+   },
+   "tags": [
+    "custom",
+    "verify"
+   ]
+  },
+  {
+   "key": "skillch:Acolyte:Bola Throw",
+   "name": "Bring Me Their Souls",
+   "id": 14002,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte",
+    "kills": [
+     "kill:WispBody"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Acolyte:Blade Sling",
+   "name": "Soul Collector",
+   "id": 14003,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Acolyte:Sacrifice",
+   "name": "Devotion",
+   "id": 14004,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Acolyte"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Bandit2:Burst",
+   "name": "Buckshot",
+   "id": 14005,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2",
+    "scenes": [
+     "goolake"
+    ]
+   },
+   "tags": [
+    "custom",
+    "verify"
+   ]
+  },
+  {
+   "key": "skillch:Bandit2:Serrated Dagger",
+   "name": "Hemorrhage",
+   "id": 14006,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Bandit2:Smoke Bomb",
+   "name": "Backstabber",
+   "id": 14007,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Bandit2:Lights Out",
+   "name": "High Roller",
+   "id": 14008,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Bandit2",
+    "interactables": [
+     "ShrineChance"
+    ]
+   },
+   "tags": [
+    "custom",
+    "luck"
+   ]
+  },
+  {
+   "key": "skillch:Captain:Power Tazer",
+   "name": "Shock Therapy",
+   "id": 14009,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Captain:Orbital Probe",
+   "name": "Strategic Strike",
+   "id": 14010,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Captain:Beacon: Healing",
+   "name": "Medic!",
+   "id": 14011,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Captain:Beacon: Shocking",
+   "name": "Lockdown",
+   "id": 14012,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Captain"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Chef:Sear",
+   "name": "Well Done",
+   "id": 14013,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Chef:Roll",
+   "name": "Dinner Rush",
+   "id": 14014,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Chef:Glaze",
+   "name": "Full Course",
+   "id": 14015,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Chef"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Commando:Phase Round",
+   "name": "Line Them Up",
+   "id": 14016,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Commando:Tactical Dive",
+   "name": "Hit the Deck",
+   "id": 14017,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Commando:Suppressive Fire",
+   "name": "Suppression",
+   "id": 14018,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Commando"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Croco:Poison",
+   "name": "Toxic Waste",
+   "id": 14019,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco",
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Croco:Neurotoxin",
+   "name": "Plague Bearer",
+   "id": 14020,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco",
+    "skill_items": [
+     "Skill: Acrid - Poison"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Croco:Caustic Leap",
+   "name": "Famine",
+   "id": 14021,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco",
+    "items": [
+     "Skills.Croco.PassivePoisonLethal"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Croco:Epidemic",
+   "name": "Patient Zero",
+   "id": 14022,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Croco"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Drifter:Cleanup",
+   "name": "Tidy Up",
+   "id": 14023,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter",
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Drifter:Repossess",
+   "name": "Repo Man",
+   "id": 14024,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter",
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Drifter:Salvage",
+   "name": "Scrap Value",
+   "id": 14025,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "Drifter",
+    "interactables": [
+     "Scrapper"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:DroneTech:ADMIN-OVERRIDE",
+   "name": "Drone Strike",
+   "id": 14026,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech",
+    "interactables_any": [
+     "BombardmentDrone",
+     "FreezeDrone",
+     "TC280"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:DroneTech:Ascent Protocol",
+   "name": "Need a Lift?",
+   "id": 14027,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech",
+    "interactables": [
+     "TransportDrone"
+    ]
+   },
+   "tags": [
+    "custom",
+    "verify"
+   ]
+  },
+  {
+   "key": "skillch:DroneTech:Ejection Core",
+   "name": "Core Fusion",
+   "id": 14028,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech",
+    "interactables": [
+     "DroneCombiner"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:DroneTech:Gunner Drone Mk 2",
+   "name": "Firing Line",
+   "id": 14029,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:DroneTech:Healing Drone Mk 2",
+   "name": "Patched Up",
+   "id": 14030,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {
+    "survivor": "DroneTech",
+    "interactables": [
+     "HealingDrone"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Enforcer2:Trenchbroom",
+   "name": "Point Blank",
+   "id": 14031,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Enforcer2:Steel Protection",
+   "name": "Hold the Line",
+   "id": 14032,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Enforcer2:Shield Tackle",
+   "name": "Tank",
+   "id": 14033,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Enforcer2:Rally Point",
+   "name": "Last Stand",
+   "id": 14034,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {
+    "survivor": "Enforcer2"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Engi:Bouncing Grenades",
+   "name": "If You Want Something Done...",
+   "id": 14035,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Engi:Pressure Mines",
+   "name": "Minefield",
+   "id": 14036,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Engi:Bubble Shield",
+   "name": "Fortress",
+   "id": 14037,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Engi:TR12 Gauss Auto-Turret",
+   "name": "Overwatch",
+   "id": 14038,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Engi"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:FalseSon:Lunar Spikes",
+   "name": "Apostate",
+   "id": 14039,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon",
+    "interactables": [
+     "CleansingPool"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:FalseSon:Step of the Brothers",
+   "name": "Gilded",
+   "id": 14040,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon",
+    "events": [
+     "Can Loop"
+    ],
+    "kills": [
+     "kill:Aurelionite"
+    ]
+   },
+   "tags": [
+    "custom",
+    "long_run"
+   ]
+  },
+  {
+   "key": "skillch:FalseSon:Laser of the Father",
+   "name": "Familiar",
+   "id": 14041,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "FalseSon",
+    "kills": [
+     "kill:FalseSon"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Huntress:Strafe",
+   "name": "Eagle Eye",
+   "id": 14042,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Huntress:Laser Glaive",
+   "name": "Ricochet",
+   "id": 14043,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Huntress:Blink",
+   "name": "Can't Touch This",
+   "id": 14044,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress",
+    "events": [
+     "Can Loop"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Huntress:Arrow Rain",
+   "name": "Downpour",
+   "id": 14045,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Huntress"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Loader:Grapple Fist",
+   "name": "Boxing Match",
+   "id": 14046,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader",
+    "kills": [
+     "kill:Parent"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Loader:Charged Gauntlet",
+   "name": "Iron Will",
+   "id": 14047,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Loader:M551 Pylon",
+   "name": "Short Circuit",
+   "id": 14048,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Loader"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Mage:Flame Bolt",
+   "name": "Kindling",
+   "id": 14049,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Mage:Charged Nano-Bomb",
+   "name": "Overcharged",
+   "id": 14050,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Mage:Snapfreeze",
+   "name": "Cold Snap",
+   "id": 14051,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Mage:Flamethrower",
+   "name": "Firestorm",
+   "id": 14052,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Mage"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Merc:Whirlwind",
+   "name": "Updraft",
+   "id": 14053,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Merc:Blinding Assault",
+   "name": "Dash Strike",
+   "id": 14054,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Merc:Eviscerate",
+   "name": "Execution",
+   "id": 14055,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Merc"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Railgunner:M99 Sniper",
+   "name": "Long Shot",
+   "id": 14056,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Railgunner:Concussion Device",
+   "name": "High Ground",
+   "id": 14057,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Railgunner:Supercharge",
+   "name": "Highly Trained",
+   "id": 14058,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "Railgunner",
+    "events": [
+     "Any Ending"
+    ],
+    "skill_items_any": [
+     "Skill: Railgunner - M99 Sniper",
+     "Skill: Railgunner - HH44 Marksman"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Seeker:Unseen Hand",
+   "name": "Detachment",
+   "id": 14059,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker",
+    "events": [
+     "Reached Stage 3"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Seeker:Sojourn",
+   "name": "Enlightenment",
+   "id": 14060,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker"
+   },
+   "tags": [
+    "custom",
+    "luck"
+   ]
+  },
+  {
+   "key": "skillch:Seeker:Meditate",
+   "name": "The Mission",
+   "id": 14061,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {
+    "survivor": "Seeker",
+    "interactables": [
+     "NewtAltar"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Toolbot:Auto-Nailgun",
+   "name": "Nail Storm",
+   "id": 14062,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Toolbot:Rebar Puncher",
+   "name": "Pinned",
+   "id": 14063,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot",
+    "kills": [
+     "kill:BellBody"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Toolbot:Blast Canister",
+   "name": "Demolition",
+   "id": 14064,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Toolbot:Transport Mode",
+   "name": "Freight Train",
+   "id": 14065,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot"
+   },
+   "tags": [
+    "custom",
+    "luck"
+   ]
+  },
+  {
+   "key": "skillch:Toolbot:Retool",
+   "name": "Multitool",
+   "id": 14066,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Toolbot"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Treebot:Seed Barrage",
+   "name": "Med Team",
+   "id": 14067,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot",
+    "interactables": [
+     "HealingDrone"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:Treebot:DIRECTIVE: Disperse",
+   "name": "Recurse",
+   "id": 14068,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot"
+   },
+   "tags": [
+    "custom",
+    "verify"
+   ]
+  },
+  {
+   "key": "skillch:Treebot:Tangling Growth",
+   "name": "Photosynthesis",
+   "id": 14069,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [],
+   "rules": {
+    "survivor": "Treebot"
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:VoidSurvivor:Flood",
+   "name": "Payback",
+   "id": 14070,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "VoidSurvivor",
+    "kills": [
+     "kill:Voidling"
+    ]
+   },
+   "tags": [
+    "custom"
+   ]
+  },
+  {
+   "key": "skillch:VoidSurvivor:Trespass",
+   "name": "No Pain No Gain",
+   "id": 14071,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "VoidSurvivor",
+    "events": [
+     "Any Ending"
+    ]
+   },
+   "tags": [
+    "custom",
+    "long_run"
+   ]
+  },
+  {
+   "key": "skillch:VoidSurvivor:Suppress",
+   "name": "Corrupted",
+   "id": 14072,
+   "kind": "challenge",
+   "category": "default_skills",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {
+    "survivor": "VoidSurvivor"
+   },
+   "tags": [
+    "custom"
+   ]
   }
  ]
 }

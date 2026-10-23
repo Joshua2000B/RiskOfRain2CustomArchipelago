@@ -24,15 +24,15 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m8-1"
+CATALOG_VERSION = "m9-1"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
-               "artifact": 2300, "environment": 2400, "filler": 2900, "interactable": 3000}
+               "artifact": 2300, "environment": 2400, "filler": 2900, "interactable": 3000, "default_skill": 3200}
 LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000,
-                   "use": 13500}
-BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200,
-              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500}
+                   "use": 13500, "skill": 14000}
+BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200, 3200: 200,
+              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300}
 
 # M2 IDs, kept so the registry is a strict superset of what earlier seeds used.
 M2_REGISTRY = {
@@ -49,11 +49,46 @@ M2_REGISTRY = {
                   "win:Bandit2": 11204},
 }
 
-RULE_KEYS = ("survivor", "scenes", "events", "items", "min_realms", "kills", "spawns", "interactables", "void_camp")
+RULE_KEYS = ("survivor", "scenes", "events", "items", "min_realms", "kills", "spawns", "interactables", "void_camp",
+             "interactables_any", "skill_items", "skill_items_any")
+
+# Default skill challenge trackers the client implements (client Challenges/SkillTrackers.cs): type ->
+# allowed fields, plus the allowed stats and events.
+SKILL_TRACKER_FIELDS = {
+    "kills": {"count", "scope", "window", "boss", "elite", "affix", "monsters", "attackers", "min_distance",
+              "max_distance", "height_above", "flying", "self_airborne", "burning", "stunned", "backstab", "crit",
+              "dot", "dot_types", "weak_point", "one_hit", "minions_only", "below_health", "sprinting",
+              "distinct_types"},
+    "boss": {"within", "min_distance", "below_health", "after_equipment"},
+    "state": {"stat", "value", "item", "bodies"},
+    "event": {"event", "count", "value", "seconds", "distance", "from"},
+    "interactions": {"count", "tokens", "distinct"},
+}
+SKILL_TRACKER_STATS = {"attack_speed", "shield_share", "barrier_share", "items", "item", "void_items", "scrap_tiers",
+                       "lunar_equipment_pair", "drones_of", "burn_stacks", "debuffs_on_enemy", "enemies_stunned"}
+SKILL_TRACKER_EVENTS = {"fall_survive", "no_damage_after_loop", "chance_streak", "stage_no_turret", "teleporter_still",
+                        "teleporter_allies", "teleporter_no_kills", "healing_total", "poison_boss", "blight_total",
+                        "heal_recover", "win_no_healing_items", "stages_no_pickups", "revives", "above_health_time",
+                        "trial_complete", "stage_no_damage", "teleporter_damage", "lifted_by_transport"}
 
 
 class BuildError(Exception):
     pass
+
+
+def validate_skill_tracker(tracker, context):
+    kind = tracker.get("type")
+    if kind not in SKILL_TRACKER_FIELDS:
+        raise BuildError(f"{context}: unknown tracker type {kind!r}")
+    unknown = set(tracker) - SKILL_TRACKER_FIELDS[kind] - {"type"}
+    if unknown:
+        raise BuildError(f"{context}: tracker type {kind} has no field(s) {sorted(unknown)}")
+    if kind == "state" and tracker.get("stat") not in SKILL_TRACKER_STATS:
+        raise BuildError(f"{context}: unknown stat {tracker.get('stat')!r}")
+    if kind == "event" and tracker.get("event") not in SKILL_TRACKER_EVENTS:
+        raise BuildError(f"{context}: unknown event {tracker.get('event')!r}")
+    if tracker.get("scope", "run") not in ("run", "stage", "teleporter"):
+        raise BuildError(f"{context}: unknown scope {tracker['scope']!r}")
 
 
 def load_inputs():
@@ -108,6 +143,7 @@ def build(dump, snapshot, ov, registry):
             "unlockable": s["unlockable"],
             "expansion": s["expansion"],
         }
+    survivor_skill_slots = {s["name"]: s.get("skill_slots", []) for s in dump["survivors"]}
     survivor_by_body = {s["body"]: s for s in survivors.values()}
     survivor_by_unlockable = {s["unlockable"]: s for s in survivors.values() if s["unlockable"]}
 
@@ -490,8 +526,95 @@ def build(dump, snapshot, ov, registry):
             "tags": sorted(rules.get("tags", [])),
         })
 
-    # ---------------- custom challenges ----------------
+    # ---------------- default skills (M9) ----------------
     custom_challenges = {}
+    # Every skill you'd get for free becomes an item; each needs a challenge (a location).
+    skill_cfg = ov.get("default_skills", {}) or {}
+    skill_challenge_defs = dict(ov.get("skill_challenges", {}) or {})
+    default_skills = {}
+    used_challenges = set()
+    for sname, survivor in sorted(survivors.items()):
+        configured = skill_cfg.get("groups", {}).get(sname, {})
+        family_group = {fam: group for group, fams in configured.items() for fam in fams}
+        groups = {}
+        for slot in survivor_skill_slots.get(sname, []):
+            family = slot["family"]
+            if family in skill_cfg.get("never_locked", []):
+                continue
+            group = family_group.get(family) or (slot["slot"] if slot["slot"] in ("primary", "secondary", "utility", "special") else None)
+            if group is None:
+                continue
+            groups.setdefault(group, []).append(slot)
+        entries = []
+        for group, slots in groups.items():
+            first = slots[0]
+            names = [clean(v["name"] or v["skill"], fixes) for v in first["variants"]]
+            for other in slots[1:]:
+                if [clean(v["name"] or v["skill"], fixes) for v in other["variants"]] != names:
+                    raise BuildError(f"Default skills: {sname} group {group} families have different variants")
+            start = {"primary": "primary", "secondary": "locked", "utility": "locked", "special": "locked"}.get(
+                group, skill_cfg.get("start", {}).get(group, "none"))
+            skill_variants = []
+            for index, (variant, vname) in enumerate(zip(first["variants"], names)):
+                entry = {"name": vname, "index": index}
+                if variant["unlockable"]:
+                    unlock_item = item_by_unlockable.get(variant["unlockable"])
+                    if unlock_item is None:
+                        raise BuildError(f"Default skills: {sname} {vname} unlockable {variant['unlockable']} is not an item")
+                    entry["item"] = unlock_item["name"]
+                else:
+                    key = f"defskill:{sname}:{vname}"
+                    name = f"Skill: {survivor['display']} - {vname}"
+                    items.append({
+                        "key": key, "name": name,
+                        "id": assign_id(registry["items"], key, ITEM_BLOCKS["default_skill"]),
+                        "kind": "default_skill", "payload": key, "survivor": sname,
+                        "expansions": [survivor["expansion"]] if survivor["expansion"] else [],
+                    })
+                    entry["item"] = name
+                    entry["key"] = key
+                    # Its challenge; a single-option primary is always given at the start instead.
+                    ckey = f"{sname}:{vname}"
+                    data = skill_challenge_defs.get(ckey)
+                    if data is None:
+                        if group == "primary" and len(first["variants"]) == 1:
+                            skill_variants.append(entry)
+                            continue
+                        raise BuildError(f"Default skills: no challenge for {ckey}")
+                    used_challenges.add(ckey)
+                    validate_skill_tracker(data["tracker"], f"skill challenge {ckey}")
+                    rules = {k: v for k, v in data.items() if k in RULE_KEYS or k == "tags"}
+                    rules["survivor"] = sname
+                    skill_names = [f"Skill: {survivor['display']} - {x.split(':', 1)[1]}" for x in data.get("defskills", [])]
+                    any_names = [f"Skill: {survivor['display']} - {x.split(':', 1)[1]}" for x in data.get("defskills_any", [])]
+                    any_names += [item_by_unlockable[u]["name"] for u in data.get("items_any", [])]
+                    if skill_names:
+                        rules["skill_items"] = skill_names
+                    if any_names:
+                        rules["skill_items_any"] = any_names
+                    validate_rules(rules, f"skill challenge {ckey}")
+                    resolve_kills(rules, f"skill challenge {ckey}")
+                    lkey = f"skillch:{ckey}"
+                    locations.append({
+                        "key": lkey, "name": data["name"],
+                        "id": assign_id(registry["locations"], lkey, LOCATION_BLOCKS["skill"]),
+                        "kind": "challenge", "category": "default_skills",
+                        "expansions": [survivor["expansion"]] if survivor["expansion"] else [],
+                        "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
+                        "tags": sorted(set(rules.get("tags", [])) | {"custom"}),
+                    })
+                    custom_challenges[lkey] = {"name": data["name"], "description": data["description"],
+                                               "theme": sname, "survivor": sname, **data["tracker"]}
+                skill_variants.append(entry)
+            entries.append({"group": group, "families": [sl["family"] for sl in slots], "start": start,
+                            "default_index": first["default_index"], "variants": skill_variants})
+        if entries:
+            default_skills[sname] = entries
+    unused = sorted(set(skill_challenge_defs) - used_challenges)
+    if unused:
+        raise BuildError(f"Skill challenges for skills that aren't free: {unused}")
+
+    # ---------------- custom challenges ----------------
     tracker_types = {"run_kills", "kill_burst", "fast_boss", "run_interactions", "drones_at_once"}
     for ident, data in (ov.get("custom_challenges") or {}).items():
         theme = survivors.get(data["theme"])
@@ -679,6 +802,7 @@ def build(dump, snapshot, ov, registry):
         "endings": endings,
         "kill_bodies": dict(sorted(kill_bodies.items())),
         "custom_challenges": custom_challenges,
+        "default_skills": default_skills,
         "final_bosses": final_bosses,
         "interactables": interactables,
         "interactables_to_win": ov.get("interactables_to_win", []),

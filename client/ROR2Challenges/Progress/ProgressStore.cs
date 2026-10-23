@@ -50,12 +50,22 @@ namespace ROR2Challenges.Progress
         public Dictionary<string, Challenges.CustomChallengeSpec> CustomChallenges = new Dictionary<string, Challenges.CustomChallengeSpec>(StringComparer.Ordinal);
         public HashSet<string> CompletedCustom = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>Lifetime totals some custom challenges count across runs (e.g. "blight_total").</summary>
+        public Dictionary<string, float> ChallengeCounters = new Dictionary<string, float>(StringComparer.Ordinal);
+
         /// <summary>
         /// Survivors that normally start unlocked but are Archipelago items in this seed (random starter
         /// mode), and the ones received so far.
         /// </summary>
         public HashSet<string> GatedSurvivors = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> UnlockedSurvivors = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Default skill lock/shuffle: item key -> the skill variants it unlocks (empty when off), and the
+        /// items received so far.
+        /// </summary>
+        public Dictionary<string, List<Unlocks.SkillVariantRef>> DefaultSkills = new Dictionary<string, List<Unlocks.SkillVariantRef>>(StringComparer.Ordinal);
+        public HashSet<string> UnlockedDefaultSkills = new HashSet<string>(StringComparer.Ordinal);
 
         /// <summary>Scenes this seed gates (environment shuffle) and the ones received so far.</summary>
         public HashSet<string> GatedScenes = new HashSet<string>(StringComparer.Ordinal);
@@ -130,8 +140,11 @@ namespace ROR2Challenges.Progress
             SurvivorWins.Clear();
             CustomChallenges.Clear();
             CompletedCustom.Clear();
+            ChallengeCounters.Clear();
             GatedSurvivors.Clear();
             UnlockedSurvivors.Clear();
+            DefaultSkills.Clear();
+            UnlockedDefaultSkills.Clear();
             DevBlockedScenes.Clear();
             GatedScenes.Clear();
             UnlockedScenes.Clear();

@@ -188,21 +188,29 @@ Commencement.
 
 ## M9: Default skills (lock and shuffle)
 
-Added 2026-10-21. Two options that can be combined. Proposals: [skill-challenges.md](design/skill-challenges.md).
+Added 2026-10-21. Two options that can be combined. Design, decisions and as-built notes:
+[skill-challenges.md](design/skill-challenges.md).
 
-- [ ] **Default skill lock**: a survivor starts with only its default primary. Its default
+- [x] **Default skill lock**: a survivor starts with only its default primary. Its default
       secondary, utility and special become items (`Skill: <survivor> - <skill>`), like the
       unlockable skills already are. The client locks them the way it locks default survivors.
-- [ ] **Default skill shuffle**: each skill slot starts with a random one of that slot's skills
+- [x] **Default skill shuffle**: each skill slot starts with a random one of that slot's skills
       instead of the default; the others (default included) are items.
-- [ ] **Both together**: a survivor starts with one random primary (for survivors with several),
+- [x] **Both together**: a survivor starts with one random primary (for survivors with several),
       and the rest of its skills are items.
-- [ ] A new custom challenge per newly shuffled skill, so every new item has a location. I
+- [x] A new custom challenge per newly shuffled skill, so every new item has a location. I
       propose them first (per survivor, per skill, doable with that survivor); you review them and
       add your own. Built on the custom-challenge trackers from M4, with new tracker types as
       needed.
-- [ ] Logic: a challenge that needs a skill needs its item (most skill challenges already need
-      the survivor; some need a specific skill).
+- [x] Logic: a challenge that needs a skill needs its item (most skill challenges already need
+      the survivor; some need a specific skill). Base-game skill challenges that need a default
+      skill are left for the M12 logic pass.
+- [x] Catalog `m9-1`, client `Unlocks/SkillGate.cs` and `Challenges/SkillTrackers.cs`,
+      `ap_skills`, tests (130), fuzz (30 seeds). Automated in-game check: with the lock on, the
+      loadout shows the right skills locked (Acrid started with Poison, Operator with the Healing
+      Drone in both slots, all Captain beacons locked); in a run Commando's locked skills were
+      disabled, and receiving Phase Round mid-run enabled it.
+- [ ] Playtest ([m9-playtest.md](testing/m9-playtest.md)).
 
 ## M10: Item randomization
 

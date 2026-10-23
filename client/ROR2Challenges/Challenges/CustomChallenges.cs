@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RoR2;
 using ROR2Challenges.Progress;
+using Newtonsoft.Json;
 using ROR2Challenges.Safety;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -18,7 +19,9 @@ namespace ROR2Challenges.Challenges
     ///   run_interactions   Count interactions in one run with objects whose name contains any of Match
     ///                      (Distinct: Count different kinds, e.g. different shrines)
     ///   drones_at_once     Count mechanical allies (drones, turrets) alive at the same time
-    /// Kills by your minions count as yours.
+    /// Kills by your minions count as yours. The default skill challenges (M9) add the types kills, boss,
+    /// state, event and interactions (<see cref="SkillTrackers"/>), and Survivor: they only count while
+    /// playing that survivor.
     /// </summary>
 #pragma warning disable CS0649 // Filled from JSON.
     internal sealed class CustomChallengeSpec
@@ -32,10 +35,49 @@ namespace ROR2Challenges.Challenges
         public bool Champion;
         public bool Distinct;
         public List<string> Match = new List<string>();
+
+        // Default skill challenges (M9); see the "Tracker types" list in data/logic_overrides.yaml.
+        public string Survivor;
+        public string Scope = "run";
+        public float Window;
+        public bool Boss;
+        public string Affix;
+        public List<string> Monsters = new List<string>();
+        public List<string> Attackers = new List<string>();
+        [JsonProperty("min_distance")] public float MinDistance;
+        [JsonProperty("max_distance")] public float MaxDistance;
+        [JsonProperty("height_above")] public float HeightAbove;
+        public bool Flying;
+        [JsonProperty("self_airborne")] public bool SelfAirborne;
+        public bool Burning;
+        public bool Stunned;
+        public bool Backstab;
+        public bool Crit;
+        public bool Dot;
+        [JsonProperty("dot_types")] public List<string> DotTypes = new List<string>();
+        [JsonProperty("weak_point")] public bool WeakPoint;
+        [JsonProperty("one_hit")] public bool OneHit;
+        [JsonProperty("minions_only")] public bool MinionsOnly;
+        [JsonProperty("below_health")] public float BelowHealth;
+        public bool Sprinting;
+        [JsonProperty("distinct_types")] public bool DistinctTypes;
+        public float Within;
+        [JsonProperty("after_equipment")] public float AfterEquipment;
+        public string Stat;
+        public float Value;
+        public string Item;
+        public List<string> Bodies = new List<string>();
+        public string Event;
+        public float Distance;
+        public float From;
+        public List<string> Tokens = new List<string>();
     }
 #pragma warning restore CS0649
 
-    /// <summary>Tracks the custom challenges (location keys "custom:&lt;id&gt;"). Server side; in single player that is us.</summary>
+    /// <summary>
+    /// Tracks the custom challenges (location keys "custom:&lt;id&gt;", and "skillch:" for the default skill
+    /// challenges, whose own types live in <see cref="SkillTrackers"/>). Server side; in single player that is us.
+    /// </summary>
     internal static class CustomChallenges
     {
         /// <summary>Raised once per newly completed custom challenge (location key).</summary>
@@ -43,7 +85,7 @@ namespace ROR2Challenges.Challenges
 
         private static readonly Dictionary<string, int> RunCounts = new Dictionary<string, int>();
         private static readonly Dictionary<string, HashSet<string>> RunKinds = new Dictionary<string, HashSet<string>>();
-        private static readonly Dictionary<BossGroup, Run.FixedTimeStamp> BossAppeared = new Dictionary<BossGroup, Run.FixedTimeStamp>();
+        internal static readonly Dictionary<BossGroup, Run.FixedTimeStamp> BossAppeared = new Dictionary<BossGroup, Run.FixedTimeStamp>();
         private static readonly List<float> KillTimes = new List<float>();
         private static float _nextPoll;
 
@@ -74,16 +116,31 @@ namespace ROR2Challenges.Challenges
             KillTimes.Clear();
         }
 
-        private static IEnumerable<KeyValuePair<string, CustomChallengeSpec>> Active(string type)
+        /// <summary>The seed's unfinished challenges of a type that count right now (survivor-specific ones only as that survivor).</summary>
+        internal static IEnumerable<KeyValuePair<string, CustomChallengeSpec>> Active(string type)
         {
             if (!ProfileGuard.IsActive) return Enumerable.Empty<KeyValuePair<string, CustomChallengeSpec>>();
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
-            return store.CustomChallenges.Where(p => p.Value.Type == type && !store.CompletedCustom.Contains(p.Key)).ToList();
+            var survivor = CurrentSurvivor;
+            return store.CustomChallenges.Where(p => p.Value.Type == type && !store.CompletedCustom.Contains(p.Key)
+                                                     && (p.Value.Survivor == null || p.Value.Survivor == survivor)).ToList();
         }
 
-        private static CharacterMaster LocalMaster => LocalUserManager.GetFirstLocalUser()?.cachedMaster;
+        internal static CharacterMaster LocalMaster => LocalUserManager.GetFirstLocalUser()?.cachedMaster;
 
-        private static void Complete(string key, CustomChallengeSpec spec)
+        /// <summary>The survivor the local player is playing (SurvivorDef name), or null outside a run.</summary>
+        private static string CurrentSurvivor
+        {
+            get
+            {
+                var master = LocalMaster;
+                if (!master || !master.bodyPrefab) return null;
+                var survivor = SurvivorCatalog.GetSurvivorDef(SurvivorCatalog.GetSurvivorIndexFromBodyIndex(BodyCatalog.FindBodyIndex(master.bodyPrefab)));
+                return survivor ? survivor.cachedName : null;
+            }
+        }
+
+        internal static void Complete(string key, CustomChallengeSpec spec)
         {
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
             if (!store.CompletedCustom.Add(key)) return;
@@ -220,7 +277,8 @@ namespace ROR2Challenges.Challenges
             {
                 var done = store.CompletedCustom.Contains(pair.Key);
                 RunCounts.TryGetValue(pair.Key, out var count);
-                var progress = !done && (pair.Value.Type == "run_kills" || pair.Value.Type == "run_interactions") ? $" ({count}/{pair.Value.Count} this run)" : "";
+                var progress = done ? "" : pair.Value.Type == "run_kills" || pair.Value.Type == "run_interactions"
+                    ? $" ({count}/{pair.Value.Count} this run)" : SkillTrackers.Progress(pair.Key, pair.Value);
                 yield return $"{(done ? "[x]" : "[ ]")} {pair.Value.Name}: {pair.Value.Description}{progress}";
             }
         }

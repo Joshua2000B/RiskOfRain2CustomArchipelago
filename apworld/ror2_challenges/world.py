@@ -84,6 +84,7 @@ class RoR2ChallengesWorld(World):
         "Artifacts": {i["name"] for i in CATALOG["items"] if i["kind"] == "artifact"},
         "Environments": {i["name"] for i in CATALOG["items"] if i["kind"] == "environment"},
         "Interactables": {i["name"] for i in CATALOG["items"] if i["kind"] == "interactable"},
+        "Default Skills": {i["name"] for i in CATALOG["items"] if i["kind"] == "default_skill"},
     }
     location_name_groups = {
         "Challenges": {l["name"] for l in CATALOG["locations"] if l["kind"] == "challenge"},
@@ -93,6 +94,7 @@ class RoR2ChallengesWorld(World):
         "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
         "Visits": {l["name"] for l in CATALOG["locations"] if l["kind"] == "visit"},
         "Interactable Uses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "use"},
+        "Default Skill Challenges": {l["name"] for l in CATALOG["locations"] if l["category"] == "default_skills"},
     }
 
     # Filled in generate_early.
@@ -111,6 +113,7 @@ class RoR2ChallengesWorld(World):
     tiers: dict[str, int | None]  # base scene -> stage tier in this seed (None for hidden realms)
     random_starter: bool
     interactable_shuffle: bool
+    default_skills: bool  # default skill lock or shuffle
 
     # ------------------------------------------------------------------ setup
 
@@ -118,6 +121,7 @@ class RoR2ChallengesWorld(World):
         self.enabled_expansions = {dlc for dlc, option in EXPANSION_OPTIONS.items() if getattr(self.options, option).value}
         self.random_starter = self.options.starting_survivors == self.options.starting_survivors.option_random_single
         self.interactable_shuffle = bool(self.options.interactable_shuffle)
+        self.default_skills = bool(self.options.default_skill_lock or self.options.default_skill_shuffle)
         self.survivors = {name: s for name, s in SURVIVORS.items() if self.expansions_enabled([s["expansion"]])}
 
         # Environments of enabled expansions whose way in still exists (drop ones only reachable from disabled ones).
@@ -166,6 +170,8 @@ class RoR2ChallengesWorld(World):
         for location in self.included_locations:
             for unlock in location["rules"].get("items", []):
                 self.progression_items.add(ITEMS_BY_UNLOCKABLE[unlock]["name"])
+            self.progression_items.update(location["rules"].get("skill_items", []))
+            self.progression_items.update(location["rules"].get("skill_items_any", []))
         for env in self.environments.values():
             for unlock in env["items"]:
                 self.progression_items.add(ITEMS_BY_UNLOCKABLE[unlock]["name"])
@@ -219,7 +225,10 @@ class RoR2ChallengesWorld(World):
                 return False
         tags = set(location["tags"])
         if location["kind"] == "challenge":
-            if location["category"] not in self.options.challenge_categories.value:
+            if location["category"] == "default_skills":
+                if not self.default_skills:
+                    return False
+            elif location["category"] not in self.options.challenge_categories.value:
                 return False
             if tags & self.options.excluded_challenge_tags.value:
                 return False
@@ -349,6 +358,11 @@ class RoR2ChallengesWorld(World):
         spawns = self.spawn_options(rules.get("spawns", []))
         interactables = [self.interactable_item(kind) for kind in rules.get("interactables", [])] \
             if self.interactable_shuffle else []
+        interactables_any = [self.interactable_item(kind) for kind in rules.get("interactables_any", [])] \
+            if self.interactable_shuffle else []
+        # Default skill challenges that need another skill (or one of several).
+        skill_items = rules.get("skill_items", [])
+        skill_items_any = rules.get("skill_items_any", [])
         # A Void Seed camp is another place to meet void monsters and find Stalks, Void Potentials and
         # Void Cradles (with interactable shuffle, once the Void Seed is received).
         void_camp = bool(rules.get("void_camp")) and self.interactable_shuffle and "DLC1" in self.enabled_expansions
@@ -362,6 +376,12 @@ class RoR2ChallengesWorld(World):
             if items and not state.has_all(items, player):
                 return False
             if interactables and not state.has_all(interactables, player):
+                return False
+            if interactables_any and not state.has_any(interactables_any, player):
+                return False
+            if skill_items and not state.has_all(skill_items, player):
+                return False
+            if skill_items_any and not state.has_any(skill_items_any, player):
                 return False
             if events and not state.has_all(events, player):
                 return False
@@ -438,7 +458,7 @@ class RoR2ChallengesWorld(World):
         progression = getattr(self, "progression_items", None)
         if item["kind"] in ("survivor", "environment", "interactable") or (progression is not None and name in progression):
             classification = ItemClassification.progression
-        elif item["kind"] in ("skill", "item", "equipment", "artifact"):
+        elif item["kind"] in ("skill", "item", "equipment", "artifact", "default_skill"):
             classification = ItemClassification.useful
         else:
             classification = ItemClassification.filler
@@ -476,22 +496,29 @@ class RoR2ChallengesWorld(World):
             survivors.remove(starter)
             precollect.append(starter)
 
+        # Default skills: the skills each survivor starts with, and the free ones that become items.
+        starting_skills, default_skills = self.starting_skills()
+        precollect += starting_skills
+
         # Interactables: one per "Use" location in this seed.
         interactables = [INTERACTABLES[l["key"][len("use:"):]]["item"] for l in self.included_locations
                          if l["kind"] == "use" and INTERACTABLES[l["key"][len("use:"):]]["item"]]
 
         core = survivors + environments + interactables
         optional = {kind: self.available_items(kind) for kind in ("item", "equipment", "skill", "artifact")}
+        optional["skill"] = [name for name in optional["skill"] if name not in starting_skills]
+        optional["default_skill"] = default_skills
         for kind in optional:
             self.random.shuffle(optional[kind])
-        core_optional = [name for kind in ("item", "equipment", "skill", "artifact") for name in optional[kind]]
+        core_optional = [name for kind in ("item", "equipment", "skill", "artifact", "default_skill")
+                         for name in optional[kind]]
         pool = core + core_optional
 
         # Excluded locations (grind challenges without progression) may only hold filler, so non-filler
         # items must fit in the remaining locations. Move the least important to the starting inventory.
         excluded = sum(1 for l in self.included_locations if "grind" in l["tags"])             if self.options.grind_challenges == self.options.grind_challenges.option_no_progression else 0
         capacity = location_count - excluded
-        for kind in ("artifact", "skill", "item", "equipment"):
+        for kind in ("artifact", "skill", "item", "equipment", "default_skill"):
             for name in optional[kind]:
                 if len(pool) <= capacity:
                     break
@@ -515,6 +542,39 @@ class RoR2ChallengesWorld(World):
         self.multiworld.itempool += [self.create_item(name) for name in pool]
         for name in precollect:
             self.multiworld.push_precollected(self.create_item(name))
+
+    def starting_skills(self) -> tuple[list[str], list[str]]:
+        """(skill items to start with, default-skill items for the pool), from the default skill options."""
+        if not self.default_skills:
+            return [], []
+        lock, shuffle = bool(self.options.default_skill_lock), bool(self.options.default_skill_shuffle)
+        start: list[str] = []
+        pool: list[str] = []
+        for survivor, groups in sorted(CATALOG["default_skills"].items()):
+            if survivor not in self.survivors:
+                continue
+            for group in groups:
+                variants = group["variants"]
+                choices = {
+                    "primary": variants if shuffle else [variants[group["default_index"]]],
+                    "locked": [] if lock else variants,
+                    "random": variants,
+                    "random_free": variants if shuffle else [v for v in variants if "key" in v],
+                }.get(group["start"], [])
+                chosen = self.random.choice(choices) if choices else None
+                if chosen:
+                    start.append(chosen["item"])
+                # Variants with a key are free in the base game: they only exist as items here.
+                pool += [v["item"] for v in variants if "key" in v and v is not chosen]
+        return start, pool
+
+    def default_skill_slots(self) -> dict[str, list[list[Any]]]:
+        """Default-skill item key -> the [skill family, variant index] pairs it unlocks."""
+        if not self.default_skills:
+            return {}
+        return {variant["key"]: [[family, variant["index"]] for family in group["families"]]
+                for survivor, groups in CATALOG["default_skills"].items() if survivor in self.survivors
+                for group in groups for variant in group["variants"] if "key" in variant}
 
     def visit_locations(self) -> dict[str, str]:
         """Scene -> visit location key, for the visit checks in this seed."""
@@ -583,6 +643,7 @@ class RoR2ChallengesWorld(World):
             # Every survivor that starts unlocked, also from DLCs outside the seed (they give no checks).
             "gated_survivors": sorted(s["name"] for s in CATALOG["survivors"] if s["unlockable"] is None)
             if self.random_starter else [],
+            "default_skills": self.default_skill_slots(),
             "custom_challenges": {key: spec for key, spec in CATALOG["custom_challenges"].items()
                                   if key in {l["key"] for l in self.included_locations}},
             "enabled_expansions": sorted(self.enabled_expansions),

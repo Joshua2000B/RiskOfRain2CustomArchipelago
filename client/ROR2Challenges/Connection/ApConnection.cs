@@ -23,7 +23,7 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-" };
+        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-", "m9-" };
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
@@ -256,6 +256,11 @@ namespace ROR2Challenges.Connection
                 Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
                 ExpansionCheck.Configure(((JArray)slotData["enabled_expansions"]).Values<string>());
                 SurvivorGate.Configure(((JArray)slotData["gated_survivors"]).Values<string>());
+                // Default skill lock/shuffle (M9); empty or missing when off.
+                SkillGate.Configure(slotData.TryGetValue("default_skills", out var skills)
+                    ? ((JObject)skills).Properties().ToDictionary(p => p.Name, p => ((JArray)p.Value)
+                        .Select(v => new SkillVariantRef { Family = v[0].Value<string>(), Index = v[1].Value<int>() }).ToList())
+                    : new Dictionary<string, List<SkillVariantRef>>());
                 CustomChallenges.Configure(((JObject)slotData["custom_challenges"]).Properties()
                     .ToDictionary(p => p.Name, p => p.Value.ToObject<CustomChallengeSpec>()));
                 _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());
@@ -301,7 +306,7 @@ namespace ROR2Challenges.Connection
             {
                 if (store.CompletedChallenges.Add(pair.Key.Substring(4))) restored++;
             }
-            foreach (var pair in _locationIds.Where(p => p.Key.StartsWith("custom:") && checkedIds.Contains(p.Value)))
+            foreach (var pair in _locationIds.Where(p => (p.Key.StartsWith("custom:") || p.Key.StartsWith("skillch:")) && checkedIds.Contains(p.Value)))
             {
                 if (store.CompletedCustom.Add(pair.Key)) restored++;
             }
@@ -355,6 +360,11 @@ namespace ROR2Challenges.Connection
                 else if (payload.StartsWith("survivor:"))
                 {
                     if (SurvivorGate.Unlock(payload.Substring("survivor:".Length)))
+                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                }
+                else if (payload.StartsWith("defskill:"))
+                {
+                    if (SkillGate.Unlock(payload))
                         Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
                 }
                 else if (payload.StartsWith("env:"))
