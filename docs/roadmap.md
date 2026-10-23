@@ -128,7 +128,7 @@ Optional (off by default). Draft design: [interactables.md](design/interactables
 - [x] The first use of each interactable is a location; the Void Seed's is defeating it.
 - [x] Logic: ways in that need an interactable (Gilded Coast, Conduit Canyon, Solutional Haunt,
       Soulbound Threshold, the Winnowings), the win and final-boss requirement, the Void Seed as a
-      way to meet void monsters, and the obvious challenges. Full pass in M12.
+      way to meet void monsters, and the obvious challenges. Full pass in M11.
 - [x] Tests (92), fuzz (30 seeds), automated in-game check of the blocking.
 - [x] Playtest ([m6-playtest.md](testing/m6-playtest.md), 2026-10-18). Fixed after it: the
       Ritual Gong still spawned (it has no name token; now matched by component); Void Seed camps
@@ -204,7 +204,7 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       needed.
 - [x] Logic: a challenge that needs a skill needs its item (most skill challenges already need
       the survivor; some need a specific skill). Base-game skill challenges that need a default
-      skill are left for the M12 logic pass.
+      skill are left for the M11 logic pass.
 - [x] Catalog `m9-1`, client `Unlocks/SkillGate.cs` and `Challenges/SkillTrackers.cs`,
       `ap_skills`, tests (130), fuzz (30 seeds). Automated in-game check: with the lock on, the
       loadout shows the right skills locked (Acrid started with Poison, Operator with the Healing
@@ -215,11 +215,26 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       and weak-point trackers, Captain's console spam; Multitool and Lockdown replaced (Toolbox,
       Hold the Fort). Automated in-game check: 2 loadout checks in 25 s of character select (was a
       loop); lock-only and shuffle-only starts as intended.
-- [ ] Retest the fixes.
+- [x] Retest the fixes (2026-10-23): worked, after Short Circuit (10 kills, not 5) and Core Fusion
+      (combine a drone to Tier 3, as agreed) were corrected. M9 done.
 
-## M10: Item randomization
+## M10: Extra stuff
 
-Added 2026-10-21. Randomize which items are *available* (not in-run drops, which stay vanilla).
+- [ ] Music randomization: a random track per stage (cosmetic, client side).
+- [ ] Traps: RoR2-themed traps in the item pool. Proposals first, then your ideas.
+- [ ] Force Eclipse difficulty: an option to play at an Eclipse level without Eclipse mode's
+      other side effects.
+- [ ] Everything under [For later review](#for-later-review).
+
+## M11: Logic check
+
+- [ ] Go through every location and item and confirm its logic against what is possible in game
+      (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
+
+## M12: Item randomization
+
+Added 2026-10-21; moved after the logic check on 2026-10-23 (its logic effects are easier to
+judge once everything else is settled). Randomize which items are *available* (not in-run drops, which stay vanilla).
 Two possible modes; the second may be too large:
 
 - [ ] **Shuffle the unlocks**: the challenges that unlock items stay locations, but which items are
@@ -235,19 +250,6 @@ Two possible modes; the second may be too large:
       game has well over 100 items, so per-item unlocks only fit with extra locations or bundles.
 - [ ] Logic implications: challenges that need specific items (`items:` rules), item-gated
       environments (Beads of Fealty for A Moment, Whole), and items needed by survivors' skills.
-
-## M11: Extra stuff
-
-- [ ] Music randomization: a random track per stage (cosmetic, client side).
-- [ ] Traps: RoR2-themed traps in the item pool. Proposals first, then your ideas.
-- [ ] Force Eclipse difficulty: an option to play at an Eclipse level without Eclipse mode's
-      other side effects.
-- [ ] Everything under [For later review](#for-later-review).
-
-## M12: Logic check
-
-- [ ] Go through every location and item and confirm its logic against what is possible in game
-      (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
 
 ## M13: Polish and release
 
@@ -316,6 +318,6 @@ Two possible modes; the second may be too large:
 | 3 | Starting survivors | Default: every challenge-less survivor starts unlocked. Option: a random single starter, with custom unlock challenges for every challenge-less survivor. |
 | 4 | Co-op | Not planned. Best-effort if it ever happens. |
 | 5 | Steam achievements | Never granted. The mod only ever acts on a profile named `Archipelago` and makes timestamped backups of every profile at startup. |
-| 6 | Extra checks and modes | Later. Scheduled as M5–M11 (2026-10-17, extended 2026-10-21); the rest is under [Ideas not yet scheduled](#ideas-not-yet-scheduled). |
-| 8 | Milestone order (2026-10-17) | Win conditions, interactable shuffle, stage-tier shuffle, next-stage choice, extras, logic check, then polish and release. |
+| 6 | Extra checks and modes | Later. Scheduled as M5–M10 and M12 (2026-10-17, extended 2026-10-21); the rest is under [Ideas not yet scheduled](#ideas-not-yet-scheduled). |
+| 8 | Milestone order (2026-10-17) | Win conditions, interactable shuffle, stage-tier shuffle, next-stage choice, extras, logic check, then polish and release. Item randomization moved after the logic check (2026-10-23). |
 | 7 | Upstream | Separate game for now. |

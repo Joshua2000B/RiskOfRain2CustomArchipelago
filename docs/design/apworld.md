@@ -190,7 +190,7 @@ Survivor wins in detail:
 | Option | Type | Default |
 |---|---|---|
 | `dlc_survivors_of_the_void` / `dlc_seekers_of_the_storm` | Toggle | off |
-| `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (paths from game code; full logic check in M12) | off |
+| `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (paths from game code; full logic check in M11) | off |
 | `goal_survivor_wins` | Range 0–21, capped at the survivors available (0 = off) | 3 |
 | `goal_final_bosses` | Range 0–6, capped at the final bosses available (0 = off) | 0 |
 | `goal_exploration` | Toggle | off |

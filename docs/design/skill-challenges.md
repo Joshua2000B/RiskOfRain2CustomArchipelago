@@ -97,7 +97,7 @@ P = primary, S = secondary, U = utility, R = special, X = passive / extra slot.
 |---|---|---|---|---|
 | P | DIRECTIVE: Inject | N/A | Only primary; always unlocked. | |
 | S | Seed Barrage | Med Team | Control 3 Healing Drones at once. | Needs the Healing Drone. |
-| U | DIRECTIVE: Disperse | Recurse | Repair the Broken Robot with a Fuel Array. | Kept on purpose: like the base game's "Power Plant", but as REX (self-damage makes the fuel run risky, and REX reviving REX is funny). Logic: same as Power Plant (its location is still marked verify; the M12 logic pass settles it). |
+| U | DIRECTIVE: Disperse | Recurse | Repair the Broken Robot with a Fuel Array. | Kept on purpose: like the base game's "Power Plant", but as REX (self-damage makes the fuel run risky, and REX reviving REX is funny). Logic: same as Power Plant (its location is still marked verify; the M11 logic pass settles it). |
 | R | Tangling Growth | Photosynthesis | Heal 20,000 health in a single run. | |
 
 ### Loader
@@ -287,7 +287,7 @@ switching to it in the loadout works from the next run.
   charge.
 - *Firestorm*: burn DoT kills, and kills by hits that ignite.
 
-**Not in logic yet (M12):** some base-game skill challenges need a default skill: Huntress's
+**Not in logic yet (M11):** some base-game skill challenges need a default skill: Huntress's
 Finishing Touch (Laser Glaive), Bandit's Classic Man and B&E (Lights Out), Acrid's Pandemic
 (Poison), Captain's Smushed (a beacon), CHEF's Barbecued Bison (Sear), Seeker's Clear Mind
 (Meditate), Railgunner's Trickshot (Supercharge), False Son's Stare Them Down (Laser of the
