@@ -211,7 +211,7 @@ Survivor wins in detail:
 | `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses` | all |
 | `skins` | Choice `fill` / `start_with_all` | `start_with_all` (since M10b, to leave room for traps) |
 | `trap_percentage` | Range 0–100: share of the filler that is traps (see [traps](traps.md)) | 25 |
-| `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | 10 each |
+| `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10; Hex, Invalidation 8; Order 3 |
 | `challenge_lunar_coins` | DefaultOnToggle | on |
 | Standard: `start_inventory`, `exclude_locations`, `priority_locations`, `local_items`, … | | |
 

@@ -207,8 +207,8 @@ namespace ROR2Challenges.Traps
                     return true;
                 }
                 case "invalidation":
-                    body.AddTimedBuff(DLC3Content.Buffs.InventoryDisable, 5f);
-                    Notify.Chat("Invalidation Trap: your items are disabled for 5 seconds.");
+                    body.AddTimedBuff(DLC3Content.Buffs.InventoryDisable, 10f);
+                    Notify.Chat("Invalidation Trap: your items are disabled for 10 seconds.");
                     return true;
                 default:
                     Log.Warning($"Unknown trap {id}.");

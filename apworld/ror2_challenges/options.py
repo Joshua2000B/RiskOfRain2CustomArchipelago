@@ -263,13 +263,15 @@ class TrapWeights(OptionCounter):
     near you, as from a Shrine of Combat. Pest Control: a swarm of Blind Pests. Artifact Trap: a
     random artifact for this stage. Order Trap: your items are reordered as by a Shrine of Order.
     Time Warp: the difficulty timer jumps 3 minutes. Heresy Trap: a random Heresy item for this
-    stage. Hex Trap: three random hexes. Invalidation Trap: your items are disabled for 5 seconds.
+    stage. Hex Trap: three random hexes. Invalidation Trap: your items are disabled for 10 seconds.
     """
     display_name = "Trap Weights"
     valid_keys = TRAP_NAMES
     min = 0
     max = 100
-    default = {name: 10 for name in TRAP_NAMES}
+    # Combat, Time Warp and Pest Control most common, Order Trap the rarest (decided 2026-10-23).
+    default = {"Mountain Trap": 10, "Combat Trap": 15, "Pest Control": 15, "Artifact Trap": 10, "Order Trap": 3,
+               "Time Warp": 15, "Heresy Trap": 12, "Hex Trap": 8, "Invalidation Trap": 8}
 
 
 class ChallengeLunarCoins(DefaultOnToggle):

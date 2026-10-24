@@ -31,12 +31,13 @@ what changed are at the end.
 | **Time Warp** | The difficulty timer jumps forward 3 minutes (for the rest of the run). | |
 | **Heresy Trap** | One random Heresy item (Visions, Hooks, Strides or Essence of Heresy) replaces that skill for this stage. | |
 | **Hex Trap** | You get three random hexes (Hallowed Concepts' curse items), as from the Hallowed Cauldron. | Hallowed Concepts |
-| **Invalidation Trap** | Your items are disabled for 5 seconds, as by a Solus Invalidator's blast. | Alloyed Collective |
+| **Invalidation Trap** | Your items are disabled for 10 seconds, as by a Solus Invalidator's blast. | Alloyed Collective |
 
 ## As built
 
 - Items `trap:<id>` (ID block 3400), defined in `data/logic_overrides.yaml` (`traps:`). Catalog
-  `m10-2`. Options `trap_percentage` (default 25) and `trap_weights` (default 10 each).
+  `m10-2`. Options `trap_percentage` (default 25) and `trap_weights`. Default weights: Combat, Time Warp and
+  Pest Control 15, Heresy 12, Mountain and Artifact 10, Hex and Invalidation 8, Order 3.
 - Client `Traps/TrapGate.cs`. The queue is kept in the progress file. `ap_traps` lists waiting
   traps; `ap_dev_trap <id>` queues one without a server.
 - Combat Trap uses the stage's own combat director with a Shrine of Combat's monster credit, so
