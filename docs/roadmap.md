@@ -313,7 +313,10 @@ Two possible modes; the second may be too large:
   (drones, turrets, ...) count, as for the custom challenges. Monster infighting and deaths with no
   killer (falls, hazards) no longer send kill checks. To check in play: special bosses whose death
   is scripted (the Solus Heart, for example) still count.
-- **Crowd Control** overlaps the base game's "Multikill!".
+- [x] **Crowd Control** overlapped the base game's "Multikill!". Replaced on 2026-10-24 by **Riot
+  Shield**: prevent 2,000 damage in a single run (blocked hits, armor, flat reduction and
+  invincibility all count; the killing hit doesn't). Checked in game (automated, with 20 Repulsion
+  Armor Plates and 5 Tougher Times): 573 damage prevented in about 50 seconds for 40 taken.
 
 ## Risks
 

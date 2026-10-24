@@ -101,6 +101,11 @@ once the Archipelago profile is active, which is useful for unattended tests; `w
 seconds, so `host 0; wait 10; pregame_start_run` starts a run without clicking. **Set both flags back to `false` afterwards**, or the game will keep
 quitting on its own.
 
+In such an unattended run the survivor stays in the drop pod (leaving it needs a key press), where
+nothing can hit it; `ap_dev_exitpod` leaves the pod. These commands run as the server, so
+DebugToolkit's `give_item` needs all its arguments (`give_item Bear 5 Permanent <player name>`) and
+`spawn_ai` doesn't work; `ap_dev_trap combat` spawns monsters instead.
+
 ## Rebuilding the catalog
 
 After changing `data/logic_overrides.yaml` or regenerating the game dump:

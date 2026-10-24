@@ -75,6 +75,21 @@ namespace ROR2Challenges.Dev
             Debug.Log(lines.Count == 0 ? "[AP] No traps waiting." : "[AP] Traps waiting:\n" + string.Join("\n", lines));
         }
 
+        [ConCommand(commandName = "ap_dev_exitpod", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): leave the drop pod without pressing a key (for automated tests).")]
+        private static void CCExitPod(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var body = LocalUserManager.GetFirstLocalUser()?.cachedBody;
+            if (!body || !body.currentVehicle)
+            {
+                Debug.Log("[AP] Not in a drop pod.");
+                return;
+            }
+            body.currentVehicle.EjectPassenger(body.gameObject);
+            Debug.Log("[AP] Left the drop pod.");
+        }
+
         [ConCommand(commandName = "ap_dev_trap", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): queue a trap without a server. ap_dev_trap <mountain|combat|pest_control|artifact|order|time_warp|heresy|hex|invalidation>")]
         private static void CCDevTrap(ConCommandArgs args)

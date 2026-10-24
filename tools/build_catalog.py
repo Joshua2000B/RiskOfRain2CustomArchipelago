@@ -24,7 +24,7 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m10-3"
+CATALOG_VERSION = "m10-4"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -629,7 +629,7 @@ def build(dump, snapshot, ov, registry):
         raise BuildError(f"Skill challenges for skills that aren't free: {unused}")
 
     # ---------------- custom challenges ----------------
-    tracker_types = {"run_kills", "kill_burst", "fast_boss", "run_interactions", "drones_at_once"}
+    tracker_types = {"run_kills", "kill_burst", "fast_boss", "run_interactions", "drones_at_once", "damage_prevented"}
     for ident, data in (ov.get("custom_challenges") or {}).items():
         theme = survivors.get(data["theme"])
         if theme is None:

@@ -41,6 +41,7 @@ namespace ROR2Challenges.Challenges
         private static int _noPickupStreak;
         private static int _revives;
         private static float _healedThisRun;
+        private static float _damagePreventedThisRun;
         private static bool _healingItemThisRun;
         private static bool _turretThisStage;
         private static bool _pickupThisStage;
@@ -85,7 +86,32 @@ namespace ROR2Challenges.Challenges
                 if (WeakPointHits.Count > 256) WeakPointHits.Clear();
                 WeakPointHits.Add(info);
             };
+            On.RoR2.HealthComponent.TakeDamageProcess += HealthComponent_TakeDamageProcess;
             RoR2Application.onUpdate += Poll;
+        }
+
+        /// <summary>
+        /// Riot Shield (type "damage_prevented"): each hit on you counts the damage that came in minus the
+        /// health, shield and barrier you actually lost, so blocked hits (Tougher Times, Safer Spaces,
+        /// invincibility), armor and flat reduction all count. The killing hit and hits under Warped
+        /// Echo (which splits damage in two) don't count.
+        /// </summary>
+        private static void HealthComponent_TakeDamageProcess(On.RoR2.HealthComponent.orig_TakeDamageProcess orig, HealthComponent self, DamageInfo damageInfo)
+        {
+            var track = ProfileGuard.IsActive && NetworkServer.active && self && damageInfo != null && damageInfo.damage > 0
+                        && self.body && self.body == LocalBody && damageInfo.attacker != self.gameObject
+                        && !self.body.HasBuff(DLC2Content.Buffs.DelayedDamageBuff) && Active("damage_prevented").Any();
+            var incoming = track ? damageInfo.damage : 0f;
+            var before = track ? self.combinedHealth : 0f;
+            orig(self, damageInfo);
+            if (!track || !self.alive) return;
+            var prevented = incoming - Math.Max(0f, before - self.combinedHealth);
+            if (prevented <= 0) return;
+            _damagePreventedThisRun += prevented;
+            foreach (var pair in Active("damage_prevented"))
+            {
+                if (_damagePreventedThisRun >= pair.Value.Value) CustomChallenges.Complete(pair.Key, pair.Value);
+            }
         }
 
         /// <summary>
@@ -124,6 +150,7 @@ namespace ROR2Challenges.Challenges
             _noPickupStreak = 0;
             _revives = 0;
             _healedThisRun = 0;
+            _damagePreventedThisRun = 0;
             _healingItemThisRun = false;
             _aboveHealthSeconds = 0;
             _lastEquipmentUse = float.NegativeInfinity;
@@ -646,6 +673,7 @@ namespace ROR2Challenges.Challenges
         /// <summary>Progress text for ap_challenges, e.g. " (3/10 this run)", or "".</summary>
         internal static string Progress(string key, CustomChallengeSpec spec)
         {
+            if (spec.Type == "damage_prevented") return $" ({_damagePreventedThisRun:0}/{spec.Value:0} this run)";
             if ((spec.Type != "kills" && spec.Type != "interactions") || spec.Window > 0) return "";
             Counts.TryGetValue(key, out var count);
             var scope = spec.Scope == "stage" ? "this stage" : spec.Scope == "teleporter" ? "this teleporter event" : "this run";

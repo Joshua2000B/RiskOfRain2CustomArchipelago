@@ -276,7 +276,7 @@ namespace ROR2Challenges.Traps
                 if (DirectorCore.instance && DirectorCore.instance.TrySpawnObject(request)) spawned++;
             }
             if (spawned == 0) return false;
-            Notify.Chat($"Pest Control: {spawned} Blind Pests incoming!");
+            Notify.Chat($"Pest Control: {spawned} Blind Pest{(spawned == 1 ? "" : "s")} incoming!");
             return true;
         }
 

@@ -1,5 +1,5 @@
 {
- "version": "m10-3",
+ "version": "m10-4",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -2036,13 +2036,12 @@
    "type": "drones_at_once",
    "count": 10
   },
-  "custom:Enforcer2CrowdControl": {
-   "name": "Crowd Control",
-   "description": "Defeat 20 enemies within 5 seconds.",
+  "custom:Enforcer2RiotShield": {
+   "name": "Riot Shield",
+   "description": "Prevent 2,000 damage in a single run (blocked hits, armor and other damage reduction all count).",
    "theme": "Enforcer2",
-   "type": "kill_burst",
-   "count": 20,
-   "seconds": 5
+   "type": "damage_prevented",
+   "value": 2000
   }
  },
  "default_skills": {
@@ -18986,9 +18985,9 @@
    ]
   },
   {
-   "key": "custom:Enforcer2CrowdControl",
-   "name": "Crowd Control",
-   "id": 12505,
+   "key": "custom:Enforcer2RiotShield",
+   "name": "Riot Shield",
+   "id": 12506,
    "kind": "challenge",
    "category": "survivor_unlocks",
    "expansions": [
