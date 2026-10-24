@@ -8,7 +8,9 @@ namespace ROR2Challenges.Tracking
 {
     /// <summary>
     /// First kill of each enemy body (anything not on the player team), wherever it happens; not only
-    /// teleporter bosses. Server side; in single player that is us. Which bodies are checks, and which body
+    /// teleporter bosses. The killing blow must come from you or your minions (drones, turrets, ...):
+    /// monsters killing each other, and deaths with no killer (falls, hazards), don't count (decided
+    /// 2026-10-24). Server side; in single player that is us. Which bodies are checks, and which body
     /// ends a multi-phase fight, comes from the seed (slot data "kill_bodies").
     /// </summary>
     internal static class KillTracker
@@ -23,6 +25,8 @@ namespace ROR2Challenges.Tracking
         private static void OnCharacterDeath(DamageReport report)
         {
             if (!ProfileGuard.IsActive || !NetworkServer.active || report == null || report.victimTeamIndex == TeamIndex.Player) return;
+            var local = LocalUserManager.GetFirstLocalUser()?.cachedMaster;
+            if (!local || (report.attackerMaster != local && report.attackerOwnerMaster != local)) return;
             var bodyName = BodyCatalog.GetBodyName(report.victimBodyIndex);
             if (!string.IsNullOrEmpty(bodyName)) Record(bodyName);
         }

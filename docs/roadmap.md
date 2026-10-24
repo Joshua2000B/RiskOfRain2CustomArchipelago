@@ -309,10 +309,10 @@ Two possible modes; the second may be too large:
 
 ## For later review
 
-- **Kill checks credit any death.** A first-kill check fires when a monster dies by any cause,
-  not only by you: seen with a Void Seed's monsters (M4 retest). Intended so far (kills count
-  wherever they happen), but worth deciding whether the player or their allies must land the kill.
-  The custom challenges already require your own or your minions' kills.
+- [x] **Kill checks credit any death.** Decided 2026-10-24: only kills by you or your minions
+  (drones, turrets, ...) count, as for the custom challenges. Monster infighting and deaths with no
+  killer (falls, hazards) no longer send kill checks. To check in play: special bosses whose death
+  is scripted (the Solus Heart, for example) still count.
 - **Crowd Control** overlaps the base game's "Multikill!".
 
 ## Risks
