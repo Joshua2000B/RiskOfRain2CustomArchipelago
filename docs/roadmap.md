@@ -229,8 +229,11 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       with the song.
 - [x] Playtest M10a ([m10a-playtest.md](testing/m10a-playtest.md), 2026-10-23): everything worked.
       A stage can keep its own song now and then (the shuffle allows it; kept on purpose). M10a done.
-- [ ] **M10b Traps**: RoR2-themed traps in the item pool. Proposals for review:
-      [traps.md](design/traps.md).
+- [x] **M10b Traps** ([traps.md](design/traps.md)): nine traps (Mountain, Combat, Pest Control,
+      Artifact, Order, Time Warp, Heresy, Hex, Invalidation), options `trap_percentage` and
+      `trap_weights`; skins now start unlocked by default to leave room. Catalog `m10-2`, tests
+      (160), fuzz (30 seeds), automated in-game check of all nine.
+- [ ] Playtest M10b ([m10b-playtest.md](testing/m10b-playtest.md)).
 - [ ] Force Eclipse difficulty: an option to play at an Eclipse level without Eclipse mode's
       other side effects.
 - [ ] Everything under [For later review](#for-later-review).

@@ -71,6 +71,9 @@ namespace ROR2Challenges.Progress
         public Dictionary<string, int> DefaultSkillStarts = new Dictionary<string, int>(StringComparer.Ordinal);
         public bool StartLoadoutApplied;
 
+        /// <summary>Traps received but not fired yet (they fire early in a stage).</summary>
+        public List<Traps.PendingTrap> PendingTraps = new List<Traps.PendingTrap>();
+
         /// <summary>Music randomization: mode (off / per_seed / every_stage), slots with their songs, and the pools.</summary>
         public string MusicMode = "off";
         public List<Music.MusicSlot> MusicSlots = new List<Music.MusicSlot>();
@@ -153,6 +156,7 @@ namespace ROR2Challenges.Progress
             GatedSurvivors.Clear();
             UnlockedSurvivors.Clear();
             DefaultSkills.Clear();
+            PendingTraps.Clear();
             MusicMode = "off";
             MusicSlots.Clear();
             MusicPools.Clear();

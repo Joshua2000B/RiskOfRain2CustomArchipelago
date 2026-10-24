@@ -462,7 +462,7 @@ namespace ROR2Challenges.Dev
         }
 
         /// <summary>String addressable keys of assets of type T (deduplicated, game assets only).</summary>
-        private static List<string> AddressableKeys<T>(Func<string, bool> filter)
+        internal static List<string> AddressableKeys<T>(Func<string, bool> filter)
         {
             var keys = new HashSet<string>();
             foreach (var locator in Addressables.ResourceLocators)

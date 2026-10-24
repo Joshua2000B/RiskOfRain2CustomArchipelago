@@ -1,6 +1,10 @@
 from dataclasses import dataclass
 
-from Options import Choice, DefaultOnToggle, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DefaultOnToggle, OptionCounter, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle
+
+# Trap item names (data/logic_overrides.yaml "traps"; a test checks they match the catalog).
+TRAP_NAMES = ["Mountain Trap", "Combat Trap", "Pest Control", "Artifact Trap", "Order Trap", "Time Warp",
+              "Heresy Trap", "Hex Trap", "Invalidation Trap"]
 
 
 class DLCSurvivorsOfTheVoid(Toggle):
@@ -231,12 +235,41 @@ class MusicRandomization(Choice):
 class Skins(Choice):
     """
     fill: skins fill otherwise empty item slots; skins that don't fit are given at the start.
-    start_with_all: all skins are unlocked from the start and never take item slots.
+    start_with_all: all skins are unlocked from the start and never take item slots (their slots
+    hold Lunar Coins and traps instead).
     """
     display_name = "Skins"
     option_fill = 0
     option_start_with_all = 1
-    default = 0
+    default = 1
+
+
+class TrapPercentage(Range):
+    """
+    How much of the filler (the Lunar Coins that fill otherwise empty item slots) is traps instead.
+    A trap fires a few seconds after you receive it, or early in your next stage if you aren't in a
+    run (and never in the Bazaar Between Time or the Computational Exchange).
+    """
+    display_name = "Trap Percentage"
+    range_start = 0
+    range_end = 100
+    default = 25
+
+
+class TrapWeights(OptionCounter):
+    """
+    How likely each trap is (0 switches it off). Traps of a DLC that isn't enabled never appear.
+    Mountain Trap: the teleporter gets a Shrine of the Mountain stack. Combat Trap: monsters spawn
+    near you, as from a Shrine of Combat. Pest Control: a swarm of Blind Pests. Artifact Trap: a
+    random artifact for this stage. Order Trap: your items are reordered as by a Shrine of Order.
+    Time Warp: the difficulty timer jumps 3 minutes. Heresy Trap: a random Heresy item for this
+    stage. Hex Trap: three random hexes. Invalidation Trap: your items are disabled for 5 seconds.
+    """
+    display_name = "Trap Weights"
+    valid_keys = TRAP_NAMES
+    min = 0
+    max = 100
+    default = {name: 10 for name in TRAP_NAMES}
 
 
 class ChallengeLunarCoins(DefaultOnToggle):
@@ -269,6 +302,8 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     default_skill_shuffle: DefaultSkillShuffle
     skins: Skins
     music_randomization: MusicRandomization
+    trap_percentage: TrapPercentage
+    trap_weights: TrapWeights
     challenge_lunar_coins: ChallengeLunarCoins
 
 
@@ -280,6 +315,7 @@ option_groups = [
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ChallengeLunarCoins]),
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
+    OptionGroup("Traps", [TrapPercentage, TrapWeights]),
     OptionGroup("Cosmetic", [MusicRandomization]),
 ]
 

@@ -231,7 +231,7 @@ means non-host players would also need to be on profiles named `Archipelago`.
 - **In run:** a chat line for each sent and received item. An objective-panel line such as
   "Survivor wins: 1 / 3".
 - **Console commands:** `ap_connect`, `ap_disconnect`, `ap_status`, `ap_envs` (unlocked
-  environments), `ap_skills` (locked and unlocked default skills), `ap_music` (randomized songs), `ap_resync`, and the dev-only `ap_dump` (see [data pipeline](data-pipeline.md)).
+  environments), `ap_skills` (locked and unlocked default skills), `ap_music` (randomized songs), `ap_traps` (traps waiting to spring), `ap_dev_trap <id>` (dev), `ap_resync`, and the dev-only `ap_dump` (see [data pipeline](data-pipeline.md)).
 
 ## Open technical checks (first spike)
 

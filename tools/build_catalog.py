@@ -24,14 +24,15 @@ OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 
-CATALOG_VERSION = "m10-1"
+CATALOG_VERSION = "m10-2"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
-               "artifact": 2300, "environment": 2400, "filler": 2900, "interactable": 3000, "default_skill": 3200}
+               "artifact": 2300, "environment": 2400, "filler": 2900, "interactable": 3000, "default_skill": 3200,
+               "trap": 3400}
 LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000,
                    "use": 13500, "skill": 14000}
-BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200, 3200: 200,
+BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200, 3200: 200, 3400: 100,
               10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300}
 
 # M2 IDs, kept so the registry is a strict superset of what earlier seeds used.
@@ -291,6 +292,15 @@ def build(dump, snapshot, ov, registry):
         "id": assign_id(registry["items"], "filler:LunarCoins", ITEM_BLOCKS["filler"]),
         "kind": "filler", "payload": "coins:5", "survivor": None, "expansions": [],
     })
+    # Traps (M10b): one item per trap kind.
+    for ident, data in (ov.get("traps") or {}).items():
+        key = f"trap:{ident}"
+        items.append({
+            "key": key, "name": data["name"],
+            "id": assign_id(registry["items"], key, ITEM_BLOCKS["trap"]),
+            "kind": "trap", "payload": key, "survivor": None,
+            "expansions": [data["expansion"]] if data.get("expansion") else [],
+        })
     item_by_unlockable = {i["key"][len("unlock:"):]: i for i in items if i["key"].startswith("unlock:")}
     for env in environments.values():
         for unlock in env["items"]:

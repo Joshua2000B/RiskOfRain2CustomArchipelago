@@ -524,3 +524,44 @@ class TestMusicOff(RoR2ChallengesTestBase):
     def test_no_music_data(self) -> None:
         self.assertEqual(self.world.fill_slot_data()["music"], {})
 
+
+class TestTraps(RoR2ChallengesTestBase):
+    options = {"trap_percentage": 100}
+
+    def test_filler_becomes_traps(self) -> None:
+        pool = pool_items(self)
+        traps = [name for name in pool if name in self.world.item_name_groups["Traps"]]
+        self.assertTrue(traps)
+        self.assertNotIn("Lunar Coins", pool)
+
+    def test_dlc_traps_need_their_dlc(self) -> None:
+        pool = set(pool_items(self))
+        for name in ("Pest Control", "Hex Trap", "Invalidation Trap"):
+            self.assertNotIn(name, pool)
+
+    def test_skins_start_unlocked_by_default(self) -> None:
+        skins = self.world.item_name_groups["Skins"]
+        self.assertFalse([name for name in pool_items(self) if name in skins])
+
+    def test_trap_names_match_the_catalog(self) -> None:
+        from ..options import TRAP_NAMES
+        self.assertEqual(sorted(TRAP_NAMES), sorted(i["name"] for i in CATALOG["items"] if i["kind"] == "trap"))
+
+
+class TestTrapWeights(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "trap_percentage": 100,
+               "trap_weights": {name: 0 for name in ("Mountain Trap", "Combat Trap", "Pest Control", "Artifact Trap",
+                                                      "Order Trap", "Time Warp", "Heresy Trap", "Invalidation Trap")}
+               | {"Hex Trap": 5}}
+
+    def test_only_weighted_traps(self) -> None:
+        traps = {name for name in pool_items(self) if name in self.world.item_name_groups["Traps"]}
+        self.assertEqual(traps, {"Hex Trap"})
+
+
+class TestNoTraps(RoR2ChallengesTestBase):
+    options = {"trap_percentage": 0}
+
+    def test_no_traps(self) -> None:
+        self.assertFalse([name for name in pool_items(self) if name in self.world.item_name_groups["Traps"]])
+

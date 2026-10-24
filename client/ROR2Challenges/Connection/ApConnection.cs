@@ -380,6 +380,10 @@ namespace ROR2Challenges.Connection
                     if (Stages.EnvironmentGate.Unlock(payload.Substring("env:".Length).Split(',')))
                         Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
                 }
+                else if (payload.StartsWith("trap:") && isNew)
+                {
+                    Traps.TrapGate.Receive(payload.Substring("trap:".Length), item.ItemDisplayName, from);
+                }
                 else if (payload.StartsWith("coins:") && isNew)
                 {
                     var amount = uint.Parse(payload.Substring("coins:".Length));

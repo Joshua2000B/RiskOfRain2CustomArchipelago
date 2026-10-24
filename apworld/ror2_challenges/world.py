@@ -85,6 +85,7 @@ class RoR2ChallengesWorld(World):
         "Environments": {i["name"] for i in CATALOG["items"] if i["kind"] == "environment"},
         "Interactables": {i["name"] for i in CATALOG["items"] if i["kind"] == "interactable"},
         "Default Skills": {i["name"] for i in CATALOG["items"] if i["kind"] == "default_skill"},
+        "Traps": {i["name"] for i in CATALOG["items"] if i["kind"] == "trap"},
     }
     location_name_groups = {
         "Challenges": {l["name"] for l in CATALOG["locations"] if l["kind"] == "challenge"},
@@ -461,6 +462,8 @@ class RoR2ChallengesWorld(World):
             classification = ItemClassification.progression
         elif item["kind"] in ("skill", "item", "equipment", "artifact", "default_skill"):
             classification = ItemClassification.useful
+        elif item["kind"] == "trap":
+            classification = ItemClassification.trap
         else:
             classification = ItemClassification.filler
         return RoR2ChallengesItem(name, classification, item["id"], self.player)
@@ -539,7 +542,9 @@ class RoR2ChallengesWorld(World):
         else:
             precollect += skins
 
-        pool += [FILLER_ITEM] * (location_count - len(pool))
+        filler = location_count - len(pool)
+        traps = self.trap_names(round(filler * self.options.trap_percentage.value / 100))
+        pool += traps + [FILLER_ITEM] * (filler - len(traps))
         self.multiworld.itempool += [self.create_item(name) for name in pool]
         for name in precollect:
             self.multiworld.push_precollected(self.create_item(name))
@@ -589,6 +594,15 @@ class RoR2ChallengesWorld(World):
         return {variant["key"]: [[family, variant["index"]] for family in group["families"]]
                 for survivor, groups in CATALOG["default_skills"].items() if survivor in self.survivors
                 for group in groups for variant in group["variants"] if "key" in variant}
+
+    def trap_names(self, count: int) -> list[str]:
+        """count traps picked by the trap weights, from the traps this seed's DLCs allow."""
+        weights = {item["name"]: self.options.trap_weights.value.get(item["name"], 0) for item in CATALOG["items"]
+                   if item["kind"] == "trap" and self.expansions_enabled(item["expansions"])}
+        weights = {name: weight for name, weight in weights.items() if weight > 0}
+        if count <= 0 or not weights:
+            return []
+        return self.random.choices(sorted(weights), weights=[weights[name] for name in sorted(weights)], k=count)
 
     def music_slots(self) -> list[dict[str, Any]]:
         """The music slots of this seed's environments and DLCs."""

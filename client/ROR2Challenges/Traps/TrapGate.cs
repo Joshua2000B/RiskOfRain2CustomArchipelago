@@ -1,0 +1,329 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RoR2;
+using ROR2Challenges.Progress;
+using ROR2Challenges.Safety;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
+
+namespace ROR2Challenges.Traps
+{
+    /// <summary>A received trap waiting to fire (kept in the progress file).</summary>
+    internal sealed class PendingTrap
+    {
+        public string Id;
+        public string Name;
+        public string From;
+    }
+
+    /// <summary>
+    /// Traps (M10b, item payloads "trap:&lt;id&gt;"). A received trap is queued; it fires 3 seconds after a
+    /// chat warning, once you are 10 seconds into a stage of a run that isn't the Bazaar or the
+    /// Computational Exchange. A trap that can't act on this stage (Mountain Trap after the
+    /// teleporter started, for example) waits for the next one. Effects "for this stage" end when the
+    /// stage does. Server side, on the Archipelago profile only; in single player that is us.
+    /// </summary>
+    internal static class TrapGate
+    {
+        private const float StageGrace = 10f;
+        private const float Warning = 3f;
+        private static readonly string[] QuietScenes = { "bazaar", "computationalexchange" };
+
+        private static readonly System.Random Rng = new System.Random();
+        private static float _stageStart = float.PositiveInfinity;
+        private static PendingTrap _armed;
+        private static float _fireAt;
+        private static Stage _deferredOn;
+        private static readonly HashSet<string> Deferred = new HashSet<string>();
+
+        // Effects to undo when the stage ends.
+        private static readonly List<ArtifactDef> StageArtifacts = new List<ArtifactDef>();
+        private static readonly List<ItemDef> StageItems = new List<ItemDef>();
+
+        internal static void Install()
+        {
+            Stage.onStageStartGlobal += _ =>
+            {
+                _stageStart = Time.time;
+                Deferred.Clear();
+            };
+            SceneExitController.onBeginExit += _ => EndStageEffects();
+            Run.onRunDestroyGlobal += _ =>
+            {
+                StageArtifacts.Clear();
+                StageItems.Clear();
+                _armed = null;
+            };
+            RoR2Application.onUpdate += Update;
+        }
+
+        private static ProgressStore Store => ProfileGuard.IsActive ? ProgressStore.For(ProfileGuard.ActiveProfile) : null;
+
+        /// <summary>Queues a newly received trap.</summary>
+        internal static void Receive(string id, string name, string from)
+        {
+            var store = Store;
+            if (store == null) return;
+            store.PendingTraps.Add(new PendingTrap { Id = id, Name = name, From = from });
+            store.Save();
+            if (!CanFireHere()) Notify.Chat($"Received <color=#ff5a5a>{name}</color>{(from != null ? $" from {from}" : "")}. It will spring early in your next stage.");
+        }
+
+        private static CharacterBody LocalBody => LocalUserManager.GetFirstLocalUser()?.cachedBody;
+
+        private static bool CanFireHere()
+        {
+            var scene = SceneCatalog.mostRecentSceneDef;
+            return Run.instance && NetworkServer.active && scene && !QuietScenes.Contains(scene.cachedName)
+                   && LocalBody && LocalBody.healthComponent.alive;
+        }
+
+        private static void Update()
+        {
+            var store = Store;
+            if (store == null || store.PendingTraps.Count == 0 || !CanFireHere() || Time.time - _stageStart < StageGrace) return;
+            if (_deferredOn != Stage.instance)
+            {
+                _deferredOn = Stage.instance;
+                Deferred.Clear();
+            }
+
+            if (_armed == null)
+            {
+                _armed = store.PendingTraps.FirstOrDefault(t => !Deferred.Contains(t.Id) && Applicable(t.Id));
+                if (_armed == null)
+                {
+                    foreach (var trap in store.PendingTraps) Deferred.Add(trap.Id);
+                    return;
+                }
+                _fireAt = Time.time + Warning;
+                Notify.Chat($"<color=#ff5a5a>{_armed.Name}</color>{(_armed.From != null ? $" from {_armed.From}" : "")} springs in {Warning:0} seconds!");
+                return;
+            }
+            if (Time.time < _fireAt) return;
+
+            var armed = _armed;
+            _armed = null;
+            store.PendingTraps.Remove(armed);
+            store.Save();
+            try
+            {
+                if (!Fire(armed.Id))
+                {
+                    // It stopped making sense during the warning (the teleporter was started): try next stage.
+                    store.PendingTraps.Add(armed);
+                    store.Save();
+                    Deferred.Add(armed.Id);
+                    Notify.Chat($"{armed.Name} can't spring here; it will try again next stage.");
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Trap {armed.Id} failed: {e}");
+            }
+        }
+
+        /// <summary>Whether a trap can act on this stage.</summary>
+        private static bool Applicable(string id)
+        {
+            switch (id)
+            {
+                case "mountain":
+                    var teleporter = TeleporterInteraction.instance;
+                    return teleporter && teleporter.isIdle;
+                case "combat":
+                    return SceneDirector() != null;
+                case "artifact":
+                    return ArtifactChoices().Any();
+                default:
+                    return true;
+            }
+        }
+
+        private static bool Fire(string id)
+        {
+            var body = LocalBody;
+            switch (id)
+            {
+                case "mountain":
+                {
+                    var teleporter = TeleporterInteraction.instance;
+                    if (!teleporter || !teleporter.isIdle) return false;
+                    teleporter.AddShrineStack();
+                    Notify.Chat("Mountain Trap: the teleporter's boss will be tougher.");
+                    return true;
+                }
+                case "combat":
+                    return CombatWave();
+                case "pest_control":
+                    return PestControl(body);
+                case "artifact":
+                {
+                    var choices = ArtifactChoices().ToList();
+                    if (choices.Count == 0) return false;
+                    var artifact = choices[Rng.Next(choices.Count)];
+                    RunArtifactManager.instance.SetArtifactEnabledServer(artifact, true);
+                    StageArtifacts.Add(artifact);
+                    Notify.Chat($"Artifact Trap: <color=#c27eff>{Language.GetString(artifact.nameToken)}</color> is on for this stage.");
+                    return true;
+                }
+                case "order":
+                    body.inventory.ShrineRestackInventory(new Xoroshiro128Plus((ulong)Rng.Next() << 32 | (uint)Rng.Next()));
+                    Notify.Chat("Order Trap: your items have been reordered.");
+                    return true;
+                case "time_warp":
+                    Run.instance.SetRunStopwatch(Run.instance.GetRunStopwatch() + 180f);
+                    Notify.Chat("Time Warp: the difficulty jumped 3 minutes ahead.");
+                    return true;
+                case "heresy":
+                {
+                    var heresies = new[]
+                    {
+                        RoR2Content.Items.LunarPrimaryReplacement, RoR2Content.Items.LunarSecondaryReplacement,
+                        RoR2Content.Items.LunarUtilityReplacement, RoR2Content.Items.LunarSpecialReplacement,
+                    };
+                    var heresy = heresies[Rng.Next(heresies.Length)];
+                    body.inventory.GiveItemPermanent(heresy);
+                    StageItems.Add(heresy);
+                    Notify.Chat($"Heresy Trap: <color=#5ac8ff>{Language.GetString(heresy.nameToken)}</color> for this stage.");
+                    return true;
+                }
+                case "hex":
+                {
+                    var hexes = ItemCatalog.allItemDefs.Where(d => d && d.tier == ItemTier.Hex && !d.hidden
+                        && (!d.requiredExpansion || Run.instance.IsExpansionEnabled(d.requiredExpansion))).ToList();
+                    if (hexes.Count == 0) return false;
+                    var given = new List<string>();
+                    for (var i = 0; i < 3; i++)
+                    {
+                        var hex = hexes[Rng.Next(hexes.Count)];
+                        body.inventory.GiveItemPermanent(hex);
+                        given.Add(Language.GetString(hex.nameToken));
+                    }
+                    Notify.Chat($"Hex Trap: {string.Join(", ", given)}.");
+                    return true;
+                }
+                case "invalidation":
+                    body.AddTimedBuff(DLC3Content.Buffs.InventoryDisable, 5f);
+                    Notify.Chat("Invalidation Trap: your items are disabled for 5 seconds.");
+                    return true;
+                default:
+                    Log.Warning($"Unknown trap {id}.");
+                    return true;
+            }
+        }
+
+        // ------------------------------------------------------------------ fights
+
+        private static CombatDirector SceneDirector() =>
+            CombatDirector.instancesList.FirstOrDefault(d => d && d.isActiveAndEnabled && d.GetComponent<SceneDirector>());
+
+        private static float _shrineCredit = -1;
+
+        /// <summary>A Shrine of Combat's wave from the stage's own combat director, which spawns around the players.</summary>
+        private static bool CombatWave()
+        {
+            var director = SceneDirector();
+            if (director == null) return false;
+            if (_shrineCredit < 0)
+            {
+                var card = Addressables.LoadAssetAsync<InteractableSpawnCard>("RoR2/Base/ShrineCombat/iscShrineCombat.asset").WaitForCompletion();
+                var shrine = card && card.prefab ? card.prefab.GetComponent<ShrineCombatBehavior>() : null;
+                _shrineCredit = shrine ? shrine.baseMonsterCredit : 100f;
+            }
+            var credit = _shrineCredit * Stage.instance.entryDifficultyCoefficient;
+            var monster = director.SelectMonsterCardForCombatShrine(credit);
+            if (monster == null) return false;
+            director.StartManualMonsterWave(credit, monster);
+            var body = monster.GetSpawnCard().prefab.GetComponent<CharacterMaster>()?.bodyPrefab?.GetComponent<CharacterBody>();
+            Notify.Chat($"Combat Trap: {(body ? Language.GetString(body.baseNameToken) : "monsters")} incoming!");
+            return true;
+        }
+
+        private static CharacterSpawnCard _pestCard;
+
+        private static bool PestControl(CharacterBody body)
+        {
+            if (!_pestCard)
+            {
+                var key = Dev.GameDataDump.AddressableKeys<CharacterSpawnCard>(k => k.EndsWith("/cscFlyingVermin.asset")).FirstOrDefault();
+                if (key != null) _pestCard = Addressables.LoadAssetAsync<CharacterSpawnCard>(key).WaitForCompletion();
+                if (!_pestCard)
+                {
+                    Log.Warning("Pest Control: no Blind Pest spawn card.");
+                    return true;
+                }
+            }
+            var rng = new Xoroshiro128Plus((ulong)Rng.Next());
+            var spawned = 0;
+            // Some placements fail (no free spot); retry until 8 are out, up to 16 tries.
+            for (var attempt = 0; attempt < 16 && spawned < 8; attempt++)
+            {
+                var request = new DirectorSpawnRequest(_pestCard, new DirectorPlacementRule
+                {
+                    placementMode = DirectorPlacementRule.PlacementMode.Approximate,
+                    spawnOnTarget = body.coreTransform,
+                    minDistance = 8f,
+                    maxDistance = 25f,
+                }, rng)
+                {
+                    teamIndexOverride = TeamIndex.Monster,
+                    ignoreTeamMemberLimit = true,
+                };
+                if (DirectorCore.instance && DirectorCore.instance.TrySpawnObject(request)) spawned++;
+            }
+            if (spawned == 0) return false;
+            Notify.Chat($"Pest Control: {spawned} Blind Pests incoming!");
+            return true;
+        }
+
+        // ------------------------------------------------------------------ artifacts
+
+        /// <summary>Artifacts that act right away, from enabled expansions, that aren't on yet.</summary>
+        private static IEnumerable<ArtifactDef> ArtifactChoices()
+        {
+            var manager = RunArtifactManager.instance;
+            if (!manager) yield break;
+            foreach (var artifact in new[]
+                     {
+                         RoR2Content.Artifacts.WeakAssKnees, RoR2Content.Artifacts.Glass, RoR2Content.Artifacts.Swarms,
+                         RoR2Content.Artifacts.Bomb, RoR2Content.Artifacts.EliteOnly, RoR2Content.Artifacts.WispOnDeath,
+                         RoR2Content.Artifacts.FriendlyFire, RoR2Content.Artifacts.Enigma,
+                     })
+            {
+                if (artifact && !manager.IsArtifactEnabled(artifact)) yield return artifact;
+            }
+        }
+
+        /// <summary>Undoes this stage's artifact and Heresy traps.</summary>
+        private static void EndStageEffects()
+        {
+            if (!NetworkServer.active) return;
+            var manager = RunArtifactManager.instance;
+            foreach (var artifact in StageArtifacts.Where(a => a && manager))
+                manager.SetArtifactEnabledServer(artifact, false);
+            StageArtifacts.Clear();
+            var inventory = LocalBody ? LocalBody.inventory : LocalUserManager.GetFirstLocalUser()?.cachedMaster?.inventory;
+            if (inventory)
+            {
+                foreach (var item in StageItems)
+                    inventory.RemoveItemPermanent(item);
+            }
+            StageItems.Clear();
+        }
+
+        /// <summary>Lines for ap_traps.</summary>
+        internal static IEnumerable<string> Describe()
+        {
+            var store = Store;
+            if (store == null) yield break;
+            foreach (var trap in store.PendingTraps)
+                yield return $"  {trap.Name}{(trap.From != null ? $" from {trap.From}" : "")}{(Deferred.Contains(trap.Id) ? " (next stage)" : "")}";
+        }
+
+        /// <summary>Queues a trap without a server (dev command).</summary>
+        internal static void DevQueue(string id) => Receive(id, "Dev trap: " + id, null);
+    }
+}

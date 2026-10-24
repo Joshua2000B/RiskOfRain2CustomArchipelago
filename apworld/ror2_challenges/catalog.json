@@ -1,5 +1,5 @@
 {
- "version": "m10-1",
+ "version": "m10-2",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -9997,6 +9997,93 @@
    "survivor": "VoidSurvivor",
    "expansions": [
     "DLC1"
+   ]
+  },
+  {
+   "key": "trap:mountain",
+   "name": "Mountain Trap",
+   "id": 3400,
+   "kind": "trap",
+   "payload": "trap:mountain",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:combat",
+   "name": "Combat Trap",
+   "id": 3401,
+   "kind": "trap",
+   "payload": "trap:combat",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:pest_control",
+   "name": "Pest Control",
+   "id": 3402,
+   "kind": "trap",
+   "payload": "trap:pest_control",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ]
+  },
+  {
+   "key": "trap:artifact",
+   "name": "Artifact Trap",
+   "id": 3403,
+   "kind": "trap",
+   "payload": "trap:artifact",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:order",
+   "name": "Order Trap",
+   "id": 3404,
+   "kind": "trap",
+   "payload": "trap:order",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:time_warp",
+   "name": "Time Warp",
+   "id": 3405,
+   "kind": "trap",
+   "payload": "trap:time_warp",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:heresy",
+   "name": "Heresy Trap",
+   "id": 3406,
+   "kind": "trap",
+   "payload": "trap:heresy",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:hex",
+   "name": "Hex Trap",
+   "id": 3407,
+   "kind": "trap",
+   "payload": "trap:hex",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ]
+  },
+  {
+   "key": "trap:invalidation",
+   "name": "Invalidation Trap",
+   "id": 3408,
+   "kind": "trap",
+   "payload": "trap:invalidation",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
    ]
   }
  ],

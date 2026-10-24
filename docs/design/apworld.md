@@ -209,7 +209,9 @@ Survivor wins in detail:
 | `excluded_challenge_tags` | OptionSet `online`, `monsoon`, `long_run`, `luck` | `{online}` |
 | `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
 | `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses` | all |
-| `skins` | Choice `fill` / `start_with_all` | `fill` |
+| `skins` | Choice `fill` / `start_with_all` | `start_with_all` (since M10b, to leave room for traps) |
+| `trap_percentage` | Range 0–100: share of the filler that is traps (see [traps](traps.md)) | 25 |
+| `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | 10 each |
 | `challenge_lunar_coins` | DefaultOnToggle | on |
 | Standard: `start_inventory`, `exclude_locations`, `priority_locations`, `local_items`, … | | |
 
@@ -317,7 +319,7 @@ that overflows its block simply continues in a new block):
 
 | Kind | Block |
 |---|---|
-| Items: survivors / skills / skins / unlocks / artifacts / environments / filler | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 |
+| Items: survivors / skills / skins / unlocks / artifacts / environments / filler / interactables / default skills / traps | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 / 3000 / 3200 / 3400 |
 | Items: interactables | 3000 |
 | Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 |
 

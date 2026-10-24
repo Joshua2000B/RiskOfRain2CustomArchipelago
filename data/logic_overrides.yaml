@@ -595,3 +595,18 @@ music:
     soulbinding_trial: {name: Soul-binding trial, track: muGameplayDLC4_09_SM_Boss, expansion: DLC4, except_scenes: [champrush]}
   # Never shuffled and never picked: the Mithrix escape, the Solus Heart remix (Neural Sanctum).
   excluded_tracks: [muEscape, muGameplayDLC3_08_RMX_SolHeart_Boss]
+
+# ---------------------------------------------------------------------------------------------
+# Traps (M10b, options trap_percentage / trap_weights). See docs/design/traps.md. The client
+# implements each id (Traps/TrapGate.cs); expansion: only in seeds with that DLC.
+# ---------------------------------------------------------------------------------------------
+traps:
+  mountain: {name: Mountain Trap}
+  combat: {name: Combat Trap}
+  pest_control: {name: Pest Control, expansion: DLC1}
+  artifact: {name: Artifact Trap}
+  order: {name: Order Trap}
+  time_warp: {name: Time Warp}
+  heresy: {name: Heresy Trap}
+  hex: {name: Hex Trap, expansion: DLC4}
+  invalidation: {name: Invalidation Trap, expansion: DLC3}

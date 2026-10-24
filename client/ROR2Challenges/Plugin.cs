@@ -59,6 +59,7 @@ namespace ROR2Challenges
             SurvivorGate.Install();
             SkillGate.Install();
             Music.MusicShuffle.Install();
+            Traps.TrapGate.Install();
             CustomChallenges.Install();
             SkillTrackers.Install();
             Interactables.InteractableGate.Install();

@@ -67,6 +67,28 @@ namespace ROR2Challenges.Dev
                 : "[AP] Default skills (* = equipped):\n" + string.Join("\n", lines));
         }
 
+        [ConCommand(commandName = "ap_traps", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list traps waiting to spring.")]
+        private static void CCTraps(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var lines = Traps.TrapGate.Describe().ToList();
+            Debug.Log(lines.Count == 0 ? "[AP] No traps waiting." : "[AP] Traps waiting:\n" + string.Join("\n", lines));
+        }
+
+        [ConCommand(commandName = "ap_dev_trap", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): queue a trap without a server. ap_dev_trap <mountain|combat|pest_control|artifact|order|time_warp|heresy|hex|invalidation>")]
+        private static void CCDevTrap(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count != 1)
+            {
+                Debug.Log("[AP] Usage: ap_dev_trap <id>");
+                return;
+            }
+            Traps.TrapGate.DevQueue(args.GetArgString(0));
+            Debug.Log($"[AP] Queued trap {args.GetArgString(0)}.");
+        }
+
         [ConCommand(commandName = "ap_music", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list the randomized music (music randomization).")]
         private static void CCMusic(ConCommandArgs args)
         {
