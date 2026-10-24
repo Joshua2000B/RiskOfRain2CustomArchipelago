@@ -10,8 +10,9 @@ what changed are at the end.
   used to fill. Option `trap_percentage` turns that share of the filler (Lunar Coins) into traps.
 - **Which trap:** option `trap_weights` gives every trap a weight (0 switches it off). Traps of a
   DLC that isn't enabled are never picked.
-- **Firing:** a trap received during a run fires 3 seconds after a chat warning naming the trap
-  and who sent it. A trap received outside a run, in the Bazaar Between Time or in the
+- **Firing:** a trap received during a run fires 3 seconds later, without any warning in game
+  (so the sender has a moment to warn you; decided 2026-10-23). After it fires, a chat line says
+  what it did. A trap received outside a run, in the Bazaar Between Time or in the
   Computational Exchange waits in a queue and fires 10 seconds into your next stage.
 - **Once only:** each trap fires once, even when the item list is replayed on reconnecting (like
   Lunar Coins). Queued traps are kept in the progress file.

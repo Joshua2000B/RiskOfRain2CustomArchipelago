@@ -14,7 +14,8 @@ trap on demand, use `ap_dev_trap <id>` in the console (`mountain`, `combat`, `pe
 
 ## 2. What to test
 
-- [ ] A trap received in a run: a chat warning, then it springs 3 seconds later.
+- [ ] A trap received in a run springs 3 seconds later, with no warning first; a chat line after
+      it fires says what it did.
 - [ ] A trap received outside a run (or in the Bazaar / Computational Exchange): it waits, then
       springs about 10 seconds into your next normal stage. `ap_traps` lists waiting traps.
 - [ ] Mountain Trap: the teleporter shows an extra Mountain stack; after the teleporter started it

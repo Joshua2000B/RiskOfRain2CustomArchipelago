@@ -19,8 +19,8 @@ namespace ROR2Challenges.Traps
     }
 
     /// <summary>
-    /// Traps (M10b, item payloads "trap:&lt;id&gt;"). A received trap is queued; it fires 3 seconds after a
-    /// chat warning, once you are 10 seconds into a stage of a run that isn't the Bazaar or the
+    /// Traps (M10b, item payloads "trap:&lt;id&gt;"). A received trap is queued; it fires 3 seconds after it
+    /// is armed (silently: the sender can warn you, the game doesn't), once you are 10 seconds into a stage of a run that isn't the Bazaar or the
     /// Computational Exchange. A trap that can't act on this stage (Mountain Trap after the
     /// teleporter started, for example) waits for the next one. Effects "for this stage" end when the
     /// stage does. Server side, on the Archipelago profile only; in single player that is us.
@@ -68,7 +68,8 @@ namespace ROR2Challenges.Traps
             if (store == null) return;
             store.PendingTraps.Add(new PendingTrap { Id = id, Name = name, From = from });
             store.Save();
-            if (!CanFireHere()) Notify.Chat($"Received <color=#ff5a5a>{name}</color>{(from != null ? $" from {from}" : "")}. It will spring early in your next stage.");
+            // No announcement: the sender can warn you, the game doesn't.
+            Log.Info($"Trap received: {name}{(from != null ? $" from {from}" : "")} (queued).");
         }
 
         private static CharacterBody LocalBody => LocalUserManager.GetFirstLocalUser()?.cachedBody;
@@ -99,7 +100,7 @@ namespace ROR2Challenges.Traps
                     return;
                 }
                 _fireAt = Time.time + Warning;
-                Notify.Chat($"<color=#ff5a5a>{_armed.Name}</color>{(_armed.From != null ? $" from {_armed.From}" : "")} springs in {Warning:0} seconds!");
+                Log.Info($"Trap armed: {_armed.Name} springs in {Warning:0} seconds.");
                 return;
             }
             if (Time.time < _fireAt) return;
@@ -116,7 +117,7 @@ namespace ROR2Challenges.Traps
                     store.PendingTraps.Add(armed);
                     store.Save();
                     Deferred.Add(armed.Id);
-                    Notify.Chat($"{armed.Name} can't spring here; it will try again next stage.");
+                    Log.Info($"Trap {armed.Name} can't spring here; it will try again next stage.");
                 }
             }
             catch (Exception e)
