@@ -1,6 +1,6 @@
 # Design: music randomization (M10a)
 
-Status: **built** (2026-10-23), waiting for the playtest. Decisions and as-built notes at the end.
+Status: **done** (playtested 2026-10-23). Decisions and as-built notes at the end.
 
 ## How the game picks music
 

@@ -26,3 +26,7 @@ A forced difficulty: the same with `forced_difficulty: eclipse_3` (or `drizzle`)
 ## 3. Report back
 
 Anything the lobby shows differently than described.
+
+## Results (2026-10-24, played by the user)
+
+The difficulty selection worked.

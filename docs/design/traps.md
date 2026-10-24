@@ -1,7 +1,7 @@
 # Design: traps (M10b)
 
-Status: **built** (2026-10-23), waiting for the playtest. Reviewed once; the first proposals and
-what changed are at the end.
+Status: **done** (playtested 2026-10-23). Reviewed once; the first proposals and what changed are
+at the end.
 
 ## How traps work
 
@@ -43,8 +43,8 @@ what changed are at the end.
 - Combat Trap uses the stage's own combat director with a Shrine of Combat's monster credit, so
   the monsters spawn around you as usual. Pest Control retries placements until 8 Blind Pests are
   out (up to 16 tries). Heresy and Artifact Traps are undone when you leave the stage.
-- Checked in game (automated, all DLCs): all nine traps fired one after another, each after its
-  3-second warning, with no errors (Combat Trap sent Stone Golems, the Artifact Trap picked Soul,
+- Checked in game (automated, all DLCs): all nine traps fired one after another, each 3 seconds
+  after being armed, with no errors (Combat Trap sent Stone Golems, the Artifact Trap picked Soul,
   the Hex Trap gave Leaping and two Loss).
 
 ## Review (2026-10-23)

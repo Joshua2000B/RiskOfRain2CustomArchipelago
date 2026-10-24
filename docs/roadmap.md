@@ -242,7 +242,8 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       Eclipse mode's rules). Below Monsoon, the `monsoon` challenges (20 skins, The Calm, Deicide)
       aren't checks. Karma stays the player's choice. Catalog `m10-3`, tests (173), automated
       in-game check (forced Eclipse 3; Monsoon default with Eclipse offered).
-- [ ] Playtest M10c ([m10c-playtest.md](testing/m10c-playtest.md)).
+- [x] Playtest M10c ([m10c-playtest.md](testing/m10c-playtest.md), 2026-10-24): the difficulty selection
+      worked. M10c done.
 - [ ] Everything under [For later review](#for-later-review).
 
 ## M11: Logic check

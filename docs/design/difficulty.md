@@ -1,6 +1,6 @@
 # Design: difficulty options (M10c)
 
-Status: **built** (2026-10-23), waiting for the playtest.
+Status: **done** (playtested 2026-10-24).
 
 ## Options
 
