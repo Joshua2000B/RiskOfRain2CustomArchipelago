@@ -30,3 +30,11 @@ trap on demand, use `ap_dev_trap <id>` in the console (`mountain`, `combat`, `pe
 ## 3. Report back
 
 Traps that feel too weak or too strong, and anything that misfires.
+
+## Results (2026-10-23, played by the user)
+
+Everything worked. Feedback, all applied: no in-game warning before a trap springs (the delay
+gives the sender a moment to warn you instead), the Invalidation Trap lasts 10 seconds, and the
+default weights changed (Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10;
+Hex, Invalidation 8; Order 3).
+

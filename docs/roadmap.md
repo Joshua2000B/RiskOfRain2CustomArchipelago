@@ -233,7 +233,10 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       Artifact, Order, Time Warp, Heresy, Hex, Invalidation), options `trap_percentage` and
       `trap_weights`; skins now start unlocked by default to leave room. Catalog `m10-2`, tests
       (160), fuzz (30 seeds), automated in-game check of all nine.
-- [ ] Playtest M10b ([m10b-playtest.md](testing/m10b-playtest.md)).
+- [x] Playtest M10b ([m10b-playtest.md](testing/m10b-playtest.md), 2026-10-23): everything worked.
+      Changed after it: no in-game warning before a trap springs (the 3-second delay stays), the
+      Invalidation Trap lasts 10 seconds, and new default weights (Order rarest; Combat, Time Warp
+      and Pest Control most common). M10b done.
 - [x] **M10c Difficulty** ([difficulty.md](design/difficulty.md)): options `default_difficulty`,
       `eclipse_difficulties` and `forced_difficulty` (Eclipse levels in normal runs, without
       Eclipse mode's rules). Below Monsoon, the `monsoon` challenges (20 skins, The Calm, Deicide)
