@@ -256,6 +256,10 @@ namespace ROR2Challenges.Connection
                 Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
                 ExpansionCheck.Configure(((JArray)slotData["enabled_expansions"]).Values<string>());
                 SurvivorGate.Configure(((JArray)slotData["gated_survivors"]).Values<string>());
+                // Difficulty options (M10c); missing in older seeds.
+                var difficulty = slotData.TryGetValue("difficulty", out var difficultyData) ? difficultyData as JObject : null;
+                Stages.DifficultyGate.Configure(difficulty?["default"]?.Value<string>(), difficulty?["eclipse"]?.Value<bool>() ?? false,
+                    difficulty?["forced"]?.Type == JTokenType.String ? difficulty["forced"].Value<string>() : null);
                 // Music randomization (M10a); empty or missing when off.
                 var music = slotData.TryGetValue("music", out var musicData) ? musicData as JObject : null;
                 Music.MusicShuffle.Configure(music?["mode"]?.Value<string>() ?? "off",

@@ -71,6 +71,11 @@ namespace ROR2Challenges.Progress
         public Dictionary<string, int> DefaultSkillStarts = new Dictionary<string, int>(StringComparer.Ordinal);
         public bool StartLoadoutApplied;
 
+        /// <summary>Difficulty options: the lobby's default, Eclipse levels in normal runs, a forced difficulty (null: none).</summary>
+        public string DifficultyDefault;
+        public bool DifficultyEclipse;
+        public string DifficultyForced;
+
         /// <summary>Traps received but not fired yet (they fire early in a stage).</summary>
         public List<Traps.PendingTrap> PendingTraps = new List<Traps.PendingTrap>();
 
@@ -157,6 +162,9 @@ namespace ROR2Challenges.Progress
             UnlockedSurvivors.Clear();
             DefaultSkills.Clear();
             PendingTraps.Clear();
+            DifficultyDefault = null;
+            DifficultyEclipse = false;
+            DifficultyForced = null;
             MusicMode = "off";
             MusicSlots.Clear();
             MusicPools.Clear();

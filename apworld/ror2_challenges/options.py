@@ -216,6 +216,45 @@ class DefaultSkillShuffle(Toggle):
     display_name = "Default Skill Shuffle"
 
 
+class DefaultDifficulty(Choice):
+    """The difficulty the lobby starts on. You can still pick another one (unless Forced Difficulty is set)."""
+    display_name = "Default Difficulty"
+    option_drizzle = 0
+    option_rainstorm = 1
+    option_monsoon = 2
+    default = 1
+
+
+class EclipseDifficulties(Toggle):
+    """
+    The lobby also offers Eclipse 1 to 8 in normal runs: Eclipse's difficulty modifiers without
+    Eclipse mode's rules (artifacts and Karma stay your choice, and no Eclipse progress is recorded).
+    """
+    display_name = "Eclipse Difficulties"
+
+
+class ForcedDifficulty(Choice):
+    """
+    Every run is played on this difficulty; the lobby offers no other. Below Monsoon, the challenges
+    that need Monsoon (the Monsoon skins, The Calm, Deicide) aren't checks. Eclipse levels count as
+    Monsoon.
+    """
+    display_name = "Forced Difficulty"
+    option_off = 0
+    option_drizzle = 1
+    option_rainstorm = 2
+    option_monsoon = 3
+    option_eclipse_1 = 4
+    option_eclipse_2 = 5
+    option_eclipse_3 = 6
+    option_eclipse_4 = 7
+    option_eclipse_5 = 8
+    option_eclipse_6 = 9
+    option_eclipse_7 = 10
+    option_eclipse_8 = 11
+    default = 0
+
+
 class MusicRandomization(Choice):
     """
     Cosmetic. Every environment plays a random stage song, and a random boss song once the
@@ -303,6 +342,9 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     default_skill_lock: DefaultSkillLock
     default_skill_shuffle: DefaultSkillShuffle
     skins: Skins
+    default_difficulty: DefaultDifficulty
+    eclipse_difficulties: EclipseDifficulties
+    forced_difficulty: ForcedDifficulty
     music_randomization: MusicRandomization
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
@@ -317,6 +359,7 @@ option_groups = [
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ChallengeLunarCoins]),
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
+    OptionGroup("Difficulty", [DefaultDifficulty, EclipseDifficulties, ForcedDifficulty]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights]),
     OptionGroup("Cosmetic", [MusicRandomization]),
 ]

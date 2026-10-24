@@ -226,6 +226,8 @@ class RoR2ChallengesWorld(World):
             if event.startswith("Ending: ") and event[len("Ending: "):] not in self.endings:
                 return False
         tags = set(location["tags"])
+        if "monsoon" in tags and not self.monsoon_possible():
+            return False
         if location["kind"] == "challenge":
             if location["category"] == "default_skills":
                 if not self.default_skills:
@@ -604,6 +606,21 @@ class RoR2ChallengesWorld(World):
             return []
         return self.random.choices(sorted(weights), weights=[weights[name] for name in sorted(weights)], k=count)
 
+    def monsoon_possible(self) -> bool:
+        """Runs can be played on Monsoon or harder (not with a lower forced difficulty)."""
+        forced = self.options.forced_difficulty
+        return forced.value == forced.option_off or forced.value >= forced.option_monsoon
+
+    def difficulty_data(self) -> dict[str, Any]:
+        """Slot data "difficulty", with the game's difficulty names (Easy, Normal, Hard, Eclipse1-8)."""
+        names = ["Easy", "Normal", "Hard"] + [f"Eclipse{n}" for n in range(1, 9)]
+        forced = self.options.forced_difficulty.value
+        return {
+            "default": names[self.options.default_difficulty.value],
+            "eclipse": bool(self.options.eclipse_difficulties),
+            "forced": names[forced - 1] if forced else None,
+        }
+
     def music_slots(self) -> list[dict[str, Any]]:
         """The music slots of this seed's environments and DLCs."""
         scenes = {scene for env in self.environments.values() for scene in env["scenes"]
@@ -731,6 +748,7 @@ class RoR2ChallengesWorld(World):
             "gated_survivors": sorted(s["name"] for s in CATALOG["survivors"] if s["unlockable"] is None)
             if self.random_starter else [],
             "music": self.music_data(),
+            "difficulty": self.difficulty_data(),
             "default_skills": self.default_skill_slots(),
             # Skill family -> the variant it starts on (so a two-slot group starts on two skills).
             "default_skill_starts": getattr(self, "skill_starts", {}),

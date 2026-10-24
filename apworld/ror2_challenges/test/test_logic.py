@@ -565,3 +565,41 @@ class TestNoTraps(RoR2ChallengesTestBase):
     def test_no_traps(self) -> None:
         self.assertFalse([name for name in pool_items(self) if name in self.world.item_name_groups["Traps"]])
 
+
+MONSOON_CHALLENGES = ["The Calm", "Deicide"]
+
+
+class TestForcedRainstorm(RoR2ChallengesTestBase):
+    options = {"forced_difficulty": "rainstorm", "challenge_categories": ["general", "skins"]}
+
+    def test_no_monsoon_challenges(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        for name in MONSOON_CHALLENGES:
+            self.assertNotIn(name, names)
+        monsoon = {l["name"] for l in CATALOG["locations"] if "monsoon" in l["tags"]}
+        self.assertFalse(names & monsoon)
+
+    def test_slot_data(self) -> None:
+        self.assertEqual(self.world.fill_slot_data()["difficulty"], {"default": "Normal", "eclipse": False, "forced": "Normal"})
+
+
+class TestForcedEclipse(RoR2ChallengesTestBase):
+    options = {"forced_difficulty": "eclipse_3", "default_difficulty": "monsoon", "eclipse_difficulties": True,
+               "challenge_categories": ["general"]}
+
+    def test_eclipse_counts_as_monsoon(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        for name in MONSOON_CHALLENGES:
+            self.assertIn(name, names)
+        self.assertEqual(self.world.fill_slot_data()["difficulty"], {"default": "Hard", "eclipse": True, "forced": "Eclipse3"})
+
+
+class TestDifficultyDefaults(RoR2ChallengesTestBase):
+    options = {"challenge_categories": ["general"]}
+
+    def test_monsoon_challenges_stay(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        for name in MONSOON_CHALLENGES:
+            self.assertIn(name, names)
+        self.assertEqual(self.world.fill_slot_data()["difficulty"], {"default": "Normal", "eclipse": False, "forced": None})
+

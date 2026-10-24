@@ -234,8 +234,12 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       `trap_weights`; skins now start unlocked by default to leave room. Catalog `m10-2`, tests
       (160), fuzz (30 seeds), automated in-game check of all nine.
 - [ ] Playtest M10b ([m10b-playtest.md](testing/m10b-playtest.md)).
-- [ ] Force Eclipse difficulty: an option to play at an Eclipse level without Eclipse mode's
-      other side effects.
+- [x] **M10c Difficulty** ([difficulty.md](design/difficulty.md)): options `default_difficulty`,
+      `eclipse_difficulties` and `forced_difficulty` (Eclipse levels in normal runs, without
+      Eclipse mode's rules). Below Monsoon, the `monsoon` challenges (20 skins, The Calm, Deicide)
+      aren't checks. Karma stays the player's choice. Catalog `m10-3`, tests (173), automated
+      in-game check (forced Eclipse 3; Monsoon default with Eclipse offered).
+- [ ] Playtest M10c ([m10c-playtest.md](testing/m10c-playtest.md)).
 - [ ] Everything under [For later review](#for-later-review).
 
 ## M11: Logic check

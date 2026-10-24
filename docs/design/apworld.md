@@ -202,6 +202,9 @@ Survivor wins in detail:
 | `stage_tier_shuffle` | Toggle: normal-path environments get new tiers (counts kept; Colossus path and Conduit Canyon fixed) | off |
 | `default_skill_lock` | Toggle: start with only the default primary; free skills are items (see [skill challenges](skill-challenges.md)) | off |
 | `default_skill_shuffle` | Toggle: each slot starts with a random skill; the others are items | off |
+| `default_difficulty` | Choice `drizzle` / `rainstorm` / `monsoon`: the lobby's starting difficulty (see [difficulty](difficulty.md)) | `rainstorm` |
+| `eclipse_difficulties` | Toggle: the lobby also offers Eclipse 1–8 | off |
+| `forced_difficulty` | Choice `off` / `drizzle` / `rainstorm` / `monsoon` / `eclipse_1`–`eclipse_8`; below Monsoon removes the `monsoon` challenges | `off` |
 | `music_randomization` | Choice `off` / `per_seed` / `every_stage` (cosmetic; see [music](music-randomizer.md)) | `off` |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
@@ -289,6 +292,8 @@ Added in M4:
 
 `gated_survivors` is empty in `vanilla` mode. The client warns at run start when the run's
 expansions differ from `enabled_expansions`, or when you don't own one.
+
+M10c adds `difficulty` (`default`, `eclipse`, `forced`; difficulty names as in the game).
 
 M10 adds `music` (mode, each music slot with its original and assigned song, and the stage and
 boss pools; empty when off).
