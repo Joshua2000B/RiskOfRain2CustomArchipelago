@@ -229,7 +229,8 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       with the song.
 - [x] Playtest M10a ([m10a-playtest.md](testing/m10a-playtest.md), 2026-10-23): everything worked.
       A stage can keep its own song now and then (the shuffle allows it; kept on purpose). M10a done.
-- [ ] Traps: RoR2-themed traps in the item pool. Proposals first, then your ideas.
+- [ ] **M10b Traps**: RoR2-themed traps in the item pool. Proposals for review:
+      [traps.md](design/traps.md).
 - [ ] Force Eclipse difficulty: an option to play at an Eclipse level without Eclipse mode's
       other side effects.
 - [ ] Everything under [For later review](#for-later-review).
