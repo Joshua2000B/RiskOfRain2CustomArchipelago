@@ -114,6 +114,15 @@ After changing `data/logic_overrides.yaml` or regenerating the game dump:
 ../Archipelago/.venv/Scripts/python.exe tools/build_catalog.py
 ```
 
+## Exporting the logic for review (M11)
+
+```bash
+../Archipelago/.venv/Scripts/python.exe tools/export_logic.py
+```
+
+Writes `data/logic.txt` from the catalog (rebuild the catalog first). It overwrites the file, so
+don't run it over an edited copy.
+
 ## Archipelago (generation, hosting, tests)
 
 The apworld lives in `apworld/ror2_challenges` and is linked into the source checkout with a

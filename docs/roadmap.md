@@ -248,6 +248,16 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
 
 ## M11: Logic check
 
+Process (agreed 2026-10-25): the user reviews every location in a plain AND/OR notation, written at
+its strictest (generation relaxes what a seed doesn't randomize); the file is then read back in and
+becomes the source of truth for logic.
+
+- [x] Export the current logic to `data/logic.txt` (`tools/export_logic.py`): environments' entry
+      logic, endings, all 511 locations, explicit spawn lists for monsters and interactables with a
+      rarity estimate from the game's pool weights, and tags.
+- [ ] Review pass (user): correct requirements, prune spawn lists, clear `verify` / `experimental`.
+- [ ] Read `data/logic.txt` back in: parser with a name checker, general AND/OR rules in the apworld,
+      edited spawn lists override the derived ones.
 - [ ] Go through every location and item and confirm its logic against what is possible in game
       (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
 
