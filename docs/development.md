@@ -120,8 +120,8 @@ After changing `data/logic_overrides.yaml` or regenerating the game dump:
 ../Archipelago/.venv/Scripts/python.exe tools/export_logic.py
 ```
 
-Writes `data/logic.txt` from the catalog (rebuild the catalog first). It overwrites the file, so
-don't run it over an edited copy.
+Writes `data/logic.txt` from the catalog (rebuild the catalog first). It won't replace an existing
+file (it may hold edits) unless given `--force`; `--out <path>` writes a copy elsewhere for comparing.
 
 ## Archipelago (generation, hosting, tests)
 

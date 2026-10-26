@@ -4,7 +4,9 @@ of the M11 logic pass (see the file's header). Spawn lists (monsters and interac
 out in full with a rarity estimate from the game's spawn-pool weights, so they can be pruned by hand.
 
 Run from the repository root with the Archipelago venv (needs PyYAML):
-    ../Archipelago/.venv/Scripts/python.exe tools/export_logic.py
+    ../Archipelago/.venv/Scripts/python.exe tools/export_logic.py [--force] [--out <path>]
+It won't replace an existing data/logic.txt (it may hold your edits) unless given --force; --out
+writes somewhere else instead, for comparing.
 """
 import json
 import pathlib
@@ -201,6 +203,10 @@ def spawn_lines(rules, names, rarity, location, cards, bodies, scene_expansion):
 
 
 def main():
+    output = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else OUTPUT
+    if output.exists() and "--force" not in sys.argv:
+        print(f"{output} exists and may hold edits; use --force to replace it, or --out <path>.")
+        return 1
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     dump = json.loads(DUMP.read_text(encoding="utf-8"))
     ov = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8"))
@@ -271,8 +277,8 @@ def main():
         note = "placed by hand, not from spawn tables" if kind in hand_interactables else None
         out += block(location, names, rarity, scene_expansion, cards=use_cards.get(location["key"], []), note=note)
 
-    OUTPUT.write_text("\n".join(out).rstrip("\n") + "\n", encoding="utf-8")
-    print(f"Wrote {OUTPUT.relative_to(ROOT)}: {len(catalog['locations'])} locations, {len(out)} lines")
+    output.write_text("\n".join(out).rstrip("\n") + "\n", encoding="utf-8")
+    print(f"Wrote {output}: {len(catalog['locations'])} locations, {len(out)} lines")
     return 0
 
 
