@@ -258,12 +258,30 @@ class Logic:
 
     # ------------------------------------------------------------------ items logic needs
 
+    def free(self, node: list[Any]) -> bool:
+        """Whether node holds from the start of this seed without any items (not counting events)."""
+        kind = node[0]
+        if kind == "true":
+            return True
+        if kind == "item":
+            return self.item_exists(node[1]) and not self.item_randomized(node[1])
+        if kind == "and":
+            return all(self.free(child) for child in node[1:])
+        if kind == "or":
+            return any(self.free(child) for child in node[1:])
+        if kind == "count":
+            return sum(self.free(child) for child in node[2:]) >= node[1]
+        return False
+
     def referenced_items(self, node: list[Any], seen: set[str] | None = None) -> set[str]:
-        """Every item a node can need, following location references."""
+        """Every item a node can need, following location references. A choice that is already met
+        for free (a default skill without the default skill lock) needs none of its other options."""
         seen = set() if seen is None else seen
         kind = node[0]
         if kind == "item":
             return {node[1]}
+        if kind in ("or", "count") and self.free(node):
+            return set()
         if kind in ("and", "or"):
             children = node[1:]
         elif kind == "count":

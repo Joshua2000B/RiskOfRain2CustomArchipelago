@@ -242,6 +242,9 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
 - **Events:** `Reached: <environment>`, `Reached Stage 1..5`, `Can Loop`, and `Ending: <id>` for
   every ending whose logic can be met.
 - **Locations** all sit in `Menu`; a rule is the block's `requires` AND one of its `spawns`.
+- **Goal wins** (`Victory as X`) use the survivor's `Win as X` block, which needs one skill of every
+  family besides primary and passive (2026-10-27). Without the default skill lock the defaults are
+  free, so the alternatives in such a choice aren't counted as progression.
 - **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are
   moved to the starting inventory when there isn't room, so they never crowd out progression or
   the filler that excluded locations need. Skins and Lunar Coins fill the rest. One random

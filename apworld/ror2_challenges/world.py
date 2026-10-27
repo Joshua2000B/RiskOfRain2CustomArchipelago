@@ -296,11 +296,10 @@ class RoR2ChallengesWorld(World):
     def set_rules(self) -> None:
         for location in self.included_locations:
             self.get_location(location["name"]).access_rule = self.logic.location_rule(location["key"])
-        accepted = self.logic.rule(["accepted_ending"])
+        # A goal win is the survivor's "Win as X" block, whether or not that check is in the seed.
         for survivor in self.survivors.values():
-            play = self.logic.rule(["survivor", survivor["name"]])
             self.get_location(f"Victory as {survivor['display']}").access_rule = \
-                lambda state, play=play: play(state) and accepted(state)
+                self.logic.location_rule(f"win:{survivor['name']}")
         for boss in self.final_bosses:
             self.get_location(f"Final boss: {boss['name']}").access_rule = self.logic.location_rule(boss["kill"])
         win_interactables = self.win_interactables_rule()

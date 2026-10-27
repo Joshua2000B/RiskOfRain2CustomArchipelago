@@ -437,6 +437,16 @@ class TestDefaultSkillLock(RoR2ChallengesTestBase):
         self.assertAccessDependency(["Railgunner: Highly Trained"], [["Skill: Railgunner - M99 Sniper"],
                                                          ["Skill: Railgunner - HH44 Marksman"]], only_check_listed=True)
 
+    def test_win_needs_a_skill_of_every_family(self) -> None:
+        self.assertAccessDependency(["Win as Commando"], [["Skill: Commando - Phase Round"],
+                                                         ["Skill: Commando - Phase Blast"]], only_check_listed=True)
+        self.assertAccessDependency(["Win as Commando"], [["Skill: Commando - Suppressive Fire"],
+                                                         ["Skill: Commando - Frag Grenade"],
+                                                         ["Skill: Commando - Sabotage"]], only_check_listed=True)
+        self.assertAccessDependency(["Win as Captain"], [[beacon] for beacon in (
+            "Skill: Captain - Beacon: Healing", "Skill: Captain - Beacon: Shocking",
+            "Skill: Captain - Beacon: Resupply", "Skill: Captain - Beacon: Hacking")], only_check_listed=True)
+
     def test_slot_data_maps_items_to_families(self) -> None:
         slots = self.world.fill_slot_data()["default_skills"]
         self.assertEqual(slots["defskill:Commando:Phase Round"], [["CommandoBodySecondaryFamily", 0]])

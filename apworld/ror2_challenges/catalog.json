@@ -34440,6 +34440,32 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Acolyte - Bola Throw"
+      ],
+      [
+       "item",
+       "Skill: Acolyte - Soul Jar"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Acolyte - Blade Sling"
+      ],
+      [
+       "item",
+       "Skill: Acolyte - Javelin"
+      ]
+     ],
+     [
+      "item",
+      "Skill: Acolyte - Sacrifice"
      ]
     ],
     "spawns": null
@@ -34453,6 +34479,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Acrid - Neurotoxin"
+      ],
+      [
+       "item",
+       "Skill: Acrid - Ravenous Bite"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Acrid - Caustic Leap"
+      ],
+      [
+       "item",
+       "Skill: Acrid - Frenzied Leap"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Acrid - Epidemic"
+      ],
+      [
+       "item",
+       "Skill: Acrid - Cloying Breath"
+      ]
      ]
     ],
     "spawns": null
@@ -34466,6 +34525,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Artificer - Charged Nano-Bomb"
+      ],
+      [
+       "item",
+       "Skill: Artificer - Cast Nano-Spear"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Artificer - Snapfreeze"
+      ],
+      [
+       "item",
+       "Skill: Artificer - Tectonic Blast"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Artificer - Flamethrower"
+      ],
+      [
+       "item",
+       "Skill: Artificer - Ion Surge"
+      ]
      ]
     ],
     "spawns": null
@@ -34479,6 +34571,32 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Bandit - Serrated Dagger"
+      ],
+      [
+       "item",
+       "Skill: Bandit - Serrated Shiv"
+      ]
+     ],
+     [
+      "item",
+      "Skill: Bandit - Smoke Bomb"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Bandit - Lights Out"
+      ],
+      [
+       "item",
+       "Skill: Bandit - Desperado"
+      ]
      ]
     ],
     "spawns": null
@@ -34492,6 +34610,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: CHEF - Sear"
+      ],
+      [
+       "item",
+       "Skill: CHEF - Ice Box"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: CHEF - Roll"
+      ],
+      [
+       "item",
+       "Skill: CHEF - Oil Spill"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: CHEF - Glaze"
+      ],
+      [
+       "item",
+       "Skill: CHEF - Yes, CHEF!"
+      ]
      ]
     ],
     "spawns": null
@@ -34505,6 +34656,40 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "item",
+      "Skill: Captain - Power Tazer"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Captain - Orbital Probe"
+      ],
+      [
+       "item",
+       "Skill: Captain - OGM-72 'DIABLO' Strike"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Captain - Beacon: Healing"
+      ],
+      [
+       "item",
+       "Skill: Captain - Beacon: Shocking"
+      ],
+      [
+       "item",
+       "Skill: Captain - Beacon: Resupply"
+      ],
+      [
+       "item",
+       "Skill: Captain - Beacon: Hacking"
+      ]
      ]
     ],
     "spawns": null
@@ -34518,6 +34703,43 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Commando - Phase Round"
+      ],
+      [
+       "item",
+       "Skill: Commando - Phase Blast"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Commando - Tactical Dive"
+      ],
+      [
+       "item",
+       "Skill: Commando - Tactical Slide"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Commando - Suppressive Fire"
+      ],
+      [
+       "item",
+       "Skill: Commando - Frag Grenade"
+      ],
+      [
+       "item",
+       "Skill: Commando - Sabotage"
+      ]
      ]
     ],
     "spawns": null
@@ -34531,6 +34753,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Drifter - Cleanup"
+      ],
+      [
+       "item",
+       "Skill: Drifter - Junk Cube"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Drifter - Repossess"
+      ],
+      [
+       "item",
+       "Skill: Drifter - Tornado Slam"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Drifter - Salvage"
+      ],
+      [
+       "item",
+       "Skill: Drifter - Tinker"
+      ]
      ]
     ],
     "spawns": null
@@ -34544,6 +34799,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Enforcer - Steel Protection"
+      ],
+      [
+       "item",
+       "Skill: Enforcer - Surge Protection"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Enforcer - Shield Tackle"
+      ],
+      [
+       "item",
+       "Skill: Enforcer - Ripcord"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Enforcer - Rally Point"
+      ],
+      [
+       "item",
+       "Skill: Enforcer - Crash Point"
+      ]
      ]
     ],
     "spawns": null
@@ -34557,6 +34845,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Engineer - Pressure Mines"
+      ],
+      [
+       "item",
+       "Skill: Engineer - Spider Mines"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Engineer - Bubble Shield"
+      ],
+      [
+       "item",
+       "Skill: Engineer - Thermal Harpoons"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Engineer - TR12 Gauss Auto-Turret"
+      ],
+      [
+       "item",
+       "Skill: Engineer - TR58 Carbonizer Turret"
+      ]
      ]
     ],
     "spawns": null
@@ -34570,6 +34891,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: False Son - Lunar Spikes"
+      ],
+      [
+       "item",
+       "Skill: False Son - Lunar Stakes"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: False Son - Step of the Brothers"
+      ],
+      [
+       "item",
+       "Skill: False Son - Meridian's Will"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: False Son - Laser of the Father"
+      ],
+      [
+       "item",
+       "Skill: False Son - Laser Burst"
+      ]
      ]
     ],
     "spawns": null
@@ -34583,6 +34937,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Huntress - Laser Glaive"
+      ],
+      [
+       "item",
+       "Skill: Huntress - Laser Cyclone"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Huntress - Blink"
+      ],
+      [
+       "item",
+       "Skill: Huntress - Phase Blink"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Huntress - Arrow Rain"
+      ],
+      [
+       "item",
+       "Skill: Huntress - Ballista"
+      ]
      ]
     ],
     "spawns": null
@@ -34596,6 +34983,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Loader - Grapple Fist"
+      ],
+      [
+       "item",
+       "Skill: Loader - Spiked Fist"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Loader - Charged Gauntlet"
+      ],
+      [
+       "item",
+       "Skill: Loader - Thunder Gauntlet"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Loader - M551 Pylon"
+      ],
+      [
+       "item",
+       "Skill: Loader - Thunderslam"
+      ]
      ]
     ],
     "spawns": null
@@ -34609,6 +35029,25 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "item",
+      "Skill: MUL-T - Blast Canister"
+     ],
+     [
+      "item",
+      "Skill: MUL-T - Transport Mode"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: MUL-T - Retool"
+      ],
+      [
+       "item",
+       "Skill: MUL-T - Power Mode"
+      ]
      ]
     ],
     "spawns": null
@@ -34622,6 +35061,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Mercenary - Whirlwind"
+      ],
+      [
+       "item",
+       "Skill: Mercenary - Rising Thunder"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Mercenary - Blinding Assault"
+      ],
+      [
+       "item",
+       "Skill: Mercenary - Focused Assault"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Mercenary - Eviscerate"
+      ],
+      [
+       "item",
+       "Skill: Mercenary - Slicing Winds"
+      ]
      ]
     ],
     "spawns": null
@@ -34635,6 +35107,54 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Operator - ADMIN-OVERRIDE"
+      ],
+      [
+       "item",
+       "Skill: Operator - CMD-SWARM"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Operator - Ascent Protocol"
+      ],
+      [
+       "item",
+       "Skill: Operator - FIREWALL"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Operator - Ejection Core"
+      ],
+      [
+       "item",
+       "Skill: Operator - Amp Core"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Operator - Gunner Drone Mk 2"
+      ],
+      [
+       "item",
+       "Skill: Operator - Healing Drone Mk 2"
+      ],
+      [
+       "item",
+       "Skill: Operator - Transport Drone Mk 2"
+      ]
      ]
     ],
     "spawns": null
@@ -34648,6 +35168,43 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: REX - DIRECTIVE: Drill"
+      ],
+      [
+       "item",
+       "Skill: REX - Seed Barrage"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: REX - DIRECTIVE: Disperse"
+      ],
+      [
+       "item",
+       "Skill: REX - Bramble Volley"
+      ],
+      [
+       "item",
+       "Skill: REX - Proliferation"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: REX - DIRECTIVE: Harvest"
+      ],
+      [
+       "item",
+       "Skill: REX - Tangling Growth"
+      ]
      ]
     ],
     "spawns": null
@@ -34661,6 +35218,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Railgunner - M99 Sniper"
+      ],
+      [
+       "item",
+       "Skill: Railgunner - HH44 Marksman"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Railgunner - Concussion Device"
+      ],
+      [
+       "item",
+       "Skill: Railgunner - Polar Field Device"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Railgunner - Supercharge"
+      ],
+      [
+       "item",
+       "Skill: Railgunner - Cryocharge"
+      ]
      ]
     ],
     "spawns": null
@@ -34674,6 +35264,39 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Seeker - Unseen Hand"
+      ],
+      [
+       "item",
+       "Skill: Seeker - Soul Spiral"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Seeker - Sojourn"
+      ],
+      [
+       "item",
+       "Skill: Seeker - Reprieve"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Seeker - Meditate"
+      ],
+      [
+       "item",
+       "Skill: Seeker - Palm Blast"
+      ]
      ]
     ],
     "spawns": null
@@ -34687,6 +35310,18 @@
      ],
      [
       "accepted_ending"
+     ],
+     [
+      "item",
+      "Skill: Void Fiend - Flood"
+     ],
+     [
+      "item",
+      "Skill: Void Fiend - Trespass"
+     ],
+     [
+      "item",
+      "Skill: Void Fiend - Suppress"
      ]
     ],
     "spawns": null
