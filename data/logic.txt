@@ -89,7 +89,7 @@ requires: Stage 1
 
 === Environment: Reformed Altar ===
 # tier 2, fixed tier, needs Seekers of the Storm
-requires: Stage 1
+requires: Stage 1 AND Halcyon Shrine
 
 === Environment: Wetland Aspect ===
 # tier 2
@@ -129,7 +129,9 @@ requires: Stage 3
 
 === Environment: Conduit Canyon ===
 # tier 4, floating tier, fixed tier, needs Alloyed Collective
-requires: (Stage 1 OR Computational Exchange) AND Access Node
+# TODO - the logic for this changes depending on whether stage tier randomization is on. This needs looked at before we implment it.
+# Note - Can get to it from Iron Alluvium + Reincarnation
+requires: (Access Node AND (Rallypoint Delta OR Scorched Acres OR Iron Alluvium OR Sulfur Pools OR Damp Caverns OR Tenebrous Quagmire OR Repurposed Crater OR Siren's Call)) OR Prime Meridian OR (Iron Alluvium AND Reincarnation)
 tags: [verify]
 
 === Environment: Lurid Basilica ===
@@ -162,52 +164,49 @@ requires: Stage 3 AND Loop
 
 === Environment: A Moment, Whole ===
 # hidden realm / special
-requires: Stage 3 AND Loop AND Survivor: Mercenary
+requires: A Moment, Fractured AND Beads of Fealty
 
 === Environment: Bazaar Between Time ===
 # hidden realm / special
-requires: Stage 1
+requires: Stage 1 AND Newt Altar
 
 === Environment: Bulwark's Ambry ===
 # hidden realm / special
-requires: Sky Meadow
+requires: Sky Meadow OR Helminth Hatchery
 
 === Environment: Commencement ===
 # hidden realm / special
-requires: Stage 5
+requires: Stage 5 OR Terminal Lucidity OR (A Moment, Whole AND Reincarnation)
 
 === Environment: Computational Exchange ===
 # hidden realm / special, needs Alloyed Collective
-requires: (Conduit Canyon OR Iron Alluvium OR Pretender's Precipice OR Repurposed Crater OR Solutional Haunt)
-tags: [verify]
+requires: Solutional Haunt
 
 === Environment: Gilded Coast ===
 # hidden realm / special
-requires: Stage 2 AND (Altar of Gold OR Halcyon Shrine)
+requires: (Stage 2 AND Altar of Gold) OR (Stage 4 AND Halcyon Shrine) OR (Halcyon Shrine AND Prime Meridian) OR ((Reformed Altar OR Treeborn Colony) AND Halcyon Shrine)
 
 === Environment: Neural Sanctum ===
 # hidden realm / special, needs Alloyed Collective
-requires: Solutional Haunt
-tags: [verify]
+requires: Computational Exchange
 
 === Environment: Prime Meridian ===
 # hidden realm / special, needs Seekers of the Storm
-requires: Stage 3
+requires: Treeborn Colony
 
 === Environment: Solutional Haunt ===
 # hidden realm / special, needs Alloyed Collective
-requires: Stage 4 AND Access Node
+# Note - like Conduit Canyone, this changes depending on stage tier rando
+requires: Conduit Canyon OR (Stage 4 AND ((Repurposed Crater AND Access Node) OR Siren's Call))
 tags: [verify]
 
 === Environment: Soulbound Threshold ===
 # hidden realm / special, needs Hallowed Concepts
-requires: Stage 3 AND Shrine of Descent
-tags: [verify]
+requires: Shrine of Descent OR (Neural Sanctum AND Reincarnation)
 
 === Environment: Terminal Lucidity ===
 # hidden realm / special, needs Hallowed Concepts
-requires: Soulbound Threshold
-tags: [verify]
+requires: (Soulbound Threshold OR Bulwark's Ambry OR Helminth Hatchery OR Reformed Altar OR Prime Meridian) AND Reincarnation
 
 === Environment: The Planetarium ===
 # hidden realm / special, needs Survivors of the Void
@@ -219,7 +218,7 @@ requires: Bazaar Between Time
 
 === Environment: Void Locus ===
 # hidden realm / special, needs Survivors of the Void
-requires: Void Fields
+requires: Void Fields OR Loop
 
 === Environment: Winnowings ===
 # hidden realm / special, needs Hallowed Concepts
@@ -249,11 +248,9 @@ requires: Prime Meridian
 
 === Ending: solus_heart ===
 requires: Neural Sanctum
-tags: [verify]
 
 === Ending: nkuhana ===
 requires: Soulbound Threshold
-tags: [verify]
 
 
 ####################################################################################################
@@ -268,7 +265,6 @@ tags: [luck]
 === ...Maybe One More. ===
 # hand-written logic
 requires: 3D Printer
-tags: [luck]
 
 === Advancement ===
 requires: -
@@ -284,7 +280,7 @@ requires: Gunner Turret
 
 === Blackout ===
 # hand-written logic
-requires: Gilded Coast AND Kill: Aurelionite
+requires: Gilded Coast
 
 === Blockade Breaker ===
 # hand-written logic
@@ -293,15 +289,17 @@ tags: [long_run]
 
 === Bookworm ===
 requires: -
+tags: [luck]
 
 === Cleanup Duty ===
 # hand-written logic
 requires: Sky Meadow
-tags: [grind]
 
 === Cosmic Explorer ===
 # hand-written logic
+# This may need a different expression, it may be portals specifically, not just visiting hidden realms. Also, all portals?
 requires: Hidden Realms: 3
+tags: [verify]
 
 === Cut Down ===
 requires: -
@@ -309,11 +307,11 @@ tags: [grind]
 
 === Death Do Us Part ===
 # hand-written logic
-requires: Abandoned Aqueduct
+requires: Abandoned Aqueduct AND ((Survivor: Engineer AND Skill: Engineer - TR12 Gauss Auto-Turret) OR (Survivor: REX AND Skill: REX - Proliferation) OR (Survivor: Captain AND Skill: Captain - Beacon: Resupply))
 
 === Deicide ===
 # hand-written logic
-requires: -
+requires: Artifact: Honor OR (Shrine of the Mountain AND Loop)
 tags: [monsoon]
 
 === Deja Vu? ===
@@ -324,7 +322,7 @@ requires: Loop
 requires: -
 
 === Experimenting ===
-requires: -
+requires: Equipment Barrel OR Multishop Terminal (Equipment)
 
 === Flawless ===
 requires: -
@@ -338,11 +336,11 @@ requires: -
 
 === Going Fast Recommended ===
 requires: -
+tags: [long_run]
 
 === Her Concepts ===
 # hand-written logic
-requires: -
-tags: [verify]
+requires: Wetland Aspect
 
 === I Love Dying! ===
 requires: -
@@ -369,24 +367,23 @@ tags: [grind]
 
 === Moon Worshipper ===
 # hand-written logic
-requires: -
-tags: [long_run]
+requires: Lunar Pod OR Bazaar Between Time
 
 === Multikill! ===
 requires: -
 
 === Naturopath ===
 # hand-written logic
-requires: Stage 3
+requires: -
 
 === Never Back Down ===
 # hand-written logic
-requires: Stage 4
+requires: -
 
 === Newtist ===
 # hand-written logic
-requires: Newt Altar AND Stage 5
-tags: [long_run]
+requires: Newt Altar
+tags: [grind]
 
 === One with the Woods ===
 # hand-written logic
@@ -414,12 +411,10 @@ tags: [monsoon]
 
 === The Demons And The Crabs ===
 # hand-written logic
-requires: -
-tags: [long_run]
+requires: Tenebrous Quagmire OR (Titanic Plains AND Loop)
 
 === The Lone Survivor ===
 # hand-written logic
-requires: Stage 4
 tags: [long_run]
 
 === The Long Road ===
@@ -453,17 +448,15 @@ requires: Void Fields
 # hand-written logic
 # needs Hallowed Concepts
 requires: Soulbound Threshold
-tags: [experimental]
 
 === Clean Shot ===
 # needs Survivors of the Void
-requires: Stage 3
 tags: [custom]
 
 === Dragged Below ===
 # hand-written logic
 # needs Survivors of the Void
-requires: Ending: voidling
+requires: The Planetarium
 
 === Engineering Perfection ===
 requires: -
@@ -471,61 +464,59 @@ tags: [grind]
 
 === Fleet Commander ===
 # needs Alloyed Collective
-requires: Stage 3
+requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone
 tags: [custom]
 
 === Guidance Offline ===
 # hand-written logic
-requires: Siren's Call AND Kill: Alloy Worship Unit
+requires: Siren's Call
 
 === Lost in Transit ===
 # hand-written logic
 # needs Alloyed Collective
 requires: Solutional Haunt
-tags: [experimental]
 
 === Marked Prey ===
-requires: Stage 3
+requires: -
 tags: [custom]
 
 === Order Up! ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Wandering CHEF AND Reformed Altar
+requires: Reformed Altar AND Unlock: Infusion
 
 === Pause. ===
 # hand-written logic
-requires: -
-tags: [verify]
+requires: Bazaar Between Time
 
 === Pilgrimage ===
 # needs Seekers of the Storm
-requires: Stage 3
-tags: [custom]
+# TODO - not sure how to specify (need 5x from this list)
+# TODO - make sure all of these are valid for the achievement
+requires: Shrine of Blood OR Shrine of Combat OR Shrine of the Mountain OR Shrine of Chance OR Shrine of the Woods OR Shrine of Order OR Shrine of Compulsion OR Shrine of Descent OR Hallowed Shrine OR Altar of Gold OR Shrine of Shaping OR Newt Altar OR Cleansing Pool
+tags: [custom, verify]
 
 === Power Plant ===
 # hand-written logic
-requires: -
-tags: [verify]
+requires: Abyssal Depths
 
 === Purified Freedom ===
 # hand-written logic
 # needs Seekers of the Storm
 requires: Prime Meridian
-tags: [verify]
 
 === Riot Shield ===
 # needs Hallowed Concepts
-requires: Stage 3
+requires: -
 tags: [custom]
 
 === Standard Issue ===
-requires: Stage 2
+requires: -
 tags: [custom]
 
 === True Respite ===
 # hand-written logic
-requires: Ending: obliteration
+requires: A Moment, Fractured
 
 === Verified ===
 requires: -
@@ -536,7 +527,7 @@ requires: Stage 3
 
 === Washed Away ===
 # hand-written logic
-requires: Ending: mithrix
+requires: Commencement
 
 
 ####################################################################################################
@@ -549,7 +540,7 @@ requires: Survivor: Acolyte
 
 === Acolyte: Hit List ===
 # needs Hallowed Concepts
-requires: Survivor: Acolyte
+requires: Survivor: Acolyte AND Stage 3
 
 === Acolyte: Not Even Close ===
 # hand-written logic
@@ -561,15 +552,15 @@ requires: Survivor: Acolyte AND Kill: Elder Lemurian
 requires: Survivor: Acrid AND Kill: Scavenger
 
 === Acrid: Easy Prey ===
-requires: Survivor: Acrid
+requires: Survivor: Acrid AND Skill: Acrid - Poison AND (Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Acrid - Caustic Leap OR Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath)
 tags: [grind]
 
 === Acrid: Miracle ===
 # hand-written logic
-requires: Survivor: Acrid AND Any Ending
+requires: Survivor: Acrid AND Shrine of Order AND Any Ending
 
 === Acrid: Pandemic ===
-requires: Survivor: Acrid
+requires: Survivor: Acrid AND Skill: Acrid - Poison AND (Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Acrid - Caustic Leap OR Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath)
 tags: [grind]
 
 === Artificer: Chunked! ===
@@ -580,37 +571,37 @@ requires: Survivor: Artificer
 
 === Artificer: One Giant Leap ===
 # hand-written logic
-requires: Survivor: Artificer AND Commencement
+requires: Survivor: Artificer AND Commencement AND (Skill: Artificer - Ion Surge OR Eccentric Vase)
 
 === Artificer: Orbital Bombardment ===
 requires: Survivor: Artificer
 
 === Bandit: B&E ===
 # hand-written logic
-requires: Survivor: Bandit AND Ending: mithrix
+requires: Survivor: Bandit AND Commencement AND Skill: Bandit - Lights Out
 
 === Bandit: Classic Man ===
-requires: Survivor: Bandit
+requires: Survivor: Bandit AND Skill: Bandit - Lights Out
 
 === Bandit: Sadist ===
-requires: Survivor: Bandit
+requires: Survivor: Bandit AND (Skill: Bandit - Serrated Dagger OR Skill: Bandit - Serrated Shiv)
 
 === CHEF: Barbecued Bison Recipe Complete ===
 # needs Seekers of the Storm
-requires: Survivor: CHEF
+requires: Survivor: CHEF AND Kill: Bighorn Bison AND Skill: CHEF - Glaze AND Skill: CHEF - Sear
 
 === CHEF: It's Getting Hot In Here! ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Survivor: CHEF AND Commencement
+requires: Survivor: CHEF AND Commencement AND Skill: CHEF - Sear
 
 === CHEF: You've Always Been Crazy ===
 # needs Seekers of the Storm
-requires: Survivor: CHEF
+requires: Survivor: CHEF AND Skill: CHEF - Roll
 
 === Captain: Smushed ===
 # hand-written logic
-requires: Survivor: Captain AND Ending: mithrix
+requires: Survivor: Captain AND Commencement AND (Skill: Captain - Beacon: Healing OR Skill: Captain - Beacon: Shocking OR Skill: Captain - Beacon: Resupply OR Skill: Captain - Beacon: Hacking)
 
 === Captain: Wanderlust ===
 # hand-written logic
@@ -618,7 +609,7 @@ requires: Survivor: Captain AND Loop
 tags: [long_run]
 
 === Captain: Worth Every Penny ===
-requires: Survivor: Captain
+requires: Survivor: Captain AND TC-280 Prototype
 
 === Commando: Godspeed ===
 requires: Survivor: Commando
@@ -629,8 +620,8 @@ requires: Survivor: Commando AND Loop
 tags: [long_run]
 
 === Commando: Retribution ===
-requires: Survivor: Commando AND Ending: mithrix
-tags: [long_run]
+requires: Survivor: Commando AND Commencement
+tags: [grind]
 
 === Commando: Rolling Thunder ===
 # hand-written logic
@@ -639,27 +630,26 @@ requires: Survivor: Commando AND Kill: Overloading Worm
 === Drifter: In The Bag ===
 # hand-written logic
 # needs Alloyed Collective
-requires: Survivor: Drifter AND Shrine of the Mountain
+requires: Survivor: Drifter AND Shrine of the Mountain AND Skill: Drifter - Repossess
 
 === Drifter: Leave No Trace ===
 # hand-written logic
 # needs Alloyed Collective
 requires: Survivor: Drifter AND Solutional Haunt
-tags: [experimental]
 
 === Drifter: Trash Compactor ===
 # needs Alloyed Collective
-requires: Survivor: Drifter
+requires: Survivor: Drifter AND Skill: Drifter - Salvage
 
 === Enforcer: +PARRY ===
 # hand-written logic
 # needs Hallowed Concepts
-requires: Survivor: Enforcer AND Kill: Wandering Vagrant
+requires: Survivor: Enforcer AND Kill: Wandering Vagrant AND Skill: Enforcer - Steel Protection
 
 === Enforcer: Burning Lead ===
 # hand-written logic
 # needs Hallowed Concepts
-requires: Survivor: Enforcer AND Kill: Magma Worm
+requires: Survivor: Enforcer AND Kill: Magma Worm AND Skill: Enforcer - Trenchbroom
 
 === Enforcer: Indomitable ===
 # hand-written logic
@@ -668,13 +658,13 @@ requires: Survivor: Enforcer AND Kill: Stone Titan
 
 === Enforcer: Safe and Sound ===
 # needs Hallowed Concepts
-requires: Survivor: Enforcer
+requires: Survivor: Enforcer AND (Skill: Enforcer - Steel Protection OR Skill: Enforcer - Surge Protection)
 
 === Engineer: 100% Calculated ===
 requires: Survivor: Engineer
 
 === Engineer: Better With Friends ===
-requires: Survivor: Engineer
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone)
 
 === Engineer: Mad Scientist ===
 # hand-written logic
@@ -686,22 +676,23 @@ requires: Survivor: Engineer
 === False Son: Family Bonding ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Survivor: False Son AND Commencement
+requires: Survivor: False Son AND Commencement AND Gilded Coast AND (Skill: False Son - Lunar Spikes OR Skill: False Son - Lunar Stakes)
 
 === False Son: Protein Heavy Diet ===
 # needs Seekers of the Storm
-requires: Survivor: False Son
+requires: Survivor: False Son AND Skill: False Son - Lunar Spikes
+tags: [long_run, grind]
 
 === False Son: Stare Them Down ===
 # needs Seekers of the Storm
-requires: Survivor: False Son
+requires: Survivor: False Son AND Skill: False Son - Laser of the Father
 
 === Huntress: Finishing Touch ===
-requires: Survivor: Huntress
+requires: Survivor: Huntress AND Skill: Huntress - Laser Glaive
 
 === Huntress: One Shot, One Kill ===
 # hand-written logic
-requires: Survivor: Huntress AND Unlock: Crowbar
+requires: Survivor: Huntress AND Unlock: Crowbar AND 3D Printer
 
 === Huntress: Piercing Wind ===
 # hand-written logic
@@ -712,7 +703,7 @@ requires: Survivor: Huntress AND (Rallypoint Delta OR Scorched Acres)
 requires: Survivor: Huntress AND Bulwark's Ambry
 
 === Loader: Earthshatter ===
-requires: Survivor: Loader
+requires: Survivor: Loader AND Skill: Loader - Charged Gauntlet
 
 === Loader: Swing By ===
 # hand-written logic
@@ -743,17 +734,17 @@ requires: Survivor: Mercenary
 tags: [online]
 
 === Mercenary: Flash of Blades ===
-requires: Survivor: Mercenary
+requires: Survivor: Mercenary AND (Skill: Mercenary - Whirlwind OR Skill: Mercenary - Rising Thunder) AND (Skill: Mercenary - Blinding Assault OR Skill: Mercenary - Focused Assault) AND (Skill: Mercenary - Eviscerate OR Skill: Mercenary - Slicing Winds)
 
 === Operator: Not So Different ===
 # hand-written logic
 # needs Alloyed Collective
-requires: Survivor: Operator AND Conduit Canyon
-tags: [experimental]
+requires: Survivor: Operator AND Conduit Canyon AND (Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone)
 
 === Operator: Putting Together a Team ===
 # needs Alloyed Collective
-requires: Survivor: Operator
+# TODO - not sure how to specify (need 5x from this list)
+requires: Survivor: Operator AND (Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone)
 
 === Operator: That All You Got? ===
 # needs Alloyed Collective
@@ -762,33 +753,35 @@ requires: Survivor: Operator
 === Operator: That Just Happened ===
 # hand-written logic
 # needs Alloyed Collective
-requires: Survivor: Operator AND Kill: Elder Lemurian
+requires: Survivor: Operator AND Kill: Elder Lemurian AND Skill: Operator - Ejection Core
 
 === REX: Bushwhacked ===
 requires: Survivor: REX
 
 === REX: Dunked ===
 # hand-written logic
-requires: Survivor: REX AND Abandoned Aqueduct AND Kill: Clay Dunestrider
+requires: Survivor: REX AND Abandoned Aqueduct AND (Skill: REX - DIRECTIVE: Disperse OR Skill: REX - Bramble Volley)
 
 === REX: Full of Life ===
 requires: Survivor: REX
+tags: [long_run]
 
 === REX: Invasive Growth ===
 # hand-written logic
-requires: Survivor: REX AND Any Ending
+requires: Survivor: REX AND Any Ending AND (Bazaar Between Time OR Lunar Pod)
 
 === Railgunner: Annihilator ===
 # needs Survivors of the Void
 requires: Survivor: Railgunner
+tags: [long_run]
 
 === Railgunner: Marksman ===
 # needs Survivors of the Void
-requires: Survivor: Railgunner
+requires: Survivor: Railgunner AND Skill: Railgunner - M99 Sniper
 
 === Railgunner: Trickshot ===
 # needs Survivors of the Void
-requires: Survivor: Railgunner
+requires: Survivor: Railgunner AND Skill: Railgunner - Supercharge
 
 === Seeker: Airborne Souls ===
 # needs Seekers of the Storm
@@ -796,11 +789,11 @@ requires: Survivor: Seeker
 
 === Seeker: Clear Mind ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker
+requires: Survivor: Seeker AND Skill: Seeker - Meditate
 
 === Seeker: Scorched Earth ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker
+requires: Survivor: Seeker AND Skill: Seeker - Sojourn
 
 
 ####################################################################################################
@@ -814,8 +807,7 @@ tags: [monsoon]
 
 === Acolyte: Memento Mori ===
 # needs Hallowed Concepts
-requires: Survivor: Acolyte AND Terminal Lucidity
-tags: [experimental]
+requires: Survivor: Acolyte AND Kill: Echo of Providence
 
 === Acrid: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -832,7 +824,7 @@ tags: [monsoon]
 
 === Acrid: Purge ===
 # needs Alloyed Collective
-requires: Survivor: Acrid AND Neural Sanctum
+requires: Survivor: Acrid AND Kill: Solus Heart
 tags: [experimental]
 
 === Artificer: Accept and Decompile ===
@@ -850,8 +842,7 @@ tags: [monsoon]
 
 === Artificer: Memento Mori ===
 # needs Hallowed Concepts
-requires: Survivor: Artificer AND Terminal Lucidity
-tags: [experimental]
+requires: Survivor: Artificer AND Kill: Echo of Providence
 
 === Bandit: Accept and Decompile ===
 # needs Alloyed Collective
@@ -868,8 +859,7 @@ tags: [monsoon]
 
 === Bandit: Memento Mori ===
 # needs Hallowed Concepts
-requires: Survivor: Bandit AND Terminal Lucidity
-tags: [experimental]
+requires: Survivor: Bandit AND Kill: Echo of Providence
 
 === CHEF: Dying to Meet You ===
 # needs Seekers of the Storm, Hallowed Concepts
@@ -896,8 +886,7 @@ tags: [monsoon]
 
 === Captain: Memento Mori ===
 # needs Hallowed Concepts
-requires: Survivor: Captain AND Terminal Lucidity
-tags: [experimental]
+requires: Survivor: Captain AND Kill: Echo of Providence
 
 === Commando: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -914,7 +903,7 @@ tags: [monsoon]
 
 === Commando: Purge ===
 # needs Alloyed Collective
-requires: Survivor: Commando AND Neural Sanctum
+requires: Survivor: Commando AND Kill: Solus Heart
 tags: [experimental]
 
 === Drifter: Mastery ===
@@ -942,18 +931,16 @@ tags: [monsoon]
 
 === Engineer: Memento Mori ===
 # needs Hallowed Concepts
-requires: Survivor: Engineer AND Terminal Lucidity
-tags: [experimental]
+requires: Survivor: Engineer AND Kill: Echo of Providence
 
 === Engineer: Purge ===
 # needs Alloyed Collective
-requires: Survivor: Engineer AND Neural Sanctum
+requires: Survivor: Engineer AND Kill: Solus Heart
 tags: [experimental]
 
 === False Son: Against All Odds ===
 # needs Seekers of the Storm, Hallowed Concepts
-requires: Survivor: False Son AND Any Ending
-tags: [luck]
+requires: Survivor: False Son AND Any Ending AND (Concept Reliquary OR Winnowings)
 
 === False Son: Mastery ===
 # needs Seekers of the Storm
@@ -975,7 +962,7 @@ tags: [monsoon]
 
 === Huntress: Purge ===
 # needs Alloyed Collective
-requires: Survivor: Huntress AND Neural Sanctum
+requires: Survivor: Huntress AND Kill: Solus Heart
 tags: [experimental]
 
 === Loader: Accept and Decompile ===
@@ -985,8 +972,7 @@ tags: [experimental]
 
 === Loader: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: Loader AND Any Ending
-tags: [luck]
+requires: Survivor: Loader AND Any Ending AND (Concept Reliquary OR Winnowings)
 
 === Loader: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -998,8 +984,7 @@ tags: [monsoon]
 
 === MUL-T: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: MUL-T AND Any Ending
-tags: [luck]
+requires: Survivor: MUL-T AND Any Ending AND (Concept Reliquary OR Winnowings)
 
 === MUL-T: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1011,13 +996,12 @@ tags: [monsoon]
 
 === MUL-T: Purge ===
 # needs Alloyed Collective
-requires: Survivor: MUL-T AND Neural Sanctum
+requires: Survivor: MUL-T AND Kill: Solus Heart
 tags: [experimental]
 
 === Mercenary: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: Mercenary AND Any Ending
-tags: [luck]
+requires: Survivor: Mercenary AND Any Ending AND (Concept Reliquary OR Winnowings)
 
 === Mercenary: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1029,7 +1013,7 @@ tags: [monsoon]
 
 === Mercenary: Purge ===
 # needs Alloyed Collective
-requires: Survivor: Mercenary AND Neural Sanctum
+requires: Survivor: Mercenary AND Kill: Solus Heart
 tags: [experimental]
 
 === Operator: Mastery ===
@@ -1052,13 +1036,11 @@ tags: [monsoon]
 
 === REX: Memento Mori ===
 # needs Hallowed Concepts
-requires: Survivor: REX AND Terminal Lucidity
-tags: [experimental]
+requires: Survivor: REX AND Kill: Echo of Providence
 
 === Railgunner: Against All Odds ===
 # needs Survivors of the Void, Hallowed Concepts
-requires: Survivor: Railgunner AND Any Ending
-tags: [luck]
+requires: Survivor: Railgunner AND Any Ending AND (Concept Reliquary OR Winnowings)
 
 === Railgunner: Cleared Prime Meridian ===
 # needs Survivors of the Void, Seekers of the Storm
@@ -1081,8 +1063,7 @@ tags: [monsoon]
 
 === Void Fiend: Against All Odds ===
 # needs Survivors of the Void, Hallowed Concepts
-requires: Survivor: Void Fiend AND Any Ending
-tags: [luck]
+requires: Survivor: Void Fiend AND Any Ending AND (Concept Reliquary OR Winnowings)
 
 === Void Fiend: Cleared Prime Meridian ===
 # needs Survivors of the Void, Seekers of the Storm
@@ -1101,8 +1082,7 @@ tags: [monsoon]
 === Experienced Rebirth ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: -
-tags: [verify]
+requires: Kill: False Son
 
 === Trial of Chaos ===
 requires: Bulwark's Ambry
@@ -1180,11 +1160,11 @@ tags: [custom]
 === Acolyte: Hallowed ===
 # needs Hallowed Concepts
 requires: Survivor: Acolyte AND Winnowings
-tags: [custom, verify]
+tags: [custom]
 
 === Acolyte: Soul Collector ===
 # needs Hallowed Concepts
-requires: Survivor: Acolyte
+requires: Survivor: Acolyte AND Stage 2
 tags: [custom]
 
 === Acolyte: Unbroken ===
@@ -1201,7 +1181,7 @@ requires: Survivor: Acrid
 tags: [custom]
 
 === Acrid: Plague Bearer ===
-requires: Survivor: Acrid AND Skill: Acrid - Poison
+requires: Survivor: Acrid AND Skill: Acrid - Poison AND (Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Acrid - Caustic Leap OR Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath)
 tags: [custom]
 
 === Acrid: Toxic Waste ===
@@ -1229,7 +1209,7 @@ requires: Survivor: Bandit
 tags: [custom]
 
 === Bandit: Buckshot ===
-requires: Survivor: Bandit AND Abandoned Aqueduct
+requires: Survivor: Bandit AND (Abandoned Aqueduct OR Rallypoint Delta)
 tags: [custom, verify]
 
 === Bandit: Hemorrhage ===
@@ -1247,7 +1227,7 @@ tags: [custom]
 
 === CHEF: Full Course ===
 # needs Seekers of the Storm
-requires: Survivor: CHEF
+requires: Survivor: CHEF AND (Loop OR Shrine of the Mountain)
 tags: [custom]
 
 === CHEF: Well Done ===
@@ -1290,12 +1270,13 @@ tags: [custom]
 
 === Drifter: Scrap Value ===
 # needs Alloyed Collective
-requires: Survivor: Drifter AND Scrapper
+requires: Survivor: Drifter AND (Scrapper OR Skill: Drifter - Tinker)
 tags: [custom]
 
 === Drifter: Tidy Up ===
 # needs Alloyed Collective
-requires: Survivor: Drifter AND Stage 3
+# TODO - not sure how to specify (need 6x from this list)
+requires: Survivor: Drifter AND (Open Chest OR Open Chest - Damage OR Open Chest - Healing OR Open Chest - Utility OR Open Cloaked Chest OR Open Concept Reliquary OR Open Equipment Barrel OR Open Large Chest OR Open Large Chest - Healing OR Open Large Chest - Utility OR Open Large Chest - Damage OR Open Legendary Chest OR Open Timed Security Chest OR Open Adaptive Chest)
 tags: [custom]
 
 === Enforcer: Hold the Line ===
@@ -1327,16 +1308,16 @@ requires: Survivor: Engineer
 tags: [custom]
 
 === Engineer: Minefield ===
-requires: Survivor: Engineer
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone)
 tags: [custom]
 
 === Engineer: Overwatch ===
-requires: Survivor: Engineer
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Missile Drone OR Repair TC-280 Prototype)
 tags: [custom]
 
 === False Son: Apostate ===
 # needs Seekers of the Storm
-requires: Survivor: False Son AND Cleansing Pool
+requires: Survivor: False Son AND Cleansing Pool AND (Lunar Pod OR Bazaar Between Time)
 tags: [custom]
 
 === False Son: Familiar ===
@@ -1346,8 +1327,8 @@ tags: [custom]
 
 === False Son: Gilded ===
 # needs Seekers of the Storm
-requires: Survivor: False Son AND Loop AND Kill: Aurelionite
-tags: [custom, long_run]
+requires: Survivor: False Son AND Kill: Aurelionite
+tags: [custom]
 
 === Huntress: Can't Touch This ===
 requires: Survivor: Huntress AND Loop
@@ -1378,7 +1359,7 @@ requires: Survivor: Loader
 tags: [custom]
 
 === MUL-T: Demolition ===
-requires: Survivor: MUL-T
+requires: Survivor: MUL-T AND (Equipment Barrel OR Multishop Terminal (Equipment))
 tags: [custom]
 
 === MUL-T: Freight Train ===
@@ -1411,7 +1392,7 @@ tags: [custom]
 
 === Operator: Core Fusion ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND Drone Combiner Station
+requires: Survivor: Operator AND Drone Combiner Station AND (Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone)
 tags: [custom]
 
 === Operator: Drone Strike ===
@@ -1421,21 +1402,21 @@ tags: [custom]
 
 === Operator: Firing Line ===
 # needs Alloyed Collective
-requires: Survivor: Operator
+requires: Survivor: Operator AND (Skill: Operator - Gunner Drone Mk 2 OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Missile Drone OR Repair TC-280 Prototype)
 tags: [custom]
 
 === Operator: Need a Lift? ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND Transport Drone
+requires: Survivor: Operator AND Repair Transport Drone
 tags: [custom, verify]
 
 === Operator: Patched Up ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND Healing Drone
+requires: Survivor: Operator AND Repair Healing Drone
 tags: [custom]
 
 === REX: Med Team ===
-requires: Survivor: REX AND Healing Drone
+requires: Survivor: REX AND Repair Healing Drone
 tags: [custom]
 
 === REX: Photosynthesis ===
@@ -1443,7 +1424,7 @@ requires: Survivor: REX
 tags: [custom]
 
 === REX: Recurse ===
-requires: Survivor: REX
+requires: Survivor: REX AND Abyssal Depths
 tags: [custom, verify]
 
 === Railgunner: High Ground ===
@@ -1458,17 +1439,17 @@ tags: [custom]
 
 === Railgunner: Long Shot ===
 # needs Survivors of the Void
-requires: Survivor: Railgunner
+requires: Survivor: Railgunner AND (Skill: Railgunner - M99 Sniper OR Skill: Railgunner - HH44 Marksman OR Unlock: Royal Capacitor)
 tags: [custom]
 
 === Seeker: Detachment ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker AND Stage 3
+requires: Survivor: Seeker
 tags: [custom]
 
 === Seeker: Enlightenment ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker
+requires: Survivor: Seeker AND (Use Shrine of Shaping OR Skill: Seeker - Meditate)
 tags: [custom, luck]
 
 === Seeker: The Mission ===
@@ -1478,7 +1459,7 @@ tags: [custom]
 
 === Void Fiend: Corrupted ===
 # needs Survivors of the Void
-requires: Survivor: Void Fiend
+requires: Survivor: Void Fiend AND Open Void Cradle
 tags: [custom]
 
 === Void Fiend: No Pain No Gain ===
@@ -1579,7 +1560,6 @@ requires: Survivor: Void Fiend AND Any Accepted Ending
 === Defeat Alloy Vulture ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
   - Conduit Canyon                                      # common (~29% of basic monsters)
   - Treeborn Colony                                     # common (~25% of basic monsters)
   - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# common (~25% of basic monsters)
@@ -1594,8 +1574,6 @@ spawns: (any one of)
 === Defeat Alpha Construct ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Survivors of the Void)            # uncommon (~6% of basic monsters)
-  - Bulwark's Ambry (with Survivors of the Void, with Seekers of the Storm)# common (~33% of basic monsters)
   - Titanic Plains (after 3 stages, with Survivors of the Void)# common (~25% of basic monsters)
   - Treeborn Colony (with Survivors of the Void)        # common (~33% of basic monsters)
   - Lurid Basilica (with Survivors of the Void)         # common (~33% of basic monsters)
@@ -1606,8 +1584,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~25% of basic monsters)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of basic monsters)
   - Distant Roost                                       # common (~25% of basic monsters)
   - Wetland Aspect                                      # common (~25% of basic monsters)
   - Titanic Plains                                      # common (~22% of basic monsters)
@@ -1625,8 +1601,6 @@ spawns: (any one of)
 === Defeat Beetle Guard ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of minibosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of miniboss)
   - Abandoned Aqueduct                                  # common (~33% of minibosses)
   - Treeborn Colony                                     # common (~33% of minibosses)
   - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# common (~33% of minibosses)
@@ -1637,7 +1611,6 @@ spawns: (any one of)
 === Defeat Bighorn Bison ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of minibosses)
   - Rallypoint Delta                                    # common (~25% of minibosses)
   - Pretender's Precipice                               # common (~33% of minibosses)
   - Shattered Abodes                                    # common (~33% of minibosses)
@@ -1646,7 +1619,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~25% of basic monsters)
-  - Void Fields (with Survivors of the Void)            # uncommon (~6% of basic monsters)
   - Rallypoint Delta (with Survivors of the Void)       # uncommon (~12% of basic monsters)
   - Reformed Altar (with Survivors of the Void)         # common (~50% of minibosses)
   - Siphoned Forest                                     # common (~20% of basic monsters)
@@ -1656,7 +1628,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~25% of basic monsters)
-  - Void Fields (with Survivors of the Void)            # uncommon (~6% of basic monsters)
   - Rallypoint Delta (with Survivors of the Void)       # uncommon (~12% of basic monsters)
   - Reformed Altar (after 1 stage, with Survivors of the Void)# common (~50% of basic monsters)
   - Siphoned Forest (after 1 stage)                     # common (~20% of basic monsters)
@@ -1664,7 +1635,6 @@ spawns: (any one of)
 === Defeat Brass Contraption ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of minibosses)
   - Abyssal Depths                                      # common (~33% of minibosses)
   - Wetland Aspect                                      # common (~50% of minibosses)
   - Treeborn Colony                                     # common (~25% of basic monsters)
@@ -1677,7 +1647,6 @@ spawns: (any one of)
 === Defeat Child ===
 requires: -
 spawns: (any one of)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of basic monsters)
   - Gilded Coast (with Seekers of the Storm)            # common (~50% of basic monsters)
   - Helminth Hatchery                                   # common (~25% of basic monsters)
   - Verdant Falls (with Seekers of the Storm)           # common (~20% of basic monsters)
@@ -1690,8 +1659,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~50% of minibosses)
-  - Void Fields (with Survivors of the Void)            # uncommon (~12% of minibosses)
-  - Bulwark's Ambry (with Survivors of the Void, with Seekers of the Storm)# common (~33% of miniboss)
   - Abandoned Aqueduct (after 2 stages, with Survivors of the Void)# common (~25% of minibosses)
   - Treeborn Colony (with Survivors of the Void)        # common (~33% of minibosses)
   - Iron Alluvium (with Survivors of the Void)          # common (~33% of minibosses)
@@ -1700,7 +1667,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~50% of minibosses)
-  - Void Fields                                         # uncommon (~12% of minibosses)
   - Conduit Canyon                                      # common (~25% of minibosses)
   - Abandoned Aqueduct (after 2 stages)                 # common (~33% of minibosses)
   - Treeborn Colony                                     # common (~33% of minibosses)
@@ -1713,8 +1679,6 @@ spawns: (any one of)
 === Defeat Elder Lemurian ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of minibosses)
-  - Bulwark's Ambry                                     # common (~50% of minibosses)
   - Abyssal Depths                                      # common (~33% of minibosses)
   - Gilded Coast                                        # common (~33% of minibosses)
   - Helminth Hatchery                                   # common (~20% of minibosses)
@@ -1741,8 +1705,6 @@ spawns: (any one of)
 === Defeat Greater Wisp ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of minibosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of miniboss)
   - Distant Roost                                       # common (~50% of minibosses)
   - Abyssal Depths                                      # common (~33% of minibosses)
   - Rallypoint Delta                                    # common (~25% of minibosses)
@@ -1768,8 +1730,6 @@ spawns: (any one of)
 === Defeat Gup ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Survivors of the Void)            # uncommon (~12% of minibosses)
-  - Bulwark's Ambry (with Survivors of the Void)        # common (~50% of minibosses)
   - Abyssal Depths (with Survivors of the Void)         # common (~20% of minibosses)
   - Wetland Aspect (with Survivors of the Void)         # common (~20% of minibosses)
   - Verdant Falls (with Survivors of the Void, with Seekers of the Storm)# common (~33% of minibosses)
@@ -1792,6 +1752,7 @@ spawns: (any one of)
   - Prime Meridian (after 4 stages)                     # common (~25% of minibosses)
   - Sundered Grove (after 5 stages, with Seekers of the Storm)# common (~20% of bosses)
   - Siphoned Forest (after 5 stages, with Seekers of the Storm)# common (~50% of bosses)
+  - Use Halcyon Shrine
 
 === Defeat Hermit Crab ===
 requires: -
@@ -1803,9 +1764,6 @@ spawns: (any one of)
 === Defeat Imp ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
-  - Bulwark's Ambry (with Survivors of the Void, with Seekers of the Storm)# common (~33% of miniboss)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of miniboss)
   - Abyssal Depths                                      # common (~40% of basic monsters)
   - Rallypoint Delta                                    # common (~33% of basic monsters)
   - Treeborn Colony (with Survivors of the Void)        # common (~17% of basic monsters)
@@ -1817,9 +1775,6 @@ spawns: (any one of)
 === Defeat Jellyfish ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
-  - Bulwark's Ambry                                     # common (~33% of basic monsters)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of basic monsters)
   - Distant Roost (after 1 stage)                       # common (~25% of basic monsters)
   - Wetland Aspect                                      # common (~25% of basic monsters)
   - Titanic Plains (after 1 stage)                      # common (~22% of basic monsters)
@@ -1836,7 +1791,6 @@ spawns: (any one of)
 === Defeat Larva ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Survivors of the Void)            # uncommon (~6% of basic monsters)
   - Iron Alluvium (after 3 stages, with Survivors of the Void)# common (~33% of basic monsters)
   - Sundered Grove (with Survivors of the Void)         # common (~20% of basic monsters)
   - Siren's Call (with Survivors of the Void)           # common (~25% of basic monsters)
@@ -1845,9 +1799,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~25% of basic monsters)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
-  - Bulwark's Ambry                                     # common (~33% of basic monsters)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of basic monsters)
   - Distant Roost                                       # common (~25% of basic monsters)
   - Abyssal Depths                                      # common (~40% of basic monsters)
   - Wetland Aspect                                      # common (~25% of basic monsters)
@@ -1868,9 +1819,6 @@ spawns: (any one of)
 === Defeat Lesser Wisp ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
-  - Bulwark's Ambry                                     # common (~33% of basic monsters)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of basic monsters)
   - Distant Roost                                       # common (~25% of basic monsters)
   - Wetland Aspect                                      # common (~25% of basic monsters)
   - Rallypoint Delta                                    # common (~33% of basic monsters)
@@ -1907,7 +1855,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary (after 1 stage, with Hallowed Concepts)# common (~25% of basic monsters)
-  - Void Fields (with Hallowed Concepts)                # uncommon (~8% of basic monsters)
   - Soulbound Threshold                                 # common (~33% of basic monsters)
   - Damp Caverns                                        # common (~22% of basic monsters)
   - Verdant Falls (after 1 stage, with Seekers of the Storm, with Hallowed Concepts)# common (~33% of basic monsters)
@@ -1919,7 +1866,6 @@ spawns: (any one of)
 === Defeat Lynx Berserker ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Hallowed Concepts)                # uncommon (~8% of basic monsters)
   - Soulbound Threshold                                 # common (~33% of basic monsters)
   - Wetland Aspect (with Hallowed Concepts)             # common (~30% of minibosses)
   - Damp Caverns                                        # common (~33% of minibosses)
@@ -1931,7 +1877,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary (after 1 stage, with Hallowed Concepts)# common (~25% of basic monsters)
-  - Void Fields (with Hallowed Concepts)                # uncommon (~8% of basic monsters)
   - Soulbound Threshold                                 # common (~33% of basic monsters)
   - Wetland Aspect (after 1 stage, with Hallowed Concepts)# uncommon (~10% of basic monsters)
   - Damp Caverns                                        # common (~22% of basic monsters)
@@ -1942,7 +1887,6 @@ spawns: (any one of)
 === Defeat Mini Mushrum ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
   - Damp Caverns                                        # uncommon (~11% of basic monsters)
   - Helminth Hatchery                                   # common (~20% of basic monsters)
   - Sundered Grove                                      # common (~33% of basic monsters)
@@ -1952,8 +1896,6 @@ spawns: (any one of)
 === Defeat Parent ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of minibosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of miniboss)
   - Conduit Canyon                                      # common (~25% of minibosses)
   - Helminth Hatchery                                   # common (~40% of minibosses)
   - Iron Alluvium                                       # common (~33% of minibosses)
@@ -1966,7 +1908,6 @@ spawns: (any one of)
 === Defeat Scorch Worm ===
 requires: -
 spawns: (any one of)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of basic monsters)
   - Abyssal Depths (with Seekers of the Storm)          # common (~20% of minibosses)
   - Rallypoint Delta (with Seekers of the Storm)        # common (~25% of minibosses)
   - Helminth Hatchery                                   # common (~25% of minibosses)
@@ -1980,7 +1921,6 @@ spawns: (any one of)
 === Defeat Solus Distributor ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # uncommon (~6% of basic monsters)
   - Abandoned Aqueduct (with Alloyed Collective)        # common (~25% of basic monsters)
   - Iron Alluvium                                       # common (~33% of basic monsters)
   - Sulfur Pools (with Alloyed Collective)              # common (~25% of basic monsters)
@@ -1988,7 +1928,6 @@ spawns: (any one of)
 === Defeat Solus Extractor ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # uncommon (~6% of basic monsters)
   - Conduit Canyon                                      # uncommon (~12% of basic monsters)
   - Abyssal Depths (with Alloyed Collective)            # rare (~6% of basic monsters)
   - Rallypoint Delta (with Alloyed Collective)          # common (~25% of basic monsters)
@@ -2002,7 +1941,6 @@ spawns: (any one of)
 === Defeat Solus Invalidator ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # uncommon (~12% of minibosses)
   - Conduit Canyon                                      # common (~25% of minibosses)
   - Titanic Plains (after 1 stage, with Alloyed Collective)# common (~25% of minibosses)
   - Abandoned Aqueduct (with Alloyed Collective)        # common (~25% of minibosses)
@@ -2014,13 +1952,18 @@ spawns: (any one of)
 === Defeat Solus Probe ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of basic monsters)
   - Solutional Haunt                                    # common (~62% of basic monsters)
+  - Treeborn Colony (with Survivors of the Void)        # uncommon (From Solus Control Unit, ~12% of bosses)
+  - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# uncommon (From Solus Control Unit, ~12% of bosses)
+  - Helminth Hatchery                                   # common (From Solus Control Unit, ~17% of bosses)
+  - Iron Alluvium                                       # common (From Solus Control Unit, ~20% of bosses)
+  - Repurposed Crater                                   # common (From Solus Control Unit, ~25% of bosses)
+  - Siren's Call                                        # common (From Solus Control Unit, ~33% of bosses, or Alloy Worship Unit)
+  - Sky Meadow                                          # common (From Solus Control Unit, ~20% of bosses)
 
 === Defeat Solus Prospector ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # uncommon (~6% of basic monsters)
   - Conduit Canyon                                      # common (~29% of basic monsters)
   - Iron Alluvium                                       # common (~33% of basic monsters)
   - Repurposed Crater                                   # common (~29% of basic monsters)
@@ -2031,7 +1974,6 @@ spawns: (any one of)
 === Defeat Solus Scorcher ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # uncommon (~6% of basic monsters)
   - Conduit Canyon                                      # common (~29% of basic monsters)
   - Abyssal Depths (with Alloyed Collective)            # uncommon (~14% of basic monsters)
   - Helminth Hatchery (with Alloyed Collective)         # common (~25% of basic monsters)
@@ -2042,7 +1984,6 @@ spawns: (any one of)
 === Defeat Solus Transporter ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # uncommon (~12% of minibosses)
   - Conduit Canyon                                      # common (~25% of minibosses)
   - Wetland Aspect (with Alloyed Collective)            # common (~20% of minibosses)
   - Rallypoint Delta (with Alloyed Collective)          # common (~25% of minibosses)
@@ -2054,9 +1995,6 @@ spawns: (any one of)
 === Defeat Stone Golem ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~12% of minibosses)
-  - Bulwark's Ambry                                     # common (~50% of minibosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~50% of minibosses)
   - Distant Roost                                       # common (~50% of minibosses)
   - Wetland Aspect                                      # common (~50% of minibosses)
   - Rallypoint Delta                                    # common (~25% of minibosses)
@@ -2110,7 +2048,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~33% of bosses)
-  - Void Fields                                         # uncommon (~14% of bosses)
   - Distant Roost                                       # common (~33% of bosses)
   - Wetland Aspect                                      # common (~33% of bosses)
   - Titanic Plains                                      # common (~33% of bosses)
@@ -2129,8 +2066,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~33% of bosses)
-  - Void Fields (with Survivors of the Void)            # rare (~5% of bosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of bosses)
   - Rallypoint Delta                                    # common (~25% of bosses)
   - Abandoned Aqueduct                                  # common (~33% of bosses)
   - Treeborn Colony                                     # common (~25% of bosses)
@@ -2143,7 +2078,6 @@ spawns: (any one of)
 === Defeat Grandparent ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~14% of bosses)
   - Iron Alluvium                                       # common (~20% of bosses)
   - Verdant Falls (with Seekers of the Storm)           # common (~17% of bosses)
   - Sky Meadow                                          # common (~40% of bosses)
@@ -2152,7 +2086,6 @@ spawns: (any one of)
 === Defeat Grovetender ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~14% of bosses)
   - Treeborn Colony                                     # common (~25% of bosses)
   - Verdant Falls (with Seekers of the Storm)           # common (~17% of bosses)
   - Prime Meridian                                      # common (~25% of bosses)
@@ -2163,8 +2096,6 @@ spawns: (any one of)
 === Defeat Imp Overlord ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~14% of bosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of bosses)
   - Conduit Canyon                                      # common (~25% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
   - Rallypoint Delta                                    # common (~25% of bosses)
@@ -2179,7 +2110,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary (after 1 stage, with Hallowed Concepts)# common (~50% of bosses)
-  - Void Fields (with Hallowed Concepts)                # uncommon (~12% of bosses)
   - Wetland Aspect (with Hallowed Concepts)             # common (~20% of bosses)
   - Damp Caverns                                        # common (~25% of bosses)
   - Treeborn Colony (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
@@ -2191,8 +2121,6 @@ spawns: (any one of)
 === Defeat Magma Worm ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Survivors of the Void)            # rare (~5% of bosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
   - Rallypoint Delta                                    # common (~25% of bosses)
   - Damp Caverns                                        # common (~25% of bosses)
@@ -2205,9 +2133,6 @@ spawns: (any one of)
 === Defeat Overloading Worm ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Survivors of the Void)            # rare (~5% of bosses)
-  - Bulwark's Ambry                                     # common (~33% of bosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of bosses)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
   - Rallypoint Delta (after 5 stages)                   # common (~25% of bosses)
@@ -2220,9 +2145,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary (after 5 stages)                 # common (~100% of special)
-  - Void Fields (after 5 stages)                        # common (~100% of special)
-  - Bulwark's Ambry (after 5 stages)                    # common (~100% of special)
-  - Bulwark's Ambry (after 5 stages, with Seekers of the Storm)# common (~100% of special)
   - Distant Roost (after 5 stages)                      # common (~100% of special)
   - Conduit Canyon (after 5 stages)                     # common (~100% of special)
   - Abyssal Depths (after 5 stages)                     # common (~100% of special)
@@ -2254,7 +2176,6 @@ spawns: (any one of)
 === Defeat Shruum ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Hallowed Concepts)                # uncommon (~12% of bosses)
   - Abyssal Depths (with Hallowed Concepts)             # common (~20% of bosses)
   - Damp Caverns                                        # common (~25% of bosses)
   - Helminth Hatchery (with Hallowed Concepts)          # common (~25% of bosses)
@@ -2269,12 +2190,15 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
+  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
+  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
+  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
+  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
+  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
 
 === Defeat Solus Control Unit ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~14% of bosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~25% of bosses)
   - Treeborn Colony (with Survivors of the Void)        # uncommon (~12% of bosses)
   - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# uncommon (~12% of bosses)
   - Helminth Hatchery                                   # common (~17% of bosses)
@@ -2286,10 +2210,6 @@ spawns: (any one of)
 === Defeat Stone Titan ===
 requires: -
 spawns: (any one of)
-  - Void Fields                                         # uncommon (~14% of bosses)
-  - Void Fields (with Survivors of the Void)            # uncommon (~14% of bosses)
-  - Bulwark's Ambry                                     # common (~33% of bosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of bosses)
   - Distant Roost                                       # common (~33% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
   - Wetland Aspect                                      # common (~33% of bosses)
@@ -2315,9 +2235,6 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~33% of bosses)
-  - Void Fields                                         # uncommon (~14% of bosses)
-  - Bulwark's Ambry                                     # common (~33% of bosses)
-  - Bulwark's Ambry (with Seekers of the Storm)         # common (~33% of bosses)
   - Distant Roost                                       # common (~33% of bosses)
   - Conduit Canyon                                      # common (~25% of bosses)
   - Wetland Aspect                                      # common (~33% of bosses)
@@ -2336,7 +2253,6 @@ spawns: (any one of)
 === Defeat Xi Construct ===
 requires: -
 spawns: (any one of)
-  - Void Fields (with Survivors of the Void)            # rare (~5% of bosses)
   - Titanic Plains (after 3 stages, with Survivors of the Void)# common (~25% of bosses)
   - Treeborn Colony (with Survivors of the Void)        # common (~33% of bosses)
   - Repurposed Crater (with Survivors of the Void)      # common (~50% of bosses)
@@ -2350,28 +2266,25 @@ spawns: (any one of)
 ####################################################################################################
 
 === Defeat Coolant Distributor ===
-requires: -
-tags: [verify]
+# needs Alloyed Collective
+requires: Solutional Haunt
 
 === Defeat Echoing Umbra ===
 # needs Hallowed Concepts
 requires: Terminal Lucidity
-tags: [verify]
 
 === Defeat Healing Core ===
 # needs Survivors of the Void
 requires: -
-tags: [verify]
 
 === Defeat Heat Vent ===
-requires: -
-tags: [verify]
+# needs Alloyed Collective
+requires: Solutional Haunt
 
 === Defeat Lynxite Spire ===
 requires: -
 spawns: (any one of)
   - Aphelian Sanctuary (after 1 stage, with Hallowed Concepts)# common (~50% of bosses)
-  - Void Fields (with Hallowed Concepts)                # uncommon (~12% of bosses)
   - Wetland Aspect (with Hallowed Concepts)             # common (~20% of bosses)
   - Damp Caverns                                        # common (~25% of bosses)
   - Treeborn Colony (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
@@ -2379,33 +2292,28 @@ spawns: (any one of)
   - Verdant Falls (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
   - Tenebrous Quagmire                                  # common (~33% of bosses)
   - Scorched Acres (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
-tags: [verify]
 
 === Defeat Malachite Urchin ===
 requires: Loop
-tags: [verify]
 
 === Defeat Mimic ===
 # needs Hallowed Concepts
-requires: -
-tags: [experimental]
+requires: Open Concept Reliquary OR Winnowings
 
 === Defeat Mushling ===
 # needs Hallowed Concepts
 requires: -
 spawns: (any one of)
-  - Void Fields (with Hallowed Concepts)                # uncommon (~12% of bosses)
   - Abyssal Depths (with Hallowed Concepts)             # common (~20% of bosses)
   - Damp Caverns                                        # common (~25% of bosses)
   - Helminth Hatchery (with Hallowed Concepts)          # common (~25% of bosses)
   - Tenebrous Quagmire                                  # common (~33% of bosses)
   - Sundered Grove (with Hallowed Concepts)             # common (~20% of bosses)
   - Lurid Basilica                                      # common (~33% of bosses)
-tags: [experimental]
 
 === Defeat Poltergeist ===
-requires: -
-tags: [verify]
+# needs Hallowed Concepts
+requires: Open Concept Reliquary OR Winnowings
 
 === Defeat Severed Breaker ===
 # needs Alloyed Collective
@@ -2415,7 +2323,11 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
-tags: [experimental]
+  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
+  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
+  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
+  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
+  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
 
 === Defeat Severed Probe ===
 # needs Alloyed Collective
@@ -2425,7 +2337,11 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
-tags: [experimental]
+  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
+  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
+  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
+  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
+  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
 
 === Defeat Severed Scorcher ===
 # needs Alloyed Collective
@@ -2435,24 +2351,25 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
-tags: [experimental]
+  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
+  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
+  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
+  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
+  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
 
 === Defeat Solus Mine ===
 # needs Alloyed Collective
 requires: -
 spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # uncommon (~6% of basic monsters)
   - Abandoned Aqueduct (with Alloyed Collective)        # common (~25% of basic monsters)
   - Iron Alluvium                                       # common (~33% of basic monsters)
   - Sulfur Pools (with Alloyed Collective)              # common (~25% of basic monsters)
-tags: [experimental]
 
 === Defeat Void Infestor ===
 # needs Survivors of the Void
 requires: (Void Fields OR Void Locus)
 spawns: (any one of)
   - Void Seed camp                                      # with the Void Seed (interactable shuffle)
-tags: [verify]
 
 
 ####################################################################################################
@@ -2462,7 +2379,6 @@ tags: [verify]
 === Defeat Alloy Hunter ===
 # needs Alloyed Collective
 requires: Conduit Canyon
-tags: [experimental]
 
 === Defeat Alloy Worship Unit ===
 requires: Siren's Call
@@ -2470,7 +2386,6 @@ requires: Siren's Call
 === Defeat Anima Harvester ===
 # needs Hallowed Concepts
 requires: Soulbound Threshold
-tags: [experimental]
 
 === Defeat Artifact Reliquary ===
 requires: Bulwark's Ambry
@@ -2480,18 +2395,15 @@ requires: Gilded Coast
 
 === Defeat Corroded Wurms ===
 # needs Hallowed Concepts
-requires: Stage 3
-tags: [experimental]
+requires: Terminal Lucidity
 
 === Defeat Echo of Providence ===
 # needs Hallowed Concepts
 requires: Terminal Lucidity
-tags: [verify]
 
 === Defeat False Son ===
 # needs Seekers of the Storm
 requires: Prime Meridian
-tags: [verify]
 
 === Defeat Mithrix ===
 requires: Commencement
@@ -2499,12 +2411,10 @@ requires: Commencement
 === Defeat Solus Heart ===
 # needs Alloyed Collective
 requires: Neural Sanctum
-tags: [experimental]
 
 === Defeat Solus Wing ===
 # needs Alloyed Collective
 requires: Solutional Haunt
-tags: [verify]
 
 === Defeat Twisted Scavenger ===
 requires: A Moment, Whole
@@ -2512,7 +2422,6 @@ requires: A Moment, Whole
 === Defeat Voidling ===
 # needs Survivors of the Void
 requires: The Planetarium
-tags: [verify]
 
 
 ####################################################################################################
@@ -2962,38 +2871,7 @@ spawns: (any one of)
 === Open Cloaked Chest ===
 requires: Cloaked Chest
 spawns: (any one of)
-  - Aphelian Sanctuary                                  # very rare (~4% per visit)
-  - Void Fields                                         # rare (~7% per visit)
-  - Bulwark's Ambry                                     # very rare (~4% per visit)
-  - Bulwark's Ambry (with Seekers of the Storm)         # very rare (~4% per visit)
-  - Distant Roost                                       # very rare (~3% per visit)
-  - Conduit Canyon                                      # very rare (~4% per visit)
-  - Abyssal Depths                                      # very rare (~3% per visit)
-  - Wetland Aspect                                      # very rare (~3% per visit)
-  - Rallypoint Delta                                    # very rare (~4% per visit)
-  - Damp Caverns                                        # very rare (~4% per visit)
-  - Gilded Coast                                        # very rare (~3% per visit)
-  - Titanic Plains                                      # very rare (~3% per visit)
-  - Abandoned Aqueduct                                  # very rare (~4% per visit)
-  - Treeborn Colony                                     # very rare (~4% per visit)
-  - Helminth Hatchery                                   # very rare (~4% per visit)
-  - Iron Alluvium                                       # very rare (~4% per visit)
-  - Verdant Falls (with Seekers of the Storm)           # very rare (~3% per visit)
-  - Reformed Altar                                      # very rare (~4% per visit)
-  - Prime Meridian                                      # very rare (~3% per visit)
-  - Tenebrous Quagmire                                  # very rare (~4% per visit)
-  - Commencement                                        # very rare (~3% per visit)
-  - Pretender's Precipice                               # very rare (~3% per visit)
-  - Repurposed Crater                                   # very rare (~3% per visit)
-  - Sundered Grove                                      # very rare (~3% per visit)
-  - Lurid Basilica                                      # very rare (~3% per visit)
-  - Siren's Call                                        # very rare (~3% per visit)
-  - Sky Meadow                                          # very rare (~3% per visit)
-  - Siphoned Forest                                     # very rare (~3% per visit)
-  - Solutional Haunt                                    # very rare (~3% per visit)
-  - Sulfur Pools                                        # very rare (~4% per visit)
-  - Shattered Abodes                                    # very rare (~4% per visit)
-  - Scorched Acres                                      # very rare (~4% per visit)
+  - Solutional Haunt                                    # Guaranteed Spawn
 
 === Open Concept Reliquary ===
 # needs Hallowed Concepts
@@ -3146,38 +3024,10 @@ spawns: (any one of)
 === Open Legendary Chest ===
 requires: Legendary Chest
 spawns: (any one of)
-  - Aphelian Sanctuary (after 3 stages)                 # very rare (~1% per visit)
-  - Bulwark's Ambry (with Seekers of the Storm)         # very rare (~1% per visit)
-  - Bulwark's Ambry (after 3 stages)                    # very rare (~1% per visit)
-  - Distant Roost (after 3 stages)                      # very rare (~1% per visit)
-  - Conduit Canyon (after 3 stages)                     # very rare (~1% per visit)
-  - Abyssal Depths (after 3 stages)                     # very rare (~1% per visit)
-  - Wetland Aspect (after 3 stages)                     # very rare (~1% per visit)
-  - Rallypoint Delta (after 3 stages)                   # very rare (~1% per visit)
-  - Damp Caverns (after 3 stages)                       # very rare (~1% per visit)
-  - Gilded Coast (after 3 stages)                       # very rare (~1% per visit)
-  - Titanic Plains (after 3 stages)                     # very rare (~1% per visit)
-  - Abandoned Aqueduct (after 3 stages)                 # very rare (~1% per visit)
-  - Treeborn Colony (after 3 stages)                    # very rare (~1% per visit)
-  - Helminth Hatchery (after 3 stages)                  # very rare (~1% per visit)
-  - Iron Alluvium (after 3 stages)                      # very rare (~1% per visit)
-  - Verdant Falls (after 3 stages)                      # very rare (~2% per visit)
-  - Verdant Falls (after 3 stages, with Seekers of the Storm)# very rare (~2% per visit)
-  - Reformed Altar (after 3 stages)                     # very rare (~1% per visit)
-  - Prime Meridian (after 3 stages)                     # very rare (~1% per visit)
-  - Tenebrous Quagmire (after 3 stages)                 # very rare (~1% per visit)
-  - Commencement (after 3 stages)                       # very rare (~1% per visit)
-  - Pretender's Precipice (after 3 stages)              # very rare (~1% per visit)
-  - Repurposed Crater (after 3 stages)                  # very rare (~1% per visit)
-  - Sundered Grove (after 3 stages)                     # very rare (~1% per visit)
-  - Lurid Basilica (after 3 stages)                     # very rare (~1% per visit)
-  - Siren's Call (after 3 stages)                       # very rare (~1% per visit)
-  - Sky Meadow (after 3 stages)                         # very rare (~1% per visit)
-  - Siphoned Forest (after 3 stages)                    # very rare (~1% per visit)
-  - Solutional Haunt (after 3 stages)                   # very rare (~1% per visit)
-  - Sulfur Pools (after 3 stages)                       # very rare (~1% per visit)
-  - Shattered Abodes (after 3 stages)                   # very rare (~1% per visit)
-  - Scorched Acres (after 3 stages)                     # very rare (~1% per visit)
+  - Abyssal Depths
+  - Sundered Grove
+  - Repurposed Crater
+  - Conduit Canyon
 
 === Open Lunar Pod ===
 requires: Lunar Pod
@@ -3218,7 +3068,6 @@ spawns: (any one of)
 # needs Survivors of the Void
 requires: Stalk
 spawns: (any one of)
-  - Commencement (with Survivors of the Void)           # common (~96% per visit)
   - Void Locus                                          # common (~100% per visit)
   - Void Seed camp                                      # with the Void Seed (interactable shuffle)
 
@@ -3487,7 +3336,7 @@ requires: TC-280 Prototype
 spawns: (any one of)
   - Rallypoint Delta                                    # uncommon (~26% per visit)
   - Repurposed Crater                                   # rare (~20% per visit)
-  - Solutional Haunt                                    # very rare (~4% per visit)
+  - Solutional Haunt                                    # Guaranteed
 
 === Repair Transport Drone ===
 requires: Transport Drone
@@ -3584,7 +3433,14 @@ spawns: (any one of)
 # placed by hand, not from spawn tables
 # needs Alloyed Collective
 requires: Access Node
-tags: [verify]
+spawns: (any one of)
+  - Damp Caverns
+  - Iron Alluvium
+  - Rallypoint Delta
+  - Scorched Acres
+  - Sulfur Pools
+  - Tenebrous Quagmire
+  - Repurposed Crater
 
 === Use Altar of Gold ===
 requires: Altar of Gold
@@ -3621,11 +3477,10 @@ spawns: (any one of)
 # placed by hand, not from spawn tables
 # needs Hallowed Concepts
 requires: Ancient Sepulcher
-tags: [verify]
 
 === Use Cauldron ===
 # placed by hand, not from spawn tables
-requires: Cauldron AND Bazaar Between Time
+requires: Cauldron AND (Bazaar Between Time OR Commencement)
 
 === Use Cleansing Pool ===
 requires: Cleansing Pool
@@ -3675,8 +3530,7 @@ spawns: (any one of)
 
 === Use Fan ===
 # placed by hand, not from spawn tables
-requires: Fan
-tags: [verify]
+requires: Fan AND Rallypoint Delta
 
 === Use Halcyon Shrine ===
 # needs Seekers of the Storm
@@ -3710,8 +3564,7 @@ spawns: (any one of)
 === Use Hallowed Shrine ===
 # placed by hand, not from spawn tables
 # needs Hallowed Concepts
-requires: Hallowed Shrine
-tags: [verify]
+requires: Hallowed Shrine AND (Concept Reliquary OR Winnowings OR Soulbound Threshold OR Terminal Lucidity)
 
 === Use Mili-Tech Printer ===
 requires: Mili-Tech Printer
@@ -3880,7 +3733,18 @@ spawns: (any one of)
 === Use Ritual Gong ===
 # placed by hand, not from spawn tables
 # needs Hallowed Concepts
-requires: Ritual Gong AND (Abyssal Depths OR Aphelian Sanctuary OR Bazaar Between Time OR Damp Caverns OR Helminth Hatchery OR Lurid Basilica OR Scorched Acres OR Sundered Grove OR Tenebrous Quagmire OR Wetland Aspect)
+requires: Ritual Gong
+spawns: (any one of)
+  - Abyssal Depths
+  - Aphelian Sanctuary
+  - Bazaar Between Time
+  - Damp Caverns
+  - Helminth Hatchery
+  - Lurid Basilica
+  - Scorched Acres
+  - Sundered Grove
+  - Tenebrous Quagmire
+  - Wetland Aspect
 
 === Use Scrapper ===
 requires: Scrapper
@@ -4026,13 +3890,14 @@ spawns: (any one of)
 === Use Shrine of Descent ===
 # placed by hand, not from spawn tables
 # needs Hallowed Concepts
-requires: Shrine of Descent
-tags: [verify]
+requires: Shrine of Descent AND (Winnowings OR Ancient Sepulcher OR Shrine of Compulsion OR Wetland Aspect OR Solutional Haunt OR Tenebrous Quagmire OR Void Fields OR Prime Meridian)
 
 === Use Shrine of Order ===
 requires: Shrine of Order
 spawns: (any one of)
   - Rallypoint Delta (after 1 stage)                    # rare (~13% per visit)
+  - Conduit Canyon
+  - Commencement
 
 === Use Shrine of Shaping ===
 # needs Seekers of the Storm
@@ -4158,5 +4023,4 @@ spawns: (any one of)
 === Use Wandering CHEF ===
 # placed by hand, not from spawn tables
 # needs Seekers of the Storm
-requires: Wandering CHEF AND Reformed Altar
-tags: [verify]
+requires: Wandering CHEF AND Computational Exchange
