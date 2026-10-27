@@ -229,15 +229,19 @@ Changed from the draft:
 
 ### Logic as built
 
-- **Regions:** hubs `Stage 1`…`Stage 5` and `After Stage 5`, plus one region per environment.
-  An ordered environment of stage *t* is entered from hub *t* with its Environment item and
-  leads to hub *t+1*. Hidden realms are entered from a hub (`from_tier`) or from specific
-  environments (`from_scenes`), as listed in `data/logic_overrides.yaml`.
-- **Events:** `Reached Stage 2..5`, `Can Loop`, and `Ending: <id>` for every ending whose
-  environment exists.
-- **Locations** all sit in `Menu` with composed rules: survivor, Archipelago unlocks, events,
-  any-of environments (`can_reach_region`), and a minimum number of hidden realms for "Cosmic
-  Explorer".
+Since M11 all requirements come from `data/logic.txt` (compiled into `catalog.json` by the build,
+evaluated by `logic.py`). Each requirement is used twice: whether it can be met at all in this
+seed (decides which environments, endings, final bosses and locations exist) and as an access
+rule. Items the seed doesn't randomize are free; items of disabled DLCs make a term impossible.
+
+- **Regions:** hubs `Stage 1`…`Stage 5` and `After Stage 5`, plus one region per environment,
+  entered from `Menu` by its logic (and its Environment item with environment shuffle). Being
+  there is its `Reached: <environment>` event. An ordered environment of stage *t* leads to hub
+  *t+1*; in a shufflable environment's own entry, its vanilla previous stage means the previous
+  tier of the seed.
+- **Events:** `Reached: <environment>`, `Reached Stage 1..5`, `Can Loop`, and `Ending: <id>` for
+  every ending whose logic can be met.
+- **Locations** all sit in `Menu`; a rule is the block's `requires` AND one of its `spawns`.
 - **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are
   moved to the starting inventory when there isn't room, so they never crowd out progression or
   the filler that excluded locations need. Skins and Lunar Coins fill the rest. One random
@@ -246,12 +250,11 @@ Changed from the draft:
 - **"Reached Stage N"** means you can stand on a stage-N environment (the event sits in the hub
   *after* stage N). Before M3.1 it sat one hub earlier, which made "stage 3" content look
   reachable with only stage-2 environments.
-- **Kill rules:** a monster is in logic if any environment whose spawn pool contains it is
-  reachable. If its spawn card needs more cleared stages than that environment's first visit gives
-  (stage *t* has *t*−1 cleared), the loop is needed too. Spawns from a variant stage (e.g. Viscous
-  Falls) also need that variant's DLC. Family events and void invasions are random, so they
-  aren't used. The `kills` rule lets challenges depend on a monster (MUL-T: Gotcha! needs an Imp
-  Overlord).
+- **Kill rules:** a monster's `spawns:` list in `data/logic.txt` (first generated from the spawn
+  pools, then edited by hand). A spawn that needs more cleared stages than that environment's first
+  visit gives (stage *t* has *t*−1 cleared) needs the loop too; `with DLC` / `without DLC` marks
+  spawns of a variant stage. Challenges depend on a monster with `Kill: X` (MUL-T: Gotcha! needs
+  an Imp Overlord).
 
 ## Slot data
 

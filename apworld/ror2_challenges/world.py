@@ -7,6 +7,7 @@ from BaseClasses import CollectionState, Item, ItemClassification, Location, Loc
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
+from .logic import Logic, env_event
 from .options import RoR2ChallengesOptions, option_groups, option_presets
 
 GAME = "Risk of Rain 2 Challenges"
@@ -116,6 +117,7 @@ class RoR2ChallengesWorld(World):
     interactable_shuffle: bool
     default_skills: bool  # default skill lock or shuffle
     skill_starts: dict[str, int]  # skill family -> starting variant (filled in create_items)
+    logic: Logic  # the compiled data/logic.txt
 
     # ------------------------------------------------------------------ setup
 
@@ -125,18 +127,11 @@ class RoR2ChallengesWorld(World):
         self.interactable_shuffle = bool(self.options.interactable_shuffle)
         self.default_skills = bool(self.options.default_skill_lock or self.options.default_skill_shuffle)
         self.survivors = {name: s for name, s in SURVIVORS.items() if self.expansions_enabled([s["expansion"]])}
+        self.logic = Logic(self, CATALOG)
 
         # Environments of enabled expansions whose way in still exists (drop ones only reachable from disabled ones).
-        environments = {env["scenes"][0]: env for env in CATALOG["environments"] if self.expansions_enabled([env["expansion"]])}
-        changed = True
-        while changed:
-            changed = False
-            for scene, env in list(environments.items()):
-                sources = env["entry"].get("from_scenes")
-                if sources and not any(source in environments for source in sources):
-                    del environments[scene]
-                    changed = True
-        self.environments = environments
+        candidates = {env["scenes"][0]: env for env in CATALOG["environments"] if self.expansions_enabled([env["expansion"]])}
+        self.environments = {scene: candidates[scene] for scene in sorted(self.logic.environments_possible(candidates))}
 
         # Stage-tier shuffle: deal the movable environments' tiers out again, so each tier keeps its count.
         self.tiers = {scene: env["tier"] for scene, env in self.environments.items()}
@@ -147,13 +142,14 @@ class RoR2ChallengesWorld(World):
             for scene, tier in zip(movable, slots):
                 self.tiers[scene] = tier
 
-        self.endings = {e["id"]: e for e in CATALOG["endings"] if e["scene"] in self.environments}
+        self.endings = {e["id"]: e for e in CATALOG["endings"]
+                        if e["scene"] in self.environments and self.logic.possible(CATALOG["logic"]["endings"][e["id"]])}
         self.accepted_endings = [e for e in self.options.accepted_endings.value if e in self.endings]
         if not self.accepted_endings:
             raise OptionError(f"{self.player_name}: none of the accepted endings is available with the enabled DLCs.")
 
         self.goal = min(self.options.goal_survivor_wins.value, len(self.survivors))
-        self.final_bosses = [b for b in CATALOG["final_bosses"] if self.can_ever_meet(LOCATIONS_BY_KEY[b["kill"]])]
+        self.final_bosses = [b for b in CATALOG["final_bosses"] if self.logic.location_possible(b["kill"])]
         self.boss_goal = min(self.options.goal_final_bosses.value, len(self.final_bosses))
         self.exploration_targets = []
         if self.options.goal_exploration:
@@ -168,63 +164,28 @@ class RoR2ChallengesWorld(World):
 
         self.included_locations = [l for l in CATALOG["locations"] if self.location_included(l)]
 
+        # Progression: what logic can need (locations, ways into environments, endings).
         self.progression_items = {i["name"] for i in CATALOG["items"] if i["kind"] in ("survivor", "environment", "interactable")}
+        logic = CATALOG["logic"]
         for location in self.included_locations:
-            for unlock in location["rules"].get("items", []):
-                self.progression_items.add(ITEMS_BY_UNLOCKABLE[unlock]["name"])
-            self.progression_items.update(location["rules"].get("skill_items", []))
-            self.progression_items.update(location["rules"].get("skill_items_any", []))
-        for env in self.environments.values():
-            for unlock in env["items"]:
-                self.progression_items.add(ITEMS_BY_UNLOCKABLE[unlock]["name"])
+            self.progression_items |= self.logic.referenced_items(["loc", location["key"]])
+        for scene in self.environments:
+            self.progression_items |= self.logic.referenced_items(logic["environments"][scene])
+        for ending in self.endings:
+            self.progression_items |= self.logic.referenced_items(logic["endings"][ending])
 
         self.starting_environment = None
         if self.options.environment_shuffle:
-            starts = sorted(env["item"] for scene, env in self.environments.items() if self.entry(scene).get("start"))
+            starts = sorted(env["item"] for scene, env in self.environments.items() if self.tiers[scene] == 1)
             self.starting_environment = self.random.choice(starts)
-
-    def entry(self, scene: str) -> dict[str, Any]:
-        """How an environment is entered in this seed (a shuffled stage follows its new tier)."""
-        env = self.environments[scene]
-        if not env["shufflable"] or self.tiers[scene] == env["tier"]:
-            return env["entry"]
-        tier = self.tiers[scene]
-        return {"start": True} if tier == 1 else {"from_tier": tier - 1}
 
     def expansions_enabled(self, expansions: list[str | None]) -> bool:
         return all(e is None or e in self.enabled_expansions for e in expansions)
 
-    def viable_spawns(self, spawns: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        """Spawn records possible with this seed's environments and DLCs."""
-        return [s for s in spawns
-                if s["scene"] in self.environments
-                and all(e in self.enabled_expansions for e in s["requires"])
-                and not any(all(e in self.enabled_expansions for e in condition) for condition in s["unless"])]
-
-    def can_ever_meet(self, kill_location: dict[str, Any]) -> bool:
-        """Whether a monster referenced by a "kills" rule exists in this seed at all."""
-        rules = kill_location["rules"]
-        if not self.expansions_enabled(kill_location["expansions"]):
-            return False
-        if rules.get("spawns"):
-            return bool(self.viable_spawns(rules["spawns"]))
-        if rules.get("scenes"):
-            return any(scene in self.environments for scene in rules["scenes"])
-        return True
-
     def location_included(self, location: dict[str, Any]) -> bool:
-        if not self.expansions_enabled(location["expansions"]):
+        # Its DLCs, survivors, environments and monsters exist in this seed (data/logic.txt).
+        if not self.logic.location_possible(location["key"]):
             return False
-        rules = location["rules"]
-        if rules.get("survivor") and rules["survivor"] not in self.survivors:
-            return False
-        if rules.get("scenes") and not any(scene in self.environments for scene in rules["scenes"]):
-            return False
-        if rules.get("spawns") and not self.viable_spawns(rules["spawns"]):
-            return False
-        for event in rules.get("events", []):
-            if event.startswith("Ending: ") and event[len("Ending: "):] not in self.endings:
-                return False
         tags = set(location["tags"])
         if "monsoon" in tags and not self.monsoon_possible():
             return False
@@ -258,9 +219,6 @@ class RoR2ChallengesWorld(World):
             # environment's location instead.
             if not split_location:
                 return f"visit:scene:{location['rules']['scenes'][0]}" not in LOCATIONS_BY_KEY
-        for kill_key in rules.get("kills", []):
-            if not self.can_ever_meet(LOCATIONS_BY_KEY[kill_key]):
-                return False
         return True
 
     # ------------------------------------------------------------------ regions and locations
@@ -272,28 +230,21 @@ class RoR2ChallengesWorld(World):
         self.multiworld.regions += [menu, *hubs.values(), *env_regions.values()]
         menu.connect(hubs[1], "Start a run")
 
+        # Every environment is entered by its logic (data/logic.txt); being there is its "Reached:" event.
+        # A normal-path environment leads on to the next tier's hub.
         for scene, env in self.environments.items():
             region = env_regions[scene]
-            rule = self.environment_entry_rule(scene)
-            entry = self.entry(scene)
-            if entry.get("start"):
-                hubs[1].connect(region, f"Stage 1 -> {region.name}", rule)
-            if "from_tier" in entry:
-                hub = hubs[entry["from_tier"] + 1]
-                hub.connect(region, f"{hub.name} -> {region.name}", rule)
-            for source in entry.get("from_scenes", []):
-                if source in env_regions:
-                    env_regions[source].connect(region, f"{env_regions[source].name} -> {region.name}", rule)
+            menu.connect(region, f"Menu -> {region.name}", self.environment_entry_rule(scene))
+            self.add_event(region, env_event(env))
             if self.tiers[scene] and not env["floating"]:
                 region.connect(hubs[self.tiers[scene] + 1], f"{region.name} -> {hub_name(self.tiers[scene] + 1)}")
 
         # "Reached Stage N": you can stand on a stage-N environment, i.e. reach the hub after stage N.
-        for n in range(2, 6):
+        for n in range(1, 6):
             self.add_event(hubs[n + 1], f"Reached Stage {n}")
         self.add_event(hubs[6], "Can Loop")
-        for ending_id, ending in self.endings.items():
-            event = self.add_event(env_regions[ending["scene"]], f"Ending: {ending_id}")
-            event.access_rule = self.win_interactables_rule()
+        for ending_id in self.endings:
+            self.add_event(menu, f"Ending: {ending_id}")
 
         for location in self.included_locations:
             loc = RoR2ChallengesLocation(self.player, location["name"], location["id"], menu)
@@ -327,16 +278,13 @@ class RoR2ChallengesWorld(World):
         return lambda state: state.has_all(needed, self.player)
 
     def environment_entry_rule(self, scene: str) -> Callable[[CollectionState], bool]:
+        """Its way in from data/logic.txt, plus its Environment item with environment shuffle."""
         env = self.environments[scene]
-        needed = [env["item"]] if self.options.environment_shuffle else []
-        needed += self.entry(scene).get("events", [])
-        needed += [ITEMS_BY_UNLOCKABLE[unlock]["name"] for unlock in env["items"]]
-        # With interactable shuffle, some ways in need an interactable (Altar of Gold, Access Node, ...).
-        any_of = [self.interactable_item(kind) for kind in self.entry(scene).get("interactables_any", [])] \
-            if self.interactable_shuffle else []
-        if not needed and not any_of:
-            return lambda state: True
-        return lambda state: state.has_all(needed, self.player) and (not any_of or state.has_any(any_of, self.player))
+        way_in = self.logic.rule(CATALOG["logic"]["environments"][scene], scene)
+        if not self.options.environment_shuffle:
+            return way_in
+        item = env["item"]
+        return lambda state: state.has(item, self.player) and way_in(state)
 
     # ------------------------------------------------------------------ rules
 
@@ -345,115 +293,39 @@ class RoR2ChallengesWorld(World):
             return True
         return state.has(SURVIVOR_ITEMS[survivor_name], self.player)
 
-    def location_rule(self, rules: dict[str, Any]) -> Callable[[CollectionState], bool]:
-        player = self.player
-        survivor = rules.get("survivor")
-        items = [ITEMS_BY_UNLOCKABLE[unlock]["name"] for unlock in rules.get("items", [])]
-        all_endings = [f"Ending: {e}" for e in self.endings]
-        events, any_ending = [], False
-        for event in rules.get("events", []):
-            if event == "Any Ending":
-                any_ending = True
-            else:
-                events.append(event)
-        scene_regions = [env_region_name(self.environments[s]) for s in rules.get("scenes", []) if s in self.environments]
-        min_realms = rules.get("min_realms", 0)
-        realm_regions = [env_region_name(env) for scene, env in self.environments.items() if not env["tier"] and scene != "moon2"]
-        spawns = self.spawn_options(rules.get("spawns", []))
-        interactables = [self.interactable_item(kind) for kind in rules.get("interactables", [])] \
-            if self.interactable_shuffle else []
-        interactables_any = [self.interactable_item(kind) for kind in rules.get("interactables_any", [])] \
-            if self.interactable_shuffle else []
-        # Default skill challenges that need another skill (or one of several).
-        skill_items = rules.get("skill_items", [])
-        skill_items_any = rules.get("skill_items_any", [])
-        # A Void Seed camp is another place to meet void monsters and find Stalks, Void Potentials and
-        # Void Cradles (with interactable shuffle, once the Void Seed is received).
-        void_camp = bool(rules.get("void_camp")) and self.interactable_shuffle and "DLC1" in self.enabled_expansions
-        void_seed = self.interactable_item("VoidSeed")
-        # "kills": every referenced monster must be meetable, using that monster's own spawn logic.
-        kill_requirements = [self.location_rule(LOCATIONS_BY_KEY[key]["rules"]) for key in rules.get("kills", [])]
-
-        def rule(state: CollectionState) -> bool:
-            if survivor and not self.can_play(state, survivor):
-                return False
-            if items and not state.has_all(items, player):
-                return False
-            if interactables and not state.has_all(interactables, player):
-                return False
-            if interactables_any and not state.has_any(interactables_any, player):
-                return False
-            if skill_items and not state.has_all(skill_items, player):
-                return False
-            if skill_items_any and not state.has_any(skill_items_any, player):
-                return False
-            if events and not state.has_all(events, player):
-                return False
-            if any_ending and not state.has_any(all_endings, player):
-                return False
-            placed = (not scene_regions or any(state.can_reach_region(r, player) for r in scene_regions)) and \
-                (not spawns or any(state.can_reach_region(region, player) and (not loop or state.has("Can Loop", player))
-                                   for region, loop in spawns))
-            if not placed and not (void_camp and state.has(void_seed, player)):
-                return False
-            if min_realms and sum(state.can_reach_region(r, player) for r in realm_regions) < min_realms:
-                return False
-            if kill_requirements and not all(requirement(state) for requirement in kill_requirements):
-                return False
-            return True
-
-        return rule
-
-    def spawn_options(self, spawns: list[dict[str, Any]]) -> list[tuple[str, bool]]:
-        """(environment region, needs the loop) pairs for the spawns possible in this seed."""
-        options = {(env_region_name(self.environments[s["scene"]]), self.needs_loop(s)) for s in self.viable_spawns(spawns)}
-        # Where a region works without the loop, the looped variant is redundant.
-        return sorted((region, loop) for region, loop in options if not (loop and (region, False) in options))
-
-    def needs_loop(self, spawn: dict[str, Any]) -> bool:
-        """A spawn needs the loop if it needs more cleared stages than the first visit to its environment gives."""
-        tier = self.tiers[spawn["scene"]]
-        return spawn["min_stage"] > tier - 1 if tier else spawn["min_stage"] >= 5
-
     def set_rules(self) -> None:
         for location in self.included_locations:
-            rules = dict(location["rules"])
-            if location["kind"] == "win":
-                rules["events"] = rules.get("events", [])
-            self.get_location(location["name"]).access_rule = self.win_rule(rules) if location["kind"] == "win" else self.location_rule(rules)
+            self.get_location(location["name"]).access_rule = self.logic.location_rule(location["key"])
+        accepted = self.logic.rule(["accepted_ending"])
         for survivor in self.survivors.values():
-            self.get_location(f"Victory as {survivor['display']}").access_rule = self.win_rule({"survivor": survivor["name"]})
-        win_interactables = self.win_interactables_rule()
+            play = self.logic.rule(["survivor", survivor["name"]])
+            self.get_location(f"Victory as {survivor['display']}").access_rule = \
+                lambda state, play=play: play(state) and accepted(state)
         for boss in self.final_bosses:
-            boss_rule = self.location_rule(LOCATIONS_BY_KEY[boss["kill"]]["rules"])
-            self.get_location(f"Final boss: {boss['name']}").access_rule = \
-                lambda state, rule=boss_rule: rule(state) and win_interactables(state)
-            if boss["kill"] in {l["key"] for l in self.included_locations}:
-                kill = self.get_location(LOCATIONS_BY_KEY[boss["kill"]]["name"])
-                kill.access_rule = lambda state, rule=kill.access_rule: rule(state) and win_interactables(state)
+            self.get_location(f"Final boss: {boss['name']}").access_rule = self.logic.location_rule(boss["kill"])
+        win_interactables = self.win_interactables_rule()
+        for ending_id in self.endings:
+            reach = self.logic.rule(CATALOG["logic"]["endings"][ending_id])
+            self.get_location(f"Ending: {ending_id}").access_rule = \
+                lambda state, reach=reach: reach(state) and win_interactables(state)
         self.multiworld.completion_condition[self.player] = self.goal_rule()
 
     def goal_rule(self) -> Callable[[CollectionState], bool]:
         """Every enabled goal part: survivor wins, final bosses, exploration."""
         player, wins, bosses = self.player, self.goal, self.boss_goal
-        regions = sorted({env_region_name(self.environments[self.base_scene(target[0])]) for target in self.exploration_targets})
+        events = sorted({env_event(self.environments[self.base_scene(target[0])]) for target in self.exploration_targets})
 
         def rule(state: CollectionState) -> bool:
             if wins and not state.has(VICTORY_EVENT, player, wins):
                 return False
             if bosses and not state.has(FINAL_BOSS_EVENT, player, bosses):
                 return False
-            return all(state.can_reach_region(region, player) for region in regions)
+            return state.has_all(events, player)
 
         return rule
 
     def base_scene(self, scene: str) -> str:
         return next(base for base, env in self.environments.items() if scene in env["scenes"])
-
-    def win_rule(self, rules: dict[str, Any]) -> Callable[[CollectionState], bool]:
-        base = self.location_rule(rules)
-        accepted = [f"Ending: {e}" for e in self.accepted_endings]
-        return lambda state: base(state) and state.has_any(accepted, self.player)
 
     # ------------------------------------------------------------------ items
 

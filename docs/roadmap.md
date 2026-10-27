@@ -256,8 +256,13 @@ becomes the source of truth for logic.
       logic, endings, all 511 locations, explicit spawn lists for monsters and interactables with a
       rarity estimate from the game's pool weights, and tags.
 - [ ] Review pass (user): correct requirements, prune spawn lists, clear `verify` / `experimental`.
-- [ ] Read `data/logic.txt` back in: parser with a name checker, general AND/OR rules in the apworld,
-      edited spawn lists override the derived ones.
+      First pass done 2026-10-26, with fixes and cleanups from its review: `N OF` counts, `Any`
+      groups (`=== Define: Any X ===`), `@ tier a-b` for Access Node portals.
+- [x] Read `data/logic.txt` back in (2026-10-27): `tools/logic_file.py` parses and checks every name
+      (the catalog build fails on unknown names), the compiled trees go into `catalog.json` with the
+      file's tags, and `apworld/ror2_challenges/logic.py` evaluates them both as "possible in this
+      seed" (what's included) and as access rules. Environments' ways in, endings, kill checks and
+      final bosses all come from the file now.
 - [ ] Go through every location and item and confirm its logic against what is possible in game
       (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
 

@@ -168,7 +168,8 @@ def expression(rules, names, location):
         terms.append(any_of(rules["skill_items_any"]))
     for event in rules.get("events", []):
         terms.append(names.event(event))
-    if rules.get("scenes") and location["kind"] != "visit":
+    # With a Void Seed camp, the scenes are alternatives to it, so they go in the spawn list instead.
+    if rules.get("scenes") and location["kind"] != "visit" and not rules.get("void_camp"):
         terms.append(any_of(sorted({names.scene(s) for s in rules["scenes"]})))
     if rules.get("min_realms"):
         terms.append(f"Hidden Realms: {rules['min_realms']}")
@@ -198,6 +199,7 @@ def spawn_lines(rules, names, rarity, location, cards, bodies, scene_expansion):
             note = ""
         lines.append(f"  - {place:<52}# {note}" if note else f"  - {place}")
     if rules.get("void_camp"):
+        lines += [f"  - {names.scene(s)}" for s in sorted(rules.get("scenes", [])) if not rules.get("spawns")]
         lines.append(f"  - {'Void Seed camp':<52}# with the Void Seed (interactable shuffle)")
     return lines
 

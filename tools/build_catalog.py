@@ -17,14 +17,18 @@ from pathlib import Path
 
 import yaml  # available in the Archipelago venv
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import logic_file  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DUMP = ROOT / "data" / "dump" / "game_dump.json"
 SNAPSHOT = ROOT / "data" / "achievements_snapshot.csv"
 OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
+LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m10-4"
+CATALOG_VERSION = "m10-5"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -892,6 +896,18 @@ def build(dump, snapshot, ov, registry):
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }
+    # ---------------- logic (M11): data/logic.txt is the source of truth ----------------
+    logic, file_tags, problems = logic_file.compile_logic(catalog, LOGIC.read_text(encoding="utf-8"))
+    if problems:
+        raise BuildError("data/logic.txt has problems:\n  " + "\n  ".join(problems))
+    catalog["logic"] = logic
+    automatic = {"custom", "split"}
+    for location in catalog["locations"]:
+        location["tags"] = sorted(set(file_tags["locations"][location["key"]]) | (set(location["tags"]) & automatic))
+    for env in catalog["environments"]:
+        env["tags"] = sorted(file_tags["environments"][env["scenes"][0]])
+    for ending in catalog["endings"]:
+        ending["tags"] = sorted(file_tags["endings"][ending["id"]])
     return catalog, registry, report
 
 

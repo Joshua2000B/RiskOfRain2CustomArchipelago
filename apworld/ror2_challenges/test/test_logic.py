@@ -14,7 +14,8 @@ class TestDefaults(RoR2ChallengesTestBase):
         self.assertAccessDependency(["Artificer: Massacre"], [["Survivor: Artificer"]], only_check_listed=True)
 
     def test_environment_challenges_need_the_environment(self) -> None:
-        self.collect_by_name(["Environment: Titanic Plains", "Environment: Distant Roost", "Environment: Verdant Falls"])
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Distant Roost", "Environment: Verdant Falls",
+                              "Survivor: Engineer"])
         self.assertFalse(self.can_reach_location("Death Do Us Part"))
         self.collect_by_name(["Environment: Abandoned Aqueduct"])
         self.assertTrue(self.can_reach_location("Death Do Us Part"))
@@ -29,7 +30,8 @@ class TestDefaults(RoR2ChallengesTestBase):
 
     def test_a_moment_whole_needs_mercenary_for_beads(self) -> None:
         self.collect_by_name(["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
-                              "Environment: Siren's Call", "Environment: Sky Meadow", "Environment: A Moment, Whole"])
+                              "Environment: Siren's Call", "Environment: Sky Meadow", "Environment: A Moment, Fractured",
+                              "Environment: A Moment, Whole"])
         self.assertFalse(self.can_reach_location("Defeat Twisted Scavenger"))
         self.collect_by_name(["Survivor: Mercenary"])
         self.assertTrue(self.can_reach_location("Defeat Twisted Scavenger"))
@@ -80,6 +82,7 @@ class TestNoEnvironmentShuffle(RoR2ChallengesTestBase):
     def test_no_environment_items(self) -> None:
         names = {item.name for item in self.multiworld.itempool}
         self.assertFalse(any(name.startswith("Environment: ") for name in names))
+        self.collect_by_name(["Survivor: Engineer"])
         self.assertTrue(self.can_reach_location("Death Do Us Part"))
 
 
@@ -167,10 +170,11 @@ class TestDLCAccessPaths(RoR2ChallengesTestBase):
     def reach(self, region: str) -> bool:
         return self.multiworld.state.can_reach_region(region, self.player)
 
-    def test_prime_meridian_from_a_stage_three_environment(self) -> None:
-        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Prime Meridian"])
+    def test_prime_meridian_from_treeborn_colony(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Rallypoint Delta",
+                              "Environment: Prime Meridian"])
         self.assertFalse(self.reach("Prime Meridian"))
-        self.collect_by_name(["Environment: Rallypoint Delta"])
+        self.collect_by_name(["Environment: Treeborn Colony"])
         self.assertTrue(self.reach("Prime Meridian"))
 
     def test_celestial_portal_on_stage_three_after_looping(self) -> None:
@@ -180,11 +184,11 @@ class TestDLCAccessPaths(RoR2ChallengesTestBase):
         self.collect_by_name(["Environment: Siren's Call", "Environment: Sky Meadow"])
         self.assertTrue(self.reach("A Moment, Fractured"))
 
-    def test_neural_sanctum_needs_solutional_haunt(self) -> None:
+    def test_neural_sanctum_needs_computational_exchange(self) -> None:
         self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Rallypoint Delta",
-                              "Environment: Neural Sanctum"])
+                              "Environment: Siren's Call", "Environment: Solutional Haunt", "Environment: Neural Sanctum"])
         self.assertFalse(self.reach("Neural Sanctum"))
-        self.collect_by_name(["Environment: Siren's Call", "Environment: Solutional Haunt"])
+        self.collect_by_name(["Environment: Computational Exchange"])
         self.assertTrue(self.reach("Neural Sanctum"))
 
     def test_winnowings_are_one_environment(self) -> None:
@@ -211,7 +215,7 @@ class TestBossHuntGoal(RoR2ChallengesTestBase):
         self.assertEqual(self.world.boss_goal, 2)
         self.collect_by_name(MITHRIX_ROUTE)
         self.assertBeatable(False)
-        self.collect_by_name(["Environment: A Moment, Whole", "Survivor: Mercenary"])
+        self.collect_by_name(["Environment: A Moment, Fractured", "Environment: A Moment, Whole", "Survivor: Mercenary"])
         self.assertBeatable(True)
 
 

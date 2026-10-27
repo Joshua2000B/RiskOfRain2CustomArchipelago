@@ -2365,8 +2365,10 @@ spawns: (any one of)
 
 === Defeat Void Infestor ===
 # needs Survivors of the Void
-requires: (Void Fields OR Void Locus)
+requires: -
 spawns: (any one of)
+  - Void Fields
+  - Void Locus
   - Void Seed camp                                      # with the Void Seed (interactable shuffle)
 
 

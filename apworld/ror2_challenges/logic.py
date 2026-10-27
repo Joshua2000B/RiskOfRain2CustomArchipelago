@@ -1,0 +1,286 @@
+"""
+Evaluates the compiled logic of data/logic.txt (catalog["logic"]; node shapes in tools/logic_file.py).
+
+Two passes over the same trees:
+- possible(node): whether the requirement can ever be met in this seed (its DLCs, environments and
+  survivors exist). Decides which environments and locations are in the seed.
+- rule(node): a CollectionState check for access rules.
+
+An environment being reachable is its "Reached: <environment>" event; "Stage N" is the "Reached Stage N"
+event of the hub after the tier-N environments. An item term is free when the seed doesn't randomize
+that item (no environment shuffle, no interactable shuffle, default survivors in vanilla mode, ...).
+"""
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any
+
+from BaseClasses import CollectionState
+
+if TYPE_CHECKING:
+    from .world import RoR2ChallengesWorld
+
+Rule = Callable[[CollectionState], bool]
+
+
+def always(state: CollectionState) -> bool:
+    return True
+
+
+def never(state: CollectionState) -> bool:
+    return False
+
+
+def env_event(env: dict[str, Any]) -> str:
+    return "Reached: " + env["item"][len("Environment: "):]
+
+
+class Logic:
+    def __init__(self, world: "RoR2ChallengesWorld", catalog: dict[str, Any]):
+        self.world = world
+        self.catalog = catalog
+        self.logic = catalog["logic"]
+        self.items = {item["name"]: item for item in catalog["items"]}
+        self.locations = {location["key"]: location for location in catalog["locations"]}
+        self.final_boss_kills = {boss["kill"] for boss in catalog["final_bosses"]}
+        self.env_scenes: set[str] = set()  # environments of this seed (set by the world)
+        self._possible: dict[str, bool] = {}
+        self._rules: dict[tuple[str, int | None, int | None], Rule] = {}
+
+    # ------------------------------------------------------------------ items
+
+    def item_randomized(self, name: str) -> bool:
+        """Whether an item is something this seed hands out (so logic must wait for it)."""
+        world, item = self.world, self.items[name]
+        kind = item["kind"]
+        if kind == "environment":
+            return bool(world.options.environment_shuffle)
+        if kind == "interactable":
+            return world.interactable_shuffle
+        if kind == "survivor":
+            return item["survivor"] in world.survivors and \
+                (world.random_starter or world.survivors[item["survivor"]]["unlockable"] is not None)
+        if kind == "default_skill":
+            return world.default_skills
+        return True
+
+    def item_exists(self, name: str) -> bool:
+        item = self.items[name]
+        return self.world.expansions_enabled(item["expansions"]) and \
+            (not item["survivor"] or item["survivor"] in self.world.survivors)
+
+    # ------------------------------------------------------------------ possible at all
+
+    def place_viable(self, node: list[Any]) -> bool:
+        _, scene, _, requires, unless = node
+        enabled = self.world.enabled_expansions
+        return scene in self.env_scenes and all(dlc in enabled for dlc in requires) \
+            and not any(all(dlc in enabled for dlc in group) for group in unless)
+
+    def possible(self, node: list[Any], envs: set[str] | None = None) -> bool:
+        """Whether node can be met at all. envs: the environments assumed to exist (default: the seed's)."""
+        envs = self.env_scenes if envs is None else envs
+        kind = node[0]
+        if kind in ("true", "stage", "loop", "prev_tier", "realms"):
+            return True
+        if kind == "and":
+            return all(self.possible(child, envs) for child in node[1:])
+        if kind == "or":
+            return any(self.possible(child, envs) for child in node[1:])
+        if kind == "count":
+            return sum(self.possible(child, envs) for child in node[2:]) >= node[1]
+        if kind == "item":
+            return self.item_exists(node[1])
+        if kind == "survivor":
+            return node[1] in self.world.survivors
+        if kind == "env":
+            return node[1] in envs
+        if kind == "place":
+            return self.place_viable(node) if envs is self.env_scenes else node[1] in envs
+        if kind == "loc":
+            return self.location_possible(node[1])
+        if kind == "tier":
+            return self.possible(node[3], envs)
+        if kind == "ending":
+            return node[1] in self.world.endings and self.possible(self.logic["endings"][node[1]], envs)
+        if kind in ("any_ending", "accepted_ending"):
+            return bool(self.world.endings)
+        if kind == "void_camp":
+            return self.world.interactable_shuffle and "DLC1" in self.world.enabled_expansions
+        raise ValueError(f"unknown logic node {node!r}")
+
+    def location_possible(self, key: str) -> bool:
+        if key not in self._possible:
+            location = self.locations[key]
+            block = self.logic["locations"][key]
+            self._possible[key] = self.world.expansions_enabled(location["expansions"]) \
+                and self.possible(block["requires"]) \
+                and (block["spawns"] is None or any(self.possible(s) for s in block["spawns"]))
+        return self._possible[key]
+
+    def environments_possible(self, candidates: dict[str, Any]) -> set[str]:
+        """
+        The candidate environments whose way in exists, dropping ones that need a dropped one. Locations
+        an entry refers to (Use Access Node, ...) depend on the environments too, so their cached answers
+        are recomputed each round.
+        """
+        envs = set(candidates)
+        changed = True
+        while changed:
+            changed = False
+            self.env_scenes = set(envs)
+            self._possible.clear()
+            for scene in sorted(envs):
+                if not self.possible(self.logic["environments"][scene]):
+                    envs.discard(scene)
+                    changed = True
+        self.env_scenes = set(envs)
+        self._possible.clear()
+        return envs
+
+    # ------------------------------------------------------------------ access rules
+
+    def rule(self, node: list[Any], scene: str | None = None) -> Rule:
+        """An access rule for node. scene: the environment whose entry this is (for prev_tier)."""
+        world, player = self.world, self.world.player
+        kind = node[0]
+        if kind == "true":
+            return always
+        if kind == "and":
+            parts = [self.rule(child, scene) for child in node[1:] if self.possible(child)]
+            if len(parts) < len(node) - 1:
+                return never
+            return parts[0] if len(parts) == 1 else (lambda state: all(part(state) for part in parts))
+        if kind == "or":
+            parts = [self.rule(child, scene) for child in node[1:] if self.possible(child)]
+            if not parts:
+                return never
+            return parts[0] if len(parts) == 1 else (lambda state: any(part(state) for part in parts))
+        if kind == "count":
+            needed = node[1]
+            parts = [self.rule(child, scene) for child in node[2:] if self.possible(child)]
+            if len(parts) < needed:
+                return never
+            return lambda state: sum(1 for part in parts if part(state)) >= needed
+        if kind == "item":
+            name = node[1]
+            if not self.item_exists(name):
+                return never
+            if not self.item_randomized(name):
+                return always
+            return lambda state: state.has(name, player)
+        if kind == "survivor":
+            name = node[1]
+            return (lambda state: world.can_play(state, name)) if name in world.survivors else never
+        if kind == "env":
+            if node[1] not in self.env_scenes:
+                return never
+            event = env_event(world.environments[node[1]])
+            return lambda state: state.has(event, player)
+        if kind == "stage":
+            if node[1] <= 0:
+                return always
+            event = f"Reached Stage {node[1]}"
+            return lambda state: state.has(event, player)
+        if kind == "prev_tier":
+            tier = world.tiers.get(scene) if scene else None
+            if not tier or tier <= 1:
+                return always
+            event = f"Reached Stage {tier - 1}"
+            return lambda state: state.has(event, player)
+        if kind == "loop":
+            return lambda state: state.has("Can Loop", player)
+        if kind == "place":
+            return self.place_rule(node)
+        if kind == "loc":
+            return self.location_rule(node[1])
+        if kind == "tier":
+            low, high, inner = node[1], node[2], node[3]
+            if inner[0] == "env":
+                tier = world.tiers.get(inner[1])
+                return self.rule(inner) if tier is not None and low <= tier <= high else never
+            return self.location_rule(inner[1], low, high)
+        if kind == "ending":
+            if node[1] not in world.endings:
+                return never
+            event = f"Ending: {node[1]}"
+            return lambda state: state.has(event, player)
+        if kind == "any_ending":
+            events = [f"Ending: {e}" for e in world.endings]
+            return lambda state: state.has_any(events, player)
+        if kind == "accepted_ending":
+            events = [f"Ending: {e}" for e in world.accepted_endings]
+            return lambda state: state.has_any(events, player)
+        if kind == "realms":
+            count = node[1]
+            events = [env_event(env) for s, env in world.environments.items() if not world.tiers.get(s) and s != "moon2"]
+            return lambda state: sum(1 for event in events if state.has(event, player)) >= count
+        if kind == "void_camp":
+            if not self.possible(node):
+                return never
+            seed = world.interactable_item("VoidSeed")
+            return lambda state: state.has(seed, player)
+        raise ValueError(f"unknown logic node {node!r}")
+
+    def place_rule(self, node: list[Any]) -> Rule:
+        if not self.place_viable(node):
+            return never
+        world, player = self.world, self.world.player
+        scene, min_stage = node[1], node[2]
+        event = env_event(world.environments[scene])
+        tier = world.tiers[scene]
+        # More cleared stages than the first visit to this environment gives: only after looping.
+        needs_loop = min_stage > tier - 1 if tier else min_stage >= 5
+        if needs_loop:
+            return lambda state: state.has(event, player) and state.has("Can Loop", player)
+        return lambda state: state.has(event, player)
+
+    def location_rule(self, key: str, low: int | None = None, high: int | None = None) -> Rule:
+        """A location's whole block: requires AND one of its spawns (only places of seed tier low..high)."""
+        cache_key = (key, low, high)
+        if cache_key in self._rules:
+            return self._rules[cache_key]
+        block = self.logic["locations"][key]
+        requires = self.rule(block["requires"])
+        if block["spawns"] is None:
+            spawn_rule = always if low is None else never
+        else:
+            spawns = block["spawns"]
+            if low is not None:
+                spawns = [s for s in spawns if s[0] == "place" and self.world.tiers.get(s[1]) is not None
+                          and low <= self.world.tiers[s[1]] <= high]
+            parts = [self.rule(s) for s in spawns if self.possible(s)]
+            spawn_rule = never if not parts else parts[0] if len(parts) == 1 else \
+                (lambda state, parts=parts: any(part(state) for part in parts))
+        # A final boss can only be fought with a run strong enough to win (interactable shuffle).
+        win = self.world.win_interactables_rule() if key in self.final_boss_kills else always
+        rule = lambda state: requires(state) and spawn_rule(state) and win(state)  # noqa: E731
+        self._rules[cache_key] = rule
+        return rule
+
+    # ------------------------------------------------------------------ items logic needs
+
+    def referenced_items(self, node: list[Any], seen: set[str] | None = None) -> set[str]:
+        """Every item a node can need, following location references."""
+        seen = set() if seen is None else seen
+        kind = node[0]
+        if kind == "item":
+            return {node[1]}
+        if kind in ("and", "or"):
+            children = node[1:]
+        elif kind == "count":
+            children = node[2:]
+        elif kind == "tier":
+            children = [node[3]]
+        elif kind == "loc":
+            if node[1] in seen:
+                return set()
+            seen.add(node[1])
+            block = self.logic["locations"][node[1]]
+            children = [block["requires"], *(block["spawns"] or [])]
+        elif kind == "ending":
+            children = [self.logic["endings"][node[1]]]
+        else:
+            return set()
+        result: set[str] = set()
+        for child in children:
+            result |= self.referenced_items(child, seen)
+        return result
