@@ -1483,7 +1483,7 @@
   },
   "skillch:Drifter:Cleanup": {
    "name": "Drifter: Tidy Up",
-   "description": "Open 6 different kinds of chests in a single run.",
+   "description": "Open 6 different kinds of chests in a single run (Equipment Barrels count).",
    "theme": "Drifter",
    "survivor": "Drifter",
    "type": "interactions",
@@ -1500,11 +1500,10 @@
     "CATEGORYCHEST2_HEALING_NAME",
     "CATEGORYCHEST2_UTILITY_NAME",
     "CASINOCHEST_NAME",
-    "LUNAR_CHEST_NAME",
     "CHEST1_STEALTHED_NAME",
-    "VOID_CHEST_NAME",
     "HOLLOWCHEST_NAME",
-    "TIMEDCHEST_NAME"
+    "TIMEDCHEST_NAME",
+    "EQUIPMENTBARREL_NAME"
    ]
   },
   "skillch:Drifter:Repossess": {
@@ -2020,12 +2019,13 @@
   },
   "custom:SeekerPilgrimage": {
    "name": "Pilgrimage",
-   "description": "Use 5 different kinds of shrines in a single run.",
+   "description": "Use 5 different kinds of shrines in a single run (Newt Altars count).",
    "theme": "Seeker",
    "type": "run_interactions",
    "count": 5,
    "match": [
-    "Shrine"
+    "Shrine",
+    "NewtStatue"
    ],
    "distinct": true
   },

@@ -324,8 +324,9 @@ custom_challenges:
   SeekerPilgrimage:
     theme: Seeker
     name: Pilgrimage
-    description: Use 5 different kinds of shrines in a single run.
-    tracker: {type: run_interactions, count: 5, match: [Shrine], distinct: true}
+    description: Use 5 different kinds of shrines in a single run (Newt Altars count).
+    # Objects named "Shrine..." (every shrine, the Cleansing Pool, the Altar of Gold) and Newt Altars ("NewtStatue").
+    tracker: {type: run_interactions, count: 5, match: [Shrine, NewtStatue], distinct: true}
     events: ["Reached Stage 3"]
   DroneTechFleetCommander:
     theme: DroneTech
@@ -561,7 +562,7 @@ skill_challenges:
   "DroneTech:Gunner Drone Mk 2": {name: Firing Line, description: Have your allies land the killing blow on 3 bosses in a single run., tracker: {type: kills, count: 3, boss: true, minions_only: true}}
   "DroneTech:Healing Drone Mk 2": {name: Patched Up, description: Repair 3 Healing Drones in a single run., tracker: {type: interactions, count: 3, tokens: [DRONE_HEALING_INTERACTABLE_NAME]}, interactables: [HealingDrone]}
   # --- Drifter
-  "Drifter:Cleanup": {name: Tidy Up, description: Open 6 different kinds of chests in a single run., tracker: {type: interactions, count: 6, distinct: true, tokens: [CHEST1_NAME, CHEST2_NAME, GOLDCHEST_NAME, CATEGORYCHEST_DAMAGE_NAME, CATEGORYCHEST_HEALING_NAME, CATEGORYCHEST_UTILITY_NAME, CATEGORYCHEST2_DAMAGE_NAME, CATEGORYCHEST2_HEALING_NAME, CATEGORYCHEST2_UTILITY_NAME, CASINOCHEST_NAME, LUNAR_CHEST_NAME, CHEST1_STEALTHED_NAME, VOID_CHEST_NAME, HOLLOWCHEST_NAME, TIMEDCHEST_NAME]}, events: ["Reached Stage 3"]}
+  "Drifter:Cleanup": {name: Tidy Up, description: Open 6 different kinds of chests in a single run (Equipment Barrels count)., tracker: {type: interactions, count: 6, distinct: true, tokens: [CHEST1_NAME, CHEST2_NAME, GOLDCHEST_NAME, CATEGORYCHEST_DAMAGE_NAME, CATEGORYCHEST_HEALING_NAME, CATEGORYCHEST_UTILITY_NAME, CATEGORYCHEST2_DAMAGE_NAME, CATEGORYCHEST2_HEALING_NAME, CATEGORYCHEST2_UTILITY_NAME, CASINOCHEST_NAME, CHEST1_STEALTHED_NAME, HOLLOWCHEST_NAME, TIMEDCHEST_NAME, EQUIPMENTBARREL_NAME]}, events: ["Reached Stage 3"]}
   "Drifter:Repossess": {name: Repo Man, description: Hold 50 items at once., tracker: {type: state, stat: items, value: 50}, events: ["Can Loop"]}
   "Drifter:Salvage": {name: Scrap Value, description: "Hold a scrap of each tier at once (white, green, red, yellow).", tracker: {type: state, stat: scrap_tiers, value: 4}, interactables: [Scrapper]}
   # --- Acolyte

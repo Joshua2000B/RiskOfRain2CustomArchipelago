@@ -20,7 +20,7 @@
 # Expressions combine terms with AND, OR and parentheses. Terms:
 #   <environment>              e.g. Rallypoint Delta       (reach it)
 #   <interactable>             e.g. Timed Security Chest   (its Interactable item)
-#   <item name>                e.g. Beads of Fealty, Skill: Huntress - Laser Glaive, Survivor: Huntress
+#   <item name>                e.g. Unlock: Crowbar, Skill: Huntress - Laser Glaive, Survivor: Huntress
 #   Survivor: <name>           play as that survivor (needs it unlocked)
 #   Stage N                    some tier-N environment is reachable (follows stage-tier shuffle)
 #   Loop                       you can loop (reach stage 6)
@@ -28,6 +28,12 @@
 #   Kill: <monster>            that monster can be met (uses its kill block's spawn list)
 #   Hidden Realms: N           at least N hidden realms reachable
 #   start                      (environments only) a stage-1 environment
+#   <location name>            you can do that check (its whole block: requirements and spawn places),
+#                              e.g. Use Shrine of Chance, Repair Gunner Drone, Open Legendary Chest
+#   <group>                    a group from the Groups section, e.g. Any Drone
+#   N OF (a, b, c)             at least N of the comma-separated terms; N OF <group> counts its entries
+#   <term> @ tier a-b          the term works on an environment whose tier in this seed is a to b
+#                              (for locations with spawn places), e.g. Use Access Node @ tier 1-3
 #
 # Spawn conditions: (after N stages) = at least N stages cleared; (with <DLC>) / (without <DLC>).
 # A spawn list replaces the derived one once you edit it; untouched lists keep following the game.
@@ -47,6 +53,23 @@
 #   split         a per-variant visit check (automatic, only with split_variants)
 # New tags are fine: informational ones need nothing; ones that should drive an option need a code change.
 
+
+
+####################################################################################################
+# Groups (use the name as a term; N OF <group> counts its entries)
+####################################################################################################
+
+=== Define: Any Drone ===
+requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone
+
+=== Define: Any Shrine ===
+requires: Use Shrine of Blood OR Use Shrine of Combat OR Use Shrine of the Mountain OR Use Shrine of Chance OR Use Shrine of the Woods OR Use Shrine of Order OR Use Shrine of Compulsion OR Use Shrine of Descent OR Use Hallowed Shrine OR Use Altar of Gold OR Use Shrine of Shaping OR Use Halcyon Shrine OR Use Newt Altar OR Use Cleansing Pool
+
+=== Define: Any Chest ===
+requires: Open Chest OR Open Chest - Damage OR Open Chest - Healing OR Open Chest - Utility OR Open Large Chest OR Open Large Chest - Damage OR Open Large Chest - Healing OR Open Large Chest - Utility OR Open Legendary Chest OR Open Cloaked Chest OR Open Adaptive Chest OR Open Concept Reliquary OR Open Timed Security Chest OR Open Equipment Barrel
+
+=== Define: Any Acrid Poison Skill ===
+requires: Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Acrid - Caustic Leap OR Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath
 
 ####################################################################################################
 # Environments (how you get in)
@@ -129,9 +152,9 @@ requires: Stage 3
 
 === Environment: Conduit Canyon ===
 # tier 4, floating tier, fixed tier, needs Alloyed Collective
-# TODO - the logic for this changes depending on whether stage tier randomization is on. This needs looked at before we implment it.
+# An Access Node's portal follows the tier of the stage it's on (1-3: Conduit Canyon, 4-5: Solutional Haunt).
 # Note - Can get to it from Iron Alluvium + Reincarnation
-requires: (Access Node AND (Rallypoint Delta OR Scorched Acres OR Iron Alluvium OR Sulfur Pools OR Damp Caverns OR Tenebrous Quagmire OR Repurposed Crater OR Siren's Call)) OR Prime Meridian OR (Iron Alluvium AND Reincarnation)
+requires: Use Access Node @ tier 1-3 OR Prime Meridian OR (Iron Alluvium AND Winnowings)
 tags: [verify]
 
 === Environment: Lurid Basilica ===
@@ -164,7 +187,7 @@ requires: Stage 3 AND Loop
 
 === Environment: A Moment, Whole ===
 # hidden realm / special
-requires: A Moment, Fractured AND Beads of Fealty
+requires: A Moment, Fractured AND Survivor: Mercenary
 
 === Environment: Bazaar Between Time ===
 # hidden realm / special
@@ -176,7 +199,7 @@ requires: Sky Meadow OR Helminth Hatchery
 
 === Environment: Commencement ===
 # hidden realm / special
-requires: Stage 5 OR Terminal Lucidity OR (A Moment, Whole AND Reincarnation)
+requires: Stage 5 OR Terminal Lucidity OR (A Moment, Whole AND Winnowings)
 
 === Environment: Computational Exchange ===
 # hidden realm / special, needs Alloyed Collective
@@ -196,17 +219,17 @@ requires: Treeborn Colony
 
 === Environment: Solutional Haunt ===
 # hidden realm / special, needs Alloyed Collective
-# Note - like Conduit Canyone, this changes depending on stage tier rando
-requires: Conduit Canyon OR (Stage 4 AND ((Repurposed Crater AND Access Node) OR Siren's Call))
+# An Access Node's portal follows the tier of the stage it's on (1-3: Conduit Canyon, 4-5: Solutional Haunt).
+requires: Conduit Canyon OR Use Access Node @ tier 4-5 OR Siren's Call
 tags: [verify]
 
 === Environment: Soulbound Threshold ===
 # hidden realm / special, needs Hallowed Concepts
-requires: Shrine of Descent OR (Neural Sanctum AND Reincarnation)
+requires: Shrine of Descent OR (Neural Sanctum AND Winnowings)
 
 === Environment: Terminal Lucidity ===
 # hidden realm / special, needs Hallowed Concepts
-requires: (Soulbound Threshold OR Bulwark's Ambry OR Helminth Hatchery OR Reformed Altar OR Prime Meridian) AND Reincarnation
+requires: (Soulbound Threshold OR Bulwark's Ambry OR Helminth Hatchery OR Reformed Altar OR Prime Meridian) AND Winnowings
 
 === Environment: The Planetarium ===
 # hidden realm / special, needs Survivors of the Void
@@ -259,24 +282,24 @@ requires: Soulbound Threshold
 
 === "Is This Bugged?" ===
 # hand-written logic
-requires: Shrine of Chance
+requires: Use Shrine of Chance
 tags: [luck]
 
 === ...Maybe One More. ===
 # hand-written logic
-requires: 3D Printer
+requires: Use 3D Printer
 
 === Advancement ===
 requires: -
 
 === Ascendant ===
 # hand-written logic
-requires: Shrine of the Mountain
+requires: Use Shrine of the Mountain
 tags: [luck]
 
 === Automation Activation ===
 # hand-written logic
-requires: Gunner Turret
+requires: Repair Gunner Turret
 
 === Blackout ===
 # hand-written logic
@@ -311,7 +334,7 @@ requires: Abandoned Aqueduct AND ((Survivor: Engineer AND Skill: Engineer - TR12
 
 === Deicide ===
 # hand-written logic
-requires: Artifact: Honor OR (Shrine of the Mountain AND Loop)
+requires: Artifact: Honor OR (Use Shrine of the Mountain AND Loop)
 tags: [monsoon]
 
 === Deja Vu? ===
@@ -322,7 +345,7 @@ requires: Loop
 requires: -
 
 === Experimenting ===
-requires: Equipment Barrel OR Multishop Terminal (Equipment)
+requires: Open Equipment Barrel OR Use Multishop Terminal (Equipment)
 
 === Flawless ===
 requires: -
@@ -367,7 +390,7 @@ tags: [grind]
 
 === Moon Worshipper ===
 # hand-written logic
-requires: Lunar Pod OR Bazaar Between Time
+requires: Open Lunar Pod OR Bazaar Between Time
 
 === Multikill! ===
 requires: -
@@ -382,12 +405,12 @@ requires: -
 
 === Newtist ===
 # hand-written logic
-requires: Newt Altar
+requires: Use Newt Altar
 tags: [grind]
 
 === One with the Woods ===
 # hand-written logic
-requires: Shrine of the Woods
+requires: Use Shrine of the Woods
 
 === Prismatically Aligned ===
 # hand-written logic
@@ -428,12 +451,12 @@ tags: [grind]
 
 === Warmonger ===
 # hand-written logic
-requires: Shrine of Combat
+requires: Use Shrine of Combat
 tags: [luck]
 
 === [REDACTED] ===
 # hand-written logic
-requires: Timed Security Chest AND Rallypoint Delta
+requires: Open Timed Security Chest
 
 
 ####################################################################################################
@@ -456,7 +479,7 @@ tags: [custom]
 === Dragged Below ===
 # hand-written logic
 # needs Survivors of the Void
-requires: The Planetarium
+requires: Kill: Voidling
 
 === Engineering Perfection ===
 requires: -
@@ -464,7 +487,7 @@ tags: [grind]
 
 === Fleet Commander ===
 # needs Alloyed Collective
-requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone
+requires: Any Drone
 tags: [custom]
 
 === Guidance Offline ===
@@ -491,9 +514,7 @@ requires: Bazaar Between Time
 
 === Pilgrimage ===
 # needs Seekers of the Storm
-# TODO - not sure how to specify (need 5x from this list)
-# TODO - make sure all of these are valid for the achievement
-requires: Shrine of Blood OR Shrine of Combat OR Shrine of the Mountain OR Shrine of Chance OR Shrine of the Woods OR Shrine of Order OR Shrine of Compulsion OR Shrine of Descent OR Hallowed Shrine OR Altar of Gold OR Shrine of Shaping OR Newt Altar OR Cleansing Pool
+requires: 5 OF Any Shrine
 tags: [custom, verify]
 
 === Power Plant ===
@@ -527,7 +548,7 @@ requires: Stage 3
 
 === Washed Away ===
 # hand-written logic
-requires: Commencement
+requires: Kill: Mithrix
 
 
 ####################################################################################################
@@ -552,15 +573,15 @@ requires: Survivor: Acolyte AND Kill: Elder Lemurian
 requires: Survivor: Acrid AND Kill: Scavenger
 
 === Acrid: Easy Prey ===
-requires: Survivor: Acrid AND Skill: Acrid - Poison AND (Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Acrid - Caustic Leap OR Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath)
+requires: Survivor: Acrid AND Skill: Acrid - Poison AND Any Acrid Poison Skill
 tags: [grind]
 
 === Acrid: Miracle ===
 # hand-written logic
-requires: Survivor: Acrid AND Shrine of Order AND Any Ending
+requires: Survivor: Acrid AND Use Shrine of Order AND Any Ending
 
 === Acrid: Pandemic ===
-requires: Survivor: Acrid AND Skill: Acrid - Poison AND (Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Acrid - Caustic Leap OR Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath)
+requires: Survivor: Acrid AND Skill: Acrid - Poison AND Any Acrid Poison Skill
 tags: [grind]
 
 === Artificer: Chunked! ===
@@ -571,14 +592,14 @@ requires: Survivor: Artificer
 
 === Artificer: One Giant Leap ===
 # hand-written logic
-requires: Survivor: Artificer AND Commencement AND (Skill: Artificer - Ion Surge OR Eccentric Vase)
+requires: Survivor: Artificer AND Commencement AND (Skill: Artificer - Ion Surge OR Unlock: Eccentric Vase)
 
 === Artificer: Orbital Bombardment ===
 requires: Survivor: Artificer
 
 === Bandit: B&E ===
 # hand-written logic
-requires: Survivor: Bandit AND Commencement AND Skill: Bandit - Lights Out
+requires: Survivor: Bandit AND Kill: Mithrix AND Skill: Bandit - Lights Out
 
 === Bandit: Classic Man ===
 requires: Survivor: Bandit AND Skill: Bandit - Lights Out
@@ -593,7 +614,7 @@ requires: Survivor: CHEF AND Kill: Bighorn Bison AND Skill: CHEF - Glaze AND Ski
 === CHEF: It's Getting Hot In Here! ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Survivor: CHEF AND Commencement AND Skill: CHEF - Sear
+requires: Survivor: CHEF AND Kill: Mithrix AND Skill: CHEF - Sear
 
 === CHEF: You've Always Been Crazy ===
 # needs Seekers of the Storm
@@ -601,7 +622,7 @@ requires: Survivor: CHEF AND Skill: CHEF - Roll
 
 === Captain: Smushed ===
 # hand-written logic
-requires: Survivor: Captain AND Commencement AND (Skill: Captain - Beacon: Healing OR Skill: Captain - Beacon: Shocking OR Skill: Captain - Beacon: Resupply OR Skill: Captain - Beacon: Hacking)
+requires: Survivor: Captain AND Kill: Mithrix AND (Skill: Captain - Beacon: Healing OR Skill: Captain - Beacon: Shocking OR Skill: Captain - Beacon: Resupply OR Skill: Captain - Beacon: Hacking)
 
 === Captain: Wanderlust ===
 # hand-written logic
@@ -609,7 +630,7 @@ requires: Survivor: Captain AND Loop
 tags: [long_run]
 
 === Captain: Worth Every Penny ===
-requires: Survivor: Captain AND TC-280 Prototype
+requires: Survivor: Captain AND Repair TC-280 Prototype
 
 === Commando: Godspeed ===
 requires: Survivor: Commando
@@ -620,7 +641,7 @@ requires: Survivor: Commando AND Loop
 tags: [long_run]
 
 === Commando: Retribution ===
-requires: Survivor: Commando AND Commencement
+requires: Survivor: Commando AND Kill: Mithrix
 tags: [grind]
 
 === Commando: Rolling Thunder ===
@@ -630,7 +651,7 @@ requires: Survivor: Commando AND Kill: Overloading Worm
 === Drifter: In The Bag ===
 # hand-written logic
 # needs Alloyed Collective
-requires: Survivor: Drifter AND Shrine of the Mountain AND Skill: Drifter - Repossess
+requires: Survivor: Drifter AND Use Shrine of the Mountain AND Skill: Drifter - Repossess
 
 === Drifter: Leave No Trace ===
 # hand-written logic
@@ -668,7 +689,7 @@ requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Sk
 
 === Engineer: Mad Scientist ===
 # hand-written logic
-requires: Survivor: Engineer AND Equipment Drone
+requires: Survivor: Engineer AND Repair Equipment Drone
 
 === Engineer: Zero Sum ===
 requires: Survivor: Engineer
@@ -676,7 +697,7 @@ requires: Survivor: Engineer
 === False Son: Family Bonding ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Survivor: False Son AND Commencement AND Gilded Coast AND (Skill: False Son - Lunar Spikes OR Skill: False Son - Lunar Stakes)
+requires: Survivor: False Son AND Kill: Mithrix AND Gilded Coast AND (Skill: False Son - Lunar Spikes OR Skill: False Son - Lunar Stakes)
 
 === False Son: Protein Heavy Diet ===
 # needs Seekers of the Storm
@@ -692,7 +713,7 @@ requires: Survivor: Huntress AND Skill: Huntress - Laser Glaive
 
 === Huntress: One Shot, One Kill ===
 # hand-written logic
-requires: Survivor: Huntress AND Unlock: Crowbar AND 3D Printer
+requires: Survivor: Huntress AND Unlock: Crowbar AND Use 3D Printer
 
 === Huntress: Piercing Wind ===
 # hand-written logic
@@ -739,12 +760,11 @@ requires: Survivor: Mercenary AND (Skill: Mercenary - Whirlwind OR Skill: Mercen
 === Operator: Not So Different ===
 # hand-written logic
 # needs Alloyed Collective
-requires: Survivor: Operator AND Conduit Canyon AND (Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone)
+requires: Survivor: Operator AND Conduit Canyon AND Any Drone
 
 === Operator: Putting Together a Team ===
 # needs Alloyed Collective
-# TODO - not sure how to specify (need 5x from this list)
-requires: Survivor: Operator AND (Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone)
+requires: Survivor: Operator AND 5 OF Any Drone
 
 === Operator: That All You Got? ===
 # needs Alloyed Collective
@@ -768,7 +788,7 @@ tags: [long_run]
 
 === REX: Invasive Growth ===
 # hand-written logic
-requires: Survivor: REX AND Any Ending AND (Bazaar Between Time OR Lunar Pod)
+requires: Survivor: REX AND Any Ending AND (Bazaar Between Time OR Open Lunar Pod)
 
 === Railgunner: Annihilator ===
 # needs Survivors of the Void
@@ -940,7 +960,7 @@ tags: [experimental]
 
 === False Son: Against All Odds ===
 # needs Seekers of the Storm, Hallowed Concepts
-requires: Survivor: False Son AND Any Ending AND (Concept Reliquary OR Winnowings)
+requires: Survivor: False Son AND Any Ending AND (Open Concept Reliquary OR Winnowings)
 
 === False Son: Mastery ===
 # needs Seekers of the Storm
@@ -972,7 +992,7 @@ tags: [experimental]
 
 === Loader: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: Loader AND Any Ending AND (Concept Reliquary OR Winnowings)
+requires: Survivor: Loader AND Any Ending AND (Open Concept Reliquary OR Winnowings)
 
 === Loader: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -984,7 +1004,7 @@ tags: [monsoon]
 
 === MUL-T: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: MUL-T AND Any Ending AND (Concept Reliquary OR Winnowings)
+requires: Survivor: MUL-T AND Any Ending AND (Open Concept Reliquary OR Winnowings)
 
 === MUL-T: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1001,7 +1021,7 @@ tags: [experimental]
 
 === Mercenary: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: Mercenary AND Any Ending AND (Concept Reliquary OR Winnowings)
+requires: Survivor: Mercenary AND Any Ending AND (Open Concept Reliquary OR Winnowings)
 
 === Mercenary: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1040,7 +1060,7 @@ requires: Survivor: REX AND Kill: Echo of Providence
 
 === Railgunner: Against All Odds ===
 # needs Survivors of the Void, Hallowed Concepts
-requires: Survivor: Railgunner AND Any Ending AND (Concept Reliquary OR Winnowings)
+requires: Survivor: Railgunner AND Any Ending AND (Open Concept Reliquary OR Winnowings)
 
 === Railgunner: Cleared Prime Meridian ===
 # needs Survivors of the Void, Seekers of the Storm
@@ -1063,7 +1083,7 @@ tags: [monsoon]
 
 === Void Fiend: Against All Odds ===
 # needs Survivors of the Void, Hallowed Concepts
-requires: Survivor: Void Fiend AND Any Ending AND (Concept Reliquary OR Winnowings)
+requires: Survivor: Void Fiend AND Any Ending AND (Open Concept Reliquary OR Winnowings)
 
 === Void Fiend: Cleared Prime Meridian ===
 # needs Survivors of the Void, Seekers of the Storm
@@ -1181,7 +1201,7 @@ requires: Survivor: Acrid
 tags: [custom]
 
 === Acrid: Plague Bearer ===
-requires: Survivor: Acrid AND Skill: Acrid - Poison AND (Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Acrid - Caustic Leap OR Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath)
+requires: Survivor: Acrid AND Skill: Acrid - Poison AND Any Acrid Poison Skill
 tags: [custom]
 
 === Acrid: Toxic Waste ===
@@ -1217,7 +1237,7 @@ requires: Survivor: Bandit
 tags: [custom]
 
 === Bandit: High Roller ===
-requires: Survivor: Bandit AND Shrine of Chance
+requires: Survivor: Bandit AND Use Shrine of Chance
 tags: [custom, luck]
 
 === CHEF: Dinner Rush ===
@@ -1227,7 +1247,7 @@ tags: [custom]
 
 === CHEF: Full Course ===
 # needs Seekers of the Storm
-requires: Survivor: CHEF AND (Loop OR Shrine of the Mountain)
+requires: Survivor: CHEF AND (Loop OR Use Shrine of the Mountain)
 tags: [custom]
 
 === CHEF: Well Done ===
@@ -1270,13 +1290,12 @@ tags: [custom]
 
 === Drifter: Scrap Value ===
 # needs Alloyed Collective
-requires: Survivor: Drifter AND (Scrapper OR Skill: Drifter - Tinker)
+requires: Survivor: Drifter AND (Use Scrapper OR Skill: Drifter - Tinker)
 tags: [custom]
 
 === Drifter: Tidy Up ===
 # needs Alloyed Collective
-# TODO - not sure how to specify (need 6x from this list)
-requires: Survivor: Drifter AND (Open Chest OR Open Chest - Damage OR Open Chest - Healing OR Open Chest - Utility OR Open Cloaked Chest OR Open Concept Reliquary OR Open Equipment Barrel OR Open Large Chest OR Open Large Chest - Healing OR Open Large Chest - Utility OR Open Large Chest - Damage OR Open Legendary Chest OR Open Timed Security Chest OR Open Adaptive Chest)
+requires: Survivor: Drifter AND 6 OF Any Chest
 tags: [custom]
 
 === Enforcer: Hold the Line ===
@@ -1317,7 +1336,7 @@ tags: [custom]
 
 === False Son: Apostate ===
 # needs Seekers of the Storm
-requires: Survivor: False Son AND Cleansing Pool AND (Lunar Pod OR Bazaar Between Time)
+requires: Survivor: False Son AND Use Cleansing Pool AND (Open Lunar Pod OR Bazaar Between Time)
 tags: [custom]
 
 === False Son: Familiar ===
@@ -1359,7 +1378,7 @@ requires: Survivor: Loader
 tags: [custom]
 
 === MUL-T: Demolition ===
-requires: Survivor: MUL-T AND (Equipment Barrel OR Multishop Terminal (Equipment))
+requires: Survivor: MUL-T AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment))
 tags: [custom]
 
 === MUL-T: Freight Train ===
@@ -1375,7 +1394,7 @@ requires: Survivor: MUL-T AND Kill: Brass Contraption
 tags: [custom]
 
 === MUL-T: Toolbox ===
-requires: Survivor: MUL-T AND (Equipment Barrel OR Multishop Terminal (Equipment))
+requires: Survivor: MUL-T AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment))
 tags: [custom]
 
 === Mercenary: Dash Strike ===
@@ -1392,12 +1411,12 @@ tags: [custom]
 
 === Operator: Core Fusion ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND Drone Combiner Station AND (Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone)
+requires: Survivor: Operator AND Use Drone Combiner Station AND Any Drone
 tags: [custom]
 
 === Operator: Drone Strike ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND (Bombardment Drone OR Freeze Drone OR TC-280 Prototype)
+requires: Survivor: Operator AND (Repair Bombardment Drone OR Repair Freeze Drone OR Repair TC-280 Prototype)
 tags: [custom]
 
 === Operator: Firing Line ===
@@ -1454,7 +1473,7 @@ tags: [custom, luck]
 
 === Seeker: The Mission ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker AND Newt Altar
+requires: Survivor: Seeker AND Use Newt Altar
 tags: [custom]
 
 === Void Fiend: Corrupted ===
@@ -1953,13 +1972,8 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Solutional Haunt                                    # common (~62% of basic monsters)
-  - Treeborn Colony (with Survivors of the Void)        # uncommon (From Solus Control Unit, ~12% of bosses)
-  - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# uncommon (From Solus Control Unit, ~12% of bosses)
-  - Helminth Hatchery                                   # common (From Solus Control Unit, ~17% of bosses)
-  - Iron Alluvium                                       # common (From Solus Control Unit, ~20% of bosses)
-  - Repurposed Crater                                   # common (From Solus Control Unit, ~25% of bosses)
-  - Siren's Call                                        # common (From Solus Control Unit, ~33% of bosses, or Alloy Worship Unit)
-  - Sky Meadow                                          # common (From Solus Control Unit, ~20% of bosses)
+  - Kill: Solus Control Unit                            # spawned by the Solus Control Unit
+  - Kill: Alloy Worship Unit                            # spawned by the Alloy Worship Unit
 
 === Defeat Solus Prospector ===
 requires: -
@@ -2190,11 +2204,7 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
-  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
-  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
-  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
-  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
-  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
+  - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Solus Control Unit ===
 requires: -
@@ -2323,11 +2333,7 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
-  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
-  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
-  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
-  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
-  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
+  - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Severed Probe ===
 # needs Alloyed Collective
@@ -2337,11 +2343,7 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
-  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
-  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
-  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
-  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
-  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
+  - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Severed Scorcher ===
 # needs Alloyed Collective
@@ -2351,11 +2353,7 @@ spawns: (any one of)
   - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
   - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
   - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
-  - Damp Canverns AND Access Node                       # From Access Node Boss Fight
-  - Rallypoint Delta AND Access Node                    # From Access Node Boss Fight
-  - Scorched Acres AND Access Node                      # From Access Node Boss Fight
-  - Sulfur Pools AND Access Node                        # From Access Node Boss Fight
-  - Tenebrous Quagmire AND Access Node                  # From Access Node Boss Fight
+  - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Solus Mine ===
 # needs Alloyed Collective
