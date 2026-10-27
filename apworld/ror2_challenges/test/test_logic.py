@@ -104,6 +104,16 @@ class TestMinimalChecks(RoR2ChallengesTestBase):
     options = {"challenge_categories": ["general"], "kill_checks": [], "grind_challenges": "remove"}
 
 
+class TestMinimalChecksWithSkillLock(RoR2ChallengesTestBase):
+    """Too few checks for every skill the wins need: some of them go to the starting inventory."""
+    options = {"challenge_categories": ["general"], "kill_checks": [], "grind_challenges": "remove",
+               "default_skill_lock": True}
+
+    def test_progression_skills_start(self) -> None:
+        start = {item.name for item in self.multiworld.precollected_items[self.player]}
+        self.assertTrue(any(name.startswith("Skill: ") and name in self.world.progression_items for name in start))
+
+
 class TestStartWithAllSkins(RoR2ChallengesTestBase):
     options = {"skins": "start_with_all"}
 

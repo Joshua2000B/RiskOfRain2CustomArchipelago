@@ -402,6 +402,15 @@ class RoR2ChallengesWorld(World):
                 if name not in self.progression_items:
                     pool.remove(name)
                     precollect.append(name)
+        # Still too many (wins need a skill of every family, so the default skill lock makes most skills
+        # progression): start with some of those skills instead. Holding more never breaks logic.
+        for kind in ("default_skill", "skill"):
+            for name in optional[kind]:
+                if len(pool) <= capacity:
+                    break
+                if name in pool:
+                    pool.remove(name)
+                    precollect.append(name)
         if len(pool) > capacity:
             raise OptionError(f"{self.player_name}: only {location_count} locations for {len(pool)} required items. "
                               "Enable more challenge categories or kill checks.")

@@ -68,7 +68,8 @@ depending on options. To make them match exactly:
    handled by `skins_in_pool`.
 2. If the core pool is **bigger** than the location count, move the lowest-priority items into
    start inventory until it fits, in this order: artifacts, then skills not referenced by logic,
-   then unlocks not referenced by logic. Progression items are never moved.
+   then unlocks not referenced by logic. If that is still not enough, progression skills go to the
+   start inventory too (default skills first); other progression items are never moved.
 3. If it's **smaller**, fill with skins (when `skins_in_pool: fill`) and then Lunar Coin bundles.
    Skins that don't fit are precollected so they aren't lost.
 
