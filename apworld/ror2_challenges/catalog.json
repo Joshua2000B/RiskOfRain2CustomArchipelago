@@ -1,5 +1,5 @@
 {
- "version": "m10-5",
+ "version": "m10-6",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -1253,6 +1253,50 @@
   "VultureHunterBody": "kill:AlloyHunter",
   "WispBody": "kill:WispBody",
   "WorkerUnitBody": "kill:WorkerUnitBody"
+ },
+ "elites": {
+  "Fire": [
+   "RoR2Content.Fire",
+   "RoR2Content.FireHonor"
+  ],
+  "Lightning": [
+   "RoR2Content.Lightning",
+   "RoR2Content.LightningHonor"
+  ],
+  "Ice": [
+   "RoR2Content.Ice",
+   "RoR2Content.IceHonor"
+  ],
+  "Earth": [
+   "DLC1Content.Earth",
+   "DLC1Content.EarthHonor"
+  ],
+  "Aurelionite": [
+   "DLC2Content.Aurelionite",
+   "DLC2Content.AurelioniteHonor"
+  ],
+  "Poison": [
+   "RoR2Content.Poison"
+  ],
+  "Haunted": [
+   "RoR2Content.Haunted"
+  ],
+  "Bead": [
+   "DLC2Content.Bead"
+  ],
+  "Collective": [
+   "DLC3Content.Collective",
+   "DLC3Content.CollectiveWeak"
+  ],
+  "Lunar": [
+   "RoR2Content.Lunar"
+  ],
+  "Void": [
+   "DLC1Content.Void"
+  ],
+  "Death": [
+   "DLC4Content.Death"
+  ]
  },
  "custom_challenges": {
   "skillch:Acolyte:N'kuhana's Grace": {
@@ -30419,6 +30463,138 @@
    "tags": [
     "custom"
    ]
+  },
+  {
+   "key": "elite:Fire",
+   "name": "Defeat a Blazing Elite",
+   "id": 14300,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Lightning",
+   "name": "Defeat an Overloading Elite",
+   "id": 14301,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Ice",
+   "name": "Defeat a Glacial Elite",
+   "id": 14302,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Earth",
+   "name": "Defeat a Mending Elite",
+   "id": 14303,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Aurelionite",
+   "name": "Defeat a Gilded Elite",
+   "id": 14304,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Poison",
+   "name": "Defeat a Malachite Elite",
+   "id": 14305,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Haunted",
+   "name": "Defeat a Celestine Elite",
+   "id": 14306,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Bead",
+   "name": "Defeat a Twisted Elite",
+   "id": 14307,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [
+    "DLC2"
+   ],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Collective",
+   "name": "Defeat a Collective Elite",
+   "id": 14308,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [
+    "DLC3"
+   ],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Lunar",
+   "name": "Defeat a Perfected Elite",
+   "id": 14309,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Void",
+   "name": "Defeat a Voidtouched Elite",
+   "id": 14310,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [
+    "DLC1"
+   ],
+   "rules": {},
+   "tags": []
+  },
+  {
+   "key": "elite:Death",
+   "name": "Defeat a Stygian Elite",
+   "id": 14311,
+   "kind": "elite",
+   "category": "elites",
+   "expansions": [
+    "DLC4"
+   ],
+   "rules": {},
+   "tags": []
   }
  ],
  "logic": {
@@ -39607,6 +39783,88 @@
     "requires": [
      "env",
      "voidraid"
+    ],
+    "spawns": null
+   },
+   "elite:Fire": {
+    "requires": [
+     "true"
+    ],
+    "spawns": null
+   },
+   "elite:Lightning": {
+    "requires": [
+     "true"
+    ],
+    "spawns": null
+   },
+   "elite:Ice": {
+    "requires": [
+     "true"
+    ],
+    "spawns": null
+   },
+   "elite:Earth": {
+    "requires": [
+     "true"
+    ],
+    "spawns": null
+   },
+   "elite:Aurelionite": {
+    "requires": [
+     "true"
+    ],
+    "spawns": null
+   },
+   "elite:Poison": {
+    "requires": [
+     "loop"
+    ],
+    "spawns": null
+   },
+   "elite:Haunted": {
+    "requires": [
+     "loop"
+    ],
+    "spawns": null
+   },
+   "elite:Bead": {
+    "requires": [
+     "loop"
+    ],
+    "spawns": null
+   },
+   "elite:Collective": {
+    "requires": [
+     "or",
+     [
+      "loop"
+     ],
+     [
+      "env",
+      "conduitcanyon"
+     ]
+    ],
+    "spawns": null
+   },
+   "elite:Lunar": {
+    "requires": [
+     "env",
+     "moon2"
+    ],
+    "spawns": null
+   },
+   "elite:Void": {
+    "requires": [
+     "item",
+     "Interactable: Void Seed"
+    ],
+    "spawns": null
+   },
+   "elite:Death": {
+    "requires": [
+     "env",
+     "soul1"
     ],
     "spawns": null
    },

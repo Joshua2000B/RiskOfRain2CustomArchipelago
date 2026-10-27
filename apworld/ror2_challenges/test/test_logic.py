@@ -627,3 +627,53 @@ class TestDifficultyDefaults(RoR2ChallengesTestBase):
             self.assertIn(name, names)
         self.assertEqual(self.world.fill_slot_data()["difficulty"], {"default": "Normal", "eclipse": False, "forced": None})
 
+
+
+BASE_ELITES = ["Defeat a Blazing Elite", "Defeat an Overloading Elite", "Defeat a Glacial Elite",
+               "Defeat a Malachite Elite", "Defeat a Celestine Elite", "Defeat a Perfected Elite"]
+
+
+class TestEliteKills(RoR2ChallengesTestBase):
+    def test_base_game_elites_only(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        for name in BASE_ELITES:
+            self.assertIn(name, names)
+        self.assertNotIn("Defeat a Mending Elite", names)
+        self.assertEqual(self.world.fill_slot_data()["elites"]["Fire"], ["RoR2Content.Fire", "RoR2Content.FireHonor"])
+
+    def test_first_stage_elites_need_nothing(self) -> None:
+        self.assertTrue(self.can_reach_location("Defeat a Blazing Elite"))
+        self.assertFalse(self.can_reach_location("Defeat a Malachite Elite"))
+
+    def test_perfected_needs_commencement(self) -> None:
+        self.collect_by_name(MITHRIX_ROUTE[:-1])
+        self.assertTrue(self.can_reach_location("Defeat a Malachite Elite"))  # looping
+        self.assertFalse(self.can_reach_location("Defeat a Perfected Elite"))
+        self.collect_by_name(MITHRIX_ROUTE[-1:])
+        self.assertTrue(self.can_reach_location("Defeat a Perfected Elite"))
+
+
+class TestEliteKillsAllDLC(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "interactable_shuffle": True}
+
+    def test_every_elite(self) -> None:
+        self.assertEqual(len(self.world.fill_slot_data()["elites"]), 12)
+
+    def test_voidtouched_needs_the_void_seed(self) -> None:
+        self.assertAccessDependency(["Defeat a Voidtouched Elite"], [["Interactable: Void Seed"]], only_check_listed=True)
+
+    def test_stygian_needs_the_winnowings(self) -> None:
+        # (assertAccessDependency collects the "Reached:" events too, so it can't test environments.)
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Wetland Aspect", "Interactable: Ritual Gong"])
+        self.assertFalse(self.can_reach_location("Defeat a Stygian Elite"))
+        self.collect_by_name(["Environment: Winnowings"])
+        self.assertTrue(self.can_reach_location("Defeat a Stygian Elite"))
+
+
+class TestNoEliteKills(RoR2ChallengesTestBase):
+    options = {"kill_checks": ["normal_monsters", "normal_bosses"]}
+
+    def test_no_elite_locations(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertFalse(names & set(BASE_ELITES))
+        self.assertEqual(self.world.fill_slot_data()["elites"], {})

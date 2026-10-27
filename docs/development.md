@@ -74,6 +74,7 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_win <survivor>[:<ending>] [...]` | Dev: record a win (e.g. `Commando`, `Mage:ObliterationEnding`; the default ending is `MainEnding`); sends "Win as X" and evaluates the goal |
 | `ap_dev_seers` | Dev: spawn the teleporter seers now, as if the teleporter had just charged (`next_stage_choice: teleporter_seers`) |
 | `ap_dev_kill <body> [...]` | Dev: record first kills by body name (e.g. `BrotherHurtBody`); sends kill checks and counts final bosses |
+| `ap_dev_elite <elite> [...]` | Dev: record first elite kills by the seed's elite id (`Fire`, `Lunar`, ...; see `elites` in `data/logic_overrides.yaml`) |
 | `ap_dev_visit <scene> [...]` | Dev: record scene visits (e.g. `golemplains moon2`); sends visit checks and counts exploration |
 
 `Dev.AllowNonBlankProfile = true` in the config lets a seed bind to a profile that already has

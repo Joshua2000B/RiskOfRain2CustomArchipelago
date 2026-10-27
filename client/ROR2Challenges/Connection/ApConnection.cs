@@ -94,6 +94,13 @@ namespace ROR2Challenges.Connection
                 SendLocations(key);
                 Notify.Chat($"Kill check: <color=#ff7c7c>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
             };
+            KillTracker.EliteKilledFirstTime += elite =>
+            {
+                var key = "elite:" + elite;
+                if (!IsConnected || !_locationIds.TryGetValue(key, out var id) || _session.Locations.AllLocationsChecked.Contains(id)) return;
+                SendLocations(key);
+                Notify.Chat($"Kill check: <color=#ff7c7c>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
+            };
             ProfileGuard.Deactivated += profile => Disconnect("the Archipelago profile is no longer active");
         }
 
@@ -252,6 +259,10 @@ namespace ROR2Challenges.Connection
                     : new Dictionary<string, string>();
                 _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
                 _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
+                // Elite kills; missing in older seeds.
+                KillTracker.ConfigureElites(slotData.TryGetValue("elites", out var elites)
+                    ? ((JObject)elites).Properties().ToDictionary(p => p.Name, p => ((JArray)p.Value).Values<string>().ToList())
+                    : new Dictionary<string, List<string>>());
                 ChallengeInterceptor.AwardLunarCoins = Convert.ToBoolean(slotData["challenge_lunar_coins"]);
                 Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
                 ExpansionCheck.Configure(((JArray)slotData["enabled_expansions"]).Values<string>());
@@ -304,6 +315,7 @@ namespace ROR2Challenges.Connection
             var keys = store.CompletedChallenges.Select(id => "ach:" + id)
                 .Concat(store.CompletedCustom)
                 .Concat(store.KilledBodies.Where(_killBodies.ContainsKey).Select(body => _killBodies[body]))
+                .Concat(store.KilledElites.Select(elite => "elite:" + elite))
                 .Concat(store.VisitedScenes.Where(_visitLocations.ContainsKey).Select(scene => _visitLocations[scene]))
                 .Concat(store.UsedInteractables.Select(kind => "use:" + kind))
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))

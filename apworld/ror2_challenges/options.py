@@ -152,10 +152,11 @@ class KillChecks(OptionSet):
     Which first kills are checks ("Defeat <monster>"). Every kill counts, not only teleporter bosses.
     normal_monsters: regular enemies. normal_bosses: teleporter bosses. special_monsters: enemies that
     only appear through special events (Healing Core, Mimic, ...). special_bosses: unique bosses
-    (Mithrix, Aurelionite, the Artifact Reliquary, ...).
+    (Mithrix, Aurelionite, the Artifact Reliquary, ...). elites: the first kill of each elite type
+    ("Defeat a Blazing Elite", ...).
     """
     display_name = "Kill Checks"
-    valid_keys = ["normal_monsters", "normal_bosses", "special_monsters", "special_bosses"]
+    valid_keys = ["normal_monsters", "normal_bosses", "special_monsters", "special_bosses", "elites"]
     default = frozenset(valid_keys)
 
 

@@ -188,6 +188,23 @@ special_bosses:
   AnimaHarvester: {name: Anima Harvester, bodies: [ReaperBossBody], scenes: [champrush], tags: [experimental]}
   EchoOfProvidence: {name: Echo of Providence, bodies: [ProvFinalBody], scenes: [ultima], tags: [verify]}  # sets ULTIMA_COMPLETED
 
+# Elite kills (2026-10-27): "Defeat a <name> Elite", the first kill of any monster of that elite type.
+# defs: the game's EliteDefs that count, as <content class>.<field> of its Elites class; the Honor
+# and Weak variants are the same elite. The DLC comes from the content class.
+elites:
+  Fire: {name: Blazing, defs: [RoR2Content.Fire, RoR2Content.FireHonor]}
+  Lightning: {name: Overloading, defs: [RoR2Content.Lightning, RoR2Content.LightningHonor]}
+  Ice: {name: Glacial, defs: [RoR2Content.Ice, RoR2Content.IceHonor]}
+  Earth: {name: Mending, defs: [DLC1Content.Earth, DLC1Content.EarthHonor]}
+  Aurelionite: {name: Gilded, defs: [DLC2Content.Aurelionite, DLC2Content.AurelioniteHonor]}
+  Poison: {name: Malachite, defs: [RoR2Content.Poison]}
+  Haunted: {name: Celestine, defs: [RoR2Content.Haunted]}
+  Bead: {name: Twisted, defs: [DLC2Content.Bead]}
+  Collective: {name: Collective, defs: [DLC3Content.Collective, DLC3Content.CollectiveWeak]}
+  Lunar: {name: Perfected, defs: [RoR2Content.Lunar]}
+  Void: {name: Voidtouched, defs: [DLC1Content.Void]}
+  Death: {name: Stygian, defs: [DLC4Content.Death]}
+
 # The boss-hunt goal: kill X of these (special boss ids above).
 final_bosses: [Mithrix, TwistedScavenger, Voidling, FalseSon, SolusHeart, EchoOfProvidence]
 

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using RoR2;
 using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
@@ -17,6 +19,21 @@ namespace ROR2Challenges.Tracking
     {
         internal static event Action<string> BodyKilledFirstTime;
 
+        /// <summary>First kill of an elite type (the seed's id, e.g. "Fire"); same kill credit as bodies.</summary>
+        internal static event Action<string> EliteKilledFirstTime;
+
+        /// <summary>Elite type -> its EliteDefs as "RoR2Content.Fire" (slot data "elites").</summary>
+        private static Dictionary<string, List<string>> _eliteDefs = new Dictionary<string, List<string>>();
+        private static Dictionary<string, BuffIndex[]> _eliteBuffs;
+
+        /// <summary>From the slot data, on connect (the game's catalogs are ready by then).</summary>
+        internal static void ConfigureElites(Dictionary<string, List<string>> eliteDefs)
+        {
+            _eliteDefs = eliteDefs ?? new Dictionary<string, List<string>>();
+            _eliteBuffs = null;
+            if (_eliteDefs.Count > 0) Log.Info($"Elite kills: {EliteBuffs().Count(pair => pair.Value.Length > 0)} of {_eliteDefs.Count} elite types found.");
+        }
+
         internal static void Install()
         {
             GlobalEventManager.onCharacterDeathServer += OnCharacterDeath;
@@ -29,6 +46,34 @@ namespace ROR2Challenges.Tracking
             if (!local || (report.attackerMaster != local && report.attackerOwnerMaster != local)) return;
             var bodyName = BodyCatalog.GetBodyName(report.victimBodyIndex);
             if (!string.IsNullOrEmpty(bodyName)) Record(bodyName);
+            if (report.victimIsElite && report.victimBody)
+            {
+                foreach (var pair in EliteBuffs())
+                    if (pair.Value.Any(buff => report.victimBody.HasBuff(buff))) RecordElite(pair.Key);
+            }
+        }
+
+        private static Dictionary<string, BuffIndex[]> EliteBuffs()
+        {
+            if (_eliteBuffs != null) return _eliteBuffs;
+            _eliteBuffs = new Dictionary<string, BuffIndex[]>(StringComparer.Ordinal);
+            foreach (var pair in _eliteDefs)
+            {
+                _eliteBuffs[pair.Key] = pair.Value.Select(EliteBuff).Where(buff => buff != BuffIndex.None).Distinct().ToArray();
+                if (_eliteBuffs[pair.Key].Length == 0) Log.Warning($"Elite kills: no buff found for {pair.Key}.");
+            }
+            return _eliteBuffs;
+        }
+
+        /// <summary>The elite buff of "RoR2Content.Fire" (a field of RoR2Content.Elites, DLC1Content.Elites, ...).</summary>
+        private static BuffIndex EliteBuff(string reference)
+        {
+            var parts = reference.Split('.');
+            var content = parts.Length == 2 ? typeof(RoR2Content).Assembly.GetType($"RoR2.{parts[0]}+Elites") : null;
+            var def = content?.GetField(parts[1])?.GetValue(null) as EliteDef;
+            var buff = def && def.eliteEquipmentDef ? def.eliteEquipmentDef.passiveBuffDef : null;
+            if (!buff) Log.Warning($"Elite kills: unknown elite {reference}.");
+            return buff ? buff.buffIndex : BuffIndex.None;
         }
 
         /// <summary>Records a first kill (also used by the ap_dev_kill command).</summary>
@@ -39,6 +84,16 @@ namespace ROR2Challenges.Tracking
             store.Save();
             Log.Info($"First kill of {bodyName}.");
             BodyKilledFirstTime?.Invoke(bodyName);
+        }
+
+        /// <summary>Records a first elite kill (also used by the ap_dev_elite command).</summary>
+        internal static void RecordElite(string elite)
+        {
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            if (!store.KilledElites.Add(elite)) return;
+            store.Save();
+            Log.Info($"First kill of a {elite} elite.");
+            EliteKilledFirstTime?.Invoke(elite);
         }
     }
 

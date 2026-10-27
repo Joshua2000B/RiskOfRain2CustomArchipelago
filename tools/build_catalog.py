@@ -28,16 +28,20 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m10-5"
+CATALOG_VERSION = "m10-6"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
                "artifact": 2300, "environment": 2400, "filler": 2900, "interactable": 3000, "default_skill": 3200,
                "trap": 3400}
 LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000,
-                   "use": 13500, "skill": 14000}
+                   "use": 13500, "skill": 14000, "elite": 14300}
 BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200, 3200: 200, 3400: 100,
-              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300}
+              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300, 14300: 100}
+
+# Content classes whose Elites hold the elite kills' EliteDefs, and the DLC each belongs to.
+ELITE_CONTENT = {"RoR2Content": None, "DLC1Content": "DLC1", "DLC2Content": "DLC2", "DLC3Content": "DLC3",
+                 "DLC4Content": "DLC4"}
 
 # M2 IDs, kept so the registry is a strict superset of what earlier seeds used.
 M2_REGISTRY = {
@@ -747,6 +751,28 @@ def build(dump, snapshot, ov, registry):
         if location["key"] in void_camp_keys:
             location["rules"]["void_camp"] = True
 
+    # ---------------- elite kills ----------------
+    elites = {}
+    for ident, data in (ov.get("elites") or {}).items():
+        dlcs = set()
+        for ref in data["defs"]:
+            content, _, field = ref.partition(".")
+            if content not in ELITE_CONTENT or not field:
+                raise BuildError(f"Elite {ident}: {ref} is not <content class>.<field> of {sorted(ELITE_CONTENT)}")
+            if ELITE_CONTENT[content]:
+                dlcs.add(ELITE_CONTENT[content])
+        if len(dlcs) > 1:
+            raise BuildError(f"Elite {ident} mixes DLCs {sorted(dlcs)}")
+        elites[ident] = data["defs"]
+        key = f"elite:{ident}"
+        article = "an" if data["name"][0] in "AEIOU" else "a"
+        locations.append({
+            "key": key, "name": f"Defeat {article} {data['name']} Elite",
+            "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["elite"]),
+            "kind": "elite", "category": "elites",
+            "expansions": sorted(dlcs), "rules": {}, "tags": [],
+        })
+
     # ---------------- final bosses (boss-hunt goal) ----------------
     final_bosses = []
     for sid in ov.get("final_bosses", []):
@@ -887,6 +913,7 @@ def build(dump, snapshot, ov, registry):
         "environments": sorted(environments.values(), key=lambda e: e["key"]),
         "endings": endings,
         "kill_bodies": dict(sorted(kill_bodies.items())),
+        "elites": elites,
         "custom_challenges": custom_challenges,
         "default_skills": default_skills,
         "music": music,

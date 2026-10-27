@@ -2425,6 +2425,55 @@ requires: The Planetarium
 
 
 ####################################################################################################
+# Kills: elites
+####################################################################################################
+
+# The first kill of any monster of that elite type (Artifact of Honor's elites count too).
+
+=== Defeat a Blazing Elite ===
+requires: -
+
+=== Defeat an Overloading Elite ===
+requires: -
+
+=== Defeat a Glacial Elite ===
+requires: -
+
+=== Defeat a Mending Elite ===
+# needs Survivors of the Void
+requires: -
+
+=== Defeat a Gilded Elite ===
+# needs Seekers of the Storm
+requires: -
+
+=== Defeat a Malachite Elite ===
+requires: Loop
+
+=== Defeat a Celestine Elite ===
+requires: Loop
+
+=== Defeat a Twisted Elite ===
+# needs Seekers of the Storm
+requires: Loop
+
+=== Defeat a Collective Elite ===
+# needs Alloyed Collective
+requires: Loop OR Conduit Canyon
+
+=== Defeat a Perfected Elite ===
+requires: Commencement
+
+=== Defeat a Voidtouched Elite ===
+# needs Survivors of the Void
+requires: Void Seed
+
+=== Defeat a Stygian Elite ===
+# needs Hallowed Concepts
+requires: Winnowings
+
+
+####################################################################################################
 # Visits
 ####################################################################################################
 

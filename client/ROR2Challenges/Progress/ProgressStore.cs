@@ -27,6 +27,9 @@ namespace ROR2Challenges.Progress
         public HashSet<string> CompletedChallenges = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> KilledBodies = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>Elite types killed at least once (the seed's ids: "Fire", "Lunar", ...).</summary>
+        public HashSet<string> KilledElites = new HashSet<string>(StringComparer.Ordinal);
+
         /// <summary>Stage-tier shuffle: scene -> assigned tier (empty when off).</summary>
         public Dictionary<string, int> StageTiers = new Dictionary<string, int>(StringComparer.Ordinal);
 
@@ -137,7 +140,7 @@ namespace ROR2Challenges.Progress
         }
 
         internal bool IsEmpty =>
-            BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && SurvivorWins.Count == 0
+            BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && KilledElites.Count == 0 && SurvivorWins.Count == 0
             && VisitedScenes.Count == 0 && UsedInteractables.Count == 0;
 
         /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
@@ -149,6 +152,7 @@ namespace ROR2Challenges.Progress
             ItemsApplied = 0;
             CompletedChallenges.Clear();
             KilledBodies.Clear();
+            KilledElites.Clear();
             VisitedScenes.Clear();
             InteractableKinds.Clear();
             StageTiers.Clear();

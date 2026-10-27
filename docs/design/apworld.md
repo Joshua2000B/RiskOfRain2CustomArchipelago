@@ -212,7 +212,7 @@ Survivor wins in detail:
 | `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
 | `excluded_challenge_tags` | OptionSet `online`, `monsoon`, `long_run`, `luck` | `{online}` |
 | `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
-| `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses` | all |
+| `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses`, `elites` | all |
 | `skins` | Choice `fill` / `start_with_all` | `start_with_all` (since M10b, to leave room for traps) |
 | `trap_percentage` | Range 0–100: share of the filler that is traps (see [traps](traps.md)) | 25 |
 | `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10; Hex, Invalidation 8; Order 3 |
@@ -243,6 +243,9 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
 - **Events:** `Reached: <environment>`, `Reached Stage 1..5`, `Can Loop`, and `Ending: <id>` for
   every ending whose logic can be met.
 - **Locations** all sit in `Menu`; a rule is the block's `requires` AND one of its `spawns`.
+- **Elite kills** (`Defeat a Blazing Elite`, ...): the first kill of any monster of that elite type,
+  with the same kill credit as monster kills. The elite types and their EliteDefs are in
+  `data/logic_overrides.yaml` (`elites`); slot data `elites` passes the seed's ones to the client.
 - **Goal wins** (`Victory as X`) use the survivor's `Win as X` block, which needs one skill of every
   family besides primary and passive (2026-10-27). Without the default skill lock the defaults are
   free, so the alternatives in such a choice aren't counted as progression.

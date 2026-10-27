@@ -263,6 +263,9 @@ becomes the source of truth for logic.
       file's tags, and `apworld/ror2_challenges/logic.py` evaluates them both as "possible in this
       seed" (what's included) and as access rules. Environments' ways in, endings, kill checks and
       final bosses all come from the file now.
+- [x] Wins need one skill of every family (2026-10-27); the goal's wins use the same blocks.
+- [x] Elite kill checks (2026-10-27): "Defeat a <type> Elite" for the 12 elite types, logic from
+      the user (`kill_checks: elites`, on by default). Not yet seen working in game.
 - [ ] Go through every location and item and confirm its logic against what is possible in game
       (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
 

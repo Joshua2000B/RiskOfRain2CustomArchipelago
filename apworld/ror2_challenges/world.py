@@ -90,7 +90,8 @@ class RoR2ChallengesWorld(World):
     }
     location_name_groups = {
         "Challenges": {l["name"] for l in CATALOG["locations"] if l["kind"] == "challenge"},
-        "Kills": {l["name"] for l in CATALOG["locations"] if l["kind"] == "kill"},
+        "Kills": {l["name"] for l in CATALOG["locations"] if l["kind"] in ("kill", "elite")},
+        "Elite Kills": {l["name"] for l in CATALOG["locations"] if l["kind"] == "elite"},
         "Monster Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_monsters", "special_monsters")},
         "Boss Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_bosses", "special_bosses")},
         "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
@@ -199,7 +200,7 @@ class RoR2ChallengesWorld(World):
                 return False
             if "grind" in tags and self.options.grind_challenges == self.options.grind_challenges.option_remove:
                 return False
-        elif location["kind"] == "kill":
+        elif location["kind"] in ("kill", "elite"):
             if location["category"] not in self.options.kill_checks.value:
                 return False
         elif location["kind"] == "use":
@@ -642,4 +643,7 @@ class RoR2ChallengesWorld(World):
             "locations": {l["key"]: l["id"] for l in self.included_locations},
             "items": {str(i["id"]): i["payload"] for i in CATALOG["items"]},
             "kill_bodies": {body: key for body, key in CATALOG["kill_bodies"].items() if key in included_kills},
+            # Elite kills: elite type -> the game's EliteDefs that count ("RoR2Content.Fire", ...).
+            "elites": {ident: defs for ident, defs in CATALOG["elites"].items()
+                       if f"elite:{ident}" in {l["key"] for l in self.included_locations}},
         }

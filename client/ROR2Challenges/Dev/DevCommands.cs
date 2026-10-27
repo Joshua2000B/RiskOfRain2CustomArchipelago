@@ -34,7 +34,7 @@ namespace ROR2Challenges.Dev
                       $"  archipelago: {Connection.ApConnection.Describe()}; bound to seed {store.BoundSeed ?? "(none)"}, slot {store.BoundSlot ?? "(none)"}\n" +
                       $"  challenges completed: {store.CompletedChallenges.Count}\n" +
                       $"  managed unlocks held: {UnlockGate.ManagedUnlocksOn(profile).Count}\n" +
-                      $"  first kills (bodies): {store.KilledBodies.Count}\n" +
+                      $"  first kills (bodies): {store.KilledBodies.Count}; elite types: {string.Join(", ", store.KilledElites)}\n" +
                       $"  wins: {wins}\n" +
                       $"  goal: {Connection.ApConnection.DescribeGoal()}\n" +
                       $"  scenes visited: {store.VisitedScenes.Count}; exploration still needs: {string.Join(", ", Connection.ApConnection.UnvisitedTargets())}\n" +
@@ -249,6 +249,15 @@ namespace ROR2Challenges.Dev
             if (!RequireActive()) return;
             for (var i = 0; i < args.Count; i++)
                 Tracking.KillTracker.Record(args.GetArgString(i));
+        }
+
+        [ConCommand(commandName = "ap_dev_elite", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): record first elite kills by the seed's elite id without playing, e.g. ap_dev_elite Fire Lunar")]
+        private static void CCElite(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            for (var i = 0; i < args.Count; i++)
+                Tracking.KillTracker.RecordElite(args.GetArgString(i));
         }
 
         [ConCommand(commandName = "ap_dev_visit", flags = ConVarFlags.None,
