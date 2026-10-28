@@ -154,8 +154,8 @@ requires: Stage 2
 
 === Environment: Treeborn Colony ===
 # tier 3, fixed tier, needs Seekers of the Storm; only through the green portal (a Halcyon Shrine's
-# on stage 2, or Reformed Altar's teleporter, and Reformed Altar needs a Halcyon Shrine too)
-requires: Prime Meridian OR (Stage 2 AND Halcyon Shrine)
+# on stage 2, or the one that always spawns on Reformed Altar)
+requires: Reformed Altar OR (Stage 2 AND Halcyon Shrine)
 
 === Environment: Abyssal Depths ===
 # tier 4
