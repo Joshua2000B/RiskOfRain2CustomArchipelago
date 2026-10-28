@@ -17,7 +17,6 @@ logic difficulty (compile_difficulties). Nodes are JSON lists:
     ["stage", n] / ["loop"]          some tier-n environment reachable / the loop
     ["prev_tier"]                    (environment entries) the tier before this environment's tier in the seed
     ["ending", id] / ["any_ending"] / ["accepted_ending"]
-    ["realms", n]                    at least n hidden realms reachable
     ["tier", a, b, n]                n, counting only spawn places / environments of seed tier a..b
     ["place", scene, min_stage, requires, unless]   a spawn place (DLC codes)
     ["void_camp"]                    a Void Seed camp
@@ -193,10 +192,6 @@ class Parser:
         if m:
             self.pos += m.end()
             return ["stage", int(m.group(1))]
-        m = re.match(r"Hidden Realms: (\d+)", rest)
-        if m:
-            self.pos += m.end()
-            return ["realms", int(m.group(1))]
         for phrase in self.vocabulary.phrases:
             if rest.startswith(phrase):
                 end = len(phrase)

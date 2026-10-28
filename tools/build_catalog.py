@@ -58,7 +58,7 @@ M2_REGISTRY = {
                   "win:Bandit2": 11204},
 }
 
-RULE_KEYS = ("survivor", "scenes", "events", "items", "min_realms", "kills", "spawns", "interactables", "void_camp",
+RULE_KEYS = ("survivor", "scenes", "events", "items", "kills", "spawns", "interactables", "void_camp",
              "interactables_any", "skill_items", "skill_items_any")
 
 # Default skill challenge trackers the client implements (client Challenges/SkillTrackers.cs): type ->

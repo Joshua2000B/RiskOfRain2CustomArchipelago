@@ -26,7 +26,6 @@
 #   Loop                       you can loop (reach stage 6)
 #   Ending: <id>               that ending is reachable (see Endings); Any Ending; Any Accepted Ending
 #   Kill: <monster>            that monster can be met (uses its kill block's spawn list)
-#   Hidden Realms: N           at least N hidden realms reachable
 #   start                      (environments only) a stage-1 environment
 #   <location name>            you can do that check (its whole block: requirements and spawn places),
 #                              e.g. Use Shrine of Chance, Repair Gunner Drone, Open Legendary Chest
@@ -329,9 +328,7 @@ requires: Sky Meadow
 
 === Cosmic Explorer ===
 # hand-written logic
-# This may need a different expression, it may be portals specifically, not just visiting hidden realms. Also, all portals?
-requires: Hidden Realms: 3
-tags: [verify]
+requires: 3 OF (Bazaar Between Time, A Moment, Fractured, Gilded Coast, Void Fields, Bulwark's Ambry, Conduit Canyon, Computational Exchange, Neural Sanctum)
 
 === Cut Down ===
 requires: -

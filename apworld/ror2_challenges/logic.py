@@ -83,7 +83,7 @@ class Logic:
         """Whether node can be met at all. envs: the environments assumed to exist (default: the seed's)."""
         envs = self.env_scenes if envs is None else envs
         kind = node[0]
-        if kind in ("true", "stage", "loop", "prev_tier", "realms"):
+        if kind in ("true", "stage", "loop", "prev_tier"):
             return True
         if kind == "and":
             return all(self.possible(child, envs) for child in node[1:])
@@ -213,10 +213,6 @@ class Logic:
         if kind == "accepted_ending":
             events = [f"Ending: {e}" for e in world.accepted_endings]
             return lambda state: state.has_any(events, player)
-        if kind == "realms":
-            count = node[1]
-            events = [env_event(env) for s, env in world.environments.items() if not world.tiers.get(s) and s != "moon2"]
-            return lambda state: sum(1 for event in events if state.has(event, player)) >= count
         if kind == "void_camp":
             if not self.possible(node):
                 return never

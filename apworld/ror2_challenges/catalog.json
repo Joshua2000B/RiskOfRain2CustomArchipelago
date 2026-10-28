@@ -13156,12 +13156,8 @@
    "kind": "challenge",
    "category": "general",
    "expansions": [],
-   "rules": {
-    "min_realms": 3
-   },
-   "tags": [
-    "verify"
-   ]
+   "rules": {},
+   "tags": []
   },
   {
    "key": "ach:VoidSurvivorClearGameHexes",
@@ -30649,8 +30645,40 @@
    },
    "ach:UseThreePortals": {
     "requires": [
-     "realms",
-     3
+     "count",
+     3,
+     [
+      "env",
+      "bazaar"
+     ],
+     [
+      "env",
+      "mysteryspace"
+     ],
+     [
+      "env",
+      "goldshores"
+     ],
+     [
+      "env",
+      "arena"
+     ],
+     [
+      "env",
+      "artifactworld"
+     ],
+     [
+      "env",
+      "conduitcanyon"
+     ],
+     [
+      "env",
+      "computationalexchange"
+     ],
+     [
+      "env",
+      "solusweb"
+     ]
     ],
     "spawns": null
    },
@@ -39737,28 +39765,37 @@
       [
        "and",
        [
-        "item",
-        "Interactable: Large Chest"
+        "or",
+        [
+         "loc",
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
        ],
        [
-        "item",
-        "Interactable: Legendary Chest"
+        "loc",
+        "use:LegendaryChest"
        ],
        [
-        "item",
-        "Interactable: Multishop Terminal (Common)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Uncommon)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Equipment)"
-       ],
-       [
-        "item",
-        "Interactable: Equipment Barrel"
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ],
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ]
        ]
       ]
      ]
@@ -39777,28 +39814,37 @@
       [
        "and",
        [
-        "item",
-        "Interactable: Large Chest"
+        "or",
+        [
+         "loc",
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
        ],
        [
-        "item",
-        "Interactable: Legendary Chest"
+        "loc",
+        "use:LegendaryChest"
        ],
        [
-        "item",
-        "Interactable: Multishop Terminal (Common)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Uncommon)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Equipment)"
-       ],
-       [
-        "item",
-        "Interactable: Equipment Barrel"
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ],
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ]
        ]
       ]
      ]
@@ -39817,28 +39863,37 @@
       [
        "and",
        [
-        "item",
-        "Interactable: Large Chest"
+        "or",
+        [
+         "loc",
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
        ],
        [
-        "item",
-        "Interactable: Legendary Chest"
+        "loc",
+        "use:LegendaryChest"
        ],
        [
-        "item",
-        "Interactable: Multishop Terminal (Common)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Uncommon)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Equipment)"
-       ],
-       [
-        "item",
-        "Interactable: Equipment Barrel"
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ],
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ]
        ]
       ]
      ]
@@ -39857,28 +39912,37 @@
       [
        "and",
        [
-        "item",
-        "Interactable: Large Chest"
+        "or",
+        [
+         "loc",
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
        ],
        [
-        "item",
-        "Interactable: Legendary Chest"
+        "loc",
+        "use:LegendaryChest"
        ],
        [
-        "item",
-        "Interactable: Multishop Terminal (Common)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Uncommon)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Equipment)"
-       ],
-       [
-        "item",
-        "Interactable: Equipment Barrel"
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ],
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ]
        ]
       ]
      ]
@@ -39904,28 +39968,37 @@
       [
        "and",
        [
-        "item",
-        "Interactable: Large Chest"
+        "or",
+        [
+         "loc",
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
        ],
        [
-        "item",
-        "Interactable: Legendary Chest"
+        "loc",
+        "use:LegendaryChest"
        ],
        [
-        "item",
-        "Interactable: Multishop Terminal (Common)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Uncommon)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Equipment)"
-       ],
-       [
-        "item",
-        "Interactable: Equipment Barrel"
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ],
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ]
        ]
       ]
      ]
@@ -39944,28 +40017,37 @@
       [
        "and",
        [
-        "item",
-        "Interactable: Large Chest"
+        "or",
+        [
+         "loc",
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
        ],
        [
-        "item",
-        "Interactable: Legendary Chest"
+        "loc",
+        "use:LegendaryChest"
        ],
        [
-        "item",
-        "Interactable: Multishop Terminal (Common)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Uncommon)"
-       ],
-       [
-        "item",
-        "Interactable: Multishop Terminal (Equipment)"
-       ],
-       [
-        "item",
-        "Interactable: Equipment Barrel"
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ],
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ]
        ]
       ]
      ]
@@ -49636,28 +49718,37 @@
      [
       "and",
       [
-       "item",
-       "Interactable: Large Chest"
+       "or",
+       [
+        "loc",
+        "use:LargeChest"
+       ],
+       [
+        "and",
+        [
+         "loc",
+         "use:MultishopCommon"
+        ],
+        [
+         "loc",
+         "use:MultishopUncommon"
+        ]
+       ]
       ],
       [
-       "item",
-       "Interactable: Legendary Chest"
+       "loc",
+       "use:LegendaryChest"
       ],
       [
-       "item",
-       "Interactable: Multishop Terminal (Common)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Uncommon)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Equipment)"
-      ],
-      [
-       "item",
-       "Interactable: Equipment Barrel"
+       "or",
+       [
+        "loc",
+        "use:MultishopEquipment"
+       ],
+       [
+        "loc",
+        "use:EquipmentBarrel"
+       ]
       ]
      ]
     ]
@@ -49673,28 +49764,37 @@
      [
       "and",
       [
-       "item",
-       "Interactable: Large Chest"
+       "or",
+       [
+        "loc",
+        "use:LargeChest"
+       ],
+       [
+        "and",
+        [
+         "loc",
+         "use:MultishopCommon"
+        ],
+        [
+         "loc",
+         "use:MultishopUncommon"
+        ]
+       ]
       ],
       [
-       "item",
-       "Interactable: Legendary Chest"
+       "loc",
+       "use:LegendaryChest"
       ],
       [
-       "item",
-       "Interactable: Multishop Terminal (Common)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Uncommon)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Equipment)"
-      ],
-      [
-       "item",
-       "Interactable: Equipment Barrel"
+       "or",
+       [
+        "loc",
+        "use:MultishopEquipment"
+       ],
+       [
+        "loc",
+        "use:EquipmentBarrel"
+       ]
       ]
      ]
     ]
@@ -49710,28 +49810,37 @@
      [
       "and",
       [
-       "item",
-       "Interactable: Large Chest"
+       "or",
+       [
+        "loc",
+        "use:LargeChest"
+       ],
+       [
+        "and",
+        [
+         "loc",
+         "use:MultishopCommon"
+        ],
+        [
+         "loc",
+         "use:MultishopUncommon"
+        ]
+       ]
       ],
       [
-       "item",
-       "Interactable: Legendary Chest"
+       "loc",
+       "use:LegendaryChest"
       ],
       [
-       "item",
-       "Interactable: Multishop Terminal (Common)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Uncommon)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Equipment)"
-      ],
-      [
-       "item",
-       "Interactable: Equipment Barrel"
+       "or",
+       [
+        "loc",
+        "use:MultishopEquipment"
+       ],
+       [
+        "loc",
+        "use:EquipmentBarrel"
+       ]
       ]
      ]
     ]
@@ -49747,28 +49856,37 @@
      [
       "and",
       [
-       "item",
-       "Interactable: Large Chest"
+       "or",
+       [
+        "loc",
+        "use:LargeChest"
+       ],
+       [
+        "and",
+        [
+         "loc",
+         "use:MultishopCommon"
+        ],
+        [
+         "loc",
+         "use:MultishopUncommon"
+        ]
+       ]
       ],
       [
-       "item",
-       "Interactable: Legendary Chest"
+       "loc",
+       "use:LegendaryChest"
       ],
       [
-       "item",
-       "Interactable: Multishop Terminal (Common)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Uncommon)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Equipment)"
-      ],
-      [
-       "item",
-       "Interactable: Equipment Barrel"
+       "or",
+       [
+        "loc",
+        "use:MultishopEquipment"
+       ],
+       [
+        "loc",
+        "use:EquipmentBarrel"
+       ]
       ]
      ]
     ]
@@ -49784,28 +49902,37 @@
      [
       "and",
       [
-       "item",
-       "Interactable: Large Chest"
+       "or",
+       [
+        "loc",
+        "use:LargeChest"
+       ],
+       [
+        "and",
+        [
+         "loc",
+         "use:MultishopCommon"
+        ],
+        [
+         "loc",
+         "use:MultishopUncommon"
+        ]
+       ]
       ],
       [
-       "item",
-       "Interactable: Legendary Chest"
+       "loc",
+       "use:LegendaryChest"
       ],
       [
-       "item",
-       "Interactable: Multishop Terminal (Common)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Uncommon)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Equipment)"
-      ],
-      [
-       "item",
-       "Interactable: Equipment Barrel"
+       "or",
+       [
+        "loc",
+        "use:MultishopEquipment"
+       ],
+       [
+        "loc",
+        "use:EquipmentBarrel"
+       ]
       ]
      ]
     ]
@@ -49821,28 +49948,37 @@
      [
       "and",
       [
-       "item",
-       "Interactable: Large Chest"
+       "or",
+       [
+        "loc",
+        "use:LargeChest"
+       ],
+       [
+        "and",
+        [
+         "loc",
+         "use:MultishopCommon"
+        ],
+        [
+         "loc",
+         "use:MultishopUncommon"
+        ]
+       ]
       ],
       [
-       "item",
-       "Interactable: Legendary Chest"
+       "loc",
+       "use:LegendaryChest"
       ],
       [
-       "item",
-       "Interactable: Multishop Terminal (Common)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Uncommon)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Equipment)"
-      ],
-      [
-       "item",
-       "Interactable: Equipment Barrel"
+       "or",
+       [
+        "loc",
+        "use:MultishopEquipment"
+       ],
+       [
+        "loc",
+        "use:EquipmentBarrel"
+       ]
       ]
      ]
     ]
@@ -49858,28 +49994,37 @@
      [
       "and",
       [
-       "item",
-       "Interactable: Large Chest"
+       "or",
+       [
+        "loc",
+        "use:LargeChest"
+       ],
+       [
+        "and",
+        [
+         "loc",
+         "use:MultishopCommon"
+        ],
+        [
+         "loc",
+         "use:MultishopUncommon"
+        ]
+       ]
       ],
       [
-       "item",
-       "Interactable: Legendary Chest"
+       "loc",
+       "use:LegendaryChest"
       ],
       [
-       "item",
-       "Interactable: Multishop Terminal (Common)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Uncommon)"
-      ],
-      [
-       "item",
-       "Interactable: Multishop Terminal (Equipment)"
-      ],
-      [
-       "item",
-       "Interactable: Equipment Barrel"
+       "or",
+       [
+        "loc",
+        "use:MultishopEquipment"
+       ],
+       [
+        "loc",
+        "use:EquipmentBarrel"
+       ]
       ]
      ]
     ]

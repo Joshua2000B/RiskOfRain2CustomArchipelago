@@ -171,8 +171,6 @@ def expression(rules, names, location):
     # With a Void Seed camp, the scenes are alternatives to it, so they go in the spawn list instead.
     if rules.get("scenes") and location["kind"] != "visit" and not rules.get("void_camp"):
         terms.append(any_of(sorted({names.scene(s) for s in rules["scenes"]})))
-    if rules.get("min_realms"):
-        terms.append(f"Hidden Realms: {rules['min_realms']}")
     for key in rules.get("kills", []):
         terms.append("Kill: " + names.kill.get(key, key))
     return " AND ".join(terms) if terms else "-"
@@ -382,7 +380,6 @@ HEADER = """\
 #   Loop                       you can loop (reach stage 6)
 #   Ending: <id>               that ending is reachable (see Endings); Any Ending; Any Accepted Ending
 #   Kill: <monster>            that monster can be met (uses its kill block's spawn list)
-#   Hidden Realms: N           at least N hidden realms reachable
 #   start                      (environments only) a stage-1 environment
 #
 # Spawn conditions: (after N stages) = at least N stages cleared; (with <DLC>) / (without <DLC>).

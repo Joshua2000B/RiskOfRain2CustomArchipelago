@@ -8,7 +8,6 @@
 #                                       stage-N environment), "Can Loop",
 #                                       "Ending: <ending id>", "Any Ending"
 #   items:    [unlockable, ...]       ALL of these Archipelago unlocks are needed (e.g. Items.Crowbar)
-#   min_realms: N                     at least N hidden realms reachable
 #   kills:    [body name, ...]        ALL of these monsters can be met (uses their kill-check logic)
 #   tags:     [online|monsoon|grind|long_run|luck|experimental|verify]
 #
@@ -269,7 +268,6 @@ achievements:
   RescueTreebot: {tags: [verify]}
   StayAlive1: {events: ["Reached Stage 4"], tags: [long_run]}
   SuicideHermitCrabs: {tags: [long_run]}
-  UseThreePortals: {min_realms: 3}
   UnlockFalseSon: {scenes: [meridian], tags: [verify]}
   ActivateChef: {scenes: [lemuriantemple], interactables: [WanderingChef]}
   ChampRushRitualCompleted: {scenes: [champrush], tags: [experimental]}

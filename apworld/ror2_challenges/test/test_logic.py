@@ -4,7 +4,7 @@ from ..world import CATALOG
 
 class TestDefaults(RoR2ChallengesTestBase):
     def test_default_survivors_need_no_survivor_item(self) -> None:
-        self.collect_by_name(["Environment: Commencement", "Environment: Sky Meadow", "Environment: Siren's Call",
+        self.collect_by_name(["Environment: Commencement", "Environment: Sky Meadow", "Environment: Abyssal Depths",
                               "Environment: Rallypoint Delta", "Environment: Wetland Aspect",
                               "Environment: Titanic Plains", "Environment: Distant Roost", "Environment: Verdant Falls"])
         self.assertTrue(self.can_reach_location("Win as Commando"))
@@ -22,7 +22,7 @@ class TestDefaults(RoR2ChallengesTestBase):
 
     def test_mithrix_needs_the_route_to_commencement(self) -> None:
         tiers = ["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
-                 "Environment: Siren's Call", "Environment: Sky Meadow"]
+                 "Environment: Abyssal Depths", "Environment: Sky Meadow"]
         self.collect_by_name(tiers)
         self.assertFalse(self.can_reach_location("Defeat Mithrix"))
         self.collect_by_name(["Environment: Commencement"])
@@ -30,7 +30,7 @@ class TestDefaults(RoR2ChallengesTestBase):
 
     def test_a_moment_whole_needs_mercenary_for_beads(self) -> None:
         self.collect_by_name(["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
-                              "Environment: Siren's Call", "Environment: Sky Meadow", "Environment: A Moment, Fractured",
+                              "Environment: Abyssal Depths", "Environment: Sky Meadow", "Environment: A Moment, Fractured",
                               "Environment: A Moment, Whole"])
         self.assertFalse(self.can_reach_location("Defeat Twisted Scavenger"))
         self.collect_by_name(["Survivor: Mercenary"])
@@ -215,7 +215,7 @@ class TestDLCAccessPaths(RoR2ChallengesTestBase):
 
 
 MITHRIX_ROUTE = ["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
-                 "Environment: Siren's Call", "Environment: Sky Meadow", "Environment: Commencement"]
+                 "Environment: Abyssal Depths", "Environment: Sky Meadow", "Environment: Commencement"]
 
 
 class TestBossHuntGoal(RoR2ChallengesTestBase):
