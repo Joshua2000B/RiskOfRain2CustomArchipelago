@@ -297,8 +297,13 @@ as sub-milestones like M10.
 
 - [ ] **In-game hints**: ask for hints from the game, and see the hints that point at your
       locations or items.
-- [ ] **Better notifications**: clearer messages for items sent and received (who, what, how
-      important), instead of plain chat lines.
+- [x] **Better notifications** (2026-10-27): an Archipelago log panel of its own (F6 opens the
+      scrollable history of 300 lines; closed, new lines show for 10 seconds), which also shows
+      the server's messages (items you send and receive, hints, chat, goals; `UI.ServerMessages`).
+      Received items get the game's own challenge popup with the item's icon, at most four
+      waiting, then "And N more". Completed challenges get their popup back (the game never
+      showed it, since they don't reach the profile). The mod's messages no longer go to the game's chat
+      (`UI.AlsoInChat` brings them back); check lines gave way to the server's "found"/"sent" lines.
 - [ ] **Location tracker**: a UI of the checks that are in logic right now (and maybe the rest),
       so you know what to go for.
 - [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and

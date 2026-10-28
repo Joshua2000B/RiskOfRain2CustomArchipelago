@@ -83,6 +83,10 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_traps` | Traps waiting to spring |
 | `ap_dev_trap <id>` | Dev: queue a trap without a server (`mountain`, `combat`, `pest_control`, `artifact`, `order`, `time_warp`, `heresy`, `hex`, `invalidation`) |
 | `ap_dev_deathlink [source]` | Dev: receive a DeathLink without a server (kills you as if `source` had died) |
+| `ap_log` | Open or close the Archipelago log (also F6) |
+| `ap_dev_popup <payload> [name]` | Dev: show an item popup without a server (e.g. `unlock:Characters.Mage Artificer`, `env:goolake`, `survivor:Huntress`) |
+| `ap_dev_log [count]` | Dev: add numbered test lines to the Archipelago log |
+| `ap_dev_screenshot` | Dev: save a screenshot to `BepInEx/config/ROR2Challenges/screenshots` (for checking UI in unattended tests) |
 | `ap_dev_exitpod` | Dev: leave the drop pod without a key press (unattended tests) |
 | `ap_restore_profile <profile file> confirm` | Restore a deleted profile from the newest backup (never overwrites) |
 

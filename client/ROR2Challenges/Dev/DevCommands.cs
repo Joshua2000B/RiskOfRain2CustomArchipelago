@@ -112,6 +112,48 @@ namespace ROR2Challenges.Dev
             Connection.DeathLinkBridge.Receive(args.Count > 0 ? args.GetArgString(0) : "Tester", "a test death");
         }
 
+        [ConCommand(commandName = "ap_log", flags = ConVarFlags.None, helpText = "Archipelago Challenges: open or close the Archipelago log (also F6).")]
+        private static void CCLog(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            UI.ApLog.Toggle();
+        }
+
+        [ConCommand(commandName = "ap_dev_popup", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): show an item popup without a server. ap_dev_popup <payload> [name] (e.g. unlock:Characters.Mage, env:goolake, survivor:Huntress)")]
+        private static void CCDevPopup(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count < 1)
+            {
+                Debug.Log("[AP] Usage: ap_dev_popup <payload> [name]");
+                return;
+            }
+            var payload = args.GetArgString(0);
+            UI.ApPopups.ItemReceived(args.Count > 1 ? args.GetArgString(1) : payload, payload, "from Tester <color=#a0a0a0>(Dev Location)</color>", true);
+        }
+
+        [ConCommand(commandName = "ap_dev_log", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): add numbered test lines to the Archipelago log. ap_dev_log [count]")]
+        private static void CCDevLog(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var count = args.Count > 0 ? args.GetArgInt(0) : 1;
+            for (var i = 1; i <= count; i++)
+                Notify.Chat($"Test line {i}: <color=#ee00ee>Bob</color> sent <color=#af99ef>Hookshot</color> to <color=#ee00ee>Tester</color> (<color=#00ff7f>Lake Hylia</color>)");
+        }
+
+        [ConCommand(commandName = "ap_dev_screenshot", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): save a screenshot to BepInEx/config/ROR2Challenges/screenshots (for automated tests).")]
+        private static void CCDevScreenshot(ConCommandArgs args)
+        {
+            var dir = System.IO.Path.Combine(BepInEx.Paths.ConfigPath, "ROR2Challenges", "screenshots");
+            System.IO.Directory.CreateDirectory(dir);
+            var path = System.IO.Path.Combine(dir, $"shot-{System.DateTime.Now:HHmmss}.png");
+            ScreenCapture.CaptureScreenshot(path);
+            Debug.Log($"[AP] Screenshot: {path}");
+        }
+
         [ConCommand(commandName = "ap_music", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list the randomized music (music randomization).")]
         private static void CCMusic(ConCommandArgs args)
         {

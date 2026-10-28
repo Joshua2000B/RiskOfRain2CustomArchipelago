@@ -4,6 +4,7 @@ using System.Linq;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
+using Archipelago.MultiClient.Net.Models;
 using Newtonsoft.Json.Linq;
 using RoR2;
 using RoR2.Stats;
@@ -56,8 +57,7 @@ namespace ROR2Challenges.Connection
             Interactables.InteractableGate.FirstUse += kind =>
             {
                 if (!IsConnected || !_locationIds.TryGetValue("use:" + kind, out var id) || _session.Locations.AllLocationsChecked.Contains(id)) return;
-                SendLocations("use:" + kind);
-                Notify.Chat($"Interactable check: <color=#7cf0ff>{_session.Locations.GetLocationNameFromId(id) ?? kind}</color>");
+                SendLocations("use:" + kind); // the server's message names it in the log
             };
             RunOutcomeTracker.SurvivorWon += (survivor, ending) =>
             {
@@ -78,7 +78,6 @@ namespace ROR2Challenges.Connection
                     && !_session.Locations.AllLocationsChecked.Contains(id))
                 {
                     SendLocations(key);
-                    Notify.Chat($"Visit check: <color=#7cf0ff>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
                 }
                 if (_explorationTargets.Any(t => t.Contains(scene))) ReportGoalProgress();
                 EvaluateGoal();
@@ -93,14 +92,12 @@ namespace ROR2Challenges.Connection
                 if (!IsConnected || !_killBodies.TryGetValue(body, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
                 if (_session.Locations.AllLocationsChecked.Contains(id)) return; // another body of the same monster
                 SendLocations(key);
-                Notify.Chat($"Kill check: <color=#ff7c7c>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
             };
             KillTracker.EliteKilledFirstTime += elite =>
             {
                 var key = "elite:" + elite;
                 if (!IsConnected || !_locationIds.TryGetValue(key, out var id) || _session.Locations.AllLocationsChecked.Contains(id)) return;
                 SendLocations(key);
-                Notify.Chat($"Kill check: <color=#ff7c7c>{_session.Locations.GetLocationNameFromId(id) ?? key}</color>");
             };
             ProfileGuard.Deactivated += profile => Disconnect("the Archipelago profile is no longer active");
         }
@@ -153,6 +150,7 @@ namespace ROR2Challenges.Connection
             _session = session;
             _goalSent = false;
             session.Items.ItemReceived += OnItemReceived;
+            ServerMessages.Attach(session);
             session.Locations.CheckedLocationsUpdated += _ => MainThread.Post(EvaluateGoal);
             session.Socket.SocketClosed += reason => MainThread.Post(() => OnSocketClosed(session, reason));
 
@@ -372,7 +370,6 @@ namespace ROR2Challenges.Connection
                     continue;
                 }
 
-                var from = item.Player?.Name;
                 if (payload.StartsWith("unlock:"))
                 {
                     var unlockable = payload.Substring("unlock:".Length);
@@ -380,37 +377,37 @@ namespace ROR2Challenges.Connection
                     if (!UnlockGate.Grant(unlockable, announce: false))
                         Log.Warning($"Could not grant unlockable {unlockable}.");
                     else if (!had)
-                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                        Announce(item, payload);
                 }
                 else if (payload.StartsWith("interactable:"))
                 {
                     if (Interactables.InteractableGate.Unlock(payload.Substring("interactable:".Length)))
-                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                        Announce(item, payload);
                 }
                 else if (payload.StartsWith("survivor:"))
                 {
                     if (SurvivorGate.Unlock(payload.Substring("survivor:".Length)))
-                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                        Announce(item, payload);
                 }
                 else if (payload.StartsWith("defskill:"))
                 {
                     if (SkillGate.Unlock(payload))
-                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                        Announce(item, payload);
                 }
                 else if (payload.StartsWith("env:"))
                 {
                     if (Stages.EnvironmentGate.Unlock(payload.Substring("env:".Length).Split(',')))
-                        Notify.Chat($"Received <color=#7cf0ff>{item.ItemDisplayName}</color>{(from != null ? $" from {from}" : "")}.");
+                        Announce(item, payload);
                 }
                 else if (payload.StartsWith("trap:") && isNew)
                 {
-                    Traps.TrapGate.Receive(payload.Substring("trap:".Length), item.ItemDisplayName, from);
+                    Traps.TrapGate.Receive(payload.Substring("trap:".Length), item.ItemDisplayName, item.Player?.Name);
                 }
                 else if (payload.StartsWith("coins:") && isNew)
                 {
                     var amount = uint.Parse(payload.Substring("coins:".Length));
                     AwardLunarCoins(amount);
-                    Notify.Chat($"Received <color=#7cf0ff>{amount} Lunar Coins</color>{(from != null ? $" from {from}" : "")}.");
+                    Announce(item, payload);
                 }
             }
             if (store.ItemsApplied != items.Count)
@@ -418,6 +415,16 @@ namespace ROR2Challenges.Connection
                 store.ItemsApplied = items.Count;
                 store.Save();
             }
+        }
+
+        /// <summary>A popup for a newly received item (the server's message puts it in the log).</summary>
+        private static void Announce(ItemInfo item, string payload)
+        {
+            var where = item.LocationId < 0 ? "" : $" <color=#a0a0a0>({item.LocationDisplayName})</color>";
+            var description = item.Player == null || item.Player.Slot == 0 ? "Starting inventory"
+                : item.Player.Slot == _session.ConnectionInfo.Slot ? "You found it" + where
+                : $"from {item.Player.Name}{where}";
+            UI.ApPopups.ItemReceived(item.ItemDisplayName, payload, description, item.Flags.HasFlag(ItemFlags.Advancement));
         }
 
         private static void AwardLunarCoins(uint amount)

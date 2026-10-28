@@ -109,7 +109,7 @@ Hooks, active only on the bound `Archipelago` profile:
 
 | Hook | Behavior |
 |---|---|
-| `On.RoR2.UserProfile.AddAchievement` | **Don't call `orig`** (so nothing goes to `achievementsList` or Steam; see the profile safety rules). Add the id to the progress file, send its location (`ach:<id>`), and post a chat line. |
+| `On.RoR2.UserProfile.AddAchievement` | **Don't call `orig`** (so nothing goes to `achievementsList` or Steam; see the profile safety rules). Add the id to the progress file, send its location (`ach:<id>`), add a log line, and show the game's challenge popup itself (`ApPopups.ChallengeCompleted`), since the game won't. |
 | `On.RoR2.UserProfile.HasAchievement` / `CanSeeAchievement` | Read from the progress file (see below for prerequisite visibility). |
 | `On.RoR2.Achievements.BaseAchievement.OnGranted` | **Skip `orig`.** Don't call `AddUnlockToken` or `CmdReportUnlock`, since the reward is now an AP item. If `challenge_lunar_coins` is on, still award `lunarCoinReward` through `CallCmdAwardLunarCoins`. Keep the child-activity handling. One subclass overrides `OnGranted` (`DroneTechDefeatVultureBossWhileAirborneAchievement`) and must be reviewed. |
 | Chat | "Challenge complete: X". Naming the item it sent, via `LocationScouts`, is planned for M12. |
@@ -236,14 +236,32 @@ means non-host players would also need to be on profiles named `Archipelago`.
 
 - **Connecting:** console commands (`ap_connect <server> <slot> [password]`, `ap_reconnect`,
   `ap_disconnect`). A connect panel in the menu is planned for M12.
-- **Chat:** a line for each check sent and item received, goal progress, traps, warnings.
-- **Console commands:** `ap_status`, `ap_survivors`, `ap_skills`, `ap_envs`, `ap_interactables`,
+- **Archipelago log** (`UI/ApLog`, M12): a panel of its own at the right edge, in the menus and
+  in runs (a `ScreenSpaceOverlay` canvas built in code, with the game's font). Closed, it shows
+  each new line for 10 seconds, like the chat; opened with F6 (config `UI.LogKey`) or `ap_log`,
+  it shows the last 300 lines and scrolls with the mouse wheel or Page Up/Down, keeping your place
+  as lines arrive. It holds the mod's own messages (goal progress, traps, warnings, DeathLink,
+  completed challenges; `UI.AlsoInChat` copies them to the game's chat too) and the server's
+  messages (`Connection/ServerMessages`, from MultiClient.Net's message log, in the server's
+  colors): by default (`UI.ServerMessages = Relevant`) items you send or receive, hints about
+  them, chat, server notices, goals and releases; `All` adds everyone's items and joins. Checks
+  have no line of their own any more: the server's "found"/"sent" line names the location.
+  Server messages also go to the BepInEx log as `Server: ...`.
+- **Item popups** (`UI/ApPopups`, M12): each newly received item gets the game's own challenge
+  popup (`Prefabs/UI/AchievementNotificationPanel`) with "Received <item>", who it came from and
+  where, and the item's icon (its challenge's icon for unlocks; portraits, stage previews, skill
+  icons and the lunar coin otherwise). They take turns with real challenge popups, one at a time;
+  at most four wait, the rest become one "And N more items" popup. A progression item plays the
+  challenge sound, others the pickup sound. Traps stay silent. Not on the game-over screen.
+  Completed challenges get the same popup the game would show (name, description, icon, sound),
+  since the game never sees them complete; custom challenges get one with their name.
+- **Console commands:** `ap_status`, `ap_log`, `ap_survivors`, `ap_skills`, `ap_envs`, `ap_interactables`,
   `ap_challenges`, `ap_unlocks`, `ap_music`, `ap_traps`, `ap_restore_profile`; dev-only:
   `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`, `ap_dev_deathlink`,
   `ap_dev_visit`, `ap_dev_seers`, `ap_dev_block` / `ap_dev_unblock`, `ap_dev_trap`,
-  `ap_dev_exitpod`, `ap_dump` (see [development](../development.md) for what each does).
+  `ap_dev_exitpod`, `ap_dev_popup`, `ap_dev_log`, `ap_dev_screenshot`, `ap_dump` (see [development](../development.md) for what each does).
 - **Planned (M12):** challenge-menu labels with each challenge's item, a location tracker,
-  in-game hints, better notifications.
+  in-game hints.
 
 ## Open technical checks (first spike, M1; kept for history)
 

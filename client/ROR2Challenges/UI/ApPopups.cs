@@ -1,0 +1,217 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using RoR2;
+using RoR2.UI;
+using ROR2Challenges.Safety;
+using TMPro;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+
+namespace ROR2Challenges.UI
+{
+    /// <summary>
+    /// Popups for received items and completed challenges (M12), made from the game's own challenge popup so they look and
+    /// animate the same, with the item's icon (its challenge's icon for unlocks). One at a time,
+    /// taking turns with real challenge popups; at most four wait, the rest become one "and N more"
+    /// popup (the log has them all). In the menus and in runs, not on the game-over screen.
+    /// </summary>
+    internal static class ApPopups
+    {
+        private const int MaxWaiting = 4;
+        private const string Header = "Archipelago";
+
+        private sealed class Popup
+        {
+            public string Title;
+            public string Description;
+            public AssetReferenceT<Sprite> IconReference;
+            public Sprite Icon;
+            public string Sound;
+        }
+
+        private static readonly Queue<Popup> Waiting = new Queue<Popup>();
+        private static int _overflow;
+        private static GameObject _prefab;
+        private static bool _loggedLayout;
+
+        private static readonly FieldInfo InstancesField =
+            typeof(AchievementNotificationPanel).GetField("instancesList", BindingFlags.NonPublic | BindingFlags.Static);
+
+        internal static void Install()
+        {
+            RoR2Application.onFixedUpdate += Tick;
+        }
+
+        /// <summary>A received item; payload is the seed's item payload ("unlock:...", "env:...", ...).</summary>
+        internal static void ItemReceived(string itemName, string payload, string description, bool progression)
+        {
+            var (reference, icon) = ItemIcons.For(payload);
+            Show(new Popup
+            {
+                Title = $"Received {itemName}",
+                Description = description,
+                IconReference = reference,
+                Icon = icon,
+                Sound = progression ? "Play_UI_achievementUnlock" : "Play_UI_item_pickup"
+            });
+        }
+
+        /// <summary>
+        /// A completed challenge: the popup the game itself would show (which the mod keeps from the game,
+        /// since the challenge never reaches the profile's achievement list).
+        /// </summary>
+        internal static void ChallengeCompleted(AchievementDef achievement) =>
+            Show(new Popup
+            {
+                Title = Language.GetString(achievement.nameToken),
+                Description = Language.GetString(achievement.descriptionToken),
+                IconReference = achievement.iconReference,
+                Icon = achievement.GetAchievedIcon(),
+                Sound = achievement.GetAchievementSoundString()
+            });
+
+        internal static void Message(string title, string description, Sprite icon = null) =>
+            Show(new Popup { Title = title, Description = description, Icon = icon ?? ItemIcons.Fallback, Sound = "Play_UI_achievementUnlock" });
+
+        private static void Show(Popup popup)
+        {
+            if (Waiting.Count >= MaxWaiting) _overflow++;
+            else Waiting.Enqueue(popup);
+        }
+
+        internal static void Clear()
+        {
+            Waiting.Clear();
+            _overflow = 0;
+        }
+
+        private static void Tick()
+        {
+            if (Waiting.Count == 0 && _overflow == 0) return;
+            if (!ProfileGuard.IsActive || GameOverController.instance)
+                return;
+            var canvas = UserCanvas();
+            if (!canvas || InstancesField?.GetValue(null) is List<AchievementNotificationPanel> open && open.Any(p => p && p.transform.parent == canvas.transform))
+                return;
+            if (!_prefab) _prefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/UI/AchievementNotificationPanel");
+            if (!_prefab) return;
+
+            Popup popup;
+            if (Waiting.Count > 0) popup = Waiting.Dequeue();
+            else
+            {
+                popup = new Popup
+                {
+                    Title = $"And {_overflow} more",
+                    Description = $"The Archipelago log ({ApLog.KeyName}) has them all.",
+                    Icon = ItemIcons.Fallback,
+                    Sound = "Play_UI_item_pickup"
+                };
+                _overflow = 0;
+            }
+            Display(canvas, popup);
+        }
+
+        private static void Display(Canvas canvas, Popup popup)
+        {
+            var panel = Object.Instantiate(_prefab, canvas.transform).GetComponent<AchievementNotificationPanel>();
+            if (!_loggedLayout)
+            {
+                _loggedLayout = true;
+                Log.Debug("Popup texts: " + string.Join(", ", panel.GetComponentsInChildren<TextMeshProUGUI>(true)
+                    .Select(t => $"{t.name}=\"{t.text}\"")));
+            }
+            // The header line ("Challenge Completed!" or similar) is the one text that isn't the name,
+            // the description or the reward.
+            foreach (var language in panel.GetComponentsInChildren<LanguageTextMeshController>(true))
+            {
+                var text = language.GetComponent<TextMeshProUGUI>();
+                if (text == panel.achievementName || text == panel.achievementDescription || text == panel.rewardAmount) continue;
+                language.enabled = false;
+                if (text) text.text = Header;
+            }
+            panel.achievementName.text = popup.Title;
+            panel.achievementDescription.text = popup.Description;
+            if (panel.rewardArea) panel.rewardArea.SetActive(false);
+            // A direct sprite wins over the address, so the fallback only applies when there is no address.
+            var hasReference = popup.IconReference != null && popup.IconReference.RuntimeKeyIsValid();
+            var icon = popup.Icon ? popup.Icon : hasReference ? null : ItemIcons.Fallback;
+            if (panel.asyncIconImage) panel.asyncIconImage.SetAssetOrDirectReference(hasReference ? popup.IconReference : null, icon);
+            else if (panel.achievementIconImage && icon) panel.achievementIconImage.sprite = icon;
+            if (popup.Sound != null) Util.PlaySound(popup.Sound, RoR2Application.instance.gameObject);
+        }
+
+        /// <summary>The canvas the game shows its own challenge popups on.</summary>
+        private static Canvas UserCanvas()
+        {
+            var user = LocalUserManager.GetFirstLocalUser();
+            if (user == null) return null;
+            if (!Run.instance) return RoR2Application.instance ? RoR2Application.instance.mainCanvas : null;
+            var hud = user.cameraRigController ? user.cameraRigController.hud : null;
+            return hud ? hud.mainContainerCanvas : null;
+        }
+    }
+
+    /// <summary>Icons for the seed's item payloads.</summary>
+    internal static class ItemIcons
+    {
+        private static Sprite _fallback;
+        private static readonly Dictionary<Texture, Sprite> FromTextures = new Dictionary<Texture, Sprite>();
+
+        internal static Sprite Fallback => _fallback
+            ? _fallback
+            : _fallback = LegacyResourcesAPI.Load<Sprite>("Textures/AchievementIcons/texPlaceholderAchievement");
+
+        internal static (AssetReferenceT<Sprite> Reference, Sprite Icon) For(string payload)
+        {
+            try
+            {
+                if (payload.StartsWith("unlock:"))
+                {
+                    var achievement = AchievementManager.GetAchievementDefFromUnlockable(payload.Substring("unlock:".Length));
+                    if (achievement != null) return (achievement.iconReference, achievement.GetAchievedIcon());
+                }
+                else if (payload.StartsWith("survivor:"))
+                {
+                    var name = payload.Substring("survivor:".Length);
+                    var survivor = SurvivorCatalog.allSurvivorDefs.FirstOrDefault(s => s && s.cachedName == name);
+                    var body = survivor && survivor.bodyPrefab ? survivor.bodyPrefab.GetComponent<CharacterBody>() : null;
+                    if (body) return (null, ToSprite(body.portraitIcon));
+                }
+                else if (payload.StartsWith("defskill:"))
+                    return (null, Unlocks.SkillGate.Icon(payload));
+                else if (payload.StartsWith("env:"))
+                {
+                    var scene = SceneCatalog.FindSceneDef(payload.Substring("env:".Length).Split(',')[0]);
+                    if (scene) return (null, ToSprite(Preview(scene)));
+                }
+                else if (payload.StartsWith("coins:"))
+                    return (null, PickupCatalog.FindPickupIndex(RoR2Content.MiscPickups.LunarCoin.miscPickupIndex).pickupDef?.iconSprite);
+            }
+            catch (System.Exception e)
+            {
+                Log.Debug($"No icon for {payload}: {e.Message}");
+            }
+            return (null, null);
+        }
+
+        private static Texture Preview(SceneDef scene)
+        {
+            if (scene.previewTextureReference != null && scene.previewTextureReference.RuntimeKeyIsValid())
+                return Addressables.LoadAssetAsync<Texture>(scene.previewTextureReference).WaitForCompletion();
+#pragma warning disable CS0618 // older scenes still set the direct texture
+            return scene.previewTexture;
+#pragma warning restore CS0618
+        }
+
+        private static Sprite ToSprite(Texture texture)
+        {
+            if (!(texture is Texture2D texture2D)) return null;
+            if (FromTextures.TryGetValue(texture, out var sprite) && sprite) return sprite;
+            sprite = Sprite.Create(texture2D, new Rect(0f, 0f, texture2D.width, texture2D.height), new Vector2(0.5f, 0.5f));
+            FromTextures[texture] = sprite;
+            return sprite;
+        }
+    }
+}

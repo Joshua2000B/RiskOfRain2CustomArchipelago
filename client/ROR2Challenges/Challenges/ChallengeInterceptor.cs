@@ -70,6 +70,7 @@ namespace ROR2Challenges.Challenges
             var def = AchievementManager.GetAchievementDef(achievementName);
             var displayName = def != null ? Language.GetString(def.nameToken) : achievementName;
             Notify.Chat($"Challenge complete: <color=#ffd34d>{displayName}</color>");
+            if (def != null) UI.ApPopups.ChallengeCompleted(def);
             ChallengeCompleted?.Invoke(achievementName);
         }
 

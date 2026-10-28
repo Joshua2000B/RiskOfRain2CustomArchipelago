@@ -72,6 +72,8 @@ namespace ROR2Challenges
             NextStageChoice.Install();
             ExpansionCheck.Install();
             ApConnection.Install();
+            UI.ApLog.Install();
+            UI.ApPopups.Install();
             DeathLinkBridge.Install();
             ApConnection.AllowNonBlankProfile = () => _allowNonBlankProfile.Value;
             ProfileGuard.Activated += OnArchipelagoProfileActivated;
@@ -126,6 +128,9 @@ namespace ROR2Challenges
                 "Console commands (separated by ';') to run once the Archipelago profile is active. For automated testing.");
             _dumpPath = Config.Bind("Dev", "DumpPath", "",
                 "Where the dump is written. Empty means BepInEx/config/ROR2Challenges/dump/game_dump.json.");
+            UI.ApLog.BindConfig(Config);
+            Notify.BindConfig(Config);
+            ServerMessages.BindConfig(Config);
         }
 
         private static void SaveSystem_LoadUserProfiles(On.RoR2.SaveSystem.orig_LoadUserProfiles orig, SaveSystem self)

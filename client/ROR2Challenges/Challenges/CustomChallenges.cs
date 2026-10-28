@@ -146,6 +146,7 @@ namespace ROR2Challenges.Challenges
             if (!store.CompletedCustom.Add(key)) return;
             store.Save();
             Notify.Chat($"Challenge complete: <color=#ffd34d>{spec.Name}</color>");
+            UI.ApPopups.Message(spec.Name, spec.Description ?? "");
             Completed?.Invoke(key);
         }
 

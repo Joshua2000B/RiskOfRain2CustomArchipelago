@@ -85,14 +85,23 @@ namespace ROR2Challenges.Unlocks
             return true;
         }
 
-        /// <summary>Puts the stand-in unlockables on the seed's skill variants.</summary>
-        private static void Apply()
+        /// <summary>The icon of a default skill item's (first) skill, for its popup.</summary>
+        internal static Sprite Icon(string key)
         {
-            Remove();
             var store = Store;
-            if (store == null || store.DefaultSkills.Count == 0) return;
-            // Family names come from the survivors' own skill slots (as in the game dump); other bodies
-            // can reuse a name (FalseSonBossSpecialFamily), so all families by name would clash.
+            if (store == null || !store.DefaultSkills.TryGetValue(key, out var variants) || variants.Count == 0) return null;
+            var variant = variants[0];
+            return SurvivorFamilies().TryGetValue(variant.Family, out var family) && variant.Index < family.variants.Length
+                ? family.variants[variant.Index].skillDef?.icon
+                : null;
+        }
+
+        /// <summary>
+        /// Skill families by name. The names come from the survivors' own skill slots (as in the game
+        /// dump); other bodies can reuse a name (FalseSonBossSpecialFamily), so all families by name would clash.
+        /// </summary>
+        private static Dictionary<string, SkillFamily> SurvivorFamilies()
+        {
             var families = new Dictionary<string, SkillFamily>(StringComparer.Ordinal);
             foreach (var survivor in SurvivorCatalog.allSurvivorDefs)
             {
@@ -103,6 +112,16 @@ namespace ROR2Challenges.Unlocks
                         families[((ScriptableObject)slot.skillFamily).name] = slot.skillFamily;
                 }
             }
+            return families;
+        }
+
+        /// <summary>Puts the stand-in unlockables on the seed's skill variants.</summary>
+        private static void Apply()
+        {
+            Remove();
+            var store = Store;
+            if (store == null || store.DefaultSkills.Count == 0) return;
+            var families = SurvivorFamilies();
             foreach (var pair in store.DefaultSkills)
             {
                 UnlockableDef def = null;
