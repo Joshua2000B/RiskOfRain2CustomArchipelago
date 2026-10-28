@@ -34326,14 +34326,21 @@
     "prev_tier"
    ],
    "habitat": [
-    "and",
+    "or",
     [
-     "stage",
-     2
+     "env",
+     "meridian"
     ],
     [
-     "item",
-     "Interactable: Halcyon Shrine"
+     "and",
+     [
+      "stage",
+      2
+     ],
+     [
+      "item",
+      "Interactable: Halcyon Shrine"
+     ]
     ]
    ],
    "dampcavesimple": [
@@ -34512,8 +34519,22 @@
     "computationalexchange"
    ],
    "meridian": [
-    "env",
-    "habitat"
+    "or",
+    [
+     "env",
+     "habitat"
+    ],
+    [
+     "and",
+     [
+      "stage",
+      3
+     ],
+     [
+      "item",
+      "Interactable: Halcyon Shrine"
+     ]
+    ]
    ],
    "solutionalhaunt": [
     "or",

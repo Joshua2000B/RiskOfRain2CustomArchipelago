@@ -183,11 +183,11 @@ class TestDLCAccessPaths(RoR2ChallengesTestBase):
     def reach(self, region: str) -> bool:
         return self.multiworld.state.can_reach_region(region, self.player)
 
-    def test_prime_meridian_from_treeborn_colony(self) -> None:
-        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Rallypoint Delta",
-                              "Environment: Prime Meridian"])
+    def test_prime_meridian_from_any_stage_three(self) -> None:
+        # Without interactable shuffle the Halcyon Shrine (green portal) is always there.
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Prime Meridian"])
         self.assertFalse(self.reach("Prime Meridian"))
-        self.collect_by_name(["Environment: Treeborn Colony"])
+        self.collect_by_name(["Environment: Rallypoint Delta"])
         self.assertTrue(self.reach("Prime Meridian"))
 
     def test_celestial_portal_on_stage_three_after_looping(self) -> None:
@@ -727,3 +727,10 @@ class TestGreenPortalStages(RoR2ChallengesTestBase):
         self.assertFalse(self.can_reach_location("Visit Reformed Altar"))
         self.collect_by_name(["Interactable: Halcyon Shrine"])
         self.assertTrue(self.can_reach_location("Visit Reformed Altar"))
+
+    def test_prime_meridian_from_any_stage_3_with_the_halcyon_shrine(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct",
+                              "Environment: Rallypoint Delta", "Environment: Prime Meridian"])
+        self.assertFalse(self.can_reach_location("Visit Prime Meridian"))
+        self.collect_by_name(["Interactable: Halcyon Shrine"])
+        self.assertTrue(self.can_reach_location("Visit Prime Meridian"))

@@ -155,7 +155,7 @@ requires: Stage 2
 === Environment: Treeborn Colony ===
 # tier 3, fixed tier, needs Seekers of the Storm; only through the green portal (a Halcyon Shrine's
 # on stage 2, or Reformed Altar's teleporter, and Reformed Altar needs a Halcyon Shrine too)
-requires: Stage 2 AND Halcyon Shrine
+requires: Prime Meridian OR (Stage 2 AND Halcyon Shrine)
 
 === Environment: Abyssal Depths ===
 # tier 4
@@ -224,8 +224,9 @@ requires: (Stage 2 AND Altar of Gold) OR (Stage 4 AND Halcyon Shrine) OR (Halcyo
 requires: Computational Exchange
 
 === Environment: Prime Meridian ===
-# hidden realm / special, needs Seekers of the Storm
-requires: Treeborn Colony
+# hidden realm / special, needs Seekers of the Storm; the green portal on any stage 3 with a
+# Halcyon Shrine, or Treeborn Colony's teleporter
+requires: Treeborn Colony OR (Stage 3 AND Halcyon Shrine)
 
 === Environment: Solutional Haunt ===
 # hidden realm / special, needs Alloyed Collective

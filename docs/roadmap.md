@@ -289,7 +289,9 @@ becomes the source of truth for logic.
 - [x] Green-portal stages (2026-10-28): the teleporter's fallback could take you to Reformed Altar
       (it's flagged valid for random selection, but no teleporter leads there); the fallback now
       only picks stages in a destination list. Treeborn Colony's logic now needs the Halcyon
-      Shrine, like Reformed Altar's.
+      Shrine, like Reformed Altar's (`Prime Meridian OR (Stage 2 AND Halcyon Shrine)`), and Prime
+      Meridian is also reached from any stage 3 with one (`Treeborn Colony OR (Stage 3 AND Halcyon
+      Shrine)`).
 - [ ] Clear the remaining `verify` and `experimental` tags (user, in progress since 2026-10-27):
       the custom challenges, the kill checks, the DLC paths.
 
