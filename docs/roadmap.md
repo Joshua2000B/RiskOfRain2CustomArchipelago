@@ -304,7 +304,11 @@ as sub-milestones like M10.
 - [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and
       mark challenges that aren't in the seed.
 - [ ] **Connect panel** in the menu instead of console commands (left over from M3).
-- [ ] **DeathLink** (option; maybe with a grace setting, e.g. a death only every N received).
+- [x] **DeathLink** (2026-10-27, option `death_link`): a run that ends on a Defeat screen sends a
+      death (with the killer and stage as the cause); a revive, a win or N'kuhana's sacrifice
+      sends nothing. A received death kills you at once, with a death quote naming who you
+      followed (seven variations, on the game-over screen and in chat); a revive still saves you,
+      and a run lost that way sends nothing back. `ap_dev_deathlink` simulates one.
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, goal progress on the HUD,
       TrapLink (trading traps with other games), a PopTracker pack.
 

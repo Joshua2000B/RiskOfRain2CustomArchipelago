@@ -30,6 +30,12 @@ Up to three parts, each optional, and all enabled parts must be done:
 
 Visiting each environment for the first time can also be a check.
 
+## Is there DeathLink?
+
+Yes (`death_link`). A run that ends on a Defeat screen kills everyone else with DeathLink; a
+revive, a win or offering yourself to N'kuhana doesn't. When someone else dies, so do you, at
+once (a revive still saves you).
+
 ## How strict is the logic?
 
 `logic_difficulty: normal` (default) only expects a win once you can fill every skill slot and,

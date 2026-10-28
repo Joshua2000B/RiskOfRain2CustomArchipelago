@@ -36,6 +36,7 @@ namespace ROR2Challenges.Connection
         private static HashSet<string> _acceptedEndings = new HashSet<string>();
         private static Dictionary<string, string> _killBodies = new Dictionary<string, string>();
         private static bool _goalSent;
+        private static bool _deathLink;
 
         /// <summary>Allows binding a profile that already has gameplay stats. Dev testing only.</summary>
         internal static Func<bool> AllowNonBlankProfile = () => false;
@@ -156,6 +157,7 @@ namespace ROR2Challenges.Connection
             session.Socket.SocketClosed += reason => MainThread.Post(() => OnSocketClosed(session, reason));
 
             Notify.Chat($"Connected to Archipelago as <color=#ffd34d>{slot}</color>.");
+            DeathLinkBridge.Attach(session, slot, _deathLink);
             ApplyReceivedItems();
             ResendAllChecks(profile);
             EvaluateGoal();
@@ -167,6 +169,7 @@ namespace ROR2Challenges.Connection
             var session = _session;
             _session = null;
             session.Items.ItemReceived -= OnItemReceived;
+            DeathLinkBridge.Detach();
             TryClose(session);
             if (reason != null) Notify.Chat($"Disconnected from Archipelago: {reason}.");
         }
@@ -187,6 +190,7 @@ namespace ROR2Challenges.Connection
         {
             if (!ReferenceEquals(session, _session)) return;
             _session = null;
+            DeathLinkBridge.Detach();
             Notify.Chat($"Lost connection to Archipelago ({reason}). Use ap_reconnect to reconnect; progress made meanwhile is sent then.");
         }
 
@@ -264,6 +268,8 @@ namespace ROR2Challenges.Connection
                     ? ((JObject)elites).Properties().ToDictionary(p => p.Name, p => ((JArray)p.Value).Values<string>().ToList())
                     : new Dictionary<string, List<string>>());
                 ChallengeInterceptor.AwardLunarCoins = Convert.ToBoolean(slotData["challenge_lunar_coins"]);
+                // DeathLink (M12); missing in older seeds.
+                _deathLink = slotData.TryGetValue("death_link", out var deathLink) && Convert.ToBoolean(deathLink);
                 Stages.EnvironmentGate.Configure(((JArray)slotData["gated_scenes"]).Values<string>());
                 ExpansionCheck.Configure(((JArray)slotData["enabled_expansions"]).Values<string>());
                 SurvivorGate.Configure(((JArray)slotData["gated_survivors"]).Values<string>());

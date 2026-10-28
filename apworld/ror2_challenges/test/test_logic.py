@@ -28,6 +28,9 @@ class TestDefaults(RoR2ChallengesTestBase):
         self.collect_by_name(["Environment: Commencement"])
         self.assertTrue(self.can_reach_location("Defeat Mithrix"))
 
+    def test_death_link_is_off(self) -> None:
+        self.assertFalse(self.world.fill_slot_data()["death_link"])
+
     def test_a_moment_whole_needs_mercenary_for_beads(self) -> None:
         self.collect_by_name(["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
                               "Environment: Abyssal Depths", "Environment: Sky Meadow", "Environment: A Moment, Fractured",
@@ -699,3 +702,10 @@ class TestNormalLogicWithSkillLock(RoR2ChallengesTestBase):
         self.collect_by_name(["Skill: Commando - Phase Round", "Skill: Commando - Tactical Dive",
                               "Skill: Commando - Suppressive Fire"])
         self.assertTrue(self.can_reach_location("Win as Commando"))
+
+
+class TestDeathLink(RoR2ChallengesTestBase):
+    options = {"death_link": True}
+
+    def test_slot_data_turns_it_on(self) -> None:
+        self.assertTrue(self.world.fill_slot_data()["death_link"])

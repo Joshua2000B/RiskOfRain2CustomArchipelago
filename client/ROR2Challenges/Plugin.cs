@@ -72,6 +72,7 @@ namespace ROR2Challenges
             NextStageChoice.Install();
             ExpansionCheck.Install();
             ApConnection.Install();
+            DeathLinkBridge.Install();
             ApConnection.AllowNonBlankProfile = () => _allowNonBlankProfile.Value;
             ProfileGuard.Activated += OnArchipelagoProfileActivated;
 

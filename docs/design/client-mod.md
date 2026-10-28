@@ -166,6 +166,18 @@ from the checked `win:` locations, final bosses from the first kills, exploratio
 visits). Then send `StatusUpdate(ClientGoal)`. The goal is also re-evaluated on every connect,
 and `ap_status` shows its progress.
 
+## DeathLink (`DeathLinkBridge`)
+
+With `death_link` on, the connection enables MultiClient.Net's DeathLink service.
+`Run.onClientGameOverGlobal`: an ending that isn't a win and isn't `CRSacrificeEndingBad`
+(offering yourself to N'kuhana too early) is a Defeat screen, so a death is sent, with the killer
+and stage from the run report as its cause. The game only ends a run once nobody can revive, so a
+revive sends nothing. A received death (handled on the main thread) waits for a living body in a
+run, then `HealthComponent.Suicide()`; outside a run it is ignored. That death's quote is
+replaced (`GlobalEventManager.OnPlayerCharacterDeath`): a token `ROR2CHALLENGES_DEATHLINK` (and
+`_2P`) is set to a random variation naming the source, used for the chat line and the game-over
+screen's final message. A run lost to a received death sends nothing back; a revive clears that.
+
 ## Environment gating (`EnvironmentGate`)
 
 Reimplemented from the ideas in the existing mod's `StageBlockerHandler` (not copied; see the
@@ -227,7 +239,7 @@ means non-host players would also need to be on profiles named `Archipelago`.
 - **Chat:** a line for each check sent and item received, goal progress, traps, warnings.
 - **Console commands:** `ap_status`, `ap_survivors`, `ap_skills`, `ap_envs`, `ap_interactables`,
   `ap_challenges`, `ap_unlocks`, `ap_music`, `ap_traps`, `ap_restore_profile`; dev-only:
-  `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`,
+  `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`, `ap_dev_deathlink`,
   `ap_dev_visit`, `ap_dev_seers`, `ap_dev_block` / `ap_dev_unblock`, `ap_dev_trap`,
   `ap_dev_exitpod`, `ap_dump` (see [development](../development.md) for what each does).
 - **Planned (M12):** challenge-menu labels with each challenge's item, a location tracker,

@@ -31,7 +31,7 @@ namespace ROR2Challenges.Dev
                 : $"{store.UnlockedScenes.Count} of {store.GatedScenes.Count} scenes unlocked (ap_envs lists them)";
             var wins = string.Join(", ", store.SurvivorWins.Select(w => $"{w.Survivor} ({w.Ending})"));
             Debug.Log($"[AP] Active profile {profile.name} ({profile.fileName}). Backup: {ProfileBackup.CurrentBackupDir}\n" +
-                      $"  archipelago: {Connection.ApConnection.Describe()}; bound to seed {store.BoundSeed ?? "(none)"}, slot {store.BoundSlot ?? "(none)"}\n" +
+                      $"  archipelago: {Connection.ApConnection.Describe()}; DeathLink {(Connection.DeathLinkBridge.Enabled ? "on" : "off")}; bound to seed {store.BoundSeed ?? "(none)"}, slot {store.BoundSlot ?? "(none)"}\n" +
                       $"  challenges completed: {store.CompletedChallenges.Count}\n" +
                       $"  managed unlocks held: {UnlockGate.ManagedUnlocksOn(profile).Count}\n" +
                       $"  first kills (bodies): {store.KilledBodies.Count}; elite types: {string.Join(", ", store.KilledElites)}\n" +
@@ -102,6 +102,14 @@ namespace ROR2Challenges.Dev
             }
             Traps.TrapGate.DevQueue(args.GetArgString(0));
             Debug.Log($"[AP] Queued trap {args.GetArgString(0)}.");
+        }
+
+        [ConCommand(commandName = "ap_dev_deathlink", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): receive a DeathLink without a server. ap_dev_deathlink [source]")]
+        private static void CCDevDeathLink(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            Connection.DeathLinkBridge.Receive(args.Count > 0 ? args.GetArgString(0) : "Tester", "a test death");
         }
 
         [ConCommand(commandName = "ap_music", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list the randomized music (music randomization).")]

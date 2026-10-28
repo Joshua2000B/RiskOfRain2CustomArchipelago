@@ -628,6 +628,7 @@ class RoR2ChallengesWorld(World):
             "accepted_endings": [ending_defs[e] for e in self.accepted_endings],
             "environment_shuffle": bool(self.options.environment_shuffle),
             "challenge_lunar_coins": bool(self.options.challenge_lunar_coins),
+            "death_link": bool(self.options.death_link),
             "gated_scenes": gated_scenes,
             "locations": {l["key"]: l["id"] for l in self.included_locations},
             "items": {str(i["id"]): i["payload"] for i in CATALOG["items"]},

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, DefaultOnToggle, OptionCounter, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, DefaultOnToggle, OptionCounter, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle
 
 # Trap item names (data/logic_overrides.yaml "traps"; a test checks they match the catalog).
 TRAP_NAMES = ["Mountain Trap", "Combat Trap", "Pest Control", "Artifact Trap", "Order Trap", "Time Warp",
@@ -332,6 +332,12 @@ class ChallengeLunarCoins(DefaultOnToggle):
     display_name = "Challenge Lunar Coins"
 
 
+class ChallengesDeathLink(DeathLink):
+    """When a run ends on a Defeat screen, everyone else with DeathLink dies; when one of them dies, so
+    do you, at once. A revive (Dio's Best Friend, ...) keeps the run going, so it sends nothing, and
+    neither do endings that aren't deaths (wins, and offering yourself to N'kuhana)."""
+
+
 @dataclass
 class RoR2ChallengesOptions(PerGameCommonOptions):
     dlc_survivors_of_the_void: DLCSurvivorsOfTheVoid
@@ -364,6 +370,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
     challenge_lunar_coins: ChallengeLunarCoins
+    death_link: ChallengesDeathLink
 
 
 option_groups = [
@@ -376,6 +383,7 @@ option_groups = [
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
     OptionGroup("Difficulty", [DefaultDifficulty, EclipseDifficulties, ForcedDifficulty, LogicDifficulty]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights]),
+    OptionGroup("Multiworld", [ChallengesDeathLink]),
     OptionGroup("Cosmetic", [MusicRandomization]),
 ]
 

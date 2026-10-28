@@ -223,7 +223,7 @@ Changed from the draft:
 - Stage variants (Titanic Plains 2, Viscous Falls, …) share their base environment's item, so
   there's no `stage_variants` option.
 - `starting_survivors` arrived in M4, together with the custom survivor challenges.
-- `death_link` is deferred. `logic_difficulty` arrived in M11 (2026-10-27).
+- `logic_difficulty` arrived in M11 and `death_link` in M12 (both 2026-10-27).
 
 ### Logic as built
 
