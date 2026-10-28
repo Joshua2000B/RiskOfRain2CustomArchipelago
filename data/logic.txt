@@ -67,7 +67,7 @@
 === Define: Can Win ===
 # What a run needs to be winnable at all (endings and final boss kills use it). Interactables are free
 # without interactable shuffle. Hard: normal chests only, which interactable shuffle never locks.
-requires: Large Chest AND Legendary Chest AND Multishop Terminal (Common) AND Multishop Terminal (Uncommon) AND Multishop Terminal (Equipment) AND Equipment Barrel
+requires: (Large Chest OR (Multishop Terminal (Common) AND Multishop Terminal (Uncommon))) AND Legendary Chest AND (Multishop Terminal (Equipment) OR Equipment Barrel)
 requires (hard): -
 
 === Define: Any Drone ===
