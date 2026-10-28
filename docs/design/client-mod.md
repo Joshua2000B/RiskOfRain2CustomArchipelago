@@ -250,8 +250,10 @@ means non-host players would also need to be on profiles named `Archipelago`.
 - **Goal objectives** (`UI/GoalObjectives`, M12): each enabled goal part is a line in the HUD's
   objective panel (`ObjectivePanelController.collectObjectiveSources`, one source object per part,
   progress from `ApConnection.GoalProgress` every half second), kept below the game's own
-  objectives and checked off when done. While any active `GenericObjectiveProvider` is glitched
-  (the Solus Wing's last phase), ours are glitched the same way: 15% of the characters swapped
+  objectives and checked off when done. During the Solus Wing's last phase (the panel's own test:
+  `SolutionalHauntReferences` has Solus Wing members left and its `desperationManager` is in
+  desperation, which is when the panel shows the glitched "YOU WILL NOT LEAVE ALIVE"), or while a
+  `GenericObjectiveProvider` is glitched, ours are glitched the same way: 15% of the characters swapped
   for symbols, redone every 0.06-0.3 s. Only while connected.
 - **Item popups** (`UI/ApPopups`, M12): each newly received item gets the game's own challenge
   popup (`Prefabs/UI/AchievementNotificationPanel`) with "Received <item>", who it came from and

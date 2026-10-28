@@ -10,9 +10,9 @@ namespace ROR2Challenges.UI
 {
     /// <summary>
     /// Goal progress in the HUD's objective panel (M12), one line per enabled goal part, below the
-    /// game's own objectives, checked off when done. While the game shows a glitched objective (the
-    /// Solus Wing's last phase, "YOU WILL NOT LEAVE ALIVE"), ours glitch the same way. Only while
-    /// connected, since the progress comes from the server's checked locations.
+    /// game's own objectives, checked off when done. During the Solus Wing's last phase ("YOU WILL NOT
+    /// LEAVE ALIVE") ours glitch the same way. Only while connected, since the progress comes from
+    /// the server's checked locations.
     /// </summary>
     internal static class GoalObjectives
     {
@@ -46,8 +46,21 @@ namespace ROR2Challenges.UI
             return found.HasValue && found.Value.Part != null ? (found.Value.Done, found.Value.Needed) : (0, 0);
         }
 
-        internal static bool Glitched =>
-            ForceGlitch || InstanceTracker.GetInstancesList<GenericObjectiveProvider>().Any(p => p && p.isActiveAndEnabled && p.isGlitched);
+        /// <summary>
+        /// The Solus Wing's last phase, by the same test the objective panel uses for its glitched
+        /// "YOU WILL NOT LEAVE ALIVE" line; or any glitched generic objective.
+        /// </summary>
+        internal static bool Glitched
+        {
+            get
+            {
+                if (ForceGlitch) return true;
+                var haunt = SolutionalHauntReferences.singletonInstance;
+                var squad = haunt && haunt.solusWingBossGroup ? haunt.solusWingBossGroup.combatSquad : null;
+                if (squad && squad.memberCount > 0 && haunt.desperationManager && haunt.desperationManager.isInDesperation) return true;
+                return InstanceTracker.GetInstancesList<GenericObjectiveProvider>().Any(p => p && p.isActiveAndEnabled && p.isGlitched);
+            }
+        }
 
         private static void Collect(CharacterMaster viewer, List<ObjectivePanelController.ObjectiveSourceDescriptor> dest)
         {
