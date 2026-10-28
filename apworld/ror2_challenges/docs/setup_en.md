@@ -18,7 +18,8 @@
    survivor.
 4. `ap_status` shows the connection and your goal progress; `ap_reconnect` connects to the last
    server again.
-5. Received items pop up at the top of the screen. Everything else from Archipelago (items you
+5. In a run, your goal progress is listed under the objectives at the top right. Received items
+   pop up at the top of the screen. Everything else from Archipelago (items you
    send and receive, hints, chat, goal progress, traps) goes to the Archipelago log at the right
    edge: new lines show for a few seconds, and F6 opens the full history (mouse wheel or Page
    Up/Down to scroll). The `[UI]` section of the mod's config changes the key and which server

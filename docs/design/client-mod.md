@@ -247,6 +247,12 @@ means non-host players would also need to be on profiles named `Archipelago`.
   them, chat, server notices, goals and releases; `All` adds everyone's items and joins. Checks
   have no line of their own any more: the server's "found"/"sent" line names the location.
   Server messages also go to the BepInEx log as `Server: ...`.
+- **Goal objectives** (`UI/GoalObjectives`, M12): each enabled goal part is a line in the HUD's
+  objective panel (`ObjectivePanelController.collectObjectiveSources`, one source object per part,
+  progress from `ApConnection.GoalProgress` every half second), kept below the game's own
+  objectives and checked off when done. While any active `GenericObjectiveProvider` is glitched
+  (the Solus Wing's last phase), ours are glitched the same way: 15% of the characters swapped
+  for symbols, redone every 0.06-0.3 s. Only while connected.
 - **Item popups** (`UI/ApPopups`, M12): each newly received item gets the game's own challenge
   popup (`Prefabs/UI/AchievementNotificationPanel`) with "Received <item>", who it came from and
   where, and the item's icon (its challenge's icon for unlocks; portraits, stage previews, skill
@@ -264,7 +270,7 @@ means non-host players would also need to be on profiles named `Archipelago`.
   `ap_challenges`, `ap_unlocks`, `ap_music`, `ap_traps`, `ap_restore_profile`; dev-only:
   `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`, `ap_dev_deathlink`,
   `ap_dev_visit`, `ap_dev_seers`, `ap_dev_block` / `ap_dev_unblock`, `ap_dev_trap`,
-  `ap_dev_exitpod`, `ap_dev_popup`, `ap_dev_log`, `ap_dev_screenshot`, `ap_dump` (see [development](../development.md) for what each does).
+  `ap_dev_exitpod`, `ap_dev_popup`, `ap_dev_log`, `ap_dev_glitch`, `ap_dev_screenshot`, `ap_dump` (see [development](../development.md) for what each does).
 - **Planned (M12):** challenge-menu labels with each challenge's item, a location tracker,
   in-game hints.
 

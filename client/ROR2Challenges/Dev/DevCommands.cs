@@ -143,6 +143,14 @@ namespace ROR2Challenges.Dev
                 Notify.Chat($"Test line {i}: <color=#ee00ee>Bob</color> sent <color=#af99ef>Hookshot</color> to <color=#ee00ee>Tester</color> (<color=#00ff7f>Lake Hylia</color>)");
         }
 
+        [ConCommand(commandName = "ap_dev_glitch", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): glitch the goal objectives as in the Solus Wing's last phase, or stop. ap_dev_glitch [on|off]")]
+        private static void CCDevGlitch(ConCommandArgs args)
+        {
+            UI.GoalObjectives.ForceGlitch = args.Count > 0 ? args.GetArgString(0) == "on" : !UI.GoalObjectives.ForceGlitch;
+            Debug.Log($"[AP] Goal objectives glitched: {UI.GoalObjectives.ForceGlitch}.");
+        }
+
         [ConCommand(commandName = "ap_dev_screenshot", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): save a screenshot to BepInEx/config/ROR2Challenges/screenshots (for automated tests).")]
         private static void CCDevScreenshot(ConCommandArgs args)

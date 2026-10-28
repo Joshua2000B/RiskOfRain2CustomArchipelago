@@ -322,8 +322,11 @@ as sub-milestones like M10.
       sends nothing. A received death kills you at once, with a death quote naming who you
       followed (seven variations, on the game-over screen and in chat); a revive still saves you,
       and a run lost that way sends nothing back. `ap_dev_deathlink` simulates one.
-- [ ] Other ideas to discuss: chat to and from the Archipelago server, goal progress on the HUD,
-      TrapLink (trading traps with other games), a PopTracker pack.
+- [x] **Goal progress on the HUD** (2026-10-28): one line per enabled goal part in the
+      objective panel ("Goal: Win as different survivors (1/2)"), below the game's own objectives
+      and checked off when done; they glitch along with the Solus Wing's "YOU WILL NOT LEAVE
+      ALIVE". Only while connected. `ap_dev_glitch` fakes the glitch for testing.
+- [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games), a PopTracker pack.
 
 ## M13: Polish and release
 

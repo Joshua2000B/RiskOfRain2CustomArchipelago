@@ -74,6 +74,7 @@ namespace ROR2Challenges
             ApConnection.Install();
             UI.ApLog.Install();
             UI.ApPopups.Install();
+            UI.GoalObjectives.Install();
             DeathLinkBridge.Install();
             ApConnection.AllowNonBlankProfile = () => _allowNonBlankProfile.Value;
             ProfileGuard.Activated += OnArchipelagoProfileActivated;
