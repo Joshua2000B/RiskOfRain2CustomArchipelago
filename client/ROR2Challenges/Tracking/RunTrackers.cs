@@ -129,13 +129,13 @@ namespace ROR2Challenges.Tracking
     {
         private static readonly Dictionary<string, string> Endings = new Dictionary<string, string>
         {
-            ["MainEnding"] = "Mithrix Ending",
+            ["MainEnding"] = "Escape Ending",
             ["ObliterationEnding"] = "Obliteration Ending",
-            ["LimboEnding"] = "Limbo Ending",
-            ["VoidEnding"] = "Voidling Ending",
+            ["LimboEnding"] = "Fealty Ending",
+            ["VoidEnding"] = "Void Ending",
             ["RebirthEndingDef"] = "Rebirth Ending",
-            ["DecompileEnding"] = "Solus Heart Ending",
-            ["CRSacrificeEndingGood"] = "N'kuhana Ending",
+            ["DecompileEnding"] = "Decompile Ending",
+            ["CRSacrificeEndingGood"] = "Sacrifice Ending",
             ["PrismaticTrialEnding"] = "Prismatic Trial Ending",
         };
 
