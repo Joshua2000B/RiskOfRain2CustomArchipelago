@@ -58,7 +58,7 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
 - [x] Client environment gate: stage selection, a fallback loop when nothing is unlocked, locked
       portals refuse to open, teleporter redirect, Bazaar seers, and a stage-advance safety net.
       **Not yet tested in game.**
-- [ ] UI: connect panel, chat feedback, challenge-menu reward labels.
+- [x] UI: chat feedback. (The connect panel and challenge-menu reward labels moved to M12.)
 
 ## M3.1: Playtest fixes and kill checks (2026-10-16)
 
@@ -244,7 +244,9 @@ Added 2026-10-21. Two options that can be combined. Design, decisions and as-bui
       in-game check (forced Eclipse 3; Monsoon default with Eclipse offered).
 - [x] Playtest M10c ([m10c-playtest.md](testing/m10c-playtest.md), 2026-10-24): the difficulty selection
       worked. M10c done.
-- [ ] Everything under [For later review](#for-later-review).
+- [x] Everything under [For later review](#for-later-review) (2026-10-24).
+- [x] Follow-up (2026-10-27): with the default skill lock, the Heresy Trap only replaces skills
+      you can use (at the start of a run, only the primary), since a disabled slot stays disabled.
 
 ## M11: Logic check
 
@@ -255,56 +257,66 @@ becomes the source of truth for logic.
 - [x] Export the current logic to `data/logic.txt` (`tools/export_logic.py`): environments' entry
       logic, endings, all 511 locations, explicit spawn lists for monsters and interactables with a
       rarity estimate from the game's pool weights, and tags.
-- [ ] Review pass (user): correct requirements, prune spawn lists, clear `verify` / `experimental`.
-      First pass done 2026-10-26, with fixes and cleanups from its review: `N OF` counts, `Any`
-      groups (`=== Define: Any X ===`), `@ tier a-b` for Access Node portals.
+- [x] Review pass (user), first round (2026-10-26), with fixes and cleanups from its review:
+      `N OF` counts, `Any` groups (`=== Define: Any X ===`), `@ tier a-b` for Access Node portals,
+      kill checks as `Kill: X`, location names instead of bare interactables.
 - [x] Read `data/logic.txt` back in (2026-10-27): `tools/logic_file.py` parses and checks every name
       (the catalog build fails on unknown names), the compiled trees go into `catalog.json` with the
       file's tags, and `apworld/ror2_challenges/logic.py` evaluates them both as "possible in this
       seed" (what's included) and as access rules. Environments' ways in, endings, kill checks and
-      final bosses all come from the file now.
-- [x] Wins need one skill of every family (2026-10-27); the goal's wins use the same blocks.
+      final bosses all come from the file now. Catalog `m10-5`.
+- [x] Wins need one skill of every family (2026-10-27): every `Win as X` block needs a secondary,
+      utility, special and the extra family (Captain's beacons, Operator's drones), any variant. The
+      goal's wins use the same blocks. When a seed has more required items than locations, skills
+      logic needs can now go to the starting inventory instead of failing generation.
 - [x] Elite kill checks (2026-10-27): "Defeat a <type> Elite" for the 12 elite types, logic from
-      the user (`kill_checks: elites`, on by default). Seen working in game 2026-10-27.
+      the user (`kill_checks: elites`, on by default; catalog `m10-6`). Seen working in game.
 - [x] `logic_difficulty` option (2026-10-27): `normal` / `hard`, from `requires (hard):` lines in
-      `data/logic.txt`. The win interactables moved there as the `Can Win` group.
-- [ ] Go through every location and item and confirm its logic against what is possible in game
-      (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
+      `data/logic.txt` (hard: wins with starting skills and normal chests only). The win
+      interactables moved from `logic_overrides.yaml` into `data/logic.txt` as the `Can Win` group.
+      The user then made normal `Can Win` require *reaching* a Large Chest (or both item
+      multishops), a Legendary Chest and an equipment source, so a red item is available before a
+      final boss. Legendary Chests reliably spawn only on a few stage-4 environments, so wins come
+      late in logic on purpose; the stage-4 combat puzzles may become an alternative later.
+- [x] Cosmic Explorer (2026-10-27): it counts lifetime visits to 8 scenes (Bazaar, A Moment,
+      Fractured, Gilded Coast, Void Fields, Bulwark's Ambry, Conduit Canyon, Computational Exchange,
+      Neural Sanctum); its block is now `3 OF` those, and the `Hidden Realms: N` term is gone.
+- [x] Docs brought up to date (2026-10-27); the generation fuzz is now `tools/fuzz_generate.py`.
+- [ ] Clear the remaining `verify` and `experimental` tags (user, in progress since 2026-10-27):
+      the custom challenges, the kill checks, the DLC paths.
 
-## M12: Item randomization
+## M12: Archipelago interactions
 
-Added 2026-10-21; moved after the logic check on 2026-10-23 (its logic effects are easier to
-judge once everything else is settled). Randomize which items are *available* (not in-run drops, which stay vanilla).
-Two possible modes; the second may be too large:
+Added 2026-10-27 (replacing item randomization, now under [ideas](#ideas-not-yet-scheduled)).
+Everything about how the game talks to the multiworld. Specifics come when we get there, probably
+as sub-milestones like M10.
 
-- [ ] **Shuffle the unlocks**: the challenges that unlock items stay locations, but which items are
-      locked behind them is shuffled, so you always start with the same number of items. No new
-      locations needed.
-- [ ] **Small starting pool**: every item is locked except a random small set per tier (for
-      example 10 white, 5 green, 3 red, …); the rest are items. That needs a location per item or
-      bundles of items (e.g. "3 random whites") to fit the pool.
-- [ ] Look at how much room the pool has. Spare slots in a default seed (2026-10-21): base game
-      180 locations with 22 Lunar Coins and 11 skins (about 33 slots); all four DLCs 285 locations
-      with 2 Lunar Coins and 62 skins (about 64 slots, more with skins started unlocked). Visit
-      checks add 40-53 locations; interactable shuffle is about even (68 locations, 67 items). The
-      game has well over 100 items, so per-item unlocks only fit with extra locations or bundles.
-- [ ] Logic implications: challenges that need specific items (`items:` rules), item-gated
-      environments (Beads of Fealty for A Moment, Whole), and items needed by survivors' skills.
+- [ ] **In-game hints**: ask for hints from the game, and see the hints that point at your
+      locations or items.
+- [ ] **Better notifications**: clearer messages for items sent and received (who, what, how
+      important), instead of plain chat lines.
+- [ ] **Location tracker**: a UI of the checks that are in logic right now (and maybe the rest),
+      so you know what to go for.
+- [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and
+      mark challenges that aren't in the seed.
+- [ ] **Connect panel** in the menu instead of console commands (left over from M3).
+- [ ] **DeathLink** (option; maybe with a grace setting, e.g. a death only every N received).
+- [ ] Other ideas to discuss: chat to and from the Archipelago server, goal progress on the HUD,
+      TrapLink (trading traps with other games), a PopTracker pack.
 
 ## M13: Polish and release
 
-- [ ] Game-info and setup docs for the apworld (`docs/en_<Game>.md`, `setup_en.md`).
-- [ ] UI: connect panel, chat feedback, challenge-menu reward labels (left over from M3).
-- [ ] Playtest balance: defaults, presets, soft logic.
+- [ ] Game-info and setup docs for the apworld (`docs/en_<Game>.md`, `setup_en.md`): drafts exist,
+      finish them for the release.
+- [ ] Playtest balance: defaults, presets, logic difficulty levels.
 - [ ] Thunderstore package. `.apworld` release on GitHub.
 
 ## Ideas not yet scheduled
 
 | Idea | Notes |
 |---|---|
-| DeathLink | Cheap to add. |
-| PopTracker pack | A tracker for the seed's checks. |
-| More checks | Eclipse-level checks, first-visit checks, Simulacrum checks. |
+| Item randomization (on hold since 2026-10-27; was M12) | Randomize which items are *available* (not in-run drops). Two modes considered: **shuffle the unlocks** (the item-unlock challenges stay locations, but which items they unlock is shuffled; no new locations) or a **small starting pool** (every item locked except a random few per tier; needs a location per item or bundles such as "3 random whites"). Room in the pool (2026-10-21): about 33 spare slots in a default base-game seed, about 64 with all DLCs, more with visit checks. Logic would need item requirements for challenges, Beads of Fealty for A Moment, Whole, and items survivors' skills rely on. |
+| More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
 | Co-op | Best-effort only. |
 
@@ -361,6 +373,7 @@ Two possible modes; the second may be too large:
 | 3 | Starting survivors | Default: every challenge-less survivor starts unlocked. Option: a random single starter, with custom unlock challenges for every challenge-less survivor. |
 | 4 | Co-op | Not planned. Best-effort if it ever happens. |
 | 5 | Steam achievements | Never granted. The mod only ever acts on a profile named `Archipelago` and makes timestamped backups of every profile at startup. |
-| 6 | Extra checks and modes | Later. Scheduled as M5–M10 and M12 (2026-10-17, extended 2026-10-21); the rest is under [Ideas not yet scheduled](#ideas-not-yet-scheduled). |
+| 6 | Extra checks and modes | Later. Scheduled as M5–M10 (2026-10-17, extended 2026-10-21); the rest is under [Ideas not yet scheduled](#ideas-not-yet-scheduled). |
 | 8 | Milestone order (2026-10-17) | Win conditions, interactable shuffle, stage-tier shuffle, next-stage choice, extras, logic check, then polish and release. Item randomization moved after the logic check (2026-10-23). |
 | 7 | Upstream | Separate game for now. |
+| 9 | Item randomization (2026-10-27) | On hold, not scheduled; M12 is now Archipelago interactions (hints, notifications, tracker, DeathLink). |

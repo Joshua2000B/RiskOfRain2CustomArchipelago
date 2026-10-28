@@ -1,4 +1,8 @@
 """
+Wrote the first data/logic.txt (M11), which has been the source of truth since; this tool is kept
+for reference and for comparing (--out). It reads the older rules of logic_overrides.yaml, not
+logic.txt, so its output lacks every edit made in the file.
+
 Writes data/logic.txt: every location of the catalog with its current logic, in the plain notation
 of the M11 logic pass (see the file's header). Spawn lists (monsters and interactables) are written
 out in full with a rarity estimate from the game's spawn-pool weights, so they can be pruned by hand.

@@ -1,6 +1,8 @@
 # Design: interactable shuffle (M6)
 
-Status: **implemented** (2026-10-17), awaiting a playtest. Option `interactable_shuffle`, off by default.
+Status: **done** (playtested 2026-10-18). Option `interactable_shuffle`, off by default. Since M11
+the logic of every "Use/Open/Repair X" check, and of challenges that need interactables, is in
+`data/logic.txt`.
 
 ## The idea
 
@@ -77,9 +79,9 @@ item).
   Barnacle, and Void Infestors) can also be met on normal stages once you have it, instead of only
   in the void realms. Stalks, Void Potentials and the camp's Void Cradles spawn inside its camp (and
   in Void Locus), so they need the Void Seed (or Void Locus) *and* their own item.
-- **Challenges:** a new rule key, `interactables: [...]`, lets a challenge need interactables
-  (e.g. a Shrine of Chance challenge needs Shrine of Chance; Cleansing Pool needs Lunar Pod for
-  lunar items). I'll fill in the obvious ones during implementation; the full pass is M11.
+- **Challenges:** a challenge can need interactables (e.g. a Shrine of Chance challenge needs
+  Shrine of Chance). Since M11 these are terms in `data/logic.txt`: the item (`Shrine of Chance`)
+  or the check (`Use Shrine of Chance`, which also needs a place where it spawns).
 - Kill checks and environments are unaffected otherwise.
 
 ## Defaults I'd use unless you say otherwise
@@ -124,4 +126,6 @@ item).
 2. Drones: one item per drone (15, plus the Triple Drone Shop).
 3. Of the interactables missing from the wiki list, only the **Ancient Sepulcher** is shuffled.
    The rest are unused, needed to prevent softlocks, or spawned by items and artifacts.
-4. The "win a run" interactables are needed for the endings **and** the final-boss kills.
+4. The "win a run" interactables are needed for the endings **and** the final-boss kills. Since
+   M11 they are the `Can Win` group in `data/logic.txt` (normal logic: a Large Chest or both item
+   multishops, a Legendary Chest, and an equipment multishop or barrel you can reach).

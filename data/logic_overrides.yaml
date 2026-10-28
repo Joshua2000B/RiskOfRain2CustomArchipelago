@@ -1,6 +1,11 @@
-# Hand-curated logic layered on top of data/dump/game_dump.json by tools/build_catalog.py.
+# Hand-curated data layered on top of data/dump/game_dump.json by tools/build_catalog.py.
 #
-# Rule vocabulary (all optional, combined with AND):
+# Since M11 (2026-10-27) all logic and tags live in data/logic.txt. The rule entries in this file
+# (achievements, special monsters and bosses, custom challenges, ...) only fed tools/export_logic.py,
+# which wrote the first logic.txt; changing them no longer changes any seed. The rest (names,
+# environments, endings, interactables, trackers, elites, music, traps) is still used.
+#
+# Rule vocabulary (all optional, combined with AND; historical, see above):
 #   survivor: <SurvivorDef name>      the challenge must be done as this survivor
 #   scenes:   [scene, ...]            ANY of these environments must be reachable
 #   events:   [event, ...]            ALL of these must be reachable. Events:
@@ -12,7 +17,7 @@
 #   tags:     [online|monsoon|grind|long_run|luck|experimental|verify]
 #
 # "experimental" marks logic for Alloyed Collective / Hallowed Concepts content whose access paths
-# are guessed and must be verified in M4. "verify" marks base-game facts not yet confirmed.
+# were guessed; "verify" marks facts not yet confirmed. Both are cleared in data/logic.txt now.
 
 display_name_fixes:
   # Raw English strings from the game that contain decorative glyphs.

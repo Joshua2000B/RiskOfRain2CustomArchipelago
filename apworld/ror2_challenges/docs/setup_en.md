@@ -12,6 +12,9 @@
 1. Launch the game modded and create a new profile named `Archipelago`.
 2. Open the console (Ctrl+Alt+`) and connect:
    `ap_connect <host:port> <slot name> [password]`
-3. Play. Completed challenges, first boss kills and wins are sent automatically. Received unlocks
-   apply immediately; new survivors appear in character select, and new skills appear after
-   reselecting the survivor.
+3. Play. Completed challenges, first kills, wins and the other checks are sent automatically, also
+   when you play offline (they are sent on the next connect). Received unlocks apply immediately;
+   new survivors appear in character select, and new skills appear after reselecting the
+   survivor.
+4. `ap_status` shows the connection and your goal progress; `ap_reconnect` connects to the last
+   server again.

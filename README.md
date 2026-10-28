@@ -9,10 +9,13 @@ A custom [Archipelago](https://archipelago.gg) integration for Risk of Rain 2. I
 focuses on the game's **challenges** (achievements) instead of chest drops:
 
 - **Locations (checks)** are the in-game challenges ("Pause.", "Warrior", "Huntress: Finishing
-  Touch", …), the first kill of each boss, and winning a run with each survivor.
+  Touch", …), the first kill of each monster and elite type, winning a run with each survivor,
+  and optionally first visits and first interactable uses.
 - **Items** are what those challenges normally unlock (survivors, skills, skins, item and
-  equipment unlocks, artifacts), plus the **environments** you're allowed to travel to.
-- **Goal:** win a run with *N* different survivors (configurable).
+  equipment unlocks, artifacts), plus the **environments** you're allowed to travel to, and
+  optionally interactables, default skills and traps.
+- **Goal:** any combination of winning runs with *N* different survivors, killing *X* final
+  bosses, and visiting every environment.
 - Normal in-run item drops are **not** randomized. Chests, shrines and printers work as usual, but
   only items you've unlocked through Archipelago can drop.
 
@@ -22,14 +25,13 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Milestones M1–M4 are done and playtested: the full catalog generated from the game (205
-challenges, 6 custom challenges, 86 first-kill checks and 20 survivor wins as locations;
-survivors, skills, item unlocks, artifacts, skins and 41 environments as items), environment
-gating, all four DLCs, a DLC check, and a random starting survivor. M5 (goal parts: survivor wins,
-final bosses, exploration; optional visit checks) is done and playtested. M6 (interactable shuffle)
-is done and playtested. M7 (stage-tier shuffle) is done and playtested. M8 (choosing your next stage) is done and
-playtested. Next: M9, default skill lock and shuffle. The
-[roadmap](docs/roadmap.md) lists the milestones after it.
+Milestones M1–M10 are done and playtested: the full catalog generated from the game, environment
+gating, all four DLCs, random starting survivors, three goal parts with visit checks,
+interactable shuffle, stage-tier shuffle, next-stage choice, default skill lock and shuffle, music
+randomization, traps and difficulty options. M11, the logic check, is nearly done: all logic now
+comes from the hand-reviewed [`data/logic.txt`](data/logic.txt), with elite kill checks and a
+`logic_difficulty` option added along the way. Next: M12, Archipelago interactions. The
+[roadmap](docs/roadmap.md) has the details.
 
 ## Documentation
 
@@ -42,8 +44,10 @@ playtested. Next: M9, default skill lock and shuffle. The
 | [Design: apworld](docs/design/apworld.md) | Items, locations, logic, options, goal, slot data, IDs |
 | [Design: client mod](docs/design/client-mod.md) | The BepInEx plugin: profile strategy, hooks, checks, unlocks, stage gating, sync |
 | [Design: data pipeline](docs/design/data-pipeline.md) | Generating item and location tables from the game itself |
-| [Design: default skills](docs/design/skill-challenges.md) | M9 proposals: default skill lock and shuffle, one custom challenge per default skill |
-| [Design: interactable shuffle](docs/design/interactables.md) | M6 draft: which interactables become items, how spawns are blocked, logic |
+| [Design: default skills](docs/design/skill-challenges.md) | M9: default skill lock and shuffle, one custom challenge per default skill |
+| [Design: interactable shuffle](docs/design/interactables.md) | M6: which interactables become items, how spawns are blocked, logic |
+| [Design: music](docs/design/music-randomizer.md), [traps](docs/design/traps.md), [difficulty](docs/design/difficulty.md) | M10a–c |
+| [Logic](data/logic.txt) | Every location's, environment's and ending's requirements (source of truth since M11) |
 | [Roadmap](docs/roadmap.md) | Milestones, unscheduled ideas, known issues, risks, decisions log |
 | [Development guide](docs/development.md) | Building, deploying, launching, dumping game data, and running Archipelago locally |
 
@@ -51,12 +55,12 @@ The challenge catalog in [`data/achievements_snapshot.csv`](data/achievements_sn
 extracted from the installed game (`RoR2.dll`, 2026-10-15): 205 challenges with their unlock
 rewards and tracker metadata.
 
-## Planned repository layout
+## Repository layout
 
 ```
 apworld/ror2_challenges/   Python world package (zipped into .apworld)
 client/                    C# BepInEx plugin (netstandard2.1)
 tools/                     Data-pipeline scripts (game dump → apworld tables)
-data/                      Generated and hand-curated data (catalogs, logic overrides, ID registry)
+data/                      Generated and hand-curated data (game dump, logic.txt, logic overrides, ID registry)
 docs/                      Research and design docs
 ```

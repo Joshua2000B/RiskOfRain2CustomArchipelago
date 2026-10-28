@@ -8,22 +8,25 @@ over that data.
 
 | Group | Source | Count (all DLC) | Classification |
 |---|---|---|---|
-| **Survivors** | `Characters.*` challenge rewards | 14 | progression |
-| **Environments** | Stage and hidden-realm `SceneDef`s | ~40 (TBD by dump) | progression, except dead-end realms which are useful |
-| **Item / equipment unlocks** | `Items.*` rewards | 44 | useful, or **progression** if a logic rule references it |
+| **Survivors** | `Characters.*` challenge rewards, plus the default survivors with `random_single` | 20 | progression |
+| **Environments** | Stage and hidden-realm `SceneDef`s (variants share one item) | 41 | progression |
+| **Item / equipment unlocks** | `Items.*` / `Equipment.*` rewards | 44 | useful, or **progression** if `data/logic.txt` references it |
 | **Skills** | `Skills.*` rewards | 65 | useful, or progression if referenced |
+| **Default skills** | the free skills, with `default_skill_lock` / `default_skill_shuffle` | 87 | useful, or progression if referenced |
+| **Interactables** | with `interactable_shuffle` | 67 | progression |
 | **Artifacts** | `Artifacts.*` rewards | 20 | useful |
 | **Skins** | `Skins.*` rewards | 62 | filler (see pool balancing) |
+| **Traps** | custom (see [traps](traps.md)) | 9 | trap |
 | **Lunar Coins** (bundle) | custom | as needed | filler |
 
 Naming: `"Survivor: Artificer"`, `"Skill: Huntress - Ballista"`, `"Unlock: 57 Leaf Clover"`,
-`"Artifact: Sacrifice"`, `"Skin: Commando - Hornet"`, `"Environment: Sky Meadow"`. These are
-English display names produced by the dump and must be unique. Item name groups: `Survivors`,
-`Skills`, `Skills: <Survivor>`, `Skins`, `Unlocks`, `Equipment`, `Artifacts`, `Environments`,
-`Stage <N> Environments`, `Hidden Realms`. These help with hints and `start_inventory`.
+`"Artifact: Sacrifice"`, `"Skin: Commando - Hornet"`, `"Environment: Sky Meadow"`,
+`"Interactable: Shrine of Chance"`. These are English display names produced by the dump and must
+be unique. Item name groups: `Survivors`, `Skills`, `Default Skills`, `Skins`, `Unlocks`,
+`Artifacts`, `Environments`, `Interactables`, `Traps`. These help with hints and `start_inventory`.
 
-Progression examples from the challenge data (curated in `logic_overrides`, see the data
-pipeline doc):
+An item is progression when some location, environment or ending of the seed can need it (its
+block in `data/logic.txt`). Examples:
 
 - `Unlock: Crowbar` is needed for *Huntress: One Shot, One Kill* (carry 12 Crowbars).
 - `Unlock: Preon Accumulator` is needed for *MUL-T: Gotcha!*.
@@ -65,36 +68,41 @@ Locations and items are roughly balanced already: ~190–250 locations against ~
 depending on options. To make them match exactly:
 
 1. Build the "core" pool: survivors, environments, unlocks, skills, artifacts. Skins are
-   handled by `skins_in_pool`.
+   handled by the `skins` option.
 2. If the core pool is **bigger** than the location count, move the lowest-priority items into
    start inventory until it fits, in this order: artifacts, then skills not referenced by logic,
    then unlocks not referenced by logic. If that is still not enough, progression skills go to the
    start inventory too (default skills first); other progression items are never moved.
-3. If it's **smaller**, fill with skins (when `skins_in_pool: fill`) and then Lunar Coin bundles.
+3. If it's **smaller**, fill with skins (when `skins: fill`) and then Lunar Coin bundles.
    Skins that don't fit are precollected so they aren't lost.
 
 ## Locations
 
 | Group | Source | Count (all DLC) | Detection (client) |
 |---|---|---|---|
-| **Challenges** | Every `AchievementDef` in enabled DLCs and categories | up to 205 | Achievement grant hook |
+| **Challenges** | Every `AchievementDef` in enabled DLCs and categories, plus custom challenges | 284 | Achievement grant hook; custom trackers |
 | **First kills** | Every monster and boss: generated from the stage spawn pools, plus curated special monsters and bosses | 86 | `onCharacterDeathServer` + the seed's `kill_bodies` table |
-| **Win as Survivor** | One per survivor available in this seed | up to 20 | `Run.BeginGameOver` with an accepted ending |
+| **Elite kills** | One per elite type | 12 | `onCharacterDeathServer` + the seed's `elites` table |
+| **Win as Survivor** | One per survivor available in this seed | 20 | `Run.BeginGameOver` with an accepted ending |
+| **Visits** | with `visit_checks` (one per environment, or per variant) | 53 | stage start |
+| **Interactable uses** | with `interactable_shuffle` | 68 | first use of each kind |
 
 Names: challenges use their in-game English name, prefixed with the survivor for survivor
 challenges (`"Pause."`, `"Huntress: Finishing Touch"`, `"Commando: Mastery"`).
-Bosses: `"Defeat Beetle Queen"`, `"Defeat Mithrix"`. Wins: `"Win as Commando"`.
-Location groups: `Challenges`, `Challenges: <Survivor>`, `Survivor Unlock Challenges`,
-`Artifact Trials`, `Bosses`, `Survivor Wins`.
+Kills: `"Defeat Beetle Queen"`, `"Defeat Mithrix"`, `"Defeat a Blazing Elite"`. Wins:
+`"Win as Commando"`. Location groups: `Challenges`, `Default Skill Challenges`, `Kills`,
+`Monster Kills`, `Boss Kills`, `Elite Kills`, `Survivor Wins`, `Visits`, `Interactable Uses`.
+
+A default base-game seed has 162 checks; with all four DLCs, 259 (2026-10-27).
 
 ### Challenge filtering
 
 | Option | Effect |
 |---|---|
-| DLC toggles | Leave out challenges whose tracker or reward belongs to a disabled expansion. The client also refuses to connect if you don't own an enabled DLC, because `BaseAchievement.Grant()` silently does nothing without the DLC entitlement. |
+| DLC toggles | Leave out challenges whose tracker or reward belongs to a disabled expansion. The client warns at run start if the run's expansions differ from the seed's or you don't own one, because `BaseAchievement.Grant()` silently does nothing without the DLC entitlement. |
 | `challenge_categories` (OptionSet: `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts`) | Which challenge kinds become locations. Default: everything except `skins`, since skin challenges are mostly per-survivor Monsoon wins and very long. |
-| `excluded_challenge_tags` (OptionSet) | Leave out challenges with these curated tags: `online` (Prismatic Trials need the weekly online mode), `monsoon`, `grind` (lifetime totals: 3000 kills, 500 elites, 30 drones, 30 stages career, $30,480 gold, 20 deaths), `long_run` (20 stages in one run, and similar), `luck`. Default: `{online}`. |
-| `grind_challenge_handling` (Choice: `normal`, `no_progression`, `remove`) | `no_progression` marks grind challenges `EXCLUDED` (filler only) instead of removing them. Default: `no_progression`. |
+| `excluded_challenge_tags` (OptionSet) | Leave out challenges with these tags (from `data/logic.txt`): `online` (Prismatic Trials need the weekly online mode), `monsoon`, `long_run` (20 stages in one run, and similar), `luck`. Default: `{online}`. |
+| `grind_challenges` (Choice: `normal`, `no_progression`, `remove`) | Challenges tagged `grind` (lifetime totals: 3000 kills, 500 elites, 30 drones, 30 stages career, $30,480 gold, 20 deaths). `no_progression` marks them `EXCLUDED` (filler only) instead of removing them. Default: `no_progression`. |
 
 The fresh AP profile starts all lifetime stats at zero (see [client design](client-mod.md)),
 so grind challenges really mean "accumulated over this multiworld". That's fun, but slow.
@@ -113,32 +121,20 @@ Menu
      Alloyed Collective hidden path, Hallowed Concepts content)           └─▶ … ─▶ [Ending: False Son] …
 ```
 
-- **Environment regions:** each environment is a region with entrance rule
-  `has("Environment: X")`. Its stage tier requires reaching any environment in the previous
-  tier. We'll start from the Explore-mode graph (MIT) and extend it for DLC3/DLC4. When
-  `environment_shuffle` is off, every environment is open and these items don't exist.
-- **Events** (generation-only):
-  - `Reached Stage N` for N = 1..5
-  - `Can Loop` (Stage 5 and back to Stage 1). Several challenges need a loop, e.g. *Deja Vu?*,
-    scavengers, *MUL-T: Seventh Day*.
-  - `Ending: <name>` for each accepted ending, requiring the route to it. For example, Twisted Scavenger
-    needs the Celestial Portal route (late stages) plus Beads of Fealty. Beads is an ordinary
-    lunar item here, not an Archipelago item, so this may deserve soft logic such as `Can Loop`.
-  - `Victory as <Survivor>` events feed the goal.
-- **Challenge rules** are built from data:
-  - `requires_survivor` (from the tracker's body requirement or the reward's survivor prefix)
-  - `requires_environment` (scene names the tracker references, plus curated entries; e.g.
-    *Death Do Us Part* needs Abandoned Aqueduct, *Guidance Offline* needs Siren's Call,
-    *Cleanup Duty* needs Sky Meadow, *[REDACTED]* needs Rallypoint Delta, artifact trials need
-    the Bulwark's Ambry route)
-  - `requires_items` (curated progression unlocks)
-  - `requires_event` (`Can Loop`, `Reached Stage 3`, `Any Ending`, a specific ending, …)
-  - optional **soft logic** for hard challenges: e.g. Monsoon wins need `Can Win` plus *k* skill
-    unlocks for that survivor. This is configurable through a `logic_difficulty` Choice.
-- **Boss rules:** teleporter bosses need a reachable stage tier where they're in the boss pool
-  (curated table). Unique guardians need their environment (Alloy Worship Unit → Siren's Call,
-  Aurelionite → Gilded Coast, Artifact Reliquary → Bulwark's Ambry, Mithrix → Commencement, and
-  so on).
+This was the draft. As built (see [Logic as built](#logic-as-built)), every requirement is a block
+in `data/logic.txt`, written in a plain AND/OR notation and compiled by the catalog build:
+
+- **Environments:** each one's way in (`=== Environment: X ===`), plus its Environment item with
+  `environment_shuffle`. When that option is off, the items don't exist.
+- **Events** (generation-only): `Reached: <environment>`, `Reached Stage N` for N = 1..5,
+  `Can Loop` (Stage 5 and back to Stage 1), `Ending: <id>` for each ending, and the goal's
+  `Victory as <Survivor>` and `Final boss: <boss>`.
+- **Challenges, kills, visits, uses:** each location's block: survivors, items, environments,
+  stages, the loop, endings, other locations (`Use Shrine of Chance`), monsters (`Kill: X`), and
+  spawn lists for monsters and interactables.
+- **Can Win** (a group): what a run needs before logic expects a win or a final boss kill.
+- **Logic difficulty:** a block's `requires (hard):` line replaces its `requires:` line at
+  `logic_difficulty: hard`.
 
 ### Goal
 
@@ -181,7 +177,7 @@ Survivor wins in detail:
   Default: all of them (within enabled DLCs). Each one becomes an `Ending: <name>` event with
   its own route logic.
 - `completion_condition`: the number of collected `Victory as X` event items must be at least N.
-  Each `Victory as X` event location requires the survivor and `Any Accepted Ending`.
+  Each `Victory as X` event location uses the survivor's `Win as X` block from `data/logic.txt`.
 - **In game:** the goal is done when *N* distinct "Win as X" locations are checked. The client
   can work that out from the server's checked-location list after every win and on connect,
   so no extra stored state is needed. Then it sends `StatusUpdate(ClientGoal)`.
@@ -191,7 +187,7 @@ Survivor wins in detail:
 | Option | Type | Default |
 |---|---|---|
 | `dlc_survivors_of_the_void` / `dlc_seekers_of_the_storm` | Toggle | off |
-| `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (paths from game code; full logic check in M11) | off |
+| `dlc_alloyed_collective` / `dlc_hallowed_concepts` | Toggle (paths from game code, reviewed in M11) | off |
 | `goal_survivor_wins` | Range 0–21, capped at the survivors available (0 = off) | 3 |
 | `goal_final_bosses` | Range 0–6, capped at the final bosses available (0 = off) | 0 |
 | `goal_exploration` | Toggle | off |
@@ -252,15 +248,19 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
   free, so the alternatives in such a choice aren't counted as progression. With
   `logic_difficulty: hard` a win needs only the survivor and an accepted ending.
 - **Can Win** (a group in `data/logic.txt`): what a winnable run needs; every ending and final boss
-  kill includes it. Normal: with interactable shuffle, the big chests, multishops and equipment
-  barrels (until 2026-10-27 the `interactables_to_win` list). Hard: nothing beyond normal chests.
+  kill includes it. Normal (the user's intent, 2026-10-27): you can get a red item before a final
+  boss fight, so it needs a Large Chest (or both item multishops), a Legendary Chest and an
+  equipment source to be usable *somewhere you can reach* (their "Open ..." / "Use ..." checks).
+  Legendary Chests reliably spawn only on a few stage-4 environments, so wins can come late in
+  logic; that is on purpose. A later version may also accept the stage-4 combat puzzles as a red
+  item source. (Until 2026-10-27 this was the `interactables_to_win` list in
+  `logic_overrides.yaml`.) Hard: nothing beyond normal chests.
 - **Logic difficulty:** the build compiles `data/logic.txt` once per level; `catalog["logic"]` is
   the normal level and `catalog["logic_difficulty"][level]` holds only the entries that differ.
 - **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are
   moved to the starting inventory when there isn't room, so they never crowd out progression or
   the filler that excluded locations need. Skins and Lunar Coins fill the rest. One random
   stage-1 environment is precollected.
-- A default base-game seed has 159 checks (M3.1, with kill checks for base-game monsters).
 - **"Reached Stage N"** means you can stand on a stage-N environment (the event sits in the hub
   *after* stage N). Before M3.1 it sat one hub earlier, which made "stage 3" content look
   reachable with only stage-2 environments.
@@ -272,18 +272,14 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
 
 ## Slot data
 
-```json
-{
-  "catalog_version": "2026.10.15-1",
-  "goal_survivor_wins": 3,
-  "accepted_endings": ["mithrix", "obliteration", "twisted_scavenger", "voidling", "false_son"],
-  "environment_shuffle": true,
-  "dlcs": ["DLC1", "DLC2"],
-  "boss_checks": true,
-  "challenge_lunar_coins": true,
-  "death_link": false
-}
-```
+The keys today (2026-10-27): `catalog_version`, the goal (`goal_survivor_wins`,
+`goal_final_bosses`, `final_boss_bodies`, `goal_exploration`, `accepted_endings`), the content
+(`enabled_expansions`, `starting_survivors`, `gated_survivors`, `environment_shuffle`,
+`gated_scenes`), the mapping tables (`locations`, `items`, `kill_bodies`, `elites`,
+`visit_locations`, `custom_challenges`), and one entry per feature (`interactable_shuffle` /
+`interactables`, `stage_tiers`, `next_stage_choice` / `environment_scenes` / `floating_stages`,
+`default_skills` / `default_skill_starts`, `difficulty`, `music`, `challenge_lunar_coins`). The
+sections below say when each arrived.
 
 **Implemented in M2 (decision change):** slot data also carries the mapping tables, so the client
 never needs its own copy of the catalog:
@@ -295,7 +291,7 @@ never needs its own copy of the catalog:
 
 That's a few KB even with the full catalog. It keeps the mod and apworld loosely coupled: a new
 apworld can add challenges without a mod update, as long as the payload kinds (`unlock:`,
-`coins:`, …) are known. `catalog_version` (`m4-*` today) lets the client refuse seeds it can't
+`coins:`, …) are known. `catalog_version` (`m10-*` today) lets the client refuse seeds it can't
 understand.
 
 Added in M4:
@@ -309,6 +305,8 @@ Added in M4:
 
 `gated_survivors` is empty in `vanilla` mode. The client warns at run start when the run's
 expansions differ from `enabled_expansions`, or when you don't own one.
+
+M11 adds `elites` (elite type → the game's EliteDefs that count, for the elite kill checks).
 
 M10c adds `difficulty` (`default`, `eclipse`, `forced`; difficulty names as in the game).
 
@@ -342,14 +340,15 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler / interactables / default skills / traps | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 / 3000 / 3200 / 3400 |
-| Items: interactables | 3000 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 |
 
 ## Tests
 
-- Generation succeeds with defaults, with all options at minimum and maximum, and with every DLC
-  combination.
-- `assertAccessDependency` checks: survivor challenges need their survivor, environment-specific
-  challenges need their environment, the goal needs N survivors.
-- The goal can't be reached with fewer than N survivor items. Items equal locations after
-  balancing for every preset.
+`apworld/ror2_challenges/test/test_logic.py` (202 tests, 2026-10-27): generation with defaults, all
+DLCs, every option's extremes and combinations; access checks for survivors, environments, DLC
+paths, kills, elites, skills, interactables, endings, the goal parts and both logic difficulties;
+pool balancing. On top of that, a 30-seed fuzz with random options runs after bigger changes (see
+[development](../development.md)).
+
+Note: `assertAccessDependency` collects the `Reached:` events along with the items, so it can't
+test environment requirements; those tests collect items step by step instead.

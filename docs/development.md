@@ -48,9 +48,11 @@ under `game_settings/`). Note that the game rewrites its settings files on every
 original file with every setting listed twice comes back with each setting once, and that's
 normal.
 
-To restore a profile: quit the game, then copy the `.xml` from a backup folder back into
-`C:\Program Files (x86)\Steam\userdata\<steamid>\632360\remote\UserProfiles\`. Steam Cloud
-may need the game to be launched once to sync.
+To restore a deleted profile, use `ap_restore_profile <profile file name> confirm` in the game
+(on the Archipelago profile), then restart the game. It writes the newest backup through the
+game's own storage and never overwrites an existing profile. Copying the `.xml` back by hand does
+**not** work: the game lists profiles through Steam remote storage, which only knows files Steam
+wrote itself (found 2026-10-23).
 
 ## Dev console commands
 
@@ -76,13 +78,20 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_kill <body> [...]` | Dev: record first kills by body name (e.g. `BrotherHurtBody`); sends kill checks and counts final bosses |
 | `ap_dev_elite <elite> [...]` | Dev: record first elite kills by the seed's elite id (`Fire`, `Lunar`, ...; see `elites` in `data/logic_overrides.yaml`) |
 | `ap_dev_visit <scene> [...]` | Dev: record scene visits (e.g. `golemplains moon2`); sends visit checks and counts exploration |
+| `ap_skills` | Default skill lock/shuffle: locked and unlocked default skills |
+| `ap_music` | Music randomization: each environment's songs |
+| `ap_traps` | Traps waiting to spring |
+| `ap_dev_trap <id>` | Dev: queue a trap without a server (`mountain`, `combat`, `pest_control`, `artifact`, `order`, `time_warp`, `heresy`, `hex`, `invalidation`) |
+| `ap_dev_exitpod` | Dev: leave the drop pod without a key press (unattended tests) |
+| `ap_restore_profile <profile file> confirm` | Restore a deleted profile from the newest backup (never overwrites) |
 
 `Dev.AllowNonBlankProfile = true` in the config lets a seed bind to a profile that already has
 gameplay stats. It's for testing only.
 
-Progress (completed challenges, boss kills, wins, dev blocklist) lives in
-`<profile>\BepInEx\config\ROR2Challenges\progress\<profile file>.json`. The in-game test plan
-is [testing/m1-checklist.md](testing/m1-checklist.md).
+Progress (the seed binding, completed challenges, first kills, elite kills, visits, used
+interactables, wins, received unlocks, dev blocklist) lives in
+`<profile>\BepInEx\config\ROR2Challenges\progress\<profile file>.json`. Each milestone's
+playtest notes are in [testing/](testing/).
 
 ## Regenerating the game data dump
 
@@ -162,3 +171,18 @@ In game: `ap_connect localhost:38281 Tester`.
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\host_test_seed.ps1 -Slot Player -Goal 2 -Options "starting_survivors: random_single; dlc_survivors_of_the_void: true"
 ```
+
+The seed's zip (with the spoiler log) goes to `tools\.seeds\<timestamp>\output\`; `-Seed <zip>`
+hosts an existing seed again, and `-NoHost` only generates.
+
+### Generation fuzz
+
+After bigger logic or pool changes, generate seeds with random options:
+
+```bash
+../Archipelago/.venv/Scripts/python.exe tools/fuzz_generate.py 30
+```
+
+Seed *i* always gets the same options, so a failure can be rerun (`--work <folder>` keeps the
+YAMLs and outputs there). Option errors such as "no goal part is enabled" are expected; anything
+else is a failure.

@@ -5,12 +5,13 @@
 Risk of Rain 2 already has a built-in progression system: ~200 challenges that unlock survivors,
 skills, skins, items, equipment and artifacts. This mode randomizes **that** system.
 
-- Completing a challenge, killing a boss for the first time, or winning as a survivor **sends a
-  check**.
+- Completing a challenge, killing a monster or an elite type for the first time, or winning as a
+  survivor **sends a check** (optionally also first visits and first interactable uses).
 - Whatever that challenge normally unlocks is shuffled into the multiworld. You **receive
-  unlocks** (for example "Artificer", "Huntress: Ballista", "Items: 57 Leaf Clover",
-  "Environment: Sky Meadow") from your own checks and from other players.
-- **Win by winning a run with N different survivors.**
+  unlocks** (for example "Survivor: Artificer", "Skill: Huntress - Ballista", "Unlock: 57 Leaf
+  Clover", "Environment: Sky Meadow") from your own checks and from other players.
+- **Goal:** win runs with N different survivors, kill X final bosses, and/or visit every
+  environment (each part optional).
 - In-run items are *not* randomized. They drop normally, but only from the pool of items you've
   unlocked.
 
@@ -27,8 +28,8 @@ reachable (new survivors, new environments, new items that enable specific chall
 3. Connect in the lobby. Play. Your first teleporter clears "Advancement" (check sent!) and you
    receive "Environment: Abandoned Aqueduct" from someone else. Dying 5 times over a few runs
    clears "Learning Process". You get "Survivor: MUL-T" from a friend's Hollow Knight world.
-4. The challenge log in the menu shows each challenge with the Archipelago item it holds (via
-   location scouting). You can hint for things.
+4. You can hint for things. (Showing each challenge's Archipelago item in the challenge menu is
+   planned for M12.)
 5. Win as Commando, then MUL-T, then Bandit: goal complete.
 
 ## Architecture
@@ -36,28 +37,28 @@ reachable (new survivors, new environments, new items that enable specific chall
 ```
 ┌───────────────────────── Archipelago ──────────────────────────┐
 │  Generator ── apworld "ror2_challenges" (Python)               │
-│     items: unlockables + environments + filler                 │
-│     locations: challenges + boss kills + survivor wins         │
-│     logic: survivors / environments / key item unlocks         │
-│  MultiServer ── slot_data, items, checks, data storage         │
+│     items: unlocks, environments, interactables, skills, traps │
+│     locations: challenges, kills, elites, wins, visits, uses   │
+│     logic: data/logic.txt, compiled into the catalog           │
+│  MultiServer ── slot_data, items, checks                       │
 └──────────────────────────────┬─────────────────────────────────┘
                                │ WebSocket (Archipelago.MultiClient.Net)
 ┌──────────────────────────────┴─────────────────────────────────┐
-│  RoR2 + BepInEx + R2API                                        │
-│  Client mod "ror2challenges" (C#, host connects)               │
-│   ├─ ProfileManager        dedicated AP profile per slot       │
-│   ├─ ChallengeInterceptor  achievement grant → LocationCheck   │
-│   ├─ UnlockGranter         AP item → profile unlockable        │
-│   ├─ BossKillTracker       first kill per boss → LocationCheck │
-│   ├─ RunOutcomeTracker     win as survivor → LocationCheck/goal│
-│   ├─ EnvironmentGate       block stages not yet unlocked       │
-│   ├─ Relay (R2API net)     multiplayer sync host ↔ clients     │
-│   └─ UI                    connect panel, challenge rewards    │
+│  RoR2 + BepInEx                                                │
+│  Client mod "Archipelago Challenges" (C#)                      │
+│   ├─ ProfileGuard / Backup  "Archipelago" profile only, backups│
+│   ├─ ApConnection           session, slot data, items, goal    │
+│   ├─ ChallengeInterceptor   achievement grant → check          │
+│   ├─ Unlock/Survivor/Skill gates   AP item → unlocked          │
+│   ├─ Kill/Visit/RunOutcome trackers   first kills, visits, wins│
+│   ├─ Environment/StageTier gates, NextStageChoice              │
+│   ├─ InteractableGate, TrapGate, DifficultyGate, MusicShuffle  │
+│   └─ Progress store         per-profile progress file          │
 └────────────────────────────────────────────────────────────────┘
              ▲
-             │ dump command (dev only)
+             │ ap_dump (dev only)
 ┌────────────┴───────────────┐
-│ tools/ data pipeline        │  game catalogs → JSON → apworld tables
+│ tools/ data pipeline        │  game dump + overrides + logic.txt → catalog.json
 └─────────────────────────────┘
 ```
 
@@ -71,22 +72,22 @@ reachable (new survivors, new environments, new items that enable specific chall
 | D3 | How a challenge becomes a check | Hook achievement *granting*: record the achievement in the AP profile and send the location, but **don't** apply its original unlock reward | Reuses the game's own ~200 trackers, so we don't reimplement any challenge logic. |
 | D4 | How an AP unlock item is applied | `UserProfile.GrantUnlockable` on the AP profile, then refresh network and run state | That's the game's own unlock path, so the UI, lobby rules, drop tables and loadouts all follow. |
 | D5 | Environment gating | Optional (default **on**), modeled on Explore mode, keyed by scene `cachedName` | Matches what you asked for and gives progression structure. Scene names are stable across patches; indexes aren't. |
-| D6 | Goal | Win a run with **N distinct survivors**, using any of the 7 win types (configurable): Mithrix escape, Obliteration, Twisted Scavenger, Voidling + Deep Void portal, False Son rebirth, accepting the Solus Heart's offer, and sacrificing to N'kuhana after the Anima Harvester | Matches what you asked for. "Win as X" locations double as the progress tracker, so no extra state is needed. A boss-count goal (and a "both" mode) is planned for later. |
+| D6 | Goal | Win a run with **N distinct survivors**, using any of the 7 win types (configurable): Mithrix escape, Obliteration, Twisted Scavenger, Voidling + Deep Void portal, False Son rebirth, accepting the Solus Heart's offer, and sacrificing to N'kuhana after the Anima Harvester | Matches what you asked for. "Win as X" locations double as the progress tracker, so no extra state is needed. Since M5 the boss hunt and exploration are goal parts too. |
 | D6a | Starting survivors | Default: every survivor without an unlock challenge starts unlocked. Option: **random single starter**, with custom unlock challenges added for the challenge-less survivors. | See [apworld: starting state](apworld.md#starting-state). |
-| D7 | Data source | **Generated from the game** by a dump command, plus a hand-curated logic overlay | 205 challenges across 4 DLCs, and patches keep adding more. Hand-copying would rot. |
+| D7 | Data source | **Generated from the game** by a dump command, plus hand-curated data and, since M11, a hand-reviewed logic file (`data/logic.txt`) | 205 challenges across 4 DLCs, and patches keep adding more. Hand-copying would rot. |
 | D8 | Multiplayer | **Single player only.** Co-op isn't planned; it's best-effort if it ever happens. | Not a goal for you. We just avoid needless single-player-only shortcuts. |
 | D9 | Steam achievements | **Never granted** by this mod | Hard rule. No option to turn it on. |
 
 ## Scope boundaries
 
 **In scope (v1):** base game plus all four DLCs (each behind a toggle), challenges as locations,
-boss first-kills, survivor wins, environment gating, the N-survivors goal, single player,
-DeathLink (cheap to add).
+kill and elite checks, survivor wins, environment gating, the three goal parts, interactable
+shuffle, stage-tier shuffle, next-stage choice, default skill lock and shuffle, music
+randomization, traps, difficulty options, logic difficulty, single player (M1–M11).
 
-**Later:** milestones M5–M12 in the [roadmap](../roadmap.md): extra win conditions (boss hunt,
-exploration), interactable shuffle, stage-tier shuffle, next-stage choice, default skill lock and
-shuffle, music randomization, traps and forced Eclipse, then (after the logic check) item
-randomization. Co-op is best-effort only.
+**Next:** M12, Archipelago interactions (in-game hints, better notifications, a location tracker,
+DeathLink, ...), then M13 polish and release. Co-op is best-effort only. Item randomization is on
+hold (see the [roadmap](../roadmap.md#ideas-not-yet-scheduled)).
 
 **Out of scope:** randomizing in-run item drops (that's what Classic/Explore already do), and
 modded survivors (possible later, since the data pipeline would pick up their achievements, but
@@ -97,4 +98,6 @@ not a goal).
 - [apworld design](apworld.md): items, locations, logic, options, goal
 - [client mod design](client-mod.md): how the plugin works
 - [data pipeline](data-pipeline.md): how tables are generated and IDs kept stable
+- Feature designs: [interactables](interactables.md), [default skills](skill-challenges.md),
+  [music](music-randomizer.md), [traps](traps.md), [difficulty](difficulty.md)
 - [roadmap](../roadmap.md): milestones, unscheduled ideas, risks, decisions

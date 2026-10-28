@@ -14,8 +14,6 @@ GAME = "Risk of Rain 2 Challenges"
 CATALOG: dict[str, Any] = json.loads(pkgutil.get_data(__package__, "catalog.json").decode("utf-8"))
 
 ITEMS_BY_NAME = {item["name"]: item for item in CATALOG["items"]}
-ITEMS_BY_UNLOCKABLE = {item["key"][len("unlock:"):]: item for item in CATALOG["items"] if item["key"].startswith("unlock:")}
-LOCATIONS_BY_NAME = {location["name"]: location for location in CATALOG["locations"]}
 LOCATIONS_BY_KEY = {location["key"]: location for location in CATALOG["locations"]}
 SURVIVORS = {survivor["name"]: survivor for survivor in CATALOG["survivors"]}
 SURVIVOR_ITEMS = {item["survivor"]: item["name"] for item in CATALOG["items"] if item["kind"] == "survivor"}
@@ -66,9 +64,9 @@ class RoR2ChallengesWeb(WebWorld):
 
 class RoR2ChallengesWorld(World):
     """
-    Risk of Rain 2, randomized around its challenges: completing challenges, first kills of each monster and winning
-    runs sends checks, and the survivors, skills, items and environments those unlock are shuffled into
-    the multiworld. Win runs with enough different survivors to reach your goal.
+    Risk of Rain 2, randomized around its challenges: completing challenges, first kills of each monster and
+    elite type, and winning runs send checks, and the survivors, skills, items and environments those unlock
+    are shuffled into the multiworld. The goal: wins with different survivors, final bosses, exploration.
     """
     game = GAME
     web = RoR2ChallengesWeb()

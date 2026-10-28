@@ -2,32 +2,42 @@
 
 ## Basics
 
-- **Plugin:** `[BepInPlugin("<author>.ror2challenges.archipelago", "Archipelago Challenges", ver)]`,
-  `[BepInDependency(R2API networking + command helper)]`, and
-  `[BepInIncompatibility("com.Ijwu.Archipelago")]` because both mods hook the same stage-selection
-  and game-over methods.
-- **Target:** `netstandard2.1`. Packages: `RiskOfRain2.GameLibs`, `MMHOOK.RoR2`,
-  `UnityEngine.Modules`, `BepInEx.Core`, `R2API.*`, `Archipelago.MultiClient.Net`. Same layout as
-  the existing mod (see [research](../research/ror2-modding.md#toolchain)).
-- **Threading:** AP callbacks enqueue work onto a `MainThreadQueue`, which is drained from
-  `RoR2Application.Update`. No Unity calls happen on socket threads.
-- **Lifecycle:** each component has `Hook()` and `Unhook()`. Hooks are active only while an AP
-  session is bound to the active profile.
+- **Plugin:** `[BepInPlugin("com.ror2challenges.archipelago", "Archipelago Challenges", ver)]` and
+  `[BepInIncompatibility("com.Ijwu.Archipelago")]`, because both mods hook the same
+  stage-selection and game-over methods. No R2API dependency.
+- **Target:** `netstandard2.1`. Packages: `BepInEx.Core`, `RiskOfRain2.GameLibs`, `MMHOOK.RoR2`,
+  `UnityEngine.Modules`, `Newtonsoft.Json`, `Archipelago.MultiClient.Net` (see
+  [development](../development.md) for the build).
+- **Threading:** Archipelago callbacks queue their work on `MainThread`, which runs it from the
+  game's update loop. No Unity calls happen on socket threads.
+- **Lifecycle:** every component installs its hooks once at startup, and every hook first checks
+  `ProfileGuard.IsActive` (the signed-in profile is the safety-checked `Archipelago` one), so the
+  mod is inert everywhere else.
 
 ## Components
 
+Under `client/ROR2Challenges/` (2026-10-27):
+
 ```
-Plugin
- ├─ ApConnection         session, (re)connect, slot_data, item receipt, location send, data storage
- ├─ Catalog              embedded catalog.json: achievement id ↔ location id, unlockable ↔ item id, scenes, bosses
- ├─ ProfileManager       binds the AP slot to a dedicated UserProfile, validates it, switches to it
- ├─ ChallengeInterceptor turns achievement grants into location checks (and suppresses the vanilla reward)
- ├─ UnlockGranter        turns AP items into unlockables on the profile, then refreshes lobby and run state
- ├─ BossKillTracker      first kill per boss body → location
- ├─ RunOutcomeTracker    accepted ending + survivor → "Win as X" location → goal evaluation
- ├─ EnvironmentGate      blocks travel to environments not yet received
- ├─ ProfileGuard         name gate ("Archipelago" only), startup profile backups, Steam achievement guard
- └─ UI                   connect panel, status chat lines, challenge reward labels, environment list
+Plugin.cs                      startup: profile backup, then every component's Install()
+Safety/       ProfileGuard     name gate ("Archipelago" only), activation and deactivation events
+              ProfileBackup    timestamped backup of every profile at startup
+              ProfileRestore   ap_restore_profile: writes a backup back through the game's own storage
+              SteamAchievementGuard  drops Steam/EOS achievement calls on the Archipelago profile
+Connection/   ApConnection     session, (re)connect, slot data, items received, checks sent, goal
+              ConnectionCommands     ap_connect / ap_reconnect / ap_disconnect / ap_status
+              ExpansionCheck   warns at run start when the run's DLCs differ from the seed's
+Progress/     ProgressStore    the per-profile progress file (binding, completions, kills, visits, ...)
+Challenges/   ChallengeInterceptor   achievement grants → checks, vanilla rewards suppressed
+              CustomChallenges / SkillTrackers   the custom challenges' trackers
+              ArtifactTrials, ChallengeObjects   artifact trials; challenge props (N'kuhana's altar, ...)
+Unlocks/      UnlockGate, SurvivorGate, SkillGate  received unlocks, survivors and default skills
+Tracking/     KillTracker, VisitTracker, RunOutcomeTracker   first kills (bodies and elite types), visits, wins
+Stages/       EnvironmentGate, StageTierGate, NextStageChoice, DifficultyGate
+Interactables/InteractableGate interactable shuffle
+Traps/        TrapGate         traps
+Music/        MusicShuffle     music randomization
+Dev/          DevCommands, GameDataDump   ap_* dev commands; ap_dump
 ```
 
 ## Profile strategy
@@ -44,13 +54,13 @@ lifetime stats that would instantly complete the milestone challenges.
 These are non-negotiable and come before any feature:
 
 1. **Name gate.** Every component is inert unless the logged-in profile's name is exactly
-   `Archipelago`. That means no hooks doing work, no connection UI, no reads or writes. There's a
-   single `ProfileGuard.IsArchipelagoProfile(UserProfile)` check, and every hook calls it first.
+   `Archipelago`. That means no hooks doing work, no connection, no reads or writes. There's a
+   single `ProfileGuard.IsActive` check, and every hook calls it first.
    If the active profile changes away from `Archipelago`, the session disconnects and every
    hook is removed.
 2. **Startup backup.** In `Awake`, before anything else and whatever profile is active, the mod
    copies **every** profile file (`UserProfiles/*.xml`) into
-   `BepInEx/config/ror2challenges/profile_backups/<yyyy-MM-dd_HH-mm-ss>/`. It keeps the newest 30
+   `BepInEx/config/ROR2Challenges/profile_backups/<yyyy-MM-dd_HH-mm-ss>/`. It keeps the newest 30
    backups and deletes older ones; only its own backup folders are ever deleted. On this
    machine, profiles live at `Steam/userdata/<steamid>/632360/remote/UserProfiles/` (Steam
    Cloud). The mod should locate them through the game's own save file system and fall back to
@@ -62,27 +72,25 @@ These are non-negotiable and come before any feature:
    - Archipelago completions are **never** written to the vanilla `achievementsList`. They live
      in a sidecar store (below). The `Archipelago` profile's own list stays empty, so even
      logging into it *without* the mod pushes nothing.
-   - As a second safeguard, while the active profile is `Archipelago`, a hook on
-     `AchievementSystem.AddAchievement` drops the call and logs a warning. Other profiles aren't
-     affected.
+   - As a second safeguard, while the active profile is `Archipelago`, hooks on
+     `AchievementSystemSteam.AddAchievement` and `AchievementSystemEOS.AddAchievement` drop the
+     call and log a warning. Other profiles aren't affected.
 4. **No other profile is ever written**, and the Archipelago profile is only changed through
    the specific hooks listed in this doc.
 
 ### How the Archipelago profile is used
 
-1. **Binding.** The first time you connect on a blank `Archipelago` profile (no completions,
-   zero stages completed), the mod binds it to that seed and slot. The binding is stored in
-   `BepInEx/config/ror2challenges/bindings.json` as
-   `profileFileName → { seedName, slotName, server }`, with the seed name from `RoomInfo`.
-   Connecting to a different seed on a bound profile is refused with an explanation (delete
-   or rename the profile and create a new `Archipelago` one). Supporting several seeds at once,
-   for example via `Archipelago <suffix>` names, is a possible later relaxation.
-2. **Completion store.** Completed challenges are stored in
-   `BepInEx/config/ror2challenges/progress/<profileFileName>.json`. The AP server's
-   checked-location list is the authority and gets merged back on connect, so a lost sidecar
-   file is recovered automatically.
+1. **Binding.** The first time you connect on a blank `Archipelago` profile, the mod binds it to
+   that seed and slot (`BoundSeed`, `BoundSlot` in its progress file). Connecting to a different
+   seed on a bound profile is refused with an explanation (create a new `Archipelago` profile, or
+   `ap_dev_reset confirm` while developing).
+2. **Progress file.** `BepInEx/config/ROR2Challenges/progress/<profileFileName>.json` holds the
+   binding and everything done on the profile: completed challenges (vanilla and custom), first
+   kills (bodies and elite types), visited scenes, used interactables, wins, received unlocks,
+   and how many received items were applied. The server's checked-location list is merged back
+   on connect, so a lost file recovers its challenge completions.
 3. **Achievement reads.** For the Archipelago profile, `UserProfile.HasAchievement(id)` reads
-   from the completion store. That stops trackers being recreated for completed challenges and
+   from the progress file. That stops trackers being recreated for completed challenges and
    makes the challenge menu show them as done.
 4. **Everything else stays on the profile.** Lifetime stats count only this seed's play.
    Unlockables are exactly the Archipelago items received, plus vanilla non-AP unlockables
@@ -101,10 +109,10 @@ Hooks, active only on the bound `Archipelago` profile:
 
 | Hook | Behavior |
 |---|---|
-| `On.RoR2.UserProfile.AddAchievement` | **Don't call `orig`** (so nothing goes to `achievementsList` or Steam; see the profile safety rules). Add the id to the completion store, enqueue `LocationChecks([catalog.LocationFor(id)])`, and raise our own "challenge complete" notification. |
-| `On.RoR2.UserProfile.HasAchievement` / `CanSeeAchievement` | Read from the completion store (see below for prerequisite visibility). |
+| `On.RoR2.UserProfile.AddAchievement` | **Don't call `orig`** (so nothing goes to `achievementsList` or Steam; see the profile safety rules). Add the id to the progress file, send its location (`ach:<id>`), and post a chat line. |
+| `On.RoR2.UserProfile.HasAchievement` / `CanSeeAchievement` | Read from the progress file (see below for prerequisite visibility). |
 | `On.RoR2.Achievements.BaseAchievement.OnGranted` | **Skip `orig`.** Don't call `AddUnlockToken` or `CmdReportUnlock`, since the reward is now an AP item. If `challenge_lunar_coins` is on, still award `lunarCoinReward` through `CallCmdAwardLunarCoins`. Keep the child-activity handling. One subclass overrides `OnGranted` (`DroneTechDefeatVultureBossWhileAirborneAchievement`) and must be reviewed. |
-| Achievement notification / chat | Show "Challenge complete: X → sent *Item* to *Player*" using a cached `LocationScouts` result. |
+| Chat | "Challenge complete: X". Naming the item it sent, via `LocationScouts`, is planned for M12. |
 
 **Challenges outside this seed** (DLC off, category or tag excluded): there's no location for
 them. Two possible behaviors:
@@ -120,47 +128,43 @@ prerequisite survivor-unlock *achievement* is owned (`CanSeeAchievement`). In AP
 survivor no longer means owning that achievement. Hook `UserProfile.CanSeeAchievement` to also
 return true when the prerequisite's *reward* is unlocked.
 
-## AP items → unlocks (`UnlockGranter`)
+## AP items → unlocks (`UnlockGate`, `SurvivorGate`, `SkillGate`)
 
-- **Received items** go through MultiClient.Net's `ItemReceived`, then the main-thread queue, then
-  `Apply(itemId)`.
-- **Unlockable items:** `profile.GrantUnlockable(UnlockableCatalog.GetUnlockableDef(name))`. This
-  is idempotent, so replaying the whole received list on every connect is safe and needs no
-  received-index bookkeeping for unlocks. Then:
-  - In the lobby: `NetworkUser.SendServerUnlockables()` refreshes `PreGameController` choices
-    and the character select screen.
-  - During a run: `SendServerUnlockables()` on the client, and on the host
-    `Run.RefreshUnlockAvailability()` followed by a drop-table rebuild. **To verify:** whether
-    `BuildDropTable()` can safely run mid-run, or whether mid-run item unlocks should only apply
-    from the next stage or run. New survivors and skills only matter in the next lobby anyway.
-- **Environment items:** add the scene's `cachedName` to `EnvironmentGate.unlocked`.
-- **Lunar Coin bundle:** `NetworkUser.CallCmdAwardLunarCoins(n)` when in a run, or
-  `profile.coins += n` in menus. These are *not* idempotent, so they're tracked against a
-  persisted received-index stored in AP data storage
-  (`ror2c_{team}_{slot}_coin_index`).
+- **Received items** arrive through MultiClient.Net's `ItemReceived`, then the main-thread queue.
+  Each item's payload comes from slot data `items` (`unlock:`, `survivor:`, `defskill:`,
+  `env:`, `interactable:`, `trap:`, `coins:`).
+- **Unlockables:** `UserProfile.GrantUnlockable`, idempotent, so replaying the whole received list
+  on every connect is safe. New survivors and skills show up in the lobby; item unlocks mid-run
+  join the drop tables (checked in M1).
+- **Default survivors and default skills** have no unlockable, so their gates answer the game's
+  "is this unlocked?" questions from the progress file (see [skill challenges](skill-challenges.md)).
+- **Environments, interactables:** recorded in the progress file and read by their gates.
+- **Lunar Coin bundles and traps** are not idempotent, so only items past the progress file's
+  `ItemsApplied` count are applied.
 - **Revoking:** never. AP items are permanent.
 
-## Boss first kills (`BossKillTracker`)
+## Kill checks (`KillTracker`)
 
 `GlobalEventManager.onCharacterDeathServer` (host side). Rules:
 
-- **A boss location is one encounter, not one body.** Several fights are built from separate
-  bodies per phase. The 2026-10-16 playtest logged three "first kills" for one Mithrix fight:
-  `BrotherBody`, then `BrotherThroneBody`, then `BrotherHurtBody`. Slot data will carry a
-  `boss_bodies` table (`{"BrotherHurtBody": "Mithrix", ...}`) that lists **only the body whose
-  death ends the encounter**. Every other phase body is ignored, and the location key becomes
-  `boss:<BossId>`. The M2 client still records any champion body; this is replaced in M3.
-- Count the kill if any player participated (the run as a whole), not only on the killing blow.
-- Umbra and Doppelganger variants and "elite" versions count as the base boss.
-- Never count logbook display bodies, ally versions, or bodies that only exist in the Simulacrum.
+- **A kill location is one encounter, not one body.** Several fights are built from separate
+  bodies per phase (one Mithrix fight is `BrotherBody`, `BrotherThroneBody`, `BrotherHurtBody`).
+  Slot data `kill_bodies` maps each body to its location, and only the body whose death ends the
+  encounter is listed for a multi-phase boss.
+- **Kill credit** (decided 2026-10-24): the killing blow comes from you or your minions (drones,
+  turrets, ...). Monster infighting and deaths with no killer (falls, hazards) don't count.
+- **Elite kills:** a kill of a monster with one of an elite type's buffs (slot data `elites`,
+  the game's EliteDefs including the Honor variants) is that type's first kill.
+- Every first kill is recorded, in or out of the seed; only the seed's ones are sent.
 
 ## Survivor wins and goal (`RunOutcomeTracker`)
 
-`On.RoR2.Run.BeginGameOver(gameEndingDef)` (host): if the ending is in `accepted_endings`, then
-for each participating player's survivor, send `"Win as <Survivor>"`. In single player that's
-just you. Then **evaluate the goal**: count the checked locations in the "Survivor Wins" group
-(from `session.Locations.AllLocationsChecked`). If the count is at least `goal_survivor_wins`,
-send `StatusUpdate(ClientGoal)`. The goal is also re-evaluated on every connect.
+`On.RoR2.Run.BeginGameOver(gameEndingDef)` (host): a win is recorded in the progress file with
+the local player's survivor and the ending; if the ending is in `accepted_endings`, `"Win as
+<Survivor>"` is sent. Then **evaluate the goal**: every enabled part must be done (survivor wins
+from the checked `win:` locations, final bosses from the first kills, exploration from the
+visits). Then send `StatusUpdate(ClientGoal)`. The goal is also re-evaluated on every connect,
+and `ap_status` shows its progress.
 
 ## Environment gating (`EnvironmentGate`)
 
@@ -184,21 +188,16 @@ license note in [research](../research/existing-ror2-archipelago.md)), keyed by
 
 | Data | Stored in | Resync on connect |
 |---|---|---|
-| Completed challenges | Completion store (sidecar JSON) | Send `LocationChecks` for every completed achievement that has a location. Duplicates are harmless. |
-| Boss kills, survivor wins | Server (checked locations). If offline, an `pending_checks.json` outbox next to the binding | Flush the outbox |
-| Received unlocks and environments | Profile unlockables (derived) | Replay all received items (idempotent) |
-| Non-idempotent filler (coins) | AP data storage index | Apply only items past the stored index |
-| Goal | Server | Re-evaluate from checked locations |
-
-**Lost sidecar or a fresh machine:** if the server says a challenge location is checked but the
-completion store doesn't have it, add it to the store so its tracker isn't installed. This
-keeps the store consistent with the server.
+| Completed challenges, first kills, visits, uses, wins | Progress file | Every one that is a location of the seed is sent again. Duplicates are harmless. |
+| Challenge checks the server has but the file lacks | Server | Added to the progress file, so their trackers stay off |
+| Received unlocks, environments, interactables, skills | Profile unlockables and the progress file | All received items are replayed (idempotent) |
+| Non-idempotent items (coins, traps) | Progress file `ItemsApplied` | Only items past it are applied |
+| Goal | Server | Re-evaluated from checked locations and the progress file |
 
 ## Playing offline
 
-You can play without a connection. Challenges go to the completion store and boss kills and
-wins go to the outbox, so everything is sent on the next connect. Unlocks from other players
-obviously need the connection.
+You can play without a connection. Everything goes to the progress file and is sent on the next
+connect. Unlocks from other players obviously need the connection.
 
 ## Multiplayer
 
@@ -223,17 +222,18 @@ means non-host players would also need to be on profiles named `Archipelago`.
 
 ## UI
 
-- **Lobby:** connect panel (server, port, slot, password), shown only on the `Archipelago`
-  profile. On any other profile, the main menu shows one line: "Archipelago mod inactive:
-  switch to a profile named Archipelago".
-- **Challenge menu:** label each challenge with its AP item via `LocationScouts`
-  ("→ *Hookshot* for *Link*"). Show excluded challenges as "not in this seed".
-- **In run:** a chat line for each sent and received item. An objective-panel line such as
-  "Survivor wins: 1 / 3".
-- **Console commands:** `ap_connect`, `ap_disconnect`, `ap_status`, `ap_envs` (unlocked
-  environments), `ap_skills` (locked and unlocked default skills), `ap_music` (randomized songs), `ap_traps` (traps waiting to spring), `ap_dev_trap <id>` (dev), `ap_dev_exitpod` (dev: leave the drop pod), `ap_resync`, and the dev-only `ap_dump` (see [data pipeline](data-pipeline.md)).
+- **Connecting:** console commands (`ap_connect <server> <slot> [password]`, `ap_reconnect`,
+  `ap_disconnect`). A connect panel in the menu is planned for M12.
+- **Chat:** a line for each check sent and item received, goal progress, traps, warnings.
+- **Console commands:** `ap_status`, `ap_survivors`, `ap_skills`, `ap_envs`, `ap_interactables`,
+  `ap_challenges`, `ap_unlocks`, `ap_music`, `ap_traps`, `ap_restore_profile`; dev-only:
+  `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`,
+  `ap_dev_visit`, `ap_dev_seers`, `ap_dev_block` / `ap_dev_unblock`, `ap_dev_trap`,
+  `ap_dev_exitpod`, `ap_dump` (see [development](../development.md) for what each does).
+- **Planned (M12):** challenge-menu labels with each challenge's item, a location tracker,
+  in-game hints, better notifications.
 
-## Open technical checks (first spike)
+## Open technical checks (first spike, M1; kept for history)
 
 1. Does `GrantUnlockable` followed by `SendServerUnlockables` in the lobby immediately unlock a
    survivor on the character select screen?

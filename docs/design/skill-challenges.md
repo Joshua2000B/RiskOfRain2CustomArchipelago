@@ -1,7 +1,7 @@
 # Design: default skill lock and shuffle (M9)
 
-Status: **built** (2026-10-22), waiting for the playtest. Reviewed twice; the decisions and the
-as-built notes are at the end.
+Status: **done** (playtested 2026-10-23). Reviewed twice; the decisions and the as-built notes
+are at the end. Since M11 their logic is in `data/logic.txt`.
 
 ## The options
 
@@ -287,12 +287,13 @@ switching to it in the loadout works from the next run.
   charge.
 - *Firestorm*: burn DoT kills, and kills by hits that ignite.
 
-**Not in logic yet (M11):** some base-game skill challenges need a default skill: Huntress's
-Finishing Touch (Laser Glaive), Bandit's Classic Man and B&E (Lights Out), Acrid's Pandemic
-(Poison), Captain's Smushed (a beacon), CHEF's Barbecued Bison (Sear), Seeker's Clear Mind
-(Meditate), Railgunner's Trickshot (Supercharge), False Son's Stare Them Down (Laser of the
-Father), Acolyte's Hit List (Sacrifice). With the lock or shuffle on, logic doesn't require those
-skills yet.
+**In logic since M11:** base-game skill challenges that need a default skill now require it in
+`data/logic.txt`: Huntress's Finishing Touch (Laser Glaive), Bandit's Classic Man and B&E (Lights
+Out), Acrid's Pandemic (Poison and a poisoning skill), Captain's Smushed (a beacon), CHEF's
+Barbecued Bison (Glaze and Sear), Seeker's Clear Mind (Meditate), Railgunner's Trickshot
+(Supercharge), False Son's Stare Them Down (Laser of the Father). Acolyte's Hit List was left
+without a skill requirement in the review. Survivor wins need one skill of every slot (normal
+logic difficulty).
 
 ## Playtest fixes (2026-10-23)
 

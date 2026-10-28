@@ -1,21 +1,21 @@
 # Design: data pipeline
 
-**Goal:** never hand-copy 200+ challenges, ~40 environments and ~25 bosses. Generate the tables
-from the game, layer a small hand-curated logic file on top, and produce one catalog that both
-the apworld and the client mod consume.
+**Goal:** never hand-copy 200+ challenges, ~40 environments and ~100 monsters. Generate the
+tables from the game, layer hand-curated data and the logic file on top, and produce one catalog
+for the apworld. The client gets what it needs from slot data.
 
 ```
 RoR2 (with mod, dev build)                 repo
 ──────────────────────────                 ────
 ap_dump console command  ─────────────▶  data/dump/game_dump.json         (generated, committed)
-                                         data/logic_overrides.yaml         (hand-curated)
+                                         data/logic_overrides.yaml         (hand-curated: names, specials, trackers, ...)
+                                         data/logic.txt                    (hand-curated: all logic and tags, since M11)
                                          data/id_registry.json             (append-only, committed)
                                                       │
-                                         tools/build_catalog.py
+                                         tools/build_catalog.py  (+ tools/logic_file.py)
                                                       │
-                                ┌─────────────────────┴──────────────────────┐
-                                ▼                                            ▼
-              apworld/ror2_challenges/data/catalog.json     client/Resources/catalog.json (embedded)
+                                                      ▼
+                                   apworld/ror2_challenges/catalog.json ──▶ slot data ──▶ client
 ```
 
 ## 1. `ap_dump` (in the client mod, dev only)
@@ -44,44 +44,22 @@ Runs after the catalogs load (`RoR2Application.onLoadFinished`) and writes JSON 
 reading the decompiled attributes directly. It already shows each tracker's body and scene
 references, which is a head start on logic.
 
-## 2. `logic_overrides.yaml` (hand-curated)
+## 2. `logic_overrides.yaml` and `logic.txt` (hand-curated)
 
-Only what can't be derived automatically:
+Since M11, **`data/logic.txt` holds all logic and tags**: every location's, environment's and
+ending's requirements in a plain AND/OR notation (its header explains it), spawn lists for monsters
+and interactables, groups such as `Can Win`, and per-difficulty lines (`requires (hard):`).
+`tools/logic_file.py` parses it, checks every name against the catalog, and compiles it into
+expression trees (`catalog["logic"]`, plus `catalog["logic_difficulty"]` for the differences of
+other levels). The build fails with the line number of anything wrong. `tools/export_logic.py`
+wrote its first version from the older rules (below).
 
-```yaml
-achievements:
-  HuntressCollectCrowbars:      # Huntress: One Shot, One Kill
-    requires_items: ["Items.Crowbar"]
-  ToolbotKillImpBossWithBfg:    # MUL-T: Gotcha!
-    requires_items: ["Items.BFG"]
-    requires_bosses: ["ImpBossBody"]
-  FindTimedChest:               # [REDACTED]
-    requires_scenes: ["frozenwall"]
-  CompletePrismaticTrial:
-    tags: [online]
-  KillTotalEnemies:
-    tags: [grind]
-  Complete20Stages:
-    tags: [long_run]
-    requires_events: ["Can Loop"]
-  CompleteMainEndingHard:
-    tags: [monsoon]
-    requires_events: ["Ending: MainEnding"]
-bosses:
-  SuperRoboBallBossBody: { name: "Alloy Worship Unit", requires_scenes: ["shipgraveyard"] }
-  ElectricWormBody:      { requires_events: ["Can Loop"] }
-scenes:
-  arena:   { region_parent: "Hidden Realm: Bazaar Between Time" }   # Void Fields via the Bazaar
-```
-
-Derived automatically (overrides can still change them):
-
-- `requires_survivor`: from the tracker's `FindBodyIndex("XBody")` or `LookUpRequiredBodyIndex`,
-  or from the reward prefix (`Skills.Huntress.*` → Huntress).
-- `requires_scenes`: scene names referenced in tracker code (the snapshot already catches
-  `goolake`, `artifactworld*`, `mysteryspace`, `Solutionalhaunt`).
-- `category`: from the reward prefix.
-- `expansion`: from the reward unlockable's expansion and the survivor's expansion.
+`data/logic_overrides.yaml` holds what can't be derived from the dump and isn't logic: display
+name fixes, scene variants, realms and alternate paths, endings, special monsters and bosses,
+final bosses, interactables, custom challenges and skill challenges with their trackers, elite
+types, music and traps. Its per-achievement `rules` entries (`survivor`, `scenes`, `events`,
+`items`, `kills`, `tags`) predate `logic.txt`; they only fed the export and no longer decide
+anything.
 
 A validator fails the build if an override names an unknown identifier, scene, body or item.
 That's how we notice game updates that rename things.
@@ -124,8 +102,8 @@ Mithrix order was found.
 
 ```json
 {
-  "items":     { "unlock:Characters.Mage": 1000, "unlock:Skills.Huntress.Snipe": 1100, "env:golemplains": 2400, "filler:LunarCoins5": 2900 },
-  "locations": { "ach:FreeMage": 10000, "boss:BrotherHurtBody": 11000, "win:MageBody": 11200 }
+  "items":     { "unlock:Characters.Mage": 1000, "unlock:Skills.Huntress.Snipe": 1101, "env:golemplains": 2413, "filler:LunarCoins": 2900 },
+  "locations": { "ach:FreeMage": 10006, "win:Mage": 11202, "kill:Mithrix": 12076, "elite:Fire": 14300 }
 }
 ```
 
@@ -149,12 +127,13 @@ Run it with the Archipelago venv's Python, which has PyYAML for the overrides fi
 ```
 
 Inputs: the game dump, `data/achievements_snapshot.csv` (tracker base classes and referenced
-scenes), the overrides, and the registry. Outputs:
+scenes), the overrides, `data/logic.txt`, and the registry. Outputs:
 
-- `apworld/ror2_challenges/catalog.json`: survivors, environments (scenes, stage tier, way in),
-  endings, the boss body table, items (`key`, `name`, `id`, `kind`, `payload`, `survivor`,
-  `expansions`) and locations (`key`, `name`, `id`, `kind`, `category`, `expansions`, `rules`,
-  `tags`).
+- `apworld/ror2_challenges/catalog.json`: survivors, environments (scenes, stage tier,
+  shufflable), endings, kill bodies, elite types, custom challenges, default skills, music,
+  final bosses, interactables, items (`key`, `name`, `id`, `kind`, `payload`, `survivor`,
+  `expansions`), locations (`key`, `name`, `id`, `kind`, `category`, `expansions`, `tags`), and
+  the compiled logic.
 - An updated `data/id_registry.json`, which keeps the M2 IDs.
 
 Derived automatically: survivor requirements (from skill/skin rewards, or from a
@@ -167,10 +146,11 @@ The apworld reads `catalog.json` with `pkgutil.get_data`, which works inside a z
 `.apworld`. **The client does not embed the catalog**: it receives the tables it needs in slot
 data (see the apworld design).
 
-Current output (2026-10-17, M4): items are 20 survivors (6 of them only used in random-starter
-seeds), 65 skills, 62 skins, 44 item/equipment unlocks, 20 artifacts, 40 environments and Lunar
-Coins (41 environments since the Winnowings became one); locations are 205 challenges, 6 custom
-challenges, 86 kill checks and 20 survivor wins.
+Current output (2026-10-27, catalog `m10-6`): items are 20 survivors (6 of them only used in
+random-starter seeds), 65 skills, 87 default skills, 62 skins, 44 item/equipment unlocks, 20
+artifacts, 41 environments, 67 interactables, 9 traps and Lunar Coins; locations are 284
+challenges (vanilla, custom and default-skill ones), 86 kill checks, 12 elite kills, 20 survivor
+wins, 53 visits and 68 interactable uses.
 
 ### Spawn stage counts and fixed tiers (M7)
 
@@ -203,8 +183,9 @@ After a game update:
 
 1. Run `ap_dump`.
 2. Run `build_catalog.py`.
-3. Review the report and add overrides for new challenges.
-4. Bump `catalog_version`.
+3. Review the report; add overrides and `data/logic.txt` blocks for new content (the build lists
+   every location without a block).
+4. Bump `CATALOG_VERSION` in `build_catalog.py`.
 5. Release the apworld and mod together.
 
-The client compares `slot_data.catalog_version` to its own and warns on mismatch.
+The client refuses seeds whose `catalog_version` prefix it doesn't know (`m10-` today).

@@ -2,11 +2,16 @@
 
 ## What does randomization do to this game?
 
-Risk of Rain 2's challenges (achievements) become the checks. Completing a challenge, killing a monster
-for the first time, or winning a run as a survivor sends an item out to the multiworld. What a
-challenge would normally unlock (survivors, skills, items and equipment for the drop pool,
-artifacts, skins) is shuffled into the multiworld instead, and you receive those unlocks from
-other players.
+Risk of Rain 2's challenges (achievements) become the checks. Completing a challenge, killing a
+monster or an elite type for the first time, or winning a run as a survivor sends an item out to
+the multiworld. What a challenge would normally unlock (survivors, skills, items and equipment
+for the drop pool, artifacts, skins) is shuffled into the multiworld instead, and you receive
+those unlocks from other players.
+
+The environments you can travel to are items too (environment shuffle, on by default). Optional
+extras: interactables (chests, shrines, drones, ...) as items, shuffled stage tiers, choosing your
+next stage with Lunar Seers, locked or shuffled default skills, music randomization, traps, and
+difficulty settings.
 
 Survivors that normally start unlocked (Commando, Huntress and one per DLC) each get a custom
 challenge of their own, doable with any survivor. With `starting_survivors: random_single` you
@@ -24,6 +29,12 @@ Up to three parts, each optional, and all enabled parts must be done:
 - visit every environment, across any number of runs.
 
 Visiting each environment for the first time can also be a check.
+
+## How strict is the logic?
+
+`logic_difficulty: normal` (default) only expects a win once you can fill every skill slot and,
+with interactable shuffle, reach a Legendary Chest and the other big chests. `hard` expects wins
+with your starting skills and normal chests only.
 
 ## Which profile is used?
 
