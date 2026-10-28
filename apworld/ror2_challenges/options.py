@@ -256,6 +256,19 @@ class ForcedDifficulty(Choice):
     default = 0
 
 
+class LogicDifficulty(Choice):
+    """
+    How much logic expects of your runs before it counts a win (or a final boss kill) as possible.
+    normal: a skill in every slot, and with interactable shuffle the Large and Legendary Chests, the
+    three Multishop Terminals and the Equipment Barrel.
+    hard: only the survivor's starting skills, and with interactable shuffle only normal chests.
+    """
+    display_name = "Logic Difficulty"
+    option_normal = 0
+    option_hard = 1
+    default = 0
+
+
 class MusicRandomization(Choice):
     """
     Cosmetic. Every environment plays a random stage song, and a random boss song once the
@@ -346,6 +359,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     default_difficulty: DefaultDifficulty
     eclipse_difficulties: EclipseDifficulties
     forced_difficulty: ForcedDifficulty
+    logic_difficulty: LogicDifficulty
     music_randomization: MusicRandomization
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
@@ -360,7 +374,7 @@ option_groups = [
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ChallengeLunarCoins]),
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
-    OptionGroup("Difficulty", [DefaultDifficulty, EclipseDifficulties, ForcedDifficulty]),
+    OptionGroup("Difficulty", [DefaultDifficulty, EclipseDifficulties, ForcedDifficulty, LogicDifficulty]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights]),
     OptionGroup("Cosmetic", [MusicRandomization]),
 ]

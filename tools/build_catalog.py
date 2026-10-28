@@ -738,9 +738,6 @@ def build(dump, snapshot, ov, registry):
             "components": data.get("components", []),
             "spawn_cards": data.get("spawn_cards", []), "expansion": expansion,
         }
-    for kind in ov.get("interactables_to_win", []):
-        if kind not in interactables:
-            raise BuildError(f"interactables_to_win: unknown interactable {kind}")
     for scene, env in environments.items():
         for kind in env["entry"].get("interactables_any", []):
             if kind not in interactables:
@@ -919,15 +916,15 @@ def build(dump, snapshot, ov, registry):
         "music": music,
         "final_bosses": final_bosses,
         "interactables": interactables,
-        "interactables_to_win": ov.get("interactables_to_win", []),
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }
     # ---------------- logic (M11): data/logic.txt is the source of truth ----------------
-    logic, file_tags, problems = logic_file.compile_logic(catalog, LOGIC.read_text(encoding="utf-8"))
+    logic, by_difficulty, file_tags, problems = logic_file.compile_difficulties(catalog, LOGIC.read_text(encoding="utf-8"))
     if problems:
         raise BuildError("data/logic.txt has problems:\n  " + "\n  ".join(problems))
     catalog["logic"] = logic
+    catalog["logic_difficulty"] = by_difficulty
     automatic = {"custom", "split"}
     for location in catalog["locations"]:
         location["tags"] = sorted(set(file_tags["locations"][location["key"]]) | (set(location["tags"]) & automatic))

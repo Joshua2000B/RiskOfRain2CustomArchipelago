@@ -32,8 +32,13 @@
 #                              e.g. Use Shrine of Chance, Repair Gunner Drone, Open Legendary Chest
 #   <group>                    a group from the Groups section, e.g. Any Drone
 #   N OF (a, b, c)             at least N of the comma-separated terms; N OF <group> counts its entries
+#   Can Win                    a run can be won (the Can Win group: what it takes to win at all)
 #   <term> @ tier a-b          the term works on an environment whose tier in this seed is a to b
 #                              (for locations with spawn places), e.g. Use Access Node @ tier 1-3
+#
+# Logic difficulty (the logic_difficulty option): a block may add a line for the hard level,
+#     requires (hard): <expression>
+# which replaces its requires: line there. Without one, the block is the same at every level.
 #
 # Spawn conditions: (after N stages) = at least N stages cleared; (with <DLC>) / (without <DLC>).
 # A spawn list replaces the derived one once you edit it; untouched lists keep following the game.
@@ -58,6 +63,12 @@
 ####################################################################################################
 # Groups (use the name as a term; N OF <group> counts its entries)
 ####################################################################################################
+
+=== Define: Can Win ===
+# What a run needs to be winnable at all (endings and final boss kills use it). Interactables are free
+# without interactable shuffle. Hard: normal chests only, which interactable shuffle never locks.
+requires: Large Chest AND Legendary Chest AND Multishop Terminal (Common) AND Multishop Terminal (Uncommon) AND Multishop Terminal (Equipment) AND Equipment Barrel
+requires (hard): -
 
 === Define: Any Drone ===
 requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone
@@ -155,7 +166,6 @@ requires: Stage 3
 # An Access Node's portal follows the tier of the stage it's on (1-3: Conduit Canyon, 4-5: Solutional Haunt).
 # Note - Can get to it from Iron Alluvium + Reincarnation
 requires: Use Access Node @ tier 1-3 OR Prime Meridian OR (Iron Alluvium AND Winnowings)
-tags: [verify]
 
 === Environment: Lurid Basilica ===
 # tier 4, needs Hallowed Concepts
@@ -221,7 +231,6 @@ requires: Treeborn Colony
 # hidden realm / special, needs Alloyed Collective
 # An Access Node's portal follows the tier of the stage it's on (1-3: Conduit Canyon, 4-5: Solutional Haunt).
 requires: Conduit Canyon OR Use Access Node @ tier 4-5 OR Siren's Call
-tags: [verify]
 
 === Environment: Soulbound Threshold ===
 # hidden realm / special, needs Hallowed Concepts
@@ -252,28 +261,28 @@ requires: (Abyssal Depths OR Aphelian Sanctuary OR Bazaar Between Time OR Damp C
 # Endings (events: Ending: <id>)
 ####################################################################################################
 
-# With interactable shuffle, every ending also needs: Large Chest, Legendary Chest, Multishop Terminal (Common), Multishop Terminal (Uncommon), Multishop Terminal (Equipment), Equipment Barrel.
+# Each ending also needs a run that can win (Can Win, in the Groups section).
 
 === Ending: mithrix ===
-requires: Commencement
+requires: Commencement AND Can Win
 
 === Ending: obliteration ===
-requires: A Moment, Fractured
+requires: A Moment, Fractured AND Can Win
 
 === Ending: twisted_scavenger ===
-requires: A Moment, Whole
+requires: A Moment, Whole AND Can Win
 
 === Ending: voidling ===
-requires: The Planetarium
+requires: The Planetarium AND Can Win
 
 === Ending: false_son ===
-requires: Prime Meridian
+requires: Prime Meridian AND Can Win
 
 === Ending: solus_heart ===
-requires: Neural Sanctum
+requires: Neural Sanctum AND Can Win
 
 === Ending: nkuhana ===
-requires: Soulbound Threshold
+requires: Soulbound Threshold AND Can Win
 
 
 ####################################################################################################
@@ -1496,76 +1505,97 @@ tags: [custom]
 # Survivor wins
 ####################################################################################################
 
-# Each also needs one of the seed's accepted endings (see the endings above).
+# Each also needs one of the seed's accepted endings (see the endings above). Normal: a skill in every
+# slot besides primary and passive. Hard: only the survivor's starting skills.
 
 === Win as Acolyte ===
 # needs Hallowed Concepts
 requires: Survivor: Acolyte AND Any Accepted Ending AND (Skill: Acolyte - Bola Throw OR Skill: Acolyte - Soul Jar) AND (Skill: Acolyte - Blade Sling OR Skill: Acolyte - Javelin) AND Skill: Acolyte - Sacrifice
+requires (hard): Survivor: Acolyte AND Any Accepted Ending
 
 === Win as Acrid ===
 requires: Survivor: Acrid AND Any Accepted Ending AND (Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite) AND (Skill: Acrid - Caustic Leap OR Skill: Acrid - Frenzied Leap) AND (Skill: Acrid - Epidemic OR Skill: Acrid - Cloying Breath)
+requires (hard): Survivor: Acrid AND Any Accepted Ending
 
 === Win as Artificer ===
 requires: Survivor: Artificer AND Any Accepted Ending AND (Skill: Artificer - Charged Nano-Bomb OR Skill: Artificer - Cast Nano-Spear) AND (Skill: Artificer - Snapfreeze OR Skill: Artificer - Tectonic Blast) AND (Skill: Artificer - Flamethrower OR Skill: Artificer - Ion Surge)
+requires (hard): Survivor: Artificer AND Any Accepted Ending
 
 === Win as Bandit ===
 requires: Survivor: Bandit AND Any Accepted Ending AND (Skill: Bandit - Serrated Dagger OR Skill: Bandit - Serrated Shiv) AND Skill: Bandit - Smoke Bomb AND (Skill: Bandit - Lights Out OR Skill: Bandit - Desperado)
+requires (hard): Survivor: Bandit AND Any Accepted Ending
 
 === Win as CHEF ===
 # needs Seekers of the Storm
 requires: Survivor: CHEF AND Any Accepted Ending AND (Skill: CHEF - Sear OR Skill: CHEF - Ice Box) AND (Skill: CHEF - Roll OR Skill: CHEF - Oil Spill) AND (Skill: CHEF - Glaze OR Skill: CHEF - Yes, CHEF!)
+requires (hard): Survivor: CHEF AND Any Accepted Ending
 
 === Win as Captain ===
 requires: Survivor: Captain AND Any Accepted Ending AND Skill: Captain - Power Tazer AND (Skill: Captain - Orbital Probe OR Skill: Captain - OGM-72 'DIABLO' Strike) AND (Skill: Captain - Beacon: Healing OR Skill: Captain - Beacon: Shocking OR Skill: Captain - Beacon: Resupply OR Skill: Captain - Beacon: Hacking)
+requires (hard): Survivor: Captain AND Any Accepted Ending
 
 === Win as Commando ===
 requires: Survivor: Commando AND Any Accepted Ending AND (Skill: Commando - Phase Round OR Skill: Commando - Phase Blast) AND (Skill: Commando - Tactical Dive OR Skill: Commando - Tactical Slide) AND (Skill: Commando - Suppressive Fire OR Skill: Commando - Frag Grenade OR Skill: Commando - Sabotage)
+requires (hard): Survivor: Commando AND Any Accepted Ending
 
 === Win as Drifter ===
 # needs Alloyed Collective
 requires: Survivor: Drifter AND Any Accepted Ending AND (Skill: Drifter - Cleanup OR Skill: Drifter - Junk Cube) AND (Skill: Drifter - Repossess OR Skill: Drifter - Tornado Slam) AND (Skill: Drifter - Salvage OR Skill: Drifter - Tinker)
+requires (hard): Survivor: Drifter AND Any Accepted Ending
 
 === Win as Enforcer ===
 # needs Hallowed Concepts
 requires: Survivor: Enforcer AND Any Accepted Ending AND (Skill: Enforcer - Steel Protection OR Skill: Enforcer - Surge Protection) AND (Skill: Enforcer - Shield Tackle OR Skill: Enforcer - Ripcord) AND (Skill: Enforcer - Rally Point OR Skill: Enforcer - Crash Point)
+requires (hard): Survivor: Enforcer AND Any Accepted Ending
 
 === Win as Engineer ===
 requires: Survivor: Engineer AND Any Accepted Ending AND (Skill: Engineer - Pressure Mines OR Skill: Engineer - Spider Mines) AND (Skill: Engineer - Bubble Shield OR Skill: Engineer - Thermal Harpoons) AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret)
+requires (hard): Survivor: Engineer AND Any Accepted Ending
 
 === Win as False Son ===
 # needs Seekers of the Storm
 requires: Survivor: False Son AND Any Accepted Ending AND (Skill: False Son - Lunar Spikes OR Skill: False Son - Lunar Stakes) AND (Skill: False Son - Step of the Brothers OR Skill: False Son - Meridian's Will) AND (Skill: False Son - Laser of the Father OR Skill: False Son - Laser Burst)
+requires (hard): Survivor: False Son AND Any Accepted Ending
 
 === Win as Huntress ===
 requires: Survivor: Huntress AND Any Accepted Ending AND (Skill: Huntress - Laser Glaive OR Skill: Huntress - Laser Cyclone) AND (Skill: Huntress - Blink OR Skill: Huntress - Phase Blink) AND (Skill: Huntress - Arrow Rain OR Skill: Huntress - Ballista)
+requires (hard): Survivor: Huntress AND Any Accepted Ending
 
 === Win as Loader ===
 requires: Survivor: Loader AND Any Accepted Ending AND (Skill: Loader - Grapple Fist OR Skill: Loader - Spiked Fist) AND (Skill: Loader - Charged Gauntlet OR Skill: Loader - Thunder Gauntlet) AND (Skill: Loader - M551 Pylon OR Skill: Loader - Thunderslam)
+requires (hard): Survivor: Loader AND Any Accepted Ending
 
 === Win as MUL-T ===
 requires: Survivor: MUL-T AND Any Accepted Ending AND Skill: MUL-T - Blast Canister AND Skill: MUL-T - Transport Mode AND (Skill: MUL-T - Retool OR Skill: MUL-T - Power Mode)
+requires (hard): Survivor: MUL-T AND Any Accepted Ending
 
 === Win as Mercenary ===
 requires: Survivor: Mercenary AND Any Accepted Ending AND (Skill: Mercenary - Whirlwind OR Skill: Mercenary - Rising Thunder) AND (Skill: Mercenary - Blinding Assault OR Skill: Mercenary - Focused Assault) AND (Skill: Mercenary - Eviscerate OR Skill: Mercenary - Slicing Winds)
+requires (hard): Survivor: Mercenary AND Any Accepted Ending
 
 === Win as Operator ===
 # needs Alloyed Collective
 requires: Survivor: Operator AND Any Accepted Ending AND (Skill: Operator - ADMIN-OVERRIDE OR Skill: Operator - CMD-SWARM) AND (Skill: Operator - Ascent Protocol OR Skill: Operator - FIREWALL) AND (Skill: Operator - Ejection Core OR Skill: Operator - Amp Core) AND (Skill: Operator - Gunner Drone Mk 2 OR Skill: Operator - Healing Drone Mk 2 OR Skill: Operator - Transport Drone Mk 2)
+requires (hard): Survivor: Operator AND Any Accepted Ending
 
 === Win as REX ===
 requires: Survivor: REX AND Any Accepted Ending AND (Skill: REX - DIRECTIVE: Drill OR Skill: REX - Seed Barrage) AND (Skill: REX - DIRECTIVE: Disperse OR Skill: REX - Bramble Volley OR Skill: REX - Proliferation) AND (Skill: REX - DIRECTIVE: Harvest OR Skill: REX - Tangling Growth)
+requires (hard): Survivor: REX AND Any Accepted Ending
 
 === Win as Railgunner ===
 # needs Survivors of the Void
 requires: Survivor: Railgunner AND Any Accepted Ending AND (Skill: Railgunner - M99 Sniper OR Skill: Railgunner - HH44 Marksman) AND (Skill: Railgunner - Concussion Device OR Skill: Railgunner - Polar Field Device) AND (Skill: Railgunner - Supercharge OR Skill: Railgunner - Cryocharge)
+requires (hard): Survivor: Railgunner AND Any Accepted Ending
 
 === Win as Seeker ===
 # needs Seekers of the Storm
 requires: Survivor: Seeker AND Any Accepted Ending AND (Skill: Seeker - Unseen Hand OR Skill: Seeker - Soul Spiral) AND (Skill: Seeker - Sojourn OR Skill: Seeker - Reprieve) AND (Skill: Seeker - Meditate OR Skill: Seeker - Palm Blast)
+requires (hard): Survivor: Seeker AND Any Accepted Ending
 
 === Win as Void Fiend ===
 # needs Survivors of the Void
 requires: Survivor: Void Fiend AND Any Accepted Ending AND Skill: Void Fiend - Flood AND Skill: Void Fiend - Trespass AND Skill: Void Fiend - Suppress
+requires (hard): Survivor: Void Fiend AND Any Accepted Ending
 
 
 ####################################################################################################
@@ -2399,29 +2429,29 @@ requires: Terminal Lucidity
 
 === Defeat Echo of Providence ===
 # needs Hallowed Concepts
-requires: Terminal Lucidity
+requires: Terminal Lucidity AND Can Win
 
 === Defeat False Son ===
 # needs Seekers of the Storm
-requires: Prime Meridian
+requires: Prime Meridian AND Can Win
 
 === Defeat Mithrix ===
-requires: Commencement
+requires: Commencement AND Can Win
 
 === Defeat Solus Heart ===
 # needs Alloyed Collective
-requires: Neural Sanctum
+requires: Neural Sanctum AND Can Win
 
 === Defeat Solus Wing ===
 # needs Alloyed Collective
 requires: Solutional Haunt
 
 === Defeat Twisted Scavenger ===
-requires: A Moment, Whole
+requires: A Moment, Whole AND Can Win
 
 === Defeat Voidling ===
 # needs Survivors of the Void
-requires: The Planetarium
+requires: The Planetarium AND Can Win
 
 
 ####################################################################################################

@@ -119,7 +119,8 @@ After changing `data/logic.txt`, `data/logic_overrides.yaml` or regenerating the
 
 `data/logic.txt` is the source of truth for logic and tags; its header explains the notation. The
 catalog build reads it (`tools/logic_file.py`) and stops with the line number of anything it can't
-parse or any name it doesn't know, so rebuild after every edit to check it.
+parse or any name it doesn't know, so rebuild after every edit to check it. A `requires (hard):`
+line in a block replaces its `requires:` line at `logic_difficulty: hard`.
 
 `tools/export_logic.py` wrote the first version from the catalog. It won't replace an existing file
 unless given `--force`, which would throw away the hand edits; `--out <path>` writes a copy

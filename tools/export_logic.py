@@ -343,7 +343,7 @@ def environment_section(catalog, names):
 def ending_section(catalog, names):
     lines = section("Endings (events: Ending: <id>)")
     lines += ["# With interactable shuffle, every ending also needs: " + ", ".join(
-        names.interactable[k] for k in catalog["interactables_to_win"]) + ".", ""]
+        names.interactable[k] for k in catalog.get("interactables_to_win", [])) + ".", ""]
     for ending in catalog["endings"]:
         lines.append(f"=== Ending: {ending['id']} ===")
         lines.append(f"requires: {names.scene(ending['scene'])}")

@@ -449,8 +449,6 @@ interactables:
   WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], components: [MealPrepController], scenes: [lemuriantemple], expansion: DLC2, tags: [verify]}
   AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], components: [WakeController], spawn_cards: [iscWake, iscWakePage, iscWakeController], anywhere: true, expansion: DLC4, tags: [verify]}  # a Hallowed Concepts stage event
 
-# Winning a run, and killing a final boss, needs these (with interactable shuffle).
-interactables_to_win: [LargeChest, LegendaryChest, MultishopCommon, MultishopUncommon, MultishopEquipment, EquipmentBarrel]
 
 # Monsters that a Void Seed camp spawns (from dccsVoidCampMonsters) plus the Void Infestor: with
 # interactable shuffle, the Void Seed is another way to meet them.

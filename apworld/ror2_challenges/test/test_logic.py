@@ -677,3 +677,25 @@ class TestNoEliteKills(RoR2ChallengesTestBase):
         names = {location.name for location in self.multiworld.get_locations(self.player)}
         self.assertFalse(names & set(BASE_ELITES))
         self.assertEqual(self.world.fill_slot_data()["elites"], {})
+
+
+class TestHardLogic(RoR2ChallengesTestBase):
+    options = {"logic_difficulty": "hard", "interactable_shuffle": True, "default_skill_lock": True,
+               "goal_survivor_wins": 1, "goal_final_bosses": 1}
+
+    def test_win_with_starting_skills_and_normal_chests(self) -> None:
+        self.collect_by_name(MITHRIX_ROUTE)
+        self.assertTrue(self.can_reach_location("Win as Commando"))
+        self.assertTrue(self.can_reach_location("Defeat Mithrix"))
+        self.assertBeatable(True)
+
+
+class TestNormalLogicWithSkillLock(RoR2ChallengesTestBase):
+    options = {"interactable_shuffle": True, "default_skill_lock": True}
+
+    def test_win_needs_skills_and_big_chests(self) -> None:
+        self.collect_by_name(MITHRIX_ROUTE + WIN_INTERACTABLES)
+        self.assertFalse(self.can_reach_location("Win as Commando"))
+        self.collect_by_name(["Skill: Commando - Phase Round", "Skill: Commando - Tactical Dive",
+                              "Skill: Commando - Suppressive Fire"])
+        self.assertTrue(self.can_reach_location("Win as Commando"))

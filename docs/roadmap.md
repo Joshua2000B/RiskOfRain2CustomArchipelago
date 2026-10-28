@@ -265,7 +265,9 @@ becomes the source of truth for logic.
       final bosses all come from the file now.
 - [x] Wins need one skill of every family (2026-10-27); the goal's wins use the same blocks.
 - [x] Elite kill checks (2026-10-27): "Defeat a <type> Elite" for the 12 elite types, logic from
-      the user (`kill_checks: elites`, on by default). Not yet seen working in game.
+      the user (`kill_checks: elites`, on by default). Seen working in game 2026-10-27.
+- [x] `logic_difficulty` option (2026-10-27): `normal` / `hard`, from `requires (hard):` lines in
+      `data/logic.txt`. The win interactables moved there as the `Can Win` group.
 - [ ] Go through every location and item and confirm its logic against what is possible in game
       (the `verify` and `experimental` tags, the custom challenges, the kill checks, the DLC paths).
 

@@ -5,7 +5,8 @@ The file's notation is described in its own header. The result is catalog["logic
     {"locations":    {location key: {"requires": node, "spawns": [node, ...] | null}},
      "environments": {base scene: node},
      "endings":      {ending id: node}}
-plus the tags of every block. Nodes are JSON lists:
+plus the tags of every block. A block's "requires (<level>):" line replaces its "requires:" line at that
+logic difficulty (compile_difficulties). Nodes are JSON lists:
     ["true"]                         nothing needed
     ["and", n, ...] / ["or", n, ...]
     ["count", k, n, ...]             at least k of the nodes
@@ -22,6 +23,9 @@ plus the tags of every block. Nodes are JSON lists:
     ["void_camp"]                    a Void Seed camp
 """
 import re
+
+# Logic difficulties (the apworld's logic_difficulty option); the first is the plain "requires:" line.
+DIFFICULTIES = ["normal", "hard"]
 
 SPECIAL_REQUIREMENTS = {"-": ["true"], "Loop": ["loop"], "Any Ending": ["any_ending"],
                         "Any Accepted Ending": ["accepted_ending"], "Void Seed camp": ["void_camp"]}
@@ -244,13 +248,19 @@ def blocks(text):
         if m:
             if current:
                 yield current
-            current = {"name": m.group(1), "line": number, "requires": None, "spawns": None, "tags": None}
+            current = {"name": m.group(1), "line": number, "requires": None, "requires_at": {}, "spawns": None,
+                       "tags": None}
             continue
         stripped = line.strip()
         if current is None or not stripped or stripped.startswith("#"):
             continue
+        level = re.match(r"^requires \((\w+)\):", stripped)
         if stripped.startswith("requires:"):
             current["requires"] = stripped[len("requires:"):].strip()
+        elif level:
+            if level.group(1) not in DIFFICULTIES[1:]:
+                raise LogicError(f"line {number}: unknown logic difficulty {level.group(1)!r} (one of {DIFFICULTIES[1:]})")
+            current["requires_at"][level.group(1)] = stripped[level.end():].strip()
         elif stripped.startswith("spawns:"):
             current["spawns"] = []
         elif stripped.startswith("- "):
@@ -277,7 +287,23 @@ def prev_tier_rewrite(node, scene, vocabulary):
     return node
 
 
-def compile_logic(catalog, text):
+def compile_difficulties(catalog, text):
+    """
+    Returns (logic at the normal difficulty, {other difficulty: the entries that differ there}, tags,
+    problems). The differences have the same sections as the logic ("locations", "environments",
+    "endings"), and hold only entries whose compiled tree changed (a group's change reaches every user).
+    """
+    logic, tags, problems = compile_logic(catalog, text)
+    differences = {}
+    for level in DIFFICULTIES[1:]:
+        other, _, level_problems = compile_logic(catalog, text, level)
+        problems += [p for p in level_problems if p not in problems]
+        differences[level] = {section: {key: value for key, value in entries.items() if logic[section].get(key) != value}
+                              for section, entries in other.items()}
+    return logic, differences, tags, problems
+
+
+def compile_logic(catalog, text, difficulty=DIFFICULTIES[0]):
     """Returns (logic, tags by location key / environment scene / ending id, problems)."""
     vocabulary = Vocabulary(catalog)
     problems = []
@@ -293,7 +319,8 @@ def compile_logic(catalog, text):
         context = f"line {block['line']} ({name})"
         try:
             # A block without a requires: line needs nothing (same as "requires: -").
-            requires = Parser(block["requires"] or "-", vocabulary, context).parse()
+            text = block["requires_at"].get(difficulty, block["requires"])
+            requires = Parser(text or "-", vocabulary, context).parse()
             spawns = None
             if block["spawns"] is not None:
                 spawns = [parse_place(entry, vocabulary, f"line {number} ({name})") for number, entry in block["spawns"]]

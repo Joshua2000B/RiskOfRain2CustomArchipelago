@@ -144,7 +144,7 @@ class RoR2ChallengesWorld(World):
                 self.tiers[scene] = tier
 
         self.endings = {e["id"]: e for e in CATALOG["endings"]
-                        if e["scene"] in self.environments and self.logic.possible(CATALOG["logic"]["endings"][e["id"]])}
+                        if e["scene"] in self.environments and self.logic.possible(self.logic.logic["endings"][e["id"]])}
         self.accepted_endings = [e for e in self.options.accepted_endings.value if e in self.endings]
         if not self.accepted_endings:
             raise OptionError(f"{self.player_name}: none of the accepted endings is available with the enabled DLCs.")
@@ -167,7 +167,7 @@ class RoR2ChallengesWorld(World):
 
         # Progression: what logic can need (locations, ways into environments, endings).
         self.progression_items = {i["name"] for i in CATALOG["items"] if i["kind"] in ("survivor", "environment", "interactable")}
-        logic = CATALOG["logic"]
+        logic = self.logic.logic
         for location in self.included_locations:
             self.progression_items |= self.logic.referenced_items(["loc", location["key"]])
         for scene in self.environments:
@@ -271,17 +271,10 @@ class RoR2ChallengesWorld(World):
     def interactable_item(self, kind: str) -> str:
         return INTERACTABLES[kind]["item"]
 
-    def win_interactables_rule(self) -> Callable[[CollectionState], bool]:
-        """With interactable shuffle, a run can only be won with the big chests, multishops and equipment barrels."""
-        if not self.interactable_shuffle:
-            return lambda state: True
-        needed = [self.interactable_item(kind) for kind in CATALOG["interactables_to_win"]]
-        return lambda state: state.has_all(needed, self.player)
-
     def environment_entry_rule(self, scene: str) -> Callable[[CollectionState], bool]:
         """Its way in from data/logic.txt, plus its Environment item with environment shuffle."""
         env = self.environments[scene]
-        way_in = self.logic.rule(CATALOG["logic"]["environments"][scene], scene)
+        way_in = self.logic.rule(self.logic.logic["environments"][scene], scene)
         if not self.options.environment_shuffle:
             return way_in
         item = env["item"]
@@ -303,11 +296,9 @@ class RoR2ChallengesWorld(World):
                 self.logic.location_rule(f"win:{survivor['name']}")
         for boss in self.final_bosses:
             self.get_location(f"Final boss: {boss['name']}").access_rule = self.logic.location_rule(boss["kill"])
-        win_interactables = self.win_interactables_rule()
+        # Endings and final boss kills include "Can Win" (data/logic.txt).
         for ending_id in self.endings:
-            reach = self.logic.rule(CATALOG["logic"]["endings"][ending_id])
-            self.get_location(f"Ending: {ending_id}").access_rule = \
-                lambda state, reach=reach: reach(state) and win_interactables(state)
+            self.get_location(f"Ending: {ending_id}").access_rule = self.logic.rule(self.logic.logic["endings"][ending_id])
         self.multiworld.completion_condition[self.player] = self.goal_rule()
 
     def goal_rule(self) -> Callable[[CollectionState], bool]:

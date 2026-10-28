@@ -6,6 +6,9 @@ Two passes over the same trees:
   survivors exist). Decides which environments and locations are in the seed.
 - rule(node): a CollectionState check for access rules.
 
+The logic_difficulty option picks the trees: the normal ones with the chosen level's differences
+(catalog["logic_difficulty"]) on top.
+
 An environment being reachable is its "Reached: <environment>" event; "Stage N" is the "Reached Stage N"
 event of the hub after the tier-N environments. An item term is free when the seed doesn't randomize
 that item (no environment shuffle, no interactable shuffle, default survivors in vanilla mode, ...).
@@ -37,10 +40,11 @@ class Logic:
     def __init__(self, world: "RoR2ChallengesWorld", catalog: dict[str, Any]):
         self.world = world
         self.catalog = catalog
-        self.logic = catalog["logic"]
+        level = world.options.logic_difficulty.current_key
+        changes = catalog["logic_difficulty"].get(level, {})
+        self.logic = {section: {**entries, **changes.get(section, {})} for section, entries in catalog["logic"].items()}
         self.items = {item["name"]: item for item in catalog["items"]}
         self.locations = {location["key"]: location for location in catalog["locations"]}
-        self.final_boss_kills = {boss["kill"] for boss in catalog["final_bosses"]}
         self.env_scenes: set[str] = set()  # environments of this seed (set by the world)
         self._possible: dict[str, bool] = {}
         self._rules: dict[tuple[str, int | None, int | None], Rule] = {}
@@ -250,9 +254,7 @@ class Logic:
             parts = [self.rule(s) for s in spawns if self.possible(s)]
             spawn_rule = never if not parts else parts[0] if len(parts) == 1 else \
                 (lambda state, parts=parts: any(part(state) for part in parts))
-        # A final boss can only be fought with a run strong enough to win (interactable shuffle).
-        win = self.world.win_interactables_rule() if key in self.final_boss_kills else always
-        rule = lambda state: requires(state) and spawn_rule(state) and win(state)  # noqa: E731
+        rule = lambda state: requires(state) and spawn_rule(state)  # noqa: E731
         self._rules[cache_key] = rule
         return rule
 

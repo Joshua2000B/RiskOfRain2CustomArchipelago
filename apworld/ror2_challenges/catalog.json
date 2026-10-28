@@ -345,9 +345,7 @@
    "floating": true,
    "shufflable": false,
    "items": [],
-   "tags": [
-    "verify"
-   ]
+   "tags": []
   },
   {
    "key": "env:dampcavesimple",
@@ -920,9 +918,7 @@
    "floating": false,
    "shufflable": false,
    "items": [],
-   "tags": [
-    "verify"
-   ]
+   "tags": []
   },
   {
    "key": "env:soul1",
@@ -6001,14 +5997,6 @@
    "expansion": "DLC4"
   }
  },
- "interactables_to_win": [
-  "LargeChest",
-  "LegendaryChest",
-  "MultishopCommon",
-  "MultishopUncommon",
-  "MultishopEquipment",
-  "EquipmentBarrel"
- ],
  "items": [
   {
    "key": "unlock:Characters.Mage",
@@ -39739,29 +39727,161 @@
    },
    "kill:EchoOfProvidence": {
     "requires": [
-     "env",
-     "ultima"
+     "and",
+     [
+      "env",
+      "ultima"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "item",
+        "Interactable: Large Chest"
+       ],
+       [
+        "item",
+        "Interactable: Legendary Chest"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Common)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Uncommon)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Equipment)"
+       ],
+       [
+        "item",
+        "Interactable: Equipment Barrel"
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
    "kill:FalseSon": {
     "requires": [
-     "env",
-     "meridian"
+     "and",
+     [
+      "env",
+      "meridian"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "item",
+        "Interactable: Large Chest"
+       ],
+       [
+        "item",
+        "Interactable: Legendary Chest"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Common)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Uncommon)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Equipment)"
+       ],
+       [
+        "item",
+        "Interactable: Equipment Barrel"
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
    "kill:Mithrix": {
     "requires": [
-     "env",
-     "moon2"
+     "and",
+     [
+      "env",
+      "moon2"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "item",
+        "Interactable: Large Chest"
+       ],
+       [
+        "item",
+        "Interactable: Legendary Chest"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Common)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Uncommon)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Equipment)"
+       ],
+       [
+        "item",
+        "Interactable: Equipment Barrel"
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
    "kill:SolusHeart": {
     "requires": [
-     "env",
-     "solusweb"
+     "and",
+     [
+      "env",
+      "solusweb"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "item",
+        "Interactable: Large Chest"
+       ],
+       [
+        "item",
+        "Interactable: Legendary Chest"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Common)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Uncommon)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Equipment)"
+       ],
+       [
+        "item",
+        "Interactable: Equipment Barrel"
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
@@ -39774,15 +39894,81 @@
    },
    "kill:TwistedScavenger": {
     "requires": [
-     "env",
-     "limbo"
+     "and",
+     [
+      "env",
+      "limbo"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "item",
+        "Interactable: Large Chest"
+       ],
+       [
+        "item",
+        "Interactable: Legendary Chest"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Common)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Uncommon)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Equipment)"
+       ],
+       [
+        "item",
+        "Interactable: Equipment Barrel"
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
    "kill:Voidling": {
     "requires": [
-     "env",
-     "voidraid"
+     "and",
+     [
+      "env",
+      "voidraid"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "item",
+        "Interactable: Large Chest"
+       ],
+       [
+        "item",
+        "Interactable: Legendary Chest"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Common)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Uncommon)"
+       ],
+       [
+        "item",
+        "Interactable: Multishop Terminal (Equipment)"
+       ],
+       [
+        "item",
+        "Interactable: Equipment Barrel"
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
@@ -49440,33 +49626,720 @@
   },
   "endings": {
    "mithrix": [
-    "env",
-    "moon2"
+    "and",
+    [
+     "env",
+     "moon2"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Interactable: Large Chest"
+      ],
+      [
+       "item",
+       "Interactable: Legendary Chest"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Common)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Uncommon)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Equipment)"
+      ],
+      [
+       "item",
+       "Interactable: Equipment Barrel"
+      ]
+     ]
+    ]
    ],
    "obliteration": [
-    "env",
-    "mysteryspace"
+    "and",
+    [
+     "env",
+     "mysteryspace"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Interactable: Large Chest"
+      ],
+      [
+       "item",
+       "Interactable: Legendary Chest"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Common)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Uncommon)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Equipment)"
+      ],
+      [
+       "item",
+       "Interactable: Equipment Barrel"
+      ]
+     ]
+    ]
    ],
    "twisted_scavenger": [
-    "env",
-    "limbo"
+    "and",
+    [
+     "env",
+     "limbo"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Interactable: Large Chest"
+      ],
+      [
+       "item",
+       "Interactable: Legendary Chest"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Common)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Uncommon)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Equipment)"
+      ],
+      [
+       "item",
+       "Interactable: Equipment Barrel"
+      ]
+     ]
+    ]
    ],
    "voidling": [
-    "env",
-    "voidraid"
+    "and",
+    [
+     "env",
+     "voidraid"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Interactable: Large Chest"
+      ],
+      [
+       "item",
+       "Interactable: Legendary Chest"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Common)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Uncommon)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Equipment)"
+      ],
+      [
+       "item",
+       "Interactable: Equipment Barrel"
+      ]
+     ]
+    ]
    ],
    "false_son": [
-    "env",
-    "meridian"
+    "and",
+    [
+     "env",
+     "meridian"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Interactable: Large Chest"
+      ],
+      [
+       "item",
+       "Interactable: Legendary Chest"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Common)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Uncommon)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Equipment)"
+      ],
+      [
+       "item",
+       "Interactable: Equipment Barrel"
+      ]
+     ]
+    ]
    ],
    "solus_heart": [
-    "env",
-    "solusweb"
+    "and",
+    [
+     "env",
+     "solusweb"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Interactable: Large Chest"
+      ],
+      [
+       "item",
+       "Interactable: Legendary Chest"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Common)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Uncommon)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Equipment)"
+      ],
+      [
+       "item",
+       "Interactable: Equipment Barrel"
+      ]
+     ]
+    ]
    ],
    "nkuhana": [
-    "env",
-    "champrush"
+    "and",
+    [
+     "env",
+     "champrush"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Interactable: Large Chest"
+      ],
+      [
+       "item",
+       "Interactable: Legendary Chest"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Common)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Uncommon)"
+      ],
+      [
+       "item",
+       "Interactable: Multishop Terminal (Equipment)"
+      ],
+      [
+       "item",
+       "Interactable: Equipment Barrel"
+      ]
+     ]
+    ]
    ]
+  }
+ },
+ "logic_difficulty": {
+  "hard": {
+   "locations": {
+    "win:Acolyte": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Acolyte"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Croco": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Croco"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Mage": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Mage"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Bandit2": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Bandit2"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Chef": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Chef"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Captain": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Captain"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Commando": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Commando"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Drifter": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Drifter"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Enforcer2": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Enforcer2"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Engi": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Engi"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:FalseSon": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "FalseSon"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Huntress": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Huntress"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Loader": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Loader"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Toolbot": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Toolbot"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Merc": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Merc"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:DroneTech": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "DroneTech"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Treebot": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Treebot"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Railgunner": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Railgunner"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:Seeker": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Seeker"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "win:VoidSurvivor": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "VoidSurvivor"
+      ],
+      [
+       "accepted_ending"
+      ]
+     ],
+     "spawns": null
+    },
+    "kill:EchoOfProvidence": {
+     "requires": [
+      "and",
+      [
+       "env",
+       "ultima"
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
+    "kill:FalseSon": {
+     "requires": [
+      "and",
+      [
+       "env",
+       "meridian"
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
+    "kill:Mithrix": {
+     "requires": [
+      "and",
+      [
+       "env",
+       "moon2"
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
+    "kill:SolusHeart": {
+     "requires": [
+      "and",
+      [
+       "env",
+       "solusweb"
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
+    "kill:TwistedScavenger": {
+     "requires": [
+      "and",
+      [
+       "env",
+       "limbo"
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
+    "kill:Voidling": {
+     "requires": [
+      "and",
+      [
+       "env",
+       "voidraid"
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    }
+   },
+   "environments": {},
+   "endings": {
+    "mithrix": [
+     "and",
+     [
+      "env",
+      "moon2"
+     ],
+     [
+      "or",
+      [
+       "true"
+      ]
+     ]
+    ],
+    "obliteration": [
+     "and",
+     [
+      "env",
+      "mysteryspace"
+     ],
+     [
+      "or",
+      [
+       "true"
+      ]
+     ]
+    ],
+    "twisted_scavenger": [
+     "and",
+     [
+      "env",
+      "limbo"
+     ],
+     [
+      "or",
+      [
+       "true"
+      ]
+     ]
+    ],
+    "voidling": [
+     "and",
+     [
+      "env",
+      "voidraid"
+     ],
+     [
+      "or",
+      [
+       "true"
+      ]
+     ]
+    ],
+    "false_son": [
+     "and",
+     [
+      "env",
+      "meridian"
+     ],
+     [
+      "or",
+      [
+       "true"
+      ]
+     ]
+    ],
+    "solus_heart": [
+     "and",
+     [
+      "env",
+      "solusweb"
+     ],
+     [
+      "or",
+      [
+       "true"
+      ]
+     ]
+    ],
+    "nkuhana": [
+     "and",
+     [
+      "env",
+      "champrush"
+     ],
+     [
+      "or",
+      [
+       "true"
+      ]
+     ]
+    ]
+   }
   }
  }
 }

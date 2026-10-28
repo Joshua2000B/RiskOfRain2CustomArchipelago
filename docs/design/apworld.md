@@ -206,6 +206,7 @@ Survivor wins in detail:
 | `default_difficulty` | Choice `drizzle` / `rainstorm` / `monsoon`: the lobby's starting difficulty (see [difficulty](difficulty.md)) | `rainstorm` |
 | `eclipse_difficulties` | Toggle: the lobby also offers Eclipse 1–8 | off |
 | `forced_difficulty` | Choice `off` / `drizzle` / `rainstorm` / `monsoon` / `eclipse_1`–`eclipse_8`; below Monsoon removes the `monsoon` challenges | `off` |
+| `logic_difficulty` | Choice `normal` / `hard`: which `requires (hard):` lines of `data/logic.txt` apply. Hard: wins with starting skills, and `Can Win` with normal chests only | `normal` |
 | `music_randomization` | Choice `off` / `per_seed` / `every_stage` (cosmetic; see [music](music-randomizer.md)) | `off` |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
@@ -226,7 +227,7 @@ Changed from the draft:
 - Stage variants (Titanic Plains 2, Viscous Falls, …) share their base environment's item, so
   there's no `stage_variants` option.
 - `starting_survivors` arrived in M4, together with the custom survivor challenges.
-- `logic_difficulty` and `death_link` are deferred.
+- `death_link` is deferred. `logic_difficulty` arrived in M11 (2026-10-27).
 
 ### Logic as built
 
@@ -248,7 +249,13 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
   `data/logic_overrides.yaml` (`elites`); slot data `elites` passes the seed's ones to the client.
 - **Goal wins** (`Victory as X`) use the survivor's `Win as X` block, which needs one skill of every
   family besides primary and passive (2026-10-27). Without the default skill lock the defaults are
-  free, so the alternatives in such a choice aren't counted as progression.
+  free, so the alternatives in such a choice aren't counted as progression. With
+  `logic_difficulty: hard` a win needs only the survivor and an accepted ending.
+- **Can Win** (a group in `data/logic.txt`): what a winnable run needs; every ending and final boss
+  kill includes it. Normal: with interactable shuffle, the big chests, multishops and equipment
+  barrels (until 2026-10-27 the `interactables_to_win` list). Hard: nothing beyond normal chests.
+- **Logic difficulty:** the build compiles `data/logic.txt` once per level; `catalog["logic"]` is
+  the normal level and `catalog["logic_difficulty"][level]` holds only the entries that differ.
 - **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are
   moved to the starting inventory when there isn't room, so they never crowd out progression or
   the filler that excluded locations need. Skins and Lunar Coins fill the rest. One random
