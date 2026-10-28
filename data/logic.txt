@@ -521,7 +521,7 @@ requires: Bazaar Between Time
 === Pilgrimage ===
 # needs Seekers of the Storm
 requires: 5 OF Any Shrine
-tags: [custom, verify]
+tags: [custom]
 
 === Power Plant ===
 # hand-written logic
@@ -842,7 +842,6 @@ requires: Survivor: Acrid AND Prime Meridian
 === Acrid: Dying to Meet You ===
 # needs Hallowed Concepts
 requires: Survivor: Acrid AND Soulbound Threshold
-tags: [experimental]
 
 === Acrid: Mastery ===
 requires: Survivor: Acrid AND Any Ending
@@ -851,12 +850,10 @@ tags: [monsoon]
 === Acrid: Purge ===
 # needs Alloyed Collective
 requires: Survivor: Acrid AND Kill: Solus Heart
-tags: [experimental]
 
 === Artificer: Accept and Decompile ===
 # needs Alloyed Collective
 requires: Survivor: Artificer AND Ending: solus_heart
-tags: [experimental]
 
 === Artificer: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -873,7 +870,6 @@ requires: Survivor: Artificer AND Kill: Echo of Providence
 === Bandit: Accept and Decompile ===
 # needs Alloyed Collective
 requires: Survivor: Bandit AND Ending: solus_heart
-tags: [experimental]
 
 === Bandit: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -890,7 +886,6 @@ requires: Survivor: Bandit AND Kill: Echo of Providence
 === CHEF: Dying to Meet You ===
 # needs Seekers of the Storm, Hallowed Concepts
 requires: Survivor: CHEF AND Soulbound Threshold
-tags: [experimental]
 
 === CHEF: Mastery ===
 # needs Seekers of the Storm
@@ -900,7 +895,6 @@ tags: [monsoon]
 === Captain: Accept and Decompile ===
 # needs Alloyed Collective
 requires: Survivor: Captain AND Ending: solus_heart
-tags: [experimental]
 
 === Captain: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -921,7 +915,6 @@ requires: Survivor: Commando AND Prime Meridian
 === Commando: Dying to Meet You ===
 # needs Hallowed Concepts
 requires: Survivor: Commando AND Soulbound Threshold
-tags: [experimental]
 
 === Commando: Mastery ===
 requires: Survivor: Commando AND Any Ending
@@ -930,7 +923,6 @@ tags: [monsoon]
 === Commando: Purge ===
 # needs Alloyed Collective
 requires: Survivor: Commando AND Kill: Solus Heart
-tags: [experimental]
 
 === Drifter: Mastery ===
 # needs Alloyed Collective
@@ -940,7 +932,6 @@ tags: [monsoon]
 === Enforcer: Dying to Meet You ===
 # needs Hallowed Concepts
 requires: Survivor: Enforcer AND Soulbound Threshold
-tags: [experimental]
 
 === Enforcer: Mastery ===
 # needs Hallowed Concepts
@@ -962,7 +953,6 @@ requires: Survivor: Engineer AND Kill: Echo of Providence
 === Engineer: Purge ===
 # needs Alloyed Collective
 requires: Survivor: Engineer AND Kill: Solus Heart
-tags: [experimental]
 
 === False Son: Against All Odds ===
 # needs Seekers of the Storm, Hallowed Concepts
@@ -980,7 +970,6 @@ requires: Survivor: Huntress AND Prime Meridian
 === Huntress: Dying to Meet You ===
 # needs Hallowed Concepts
 requires: Survivor: Huntress AND Soulbound Threshold
-tags: [experimental]
 
 === Huntress: Mastery ===
 requires: Survivor: Huntress AND Any Ending
@@ -989,12 +978,10 @@ tags: [monsoon]
 === Huntress: Purge ===
 # needs Alloyed Collective
 requires: Survivor: Huntress AND Kill: Solus Heart
-tags: [experimental]
 
 === Loader: Accept and Decompile ===
 # needs Alloyed Collective
 requires: Survivor: Loader AND Ending: solus_heart
-tags: [experimental]
 
 === Loader: Against All Odds ===
 # needs Hallowed Concepts
@@ -1023,7 +1010,6 @@ tags: [monsoon]
 === MUL-T: Purge ===
 # needs Alloyed Collective
 requires: Survivor: MUL-T AND Kill: Solus Heart
-tags: [experimental]
 
 === Mercenary: Against All Odds ===
 # needs Hallowed Concepts
@@ -1040,7 +1026,6 @@ tags: [monsoon]
 === Mercenary: Purge ===
 # needs Alloyed Collective
 requires: Survivor: Mercenary AND Kill: Solus Heart
-tags: [experimental]
 
 === Operator: Mastery ===
 # needs Alloyed Collective
@@ -1050,7 +1035,6 @@ tags: [monsoon]
 === REX: Accept and Decompile ===
 # needs Alloyed Collective
 requires: Survivor: REX AND Ending: solus_heart
-tags: [experimental]
 
 === REX: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1080,7 +1064,6 @@ tags: [monsoon]
 === Seeker: Dying to Meet You ===
 # needs Seekers of the Storm, Hallowed Concepts
 requires: Survivor: Seeker AND Soulbound Threshold
-tags: [experimental]
 
 === Seeker: Mastery ===
 # needs Seekers of the Storm
@@ -1236,7 +1219,7 @@ tags: [custom]
 
 === Bandit: Buckshot ===
 requires: Survivor: Bandit AND (Abandoned Aqueduct OR Rallypoint Delta)
-tags: [custom, verify]
+tags: [custom]
 
 === Bandit: Hemorrhage ===
 requires: Survivor: Bandit
@@ -1433,7 +1416,7 @@ tags: [custom]
 === Operator: Need a Lift? ===
 # needs Alloyed Collective
 requires: Survivor: Operator AND Repair Transport Drone
-tags: [custom, verify]
+tags: [custom]
 
 === Operator: Patched Up ===
 # needs Alloyed Collective
@@ -1450,7 +1433,7 @@ tags: [custom]
 
 === REX: Recurse ===
 requires: Survivor: REX AND Abyssal Depths
-tags: [custom, verify]
+tags: [custom]
 
 === Railgunner: High Ground ===
 # needs Survivors of the Void
