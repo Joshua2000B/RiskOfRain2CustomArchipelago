@@ -10115,9 +10115,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:Bandit2RevolverFinale",
@@ -10230,9 +10228,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:CaptainSupplyDropFinale",
@@ -10293,9 +10289,7 @@
     "DLC2",
     "DLC4"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:ChefClearGameMonsoon",
@@ -10339,9 +10333,7 @@
    "expansions": [
     "DLC4"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:CommandoClearGameMonsoon",
@@ -10394,9 +10386,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:Complete20Stages",
@@ -10500,9 +10490,7 @@
    "expansions": [
     "DLC4"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:CrocoClearGameMonsoon",
@@ -10564,9 +10552,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:CrocoTotalInfectionsMilestone",
@@ -10742,9 +10728,7 @@
    "expansions": [
     "DLC4"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:Enforcer2ClearGameMonsoon",
@@ -10870,9 +10854,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:FailShrineChance",
@@ -11015,9 +10997,7 @@
    "expansions": [
     "DLC4"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:HuntressClearGameMonsoon",
@@ -11077,9 +11057,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:KillBossQuantityInRun",
@@ -11192,9 +11170,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:LoaderKillLoaders",
@@ -11285,9 +11261,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:MageFastBoss",
@@ -11396,9 +11370,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:MercXSkillsInYSeconds",
@@ -11757,9 +11729,7 @@
     "DLC2",
     "DLC4"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:SeekerClearGameMonsoon",
@@ -11874,9 +11844,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:TotalDronesRepaired",
@@ -11962,9 +11930,7 @@
    "expansions": [
     "DLC3"
    ],
-   "tags": [
-    "experimental"
-   ]
+   "tags": []
   },
   {
    "key": "ach:TreebotDunkClayBoss",
@@ -13092,8 +13058,7 @@
     "DLC2"
    ],
    "tags": [
-    "custom",
-    "verify"
+    "custom"
    ]
   },
   {
@@ -14643,8 +14608,7 @@
    "category": "default_skills",
    "expansions": [],
    "tags": [
-    "custom",
-    "verify"
+    "custom"
    ]
   },
   {
@@ -14903,8 +14867,7 @@
     "DLC3"
    ],
    "tags": [
-    "custom",
-    "verify"
+    "custom"
    ]
   },
   {
@@ -15389,8 +15352,7 @@
    "category": "default_skills",
    "expansions": [],
    "tags": [
-    "custom",
-    "verify"
+    "custom"
    ]
   },
   {
@@ -34364,8 +34326,15 @@
     "prev_tier"
    ],
    "habitat": [
-    "stage",
-    2
+    "and",
+    [
+     "stage",
+     2
+    ],
+    [
+     "item",
+     "Interactable: Halcyon Shrine"
+    ]
    ],
    "dampcavesimple": [
     "prev_tier"

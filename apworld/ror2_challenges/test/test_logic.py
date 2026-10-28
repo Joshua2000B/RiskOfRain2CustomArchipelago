@@ -709,3 +709,21 @@ class TestDeathLink(RoR2ChallengesTestBase):
 
     def test_slot_data_turns_it_on(self) -> None:
         self.assertTrue(self.world.fill_slot_data()["death_link"])
+
+
+class TestGreenPortalStages(RoR2ChallengesTestBase):
+    """Reformed Altar and Treeborn Colony are only reached through the green portal (Halcyon Shrine)."""
+    options = {**ALL_DLC, "interactable_shuffle": True, "visit_checks": True}
+
+    def test_treeborn_colony_needs_the_halcyon_shrine(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct",
+                              "Environment: Treeborn Colony"])
+        self.assertFalse(self.can_reach_location("Visit Treeborn Colony"))
+        self.collect_by_name(["Interactable: Halcyon Shrine"])
+        self.assertTrue(self.can_reach_location("Visit Treeborn Colony"))
+
+    def test_reformed_altar_needs_the_halcyon_shrine(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Reformed Altar"])
+        self.assertFalse(self.can_reach_location("Visit Reformed Altar"))
+        self.collect_by_name(["Interactable: Halcyon Shrine"])
+        self.assertTrue(self.can_reach_location("Visit Reformed Altar"))

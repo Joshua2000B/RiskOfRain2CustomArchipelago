@@ -286,6 +286,10 @@ becomes the source of truth for logic.
       tags (the `achievements`, `base_class_rules`, `suffix_rules` and `void_camp_monsters`
       sections and the rule keys elsewhere), the catalog's locations no longer carry `rules`, and
       `tools/export_logic.py` is gone. The catalog is otherwise unchanged.
+- [x] Green-portal stages (2026-10-28): the teleporter's fallback could take you to Reformed Altar
+      (it's flagged valid for random selection, but no teleporter leads there); the fallback now
+      only picks stages in a destination list. Treeborn Colony's logic now needs the Halcyon
+      Shrine, like Reformed Altar's.
 - [ ] Clear the remaining `verify` and `experimental` tags (user, in progress since 2026-10-27):
       the custom challenges, the kill checks, the DLC paths.
 

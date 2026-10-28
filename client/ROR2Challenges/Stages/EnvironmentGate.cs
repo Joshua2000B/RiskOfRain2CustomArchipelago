@@ -115,13 +115,45 @@ namespace ROR2Challenges.Stages
 
         private static bool IsOrderedStage(SceneDef scene) => scene && scene.stageOrder >= 1 && scene.stageOrder <= 5;
 
-        /// <summary>An unlocked environment of the same stage, else of stage 1. Null if there is none.</summary>
+        private static HashSet<SceneDef> _teleporterDestinations;
+
+        /// <summary>
+        /// Whether some stage's teleporter can lead here (the scene is in a destination list), as the game's
+        /// own pick requires. Reformed Altar, Treeborn Colony and Golden Dieback are on the green portal's
+        /// path only, although Reformed Altar and Golden Dieback are marked valid for random selection.
+        /// </summary>
+        private static bool IsTeleporterDestination(SceneDef scene)
+        {
+            if (_teleporterDestinations == null)
+            {
+                _teleporterDestinations = new HashSet<SceneDef>();
+                foreach (var def in SceneCatalog.allSceneDefs)
+                {
+                    if (!def) continue;
+                    foreach (var group in new[] { def.destinationsGroup, def.loopedDestinationsGroup })
+                    {
+                        if (!group) continue;
+                        foreach (var entry in group.sceneEntries)
+                        {
+                            if (entry.sceneDef) _teleporterDestinations.Add(entry.sceneDef);
+                            if (entry.fallbackSceneDef) _teleporterDestinations.Add(entry.fallbackSceneDef);
+                        }
+                    }
+                }
+            }
+            return _teleporterDestinations.Contains(scene);
+        }
+
+        /// <summary>
+        /// An unlocked environment of the same stage that a teleporter can lead to, else of stage 1. Null if
+        /// there is none.
+        /// </summary>
         private static SceneDef Replacement(SceneDef locked)
         {
             var run = Run.instance;
             if (!run) return null;
             List<SceneDef> Candidates(int stageOrder) => SceneCatalog.allStageSceneDefs
-                .Where(s => s && s.stageOrder == stageOrder && s.validForRandomSelection && s != locked && run.CanPickStage(s))
+                .Where(s => s && s.stageOrder == stageOrder && IsTeleporterDestination(s) && s != locked && run.CanPickStage(s))
                 .ToList();
             var candidates = IsOrderedStage(locked) ? Candidates(locked.stageOrder) : new List<SceneDef>();
             if (candidates.Count == 0) candidates = Candidates(1);

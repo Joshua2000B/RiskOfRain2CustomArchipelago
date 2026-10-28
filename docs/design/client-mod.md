@@ -187,7 +187,7 @@ license note in [research](../research/existing-ror2-archipelago.md)), keyed by
 | Hook | Purpose |
 |---|---|
 | `Run.CanPickStage` | Return false for locked scenes |
-| `Run.PickNextStageScene` | If nothing is allowed, fall back to an unlocked environment of the same tier, then to stage 1 (counted as a loop), and say why in chat |
+| `Run.PickNextStageScene` | If nothing is allowed, fall back to an unlocked environment of the same tier that some teleporter leads to (in a stage's destination list, as the game's own pick needs; this leaves out the green-portal stages Reformed Altar, Treeborn Colony and Golden Dieback), then to stage 1 (counted as a loop), and say why in the log |
 | `Run.Start` / first stage | Pick the starting stage only from unlocked stage-1 environments |
 | `TeleporterInteraction.AttemptToSpawnAllEligiblePortals`, `PortalSpawner.Start` | Don't spawn portals to locked realms (Bazaar, Gilded Coast, Void Fields, A Moment, Fractured, Void Locus, DLC paths) |
 | `SeerStationController.SetTargetScene` | Bazaar seers only offer unlocked environments |
