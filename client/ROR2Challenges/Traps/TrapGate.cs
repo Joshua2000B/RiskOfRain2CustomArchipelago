@@ -180,11 +180,17 @@ namespace ROR2Challenges.Traps
                     return true;
                 case "heresy":
                 {
+                    // Only slots you can use: a slot the default skill lock disabled would keep its
+                    // disabled skill anyway (that override wins), so the trap would do nothing there.
+                    var locator = body.skillLocator;
                     var heresies = new[]
                     {
-                        RoR2Content.Items.LunarPrimaryReplacement, RoR2Content.Items.LunarSecondaryReplacement,
-                        RoR2Content.Items.LunarUtilityReplacement, RoR2Content.Items.LunarSpecialReplacement,
-                    };
+                        (locator ? locator.primary : null, RoR2Content.Items.LunarPrimaryReplacement),
+                        (locator ? locator.secondary : null, RoR2Content.Items.LunarSecondaryReplacement),
+                        (locator ? locator.utility : null, RoR2Content.Items.LunarUtilityReplacement),
+                        (locator ? locator.special : null, RoR2Content.Items.LunarSpecialReplacement),
+                    }.Where(pair => pair.Item1 && !Unlocks.SkillGate.IsDisabled(pair.Item1)).Select(pair => pair.Item2).ToArray();
+                    if (heresies.Length == 0) return false;
                     var heresy = heresies[Rng.Next(heresies.Length)];
                     body.inventory.GiveItemPermanent(heresy);
                     StageItems.Add(heresy);

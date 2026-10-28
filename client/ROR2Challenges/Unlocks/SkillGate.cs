@@ -156,6 +156,9 @@ namespace ROR2Challenges.Unlocks
             Overridden.Clear();
         }
 
+        /// <summary>Whether a skill slot is disabled in this run because none of its skills is unlocked yet.</summary>
+        internal static bool IsDisabled(GenericSkill skill) => skill && Overridden.Contains(skill);
+
         /// <summary>Whether an unlockable is one of this gate's stand-ins (not a real game unlockable).</summary>
         internal static bool IsStandIn(UnlockableDef def) => def && KeysByDef.ContainsKey(def);
 

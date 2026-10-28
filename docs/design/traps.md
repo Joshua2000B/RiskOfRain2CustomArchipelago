@@ -29,7 +29,7 @@ at the end.
 | **Artifact Trap** | A random artifact you don't have on turns on for this stage. Picked from the artifacts that act right away: Frailty, Glass, Swarms, Spite, Honor, Soul, Chaos, Enigma. Never recorded as an artifact unlock. | |
 | **Order Trap** | Your items get shuffled within each tier, as the Shrine of Order does. | |
 | **Time Warp** | The difficulty timer jumps forward 3 minutes (for the rest of the run). | |
-| **Heresy Trap** | One random Heresy item (Visions, Hooks, Strides or Essence of Heresy) replaces that skill for this stage. | |
+| **Heresy Trap** | One random Heresy item (Visions, Hooks, Strides or Essence of Heresy) replaces that skill for this stage. With the default skill lock it only picks slots you can use (at the start, only the primary), since a disabled slot would stay disabled. | |
 | **Hex Trap** | You get three random hexes (Hallowed Concepts' curse items), as from the Hallowed Cauldron. | Hallowed Concepts |
 | **Invalidation Trap** | Your items are disabled for 10 seconds, as by a Solus Invalidator's blast. | Alloyed Collective |
 
