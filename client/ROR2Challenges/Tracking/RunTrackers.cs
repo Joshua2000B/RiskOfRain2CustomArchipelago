@@ -124,6 +124,31 @@ namespace ROR2Challenges.Tracking
         }
     }
 
+    /// <summary>Names for the log: survivors by their in-game name, endings by a readable name.</summary>
+    internal static class DisplayNames
+    {
+        private static readonly Dictionary<string, string> Endings = new Dictionary<string, string>
+        {
+            ["MainEnding"] = "Mithrix Ending",
+            ["ObliterationEnding"] = "Obliteration Ending",
+            ["LimboEnding"] = "Limbo Ending",
+            ["VoidEnding"] = "Voidling Ending",
+            ["RebirthEndingDef"] = "Rebirth Ending",
+            ["DecompileEnding"] = "Solus Heart Ending",
+            ["CRSacrificeEndingGood"] = "N'kuhana Ending",
+            ["PrismaticTrialEnding"] = "Prismatic Trial Ending",
+        };
+
+        internal static string Ending(string ending) => Endings.TryGetValue(ending, out var name) ? name : ending;
+
+        /// <summary>"Treebot" -> "REX".</summary>
+        internal static string Survivor(string survivor)
+        {
+            var def = SurvivorCatalog.allSurvivorDefs.FirstOrDefault(s => s && s.cachedName == survivor);
+            return def ? Language.GetString(def.displayNameToken) : survivor;
+        }
+    }
+
     /// <summary>Records which survivor won with which ending (the "Win as X" checks and the goal).</summary>
     internal static class RunOutcomeTracker
     {
@@ -153,7 +178,7 @@ namespace ROR2Challenges.Tracking
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
             store.SurvivorWins.Add(new ProgressStore.SurvivorWin { Survivor = survivor, Ending = ending, At = DateTime.UtcNow });
             store.Save();
-            Notify.Chat($"Win recorded: <color=#7cff9a>{survivor}</color> via {ending}");
+            Notify.Chat($"Win recorded: <color=#7cff9a>{DisplayNames.Survivor(survivor)}</color> via {DisplayNames.Ending(ending)}");
             SurvivorWon?.Invoke(survivor, ending);
         }
 

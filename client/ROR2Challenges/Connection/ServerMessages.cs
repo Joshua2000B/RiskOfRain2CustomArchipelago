@@ -1,5 +1,6 @@
 using System.Text;
 using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.MessageLog.Messages;
 using BepInEx.Configuration;
 using ROR2Challenges.UI;
@@ -36,6 +37,15 @@ namespace ROR2Challenges.Connection
         {
             session.MessageLog.OnMessageReceived += message =>
             {
+                // Your check found someone else's item: a popup with the Archipelago logo.
+                if (message is ItemSendLogMessage sent && !(message is HintItemSendLogMessage)
+                    && sent.IsSenderTheActivePlayer && !sent.IsReceiverTheActivePlayer)
+                {
+                    var item = sent.Item;
+                    var receiver = sent.Receiver.Alias ?? sent.Receiver.Name;
+                    var progression = item.Flags.HasFlag(ItemFlags.Advancement);
+                    MainThread.Post(() => ApPopups.ItemSent(item.ItemName, receiver, item.LocationName, progression));
+                }
                 if (!Shows(message)) return;
                 var text = Format(message);
                 MainThread.Post(() =>

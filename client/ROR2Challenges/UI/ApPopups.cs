@@ -11,7 +11,7 @@ using UnityEngine.AddressableAssets;
 namespace ROR2Challenges.UI
 {
     /// <summary>
-    /// Popups for received items and completed challenges (M12), made from the game's own challenge popup so they look and
+    /// Popups for received and sent items and completed challenges (M12), made from the game's own challenge popup so they look and
     /// animate the same, with the item's icon (its challenge's icon for unlocks). One at a time,
     /// taking turns with real challenge popups; at most four wait, the rest become one "and N more"
     /// popup (the log has them all). In the menus and in runs, not on the game-over screen.
@@ -57,22 +57,26 @@ namespace ROR2Challenges.UI
             });
         }
 
-        /// <summary>
-        /// A completed challenge: the popup the game itself would show (which the mod keeps from the game,
-        /// since the challenge never reaches the profile's achievement list).
-        /// </summary>
-        internal static void ChallengeCompleted(AchievementDef achievement) =>
+        /// <summary>One of your checks sent an item to another player (shown with the Archipelago logo).</summary>
+        internal static void ItemSent(string itemName, string receiver, string location, bool progression) =>
             Show(new Popup
             {
-                Title = Language.GetString(achievement.nameToken),
-                Description = Language.GetString(achievement.descriptionToken),
-                IconReference = achievement.iconReference,
-                Icon = achievement.GetAchievedIcon(),
-                Sound = achievement.GetAchievementSoundString()
+                Title = $"Sent {itemName}",
+                Description = $"to {receiver}" + (string.IsNullOrEmpty(location) ? "" : $" <color=#a0a0a0>({location})</color>"),
+                Icon = ItemIcons.Archipelago,
+                Sound = progression ? "Play_UI_achievementUnlock" : "Play_UI_item_pickup"
             });
 
+        /// <summary>
+        /// A completed challenge, like the popup the game itself would show (the mod keeps the challenge
+        /// from the profile's achievement list, so the game doesn't). Its own icon would show the reward
+        /// the game would unlock, which the challenge doesn't give here, so it gets the game's logo.
+        /// </summary>
+        internal static void ChallengeCompleted(AchievementDef achievement) =>
+            Message(Language.GetString(achievement.nameToken), Language.GetString(achievement.descriptionToken));
+
         internal static void Message(string title, string description, Sprite icon = null) =>
-            Show(new Popup { Title = title, Description = description, Icon = icon ?? ItemIcons.Fallback, Sound = "Play_UI_achievementUnlock" });
+            Show(new Popup { Title = title, Description = description, Icon = icon ? icon : ItemIcons.Fallback, Sound = "Play_UI_achievementUnlock" });
 
         private static void Show(Popup popup)
         {
@@ -153,15 +157,41 @@ namespace ROR2Challenges.UI
         }
     }
 
-    /// <summary>Icons for the seed's item payloads.</summary>
+    /// <summary>
+    /// Icons for the seed's item payloads, and the logos in the plugin's icons folder (Assets/*.png in
+    /// the source): archipelago.png for items sent to others, ror2.png for everything without an icon
+    /// of its own (the Archipelago logo until it exists).
+    /// </summary>
     internal static class ItemIcons
     {
-        private static Sprite _fallback;
         private static readonly Dictionary<Texture, Sprite> FromTextures = new Dictionary<Texture, Sprite>();
+        private static readonly Dictionary<string, Sprite> Logos = new Dictionary<string, Sprite>();
 
-        internal static Sprite Fallback => _fallback
-            ? _fallback
-            : _fallback = LegacyResourcesAPI.Load<Sprite>("Textures/AchievementIcons/texPlaceholderAchievement");
+        internal static Sprite Archipelago => Logo("archipelago.png");
+
+        internal static Sprite Fallback
+        {
+            get
+            {
+                var game = Logo("ror2.png");
+                return game ? game : Archipelago;
+            }
+        }
+
+        private static Sprite Logo(string file)
+        {
+            if (Logos.TryGetValue(file, out var sprite)) return sprite;
+            var path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(ItemIcons).Assembly.Location) ?? "", "icons", file);
+            if (System.IO.File.Exists(path))
+            {
+                var texture = new Texture2D(2, 2);
+                if (texture.LoadImage(System.IO.File.ReadAllBytes(path)))
+                    sprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+                else Log.Warning($"Could not read the icon {path}.");
+            }
+            Logos[file] = sprite;
+            return sprite;
+        }
 
         internal static (AssetReferenceT<Sprite> Reference, Sprite Icon) For(string payload)
         {
@@ -187,7 +217,10 @@ namespace ROR2Challenges.UI
                     if (scene) return (null, ToSprite(Preview(scene)));
                 }
                 else if (payload.StartsWith("coins:"))
-                    return (null, PickupCatalog.FindPickupIndex(RoR2Content.MiscPickups.LunarCoin.miscPickupIndex).pickupDef?.iconSprite);
+                {
+                    var coin = RoR2Content.MiscPickups.LunarCoin;
+                    if (coin) return (coin.GetIconReference(), coin.GetIcon());
+                }
             }
             catch (System.Exception e)
             {

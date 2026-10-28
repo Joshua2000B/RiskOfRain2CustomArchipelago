@@ -301,8 +301,10 @@ as sub-milestones like M10.
       scrollable history of 300 lines; closed, new lines show for 10 seconds), which also shows
       the server's messages (items you send and receive, hints, chat, goals; `UI.ServerMessages`).
       Received items get the game's own challenge popup with the item's icon, at most four
-      waiting, then "And N more". Completed challenges get their popup back (the game never
-      showed it, since they don't reach the profile). The mod's messages no longer go to the game's chat
+      waiting, then "And N more". Checks that find someone else's item get a "Sent" popup with the
+      Archipelago logo. Completed challenges get their popup back (the game never showed it,
+      since they don't reach the profile), with the game logo instead of the reward's picture.
+      Wins read "REX via Limbo Ending" (survivor names and readable ending names). The mod's messages no longer go to the game's chat
       (`UI.AlsoInChat` brings them back); check lines gave way to the server's "found"/"sent" lines.
 - [ ] **Location tracker**: a UI of the checks that are in logic right now (and maybe the rest),
       so you know what to go for.

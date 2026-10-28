@@ -41,6 +41,10 @@
     <MakeDir Directories="$(PluginDeployDir)" />
     <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb;$(TargetDir)Newtonsoft.Json.dll;$(TargetDir)Archipelago.MultiClient.Net.dll"
           DestinationFolder="$(PluginDeployDir)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <PluginIcons Include="Assets\*.png" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginIcons)" DestinationFolder="$(PluginDeployDir)\icons" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="Deployed $(TargetName) to $(PluginDeployDir)" />
   </Target>
 </Project>

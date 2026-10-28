@@ -29,7 +29,7 @@ namespace ROR2Challenges.Dev
             var environments = store.GatedScenes.Count == 0
                 ? "not shuffled"
                 : $"{store.UnlockedScenes.Count} of {store.GatedScenes.Count} scenes unlocked (ap_envs lists them)";
-            var wins = string.Join(", ", store.SurvivorWins.Select(w => $"{w.Survivor} ({w.Ending})"));
+            var wins = string.Join(", ", store.SurvivorWins.Select(w => $"{Tracking.DisplayNames.Survivor(w.Survivor)} ({Tracking.DisplayNames.Ending(w.Ending)})"));
             Debug.Log($"[AP] Active profile {profile.name} ({profile.fileName}). Backup: {ProfileBackup.CurrentBackupDir}\n" +
                       $"  archipelago: {Connection.ApConnection.Describe()}; DeathLink {(Connection.DeathLinkBridge.Enabled ? "on" : "off")}; bound to seed {store.BoundSeed ?? "(none)"}, slot {store.BoundSlot ?? "(none)"}\n" +
                       $"  challenges completed: {store.CompletedChallenges.Count}\n" +

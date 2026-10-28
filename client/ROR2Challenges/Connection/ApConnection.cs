@@ -64,7 +64,7 @@ namespace ROR2Challenges.Connection
                 if (!IsConnected) return; // Sent on the next connect if the ending counts.
                 if (!_acceptedEndings.Contains(ending))
                 {
-                    Notify.Chat($"{ending} is not one of this seed's accepted endings, so this win does not count.");
+                    Notify.Chat($"The {DisplayNames.Ending(ending)} is not one of this seed's accepted endings, so this win does not count.");
                     return;
                 }
                 SendLocations("win:" + survivor);

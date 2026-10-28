@@ -172,7 +172,7 @@ namespace ROR2Challenges.Traps
                 }
                 case "order":
                     body.inventory.ShrineRestackInventory(new Xoroshiro128Plus((ulong)Rng.Next() << 32 | (uint)Rng.Next()));
-                    Notify.Chat("Order Trap: your items have been reordered.");
+                    Notify.Chat("Order Trap: your items have been sequenced.");
                     return true;
                 case "time_warp":
                     Run.instance.SetRunStopwatch(Run.instance.GetRunStopwatch() + 180f);

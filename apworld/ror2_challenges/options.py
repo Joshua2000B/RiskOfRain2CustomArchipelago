@@ -314,7 +314,7 @@ class TrapWeights(OptionCounter):
     How likely each trap is (0 switches it off). Traps of a DLC that isn't enabled never appear.
     Mountain Trap: the teleporter gets a Shrine of the Mountain stack. Combat Trap: monsters spawn
     near you, as from a Shrine of Combat. Pest Control: a swarm of Blind Pests. Artifact Trap: a
-    random artifact for this stage. Order Trap: your items are reordered as by a Shrine of Order.
+    random artifact for this stage. Order Trap: your items are sequenced as by a Shrine of Order.
     Time Warp: the difficulty timer jumps 3 minutes. Heresy Trap: a random Heresy item for this
     stage. Hex Trap: three random hexes. Invalidation Trap: your items are disabled for 10 seconds.
     """

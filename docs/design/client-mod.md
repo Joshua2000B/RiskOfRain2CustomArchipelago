@@ -251,10 +251,15 @@ means non-host players would also need to be on profiles named `Archipelago`.
   popup (`Prefabs/UI/AchievementNotificationPanel`) with "Received <item>", who it came from and
   where, and the item's icon (its challenge's icon for unlocks; portraits, stage previews, skill
   icons and the lunar coin otherwise). They take turns with real challenge popups, one at a time;
-  at most four wait, the rest become one "And N more items" popup. A progression item plays the
+  at most four wait, the rest become one "And N more" popup. A progression item plays the
   challenge sound, others the pickup sound. Traps stay silent. Not on the game-over screen.
-  Completed challenges get the same popup the game would show (name, description, icon, sound),
-  since the game never sees them complete; custom challenges get one with their name.
+  A check that finds another player's item gets "Sent <item>" / "to <player> (<location>)" with
+  the Archipelago logo (from the server's message). Completed challenges get a popup like the
+  game's (name and description), since the game never sees them complete; it shows the game logo
+  rather than the challenge's own icon, which pictures a reward the challenge doesn't give here.
+  The logos are PNGs in the plugin's `icons` folder, from `client/ROR2Challenges/Assets` (deployed
+  by the build): `archipelago.png` (Archipelago's `data/icon.png`) and `ror2.png`, the fallback
+  for anything without an icon of its own (the Archipelago logo stands in while it's missing).
 - **Console commands:** `ap_status`, `ap_log`, `ap_survivors`, `ap_skills`, `ap_envs`, `ap_interactables`,
   `ap_challenges`, `ap_unlocks`, `ap_music`, `ap_traps`, `ap_restore_profile`; dev-only:
   `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`, `ap_dev_deathlink`,
