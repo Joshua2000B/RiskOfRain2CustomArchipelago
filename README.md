@@ -51,9 +51,9 @@ comes from the hand-reviewed [`data/logic.txt`](data/logic.txt), with elite kill
 | [Roadmap](docs/roadmap.md) | Milestones, unscheduled ideas, known issues, risks, decisions log |
 | [Development guide](docs/development.md) | Building, deploying, launching, dumping game data, and running Archipelago locally |
 
-The challenge catalog in [`data/achievements_snapshot.csv`](data/achievements_snapshot.csv) was
-extracted from the installed game (`RoR2.dll`, 2026-10-15): 205 challenges with their unlock
-rewards and tracker metadata.
+[`data/achievements_snapshot.csv`](data/achievements_snapshot.csv) was the first look at the
+challenges, extracted from the installed game (`RoR2.dll`, 2026-10-15): 205 challenges with their
+unlock rewards and tracker metadata. The build now works from the full game dump instead.
 
 ## Repository layout
 

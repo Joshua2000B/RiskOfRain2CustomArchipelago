@@ -1,7 +1,7 @@
 # Risk of Rain 2 Challenges: logic
 #
 # The source of truth for logic and tags (since M11). tools/build_catalog.py reads it and stops on any
-# name it doesn't know; rebuild the catalog after every edit. First written by tools/export_logic.py.
+# name it doesn't know; rebuild the catalog after every edit. First exported from the older rules.
 #
 # ---------------------------------------------------------------------------------------------------
 # Notation

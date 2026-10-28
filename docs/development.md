@@ -131,9 +131,8 @@ catalog build reads it (`tools/logic_file.py`) and stops with the line number of
 parse or any name it doesn't know, so rebuild after every edit to check it. A `requires (hard):`
 line in a block replaces its `requires:` line at `logic_difficulty: hard`.
 
-`tools/export_logic.py` wrote the first version from the catalog. It won't replace an existing file
-unless given `--force`, which would throw away the hand edits; `--out <path>` writes a copy
-elsewhere for comparing.
+To add a location, environment or ending (a new challenge after a game update, say), give it a
+block in `data/logic.txt`; the build lists every one that has none.
 
 ## Archipelago (generation, hosting, tests)
 

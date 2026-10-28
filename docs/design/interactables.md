@@ -96,7 +96,7 @@ item).
 ## As built
 
 - 67 kinds (the table above, with the decisions below), defined in `data/logic_overrides.yaml`
-  under `interactables`, with `void_camp_monsters`; the ones a win needs are the `Can Win` group of
+  under `interactables`; where they spawn, and the ones a win needs (the `Can Win` group), are in
   `data/logic.txt`. Items
   `Interactable: X` (ID block 3000), locations `<verb> X` such as `Use Shrine of Chance`,
   `Open Large Chest`, `Repair Gunner Drone`, `Defeat a Void Seed` (ID block 13500).

@@ -217,7 +217,7 @@ class RoR2ChallengesWorld(World):
             # Split: every scene has its own location; an environment's base scene may use the
             # environment's location instead.
             if not split_location:
-                return f"visit:scene:{location['rules']['scenes'][0]}" not in LOCATIONS_BY_KEY
+                return f"visit:scene:{location['visit_base']}" not in LOCATIONS_BY_KEY
         return True
 
     # ------------------------------------------------------------------ regions and locations
@@ -546,7 +546,7 @@ class RoR2ChallengesWorld(World):
         for location in self.included_locations:
             if location["kind"] != "visit":
                 continue
-            base = location["rules"]["scenes"][0]
+            base = location["visit_base"]
             env = self.environments[base]
             scenes = [s for s in location["visit_scenes"] if self.expansions_enabled([env["scene_expansions"][s]])]
             if self.options.split_variants and location["key"].startswith("visit:env:"):

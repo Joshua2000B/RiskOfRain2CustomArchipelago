@@ -1,15 +1,14 @@
 """
-Builds the apworld catalog from the game dump and the hand-curated logic overrides.
+Builds the apworld catalog from the game dump, the hand-curated overrides and the logic file.
 
     <Archipelago venv python> tools/build_catalog.py [--check]
 
-Inputs:  data/dump/game_dump.json, data/achievements_snapshot.csv, data/logic_overrides.yaml,
+Inputs:  data/dump/game_dump.json, data/logic_overrides.yaml, data/logic.txt,
          data/id_registry.json (append-only; created if missing)
 Outputs: apworld/ror2_challenges/catalog.json, data/id_registry.json
 
 --check builds everything in memory and fails if the outputs on disk are out of date.
 """
-import csv
 import json
 import re
 import sys
@@ -22,7 +21,6 @@ import logic_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DUMP = ROOT / "data" / "dump" / "game_dump.json"
-SNAPSHOT = ROOT / "data" / "achievements_snapshot.csv"
 OVERRIDES = ROOT / "data" / "logic_overrides.yaml"
 REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
@@ -57,9 +55,6 @@ M2_REGISTRY = {
                   "win:Commando": 11200, "win:Huntress": 11201, "win:Mage": 11202, "win:Toolbot": 11203,
                   "win:Bandit2": 11204},
 }
-
-RULE_KEYS = ("survivor", "scenes", "events", "items", "kills", "spawns", "interactables", "void_camp",
-             "interactables_any", "skill_items", "skill_items_any")
 
 # Default skill challenge trackers the client implements (client Challenges/SkillTrackers.cs): type ->
 # allowed fields, plus the allowed stats and events.
@@ -104,25 +99,16 @@ def validate_skill_tracker(tracker, context):
 
 def load_inputs():
     dump = json.loads(DUMP.read_text(encoding="utf-8"))
-    snapshot = {row["identifier"]: row for row in csv.DictReader(SNAPSHOT.open(encoding="utf-8"))}
     overrides = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8"))
     registry = json.loads(REGISTRY.read_text(encoding="utf-8")) if REGISTRY.exists() else \
         {"items": dict(M2_REGISTRY["items"]), "locations": dict(M2_REGISTRY["locations"])}
-    return dump, snapshot, overrides, registry
+    return dump, overrides, registry
 
 
 def clean(text, fixes):
     for bad, good in fixes.items():
         text = text.replace(bad, good)
     return text
-
-
-def merge_rule(target, layer):
-    for key, value in (layer or {}).items():
-        if key == "tags":
-            target["tags"] = sorted(set(target.get("tags", [])) | set(value))
-        else:
-            target[key] = value
 
 
 def assign_id(registry_part, key, block):
@@ -137,7 +123,7 @@ def assign_id(registry_part, key, block):
     raise BuildError(f"ID block {block} is full; add a new block for {key}")
 
 
-def build(dump, snapshot, ov, registry):
+def build(dump, ov, registry):
     fixes = ov.get("display_name_fixes", {})
     expansions = {e["name"]: e["display_name"] for e in dump["expansions"]}
     report = []
@@ -162,8 +148,8 @@ def build(dump, snapshot, ov, registry):
     scenes = {s["name"]: s for s in dump["scenes"]}
     variants = ov.get("scene_variants", {})
     ungated = set(ov.get("ungated_scenes", []))
-    alternate = ov.get("alternate_path_stages", {})
-    realms = ov.get("realms", {})
+    floating = set(ov.get("floating_stages", []))
+    realms = ov.get("realms", [])
     environments = {}
 
     env_names = ov.get("environment_names", {})
@@ -180,10 +166,9 @@ def build(dump, snapshot, ov, registry):
             continue
         is_ordered = scene["scene_type"] == "Stage" and 1 <= scene["stage_order"] <= 5
         if is_ordered:
-            entry = alternate.get(name, {"from_tier": scene["stage_order"] - 1} if scene["stage_order"] > 1 else {"start": True})
             tier = scene["stage_order"]
         elif name in realms:
-            entry, tier = realms[name], None
+            tier = None
         else:
             continue
         group = [name] + sorted(v for v, base in variants.items() if base == name and v in scenes)
@@ -197,20 +182,17 @@ def build(dump, snapshot, ov, registry):
             "expansion": scene["expansion"],
             "variant_expansions": env_expansions,
             "scene_expansions": {s: scenes[s]["expansion"] for s in group},
-            "entry": {k: v for k, v in entry.items() if k not in ("tags", "items", "floating")},
             # Takes the tier after the stage you came from (Conduit Canyon); no fixed way onward in logic.
-            "floating": bool(entry.get("floating")),
+            "floating": name in floating,
             # Normal-path stages that stage-tier shuffle may move (alternate paths stay put).
             "shufflable": is_ordered and name not in ov.get("fixed_tier_stages", []),
-            "items": sorted(entry.get("items", [])),
-            "tags": sorted(entry.get("tags", [])),
         }
     for name in realms:
         if name not in environments:
             raise BuildError(f"Realm {name} from the overrides is not in the dump")
-    for name, data in alternate.items():
+    for name in floating:
         if name not in environments:
-            raise BuildError(f"Alternate path stage {name} is not in the dump")
+            raise BuildError(f"Floating stage {name} is not in the dump")
     known_scenes = set(environments) | set(variants)
     for scene in dump["scenes"]:
         if scene["scene_type"] in ("Stage", "Intermission", "TimedIntermission") and scene["name"] not in known_scenes \
@@ -310,10 +292,6 @@ def build(dump, snapshot, ov, registry):
             "expansions": [data["expansion"]] if data.get("expansion") else [],
         })
     item_by_unlockable = {i["key"][len("unlock:"):]: i for i in items if i["key"].startswith("unlock:")}
-    for env in environments.values():
-        for unlock in env["items"]:
-            if unlock not in item_by_unlockable:
-                raise BuildError(f"Environment {env['key']}: {unlock} is not an Archipelago item")
 
     # ---------------- endings ----------------
     ending_defs = {e["name"] for e in dump["endings"]}
@@ -323,27 +301,7 @@ def build(dump, snapshot, ov, registry):
             raise BuildError(f"Ending {data['ending']} is not in the dump")
         scene = require_scene(data["scene"], f"ending {ending_id}")
         endings.append({"id": ending_id, "ending": data["ending"], "scene": scene,
-                        "expansion": environments[scene]["expansion"], "tags": sorted(data.get("tags", []))})
-    ending_ids = {e["id"] for e in endings}
-
-    valid_events = {f"Reached Stage {n}" for n in range(2, 6)} | {"Can Loop", "Any Ending"} | \
-                   {f"Ending: {e}" for e in ending_ids}
-
-    def validate_rules(rules, context):
-        for scene in rules.get("scenes", []):
-            require_scene(scene, context)
-        rules["scenes"] = sorted({variants.get(s, s) for s in rules.get("scenes", [])})
-        for event in rules.get("events", []):
-            if event not in valid_events:
-                raise BuildError(f"{context}: unknown event {event}")
-        for unlock in rules.get("items", []):
-            if unlock not in item_by_unlockable:
-                raise BuildError(f"{context}: {unlock} is not an Archipelago item")
-        if rules.get("survivor") and rules["survivor"] not in survivors:
-            raise BuildError(f"{context}: unknown survivor {rules['survivor']}")
-        for kind in rules.get("interactables", []):
-            if kind not in ov.get("interactables", {}):
-                raise BuildError(f"{context}: unknown interactable {kind}")
+                        "expansion": environments[scene]["expansion"]})
 
     # ---------------- kill locations (monsters and bosses) ----------------
     locations = []
@@ -374,24 +332,16 @@ def build(dump, snapshot, ov, registry):
         variant_expansion = scenes[scene]["expansion"] if scene != base and scene in scenes else None
         return base, variant_expansion
 
-    # body -> list of spawn records {scene, loop, requires, unless}
-    spawns_by_body = {}
+    # Every monster body in a stage's spawn pool becomes (part of) a kill check. Where each one spawns
+    # is in data/logic.txt.
+    pool_bodies = set()
     for pool in dump["spawn_pools"]:
-        if "Monsters" not in pool["name"]:
+        if "Monsters" not in pool["name"] or pool_scene(pool) is None:
             continue
-        mapped = pool_scene(pool)
-        if mapped is None:
-            continue
-        scene, variant_expansion = mapped
-        tier = environments[scene]["tier"]
         for category in pool["categories"]:
             if category["name"] not in spawn_cfg.get("pool_categories", ["Standard", ""]):
                 continue
-            conditional_sets = [sorted(e.get("required_expansions", [])) for e in category["if_conditions_met"]]
-            entries = [(e, [], []) for e in category["always"]] + \
-                      [(e, sorted(e.get("required_expansions", [])), []) for e in category["if_conditions_met"]] + \
-                      [(e, [], conditional_sets) for e in category["if_no_conditions_met"]]
-            for entry, requires, unless in entries:
+            for entry in category["always"] + category["if_conditions_met"] + category["if_no_conditions_met"]:
                 table = tables.get(entry["table"])
                 if table is None:
                     raise BuildError(f"Pool {pool['name']} references unknown spawn table {entry['table']}")
@@ -399,16 +349,8 @@ def build(dump, snapshot, ov, registry):
                     if card_category["name"] in spawn_cfg.get("ignored_card_categories", []):
                         continue
                     for card in card_category["cards"]:
-                        body = card["body"]
-                        if not body or body in excluded_monsters:
-                            continue
-                        needed = card["min_stage_completions"]
-                        body_exp = bodies.get(body, {}).get("expansion")
-                        record = {"scene": scene, "min_stage": needed,
-                                  "requires": sorted(set(requires) | {e for e in (body_exp, variant_expansion) if e}),
-                                  "unless": unless}
-                        if record not in spawns_by_body.setdefault(body, []):
-                            spawns_by_body[body].append(record)
+                        if card["body"] and card["body"] not in excluded_monsters:
+                            pool_bodies.add(card["body"])
 
     def minimal(spawns):
         """Keep, per scene and conditions, only the spawn with the fewest stage completions needed."""
@@ -425,7 +367,7 @@ def build(dump, snapshot, ov, registry):
 
     groups = {}
     unlogged = []
-    for body in sorted(spawns_by_body):
+    for body in sorted(pool_bodies):
         if body in special_bodies:
             continue
         info = bodies.get(body)
@@ -441,16 +383,11 @@ def build(dump, snapshot, ov, registry):
         groups.setdefault(target or body, []).append(body)
 
     kill_bodies = {}
-    kill_spawns = {}  # kill key -> spawn list, for spawns_like and the "kills" rule
 
-    def add_kill(kill_id, name, category, member_bodies, spawns, rules, expansion_list, tags):
+    def add_kill(kill_id, name, category, member_bodies, expansion_list):
         key = f"kill:{kill_id}"
         for body in member_bodies:
             kill_bodies[body] = key
-        kill_spawns[key] = spawns
-        merged_rules = dict(rules)
-        if spawns:
-            merged_rules["spawns"] = spawns
         locations.append({
             "key": key,
             "name": f"Defeat {name}",
@@ -458,50 +395,27 @@ def build(dump, snapshot, ov, registry):
             "kind": "kill",
             "category": category,
             "expansions": sorted(e for e in expansion_list if e),
-            "rules": {k: merged_rules[k] for k in RULE_KEYS if merged_rules.get(k)},
-            "tags": sorted(tags),
+            "tags": [],
         })
 
     monster_names = ov.get("monster_names", {})
     for gid, members in sorted(groups.items()):
-        spawns = minimal([s for b in members for s in spawns_by_body[b]])
         champion = any(bodies[b]["is_champion"] for b in members)
         name = monster_names.get(gid) or clean(bodies[members[0]]["display_name"], fixes)
         if name.endswith("_NAME"):
             raise BuildError(f"Monster {gid} has no display name; add it to monster_names or excluded_monsters")
-        add_kill(gid, name, "normal_bosses" if champion else "normal_monsters", members, spawns, {}, [], [])
+        add_kill(gid, name, "normal_bosses" if champion else "normal_monsters", members, [])
 
     for sid, data in special.items():
-        rules = {k: data[k] for k in ("scenes", "events", "items") if k in data}
-        validate_rules(rules, f"special kill {sid}")
-        spawns = []
-        for like in data.get("spawns_like", []):
-            if like not in kill_bodies:
-                raise BuildError(f"Special kill {sid}: spawns_like {like} is not a generated monster body")
-            spawns += kill_spawns[kill_bodies[like]]
         expansion_list = data.get("expansions") or {bodies[b]["expansion"] for b in data["bodies"]}
-        add_kill(sid, data["name"], data["category"], data["bodies"], minimal(spawns), rules, expansion_list,
-                 data.get("tags", []))
+        add_kill(sid, data["name"], data["category"], data["bodies"], expansion_list)
 
     champion_bodies = {b["name"] for b in dump["bodies"] if b["is_champion"]}
     uncovered = sorted(champion_bodies - set(kill_bodies) - set(ov.get("ignored_bodies", [])) - excluded_monsters)
     if uncovered:
         raise BuildError(f"Champion bodies neither counted nor ignored: {uncovered}")
 
-    def resolve_kills(rules, context):
-        if "kills" in rules:
-            keys = []
-            for body in rules["kills"]:
-                if body not in kill_bodies:
-                    raise BuildError(f"{context}: kills {body} is not a monster body with a kill check")
-                keys.append(kill_bodies[body])
-            rules["kills"] = sorted(set(keys))
-
     # ---------------- challenge locations ----------------
-    achievement_overrides = ov.get("achievements", {})
-    unknown_overrides = set(achievement_overrides) - {a["identifier"] for a in dump["achievements"]}
-    if unknown_overrides:
-        raise BuildError(f"Overrides for unknown achievements: {sorted(unknown_overrides)}")
     achievements = {a["identifier"]: a for a in dump["achievements"]}
     for ach in sorted(dump["achievements"], key=lambda a: a["identifier"]):
         ident = ach["identifier"]
@@ -509,31 +423,17 @@ def build(dump, snapshot, ov, registry):
         if reward_item is None:
             report.append(f"note: challenge {ident} rewards {ach['unlockable']}, which is not an item; skipped")
             continue
-        rules = {}
-        base_class = snapshot.get(ident, {}).get("tracker_base_class", "")
-        merge_rule(rules, ov.get("base_class_rules", {}).get(base_class))
-        for suffix, layer in ov.get("suffix_rules", {}).items():
-            if ident.endswith(suffix):
-                merge_rule(rules, layer)
-        merge_rule(rules, achievement_overrides.get(ident))
-
-        # Survivor: from the reward (skills/skins) or from a survivor-unlock prerequisite.
+        # Survivor (for the expansions): from the reward (skills/skins) or a survivor-unlock prerequisite.
         survivor = reward_item["survivor"] if reward_item["kind"] in ("skill", "skin") else None
         prerequisite = achievements.get(ach["prerequisite"] or "")
         if survivor is None and prerequisite and prerequisite["unlockable"] in survivor_by_unlockable:
             survivor = survivor_by_unlockable[prerequisite["unlockable"]]["name"]
-        if survivor and "survivor" not in rules:
-            rules["survivor"] = survivor
-        validate_rules(rules, f"challenge {ident}")
-        resolve_kills(rules, f"challenge {ident}")
 
         category = {"survivor": "survivor_unlocks", "skill": "skills", "skin": "skins",
                     "artifact": "artifacts"}.get(reward_item["kind"], "general")
         expansion_set = set(reward_item["expansions"])
-        if rules.get("survivor"):
-            exp = survivors[rules["survivor"]]["expansion"]
-            if exp:
-                expansion_set.add(exp)
+        if survivor and survivors[survivor]["expansion"]:
+            expansion_set.add(survivors[survivor]["expansion"])
         key = f"ach:{ident}"
         locations.append({
             "key": key,
@@ -542,8 +442,7 @@ def build(dump, snapshot, ov, registry):
             "kind": "challenge",
             "category": category,
             "expansions": sorted(expansion_set),
-            "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
-            "tags": sorted(rules.get("tags", [])),
+            "tags": [],
         })
 
     # ---------------- default skills (M9) ----------------
@@ -603,17 +502,6 @@ def build(dump, snapshot, ov, registry):
                         raise BuildError(f"Default skills: no challenge for {ckey}")
                     used_challenges.add(ckey)
                     validate_skill_tracker(data["tracker"], f"skill challenge {ckey}")
-                    rules = {k: v for k, v in data.items() if k in RULE_KEYS or k == "tags"}
-                    rules["survivor"] = sname
-                    skill_names = [f"Skill: {survivor['display']} - {x.split(':', 1)[1]}" for x in data.get("defskills", [])]
-                    any_names = [f"Skill: {survivor['display']} - {x.split(':', 1)[1]}" for x in data.get("defskills_any", [])]
-                    any_names += [item_by_unlockable[u]["name"] for u in data.get("items_any", [])]
-                    if skill_names:
-                        rules["skill_items"] = skill_names
-                    if any_names:
-                        rules["skill_items_any"] = any_names
-                    validate_rules(rules, f"skill challenge {ckey}")
-                    resolve_kills(rules, f"skill challenge {ckey}")
                     lkey = f"skillch:{ckey}"
                     # Named like the game's survivor challenges ("Commando: Line Them Up").
                     cname = f"{survivor['display']}: {data['name']}"
@@ -622,8 +510,7 @@ def build(dump, snapshot, ov, registry):
                         "id": assign_id(registry["locations"], lkey, LOCATION_BLOCKS["skill"]),
                         "kind": "challenge", "category": "default_skills",
                         "expansions": [survivor["expansion"]] if survivor["expansion"] else [],
-                        "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
-                        "tags": sorted(set(rules.get("tags", [])) | {"custom"}),
+                        "tags": ["custom"],
                     })
                     custom_challenges[lkey] = {"name": cname, "description": data["description"],
                                                "theme": sname, "survivor": sname, **data["tracker"]}
@@ -645,9 +532,6 @@ def build(dump, snapshot, ov, registry):
         tracker = dict(data["tracker"])
         if tracker.get("type") not in tracker_types:
             raise BuildError(f"Custom challenge {ident}: unknown tracker type {tracker.get('type')}")
-        rules = {k: v for k, v in data.items() if k in RULE_KEYS or k == "tags"}
-        validate_rules(rules, f"custom challenge {ident}")
-        resolve_kills(rules, f"custom challenge {ident}")
         key = f"custom:{ident}"
         locations.append({
             "key": key,
@@ -656,8 +540,7 @@ def build(dump, snapshot, ov, registry):
             "kind": "challenge",
             "category": "survivor_unlocks",
             "expansions": [theme["expansion"]] if theme["expansion"] else [],
-            "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
-            "tags": sorted(set(rules.get("tags", [])) | {"custom"}),
+            "tags": ["custom"],
         })
         custom_challenges[key] = {"name": data["name"], "description": data["description"], "theme": theme["name"], **tracker}
 
@@ -671,7 +554,6 @@ def build(dump, snapshot, ov, registry):
         if mapped is None:
             continue
         scene, variant_expansion = mapped
-        tier = environments[scene]["tier"]
         for category in pool["categories"]:
             conditional_sets = [sorted(e.get("required_expansions", [])) for e in category["if_conditions_met"]]
             entries = [(e, [], []) for e in category["always"]] + \
@@ -696,20 +578,10 @@ def build(dump, snapshot, ov, registry):
             if card not in dumped_cards:
                 raise BuildError(f"Interactable {kind}: spawn card {card} is not in the dump")
         spawns = minimal([s for card in data.get("spawn_cards", []) for s in spawns_by_card.get(card, [])])
-        # A kind that is always available (the normal Chest) has a location but no item.
-        rules = {} if data.get("always") else {"interactables": [kind]}
-        if data.get("scenes"):
-            rules["scenes"] = data["scenes"]
-        elif not data.get("anywhere"):
-            if not spawns:
-                raise BuildError(f"Interactable {kind} never spawns (no pool, scenes or anywhere)")
-            rules["spawns"] = spawns
-        if data.get("void_camp"):
-            rules["void_camp"] = True
-        validate_rules(rules, f"interactable {kind}")
-        # Expansion: given, else common to every way it spawns.
+        # Expansion: given, else common to every pool it spawns from. (A kind that is always available,
+        # the normal Chest, has a location but no item.)
         expansion = data.get("expansion")
-        if not expansion and spawns and not data.get("scenes") and not data.get("anywhere"):
+        if not expansion and spawns:
             common = set.intersection(*(set(s["requires"]) | ({environments[s["scene"]]["expansion"]} - {None})
                                         for s in spawns))
             expansion = sorted(common)[0] if len(common) == 1 else None
@@ -728,8 +600,7 @@ def build(dump, snapshot, ov, registry):
             "id": assign_id(registry["locations"], location_key, LOCATION_BLOCKS["use"]),
             "kind": "use", "category": "interactables",
             "expansions": [expansion] if expansion else [],
-            "rules": {k: rules[k] for k in RULE_KEYS if rules.get(k)},
-            "tags": sorted(data.get("tags", [])),
+            "tags": [],
         })
         interactables[kind] = {
             "name": data["name"], "item": None if data.get("always") else f"Interactable: {data['name']}",
@@ -738,15 +609,6 @@ def build(dump, snapshot, ov, registry):
             "components": data.get("components", []),
             "spawn_cards": data.get("spawn_cards", []), "expansion": expansion,
         }
-    for scene, env in environments.items():
-        for kind in env["entry"].get("interactables_any", []):
-            if kind not in interactables:
-                raise BuildError(f"Environment {scene}: unknown interactable {kind}")
-    # Kill checks for monsters a Void Seed camp spawns.
-    void_camp_keys = {kill_bodies[b] for b in ov.get("void_camp_monsters", []) if b in kill_bodies}
-    for location in locations:
-        if location["key"] in void_camp_keys:
-            location["rules"]["void_camp"] = True
 
     # ---------------- elite kills ----------------
     elites = {}
@@ -767,7 +629,7 @@ def build(dump, snapshot, ov, registry):
             "key": key, "name": f"Defeat {article} {data['name']} Elite",
             "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["elite"]),
             "kind": "elite", "category": "elites",
-            "expansions": sorted(dlcs), "rules": {}, "tags": [],
+            "expansions": sorted(dlcs), "tags": [],
         })
 
     # ---------------- final bosses (boss-hunt goal) ----------------
@@ -790,7 +652,7 @@ def build(dump, snapshot, ov, registry):
             "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["visit"]),
             "kind": "visit", "category": "visits",
             "expansions": [env["expansion"]] if env["expansion"] else [],
-            "rules": {"scenes": [base]}, "tags": [], "visit_scenes": env["scenes"],
+            "tags": [], "visit_base": base, "visit_scenes": env["scenes"],
         })
         base_display = re.sub(r"^Hidden Realm: ", "", clean(scenes[base]["display_name"], fixes))
         seen = {base_display: 1}
@@ -809,7 +671,7 @@ def build(dump, snapshot, ov, registry):
                 "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["visit"]),
                 "kind": "visit", "category": "visits",
                 "expansions": sorted({e for e in (env["expansion"], expansion) if e}),
-                "rules": {"scenes": [base]}, "tags": ["split"], "visit_scenes": [scene],
+                "tags": ["split"], "visit_base": base, "visit_scenes": [scene],
             })
 
     # ---------------- survivor wins ----------------
@@ -822,7 +684,6 @@ def build(dump, snapshot, ov, registry):
             "kind": "win",
             "category": "wins",
             "expansions": [survivor["expansion"]] if survivor["expansion"] else [],
-            "rules": {"survivor": survivor["name"]},
             "tags": [],
         })
 
@@ -937,9 +798,9 @@ def build(dump, snapshot, ov, registry):
 
 def main():
     check = "--check" in sys.argv
-    dump, snapshot, overrides, registry = load_inputs()
+    dump, overrides, registry = load_inputs()
     try:
-        catalog, registry, report = build(dump, snapshot, overrides, registry)
+        catalog, registry, report = build(dump, overrides, registry)
     except BuildError as error:
         print(f"ERROR: {error}")
         return 1

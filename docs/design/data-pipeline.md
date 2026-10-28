@@ -41,8 +41,8 @@ Runs after the catalogs load (`RoR2Application.onLoadFinished`) and writes JSON 
 | `meta` | game build id, mod version, dump time | |
 
 `data/achievements_snapshot.csv` in this repo is a preview of the `achievements` section, made by
-reading the decompiled attributes directly. It already shows each tracker's body and scene
-references, which is a head start on logic.
+reading the decompiled attributes directly (each tracker's base class, body and scene references).
+It was the head start on logic; the build no longer reads it.
 
 ## 2. `logic_overrides.yaml` and `logic.txt` (hand-curated)
 
@@ -51,15 +51,14 @@ ending's requirements in a plain AND/OR notation (its header explains it), spawn
 and interactables, groups such as `Can Win`, and per-difficulty lines (`requires (hard):`).
 `tools/logic_file.py` parses it, checks every name against the catalog, and compiles it into
 expression trees (`catalog["logic"]`, plus `catalog["logic_difficulty"]` for the differences of
-other levels). The build fails with the line number of anything wrong. `tools/export_logic.py`
-wrote its first version from the older rules (below).
+other levels). The build fails with the line number of anything wrong. Its first version was
+exported (by a since-removed tool) from the rules `logic_overrides.yaml` used to hold; those rules
+were removed on 2026-10-27.
 
 `data/logic_overrides.yaml` holds what can't be derived from the dump and isn't logic: display
-name fixes, scene variants, realms and alternate paths, endings, special monsters and bosses,
+name fixes, scene variants, realms and floating stages, endings, special monsters and bosses,
 final bosses, interactables, custom challenges and skill challenges with their trackers, elite
-types, music and traps. Its per-achievement `rules` entries (`survivor`, `scenes`, `events`,
-`items`, `kills`, `tags`) predate `logic.txt`; they only fed the export and no longer decide
-anything.
+types, music and traps.
 
 A validator fails the build if an override names an unknown identifier, scene, body or item.
 That's how we notice game updates that rename things.
@@ -126,8 +125,7 @@ Run it with the Archipelago venv's Python, which has PyYAML for the overrides fi
 ../Archipelago/.venv/Scripts/python.exe tools/build_catalog.py --check  # fail if outputs are stale
 ```
 
-Inputs: the game dump, `data/achievements_snapshot.csv` (tracker base classes and referenced
-scenes), the overrides, `data/logic.txt`, and the registry. Outputs:
+Inputs: the game dump, the overrides, `data/logic.txt`, and the registry. Outputs:
 
 - `apworld/ror2_challenges/catalog.json`: survivors, environments (scenes, stage tier,
   shufflable), endings, kill bodies, elite types, custom challenges, default skills, music,
@@ -136,11 +134,12 @@ scenes), the overrides, `data/logic.txt`, and the registry. Outputs:
   the compiled logic.
 - An updated `data/id_registry.json`, which keeps the M2 IDs.
 
-Derived automatically: survivor requirements (from skill/skin rewards, or from a
-survivor-unlock prerequisite), category (from the reward), expansions (reward, survivor,
-scenes), and rules from tracker base classes and identifier suffixes. The build fails on unknown
-scenes, endings, survivors or items in the overrides, on duplicate names, and on any champion
-body that is neither part of a boss nor explicitly ignored.
+Derived automatically: each challenge's category (from the reward) and expansions (the reward's,
+and its survivor's: from skill/skin rewards, or from a survivor-unlock prerequisite), the
+monsters (from the stage spawn pools), and interactables' DLCs (from their pools). The build fails
+on unknown scenes, endings, survivors or items in the overrides, on duplicate names, on any
+champion body that is neither part of a boss nor explicitly ignored, and on any problem in
+`data/logic.txt`.
 
 The apworld reads `catalog.json` with `pkgutil.get_data`, which works inside a zipped
 `.apworld`. **The client does not embed the catalog**: it receives the tables it needs in slot
@@ -154,10 +153,10 @@ wins, 53 visits and 68 interactable uses.
 
 ### Spawn stage counts and fixed tiers (M7)
 
-Spawn records (`spawns` rules of kill checks and interactable uses) keep the card's raw
-`min_stage` (minimum stages cleared) instead of a precomputed "needs the loop" flag, because
-with stage-tier shuffle the apworld only knows an environment's tier at generation. Environments
-carry `shufflable` (normal-path stages not in `fixed_tier_stages`).
+Spawn places in `data/logic.txt` keep a minimum number of cleared stages ("after N stages")
+instead of a precomputed "needs the loop" flag, because with stage-tier shuffle the apworld only
+knows an environment's tier at generation. Environments carry `shufflable` (normal-path stages not
+in `fixed_tier_stages`).
 
 ### Final bosses and visits (M5)
 
@@ -172,7 +171,7 @@ DLC isn't required.
 
 `custom_challenges` in the overrides defines challenges the game doesn't have, one per survivor
 that starts unlocked. Each has a `theme` survivor (its expansion gates the challenge), a name and
-description, a `tracker` (`type` plus parameters) and the usual rule keys. The build gives them
+description, and a `tracker` (`type` plus parameters); their logic is in `data/logic.txt`. The build gives them
 `custom:<id>` keys in their own ID block, and the catalog's `custom_challenges` table goes to the
 client in slot data. Tracker types live in the client (`Challenges/CustomChallenges.cs`); adding a
 new type needs a mod update, but new challenges with existing types don't.

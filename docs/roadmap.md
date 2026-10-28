@@ -282,6 +282,10 @@ becomes the source of truth for logic.
       Fractured, Gilded Coast, Void Fields, Bulwark's Ambry, Conduit Canyon, Computational Exchange,
       Neural Sanctum); its block is now `3 OF` those, and the `Hidden Realms: N` term is gone.
 - [x] Docs brought up to date (2026-10-27); the generation fuzz is now `tools/fuzz_generate.py`.
+- [x] The old rules removed (2026-10-27): `logic_overrides.yaml` no longer holds requirements or
+      tags (the `achievements`, `base_class_rules`, `suffix_rules` and `void_camp_monsters`
+      sections and the rule keys elsewhere), the catalog's locations no longer carry `rules`, and
+      `tools/export_logic.py` is gone. The catalog is otherwise unchanged.
 - [ ] Clear the remaining `verify` and `experimental` tags (user, in progress since 2026-10-27):
       the custom challenges, the kill checks, the DLC paths.
 

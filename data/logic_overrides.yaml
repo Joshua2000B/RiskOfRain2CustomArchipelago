@@ -1,23 +1,9 @@
-# Hand-curated data layered on top of data/dump/game_dump.json by tools/build_catalog.py.
+# Hand-curated data layered on top of data/dump/game_dump.json by tools/build_catalog.py: names,
+# environments, endings, special monsters and bosses, custom and skill challenges with their
+# trackers, interactables, elites, music and traps.
 #
-# Since M11 (2026-10-27) all logic and tags live in data/logic.txt. The rule entries in this file
-# (achievements, special monsters and bosses, custom challenges, ...) only fed tools/export_logic.py,
-# which wrote the first logic.txt; changing them no longer changes any seed. The rest (names,
-# environments, endings, interactables, trackers, elites, music, traps) is still used.
-#
-# Rule vocabulary (all optional, combined with AND; historical, see above):
-#   survivor: <SurvivorDef name>      the challenge must be done as this survivor
-#   scenes:   [scene, ...]            ANY of these environments must be reachable
-#   events:   [event, ...]            ALL of these must be reachable. Events:
-#                                       "Reached Stage N" (N = 2..5: you can stand on a
-#                                       stage-N environment), "Can Loop",
-#                                       "Ending: <ending id>", "Any Ending"
-#   items:    [unlockable, ...]       ALL of these Archipelago unlocks are needed (e.g. Items.Crowbar)
-#   kills:    [body name, ...]        ALL of these monsters can be met (uses their kill-check logic)
-#   tags:     [online|monsoon|grind|long_run|luck|experimental|verify]
-#
-# "experimental" marks logic for Alloyed Collective / Hallowed Concepts content whose access paths
-# were guessed; "verify" marks facts not yet confirmed. Both are cleared in data/logic.txt now.
+# Logic and tags are not here: they live in data/logic.txt (since M11). The rule entries this file
+# used to hold were removed on 2026-10-27.
 
 display_name_fixes:
   # Raw English strings from the game that contain decorative glyphs.
@@ -55,69 +41,36 @@ environment_names:
 # Scenes that never become Environment items (tests, trials whose access is unknown, Simulacrum).
 ungated_scenes: [artreview, testotherbrother, soul_perftest]
 
-# Ordered stages (stage_order 1-5) come from the dump. Stages that are only reachable through an
-# alternate path (not chosen at random) attach to their parent scene instead of the stage hub.
-alternate_path_stages:
-  # Treeborn Colony: its Golden Dieback variant is a normal stage 3, and the storm portal (a Halcyon
-  # shrine on a stage-2 environment, or the Reformed Altar teleporter) leads to it.
-  habitat: {from_tier: 2}
-  # Conduit Canyon: the Access Node's portal on stages of tier 1-3 (the mod makes the game use the
-  # environment's tier, not the stage counter), or the Computational Exchange's hardware portal.
-  # It counts as the stage after the one you came from (floating), so in logic its exit leads nowhere
-  # in particular; every tier is reachable along the normal path anyway.
-  conduitcanyon: {from_tier: 1, from_scenes: [computationalexchange], interactables_any: [AccessNode], floating: true, tags: [verify]}
+# Ordered stages (stage_order 1-5) come from the dump. How each environment is entered is in
+# data/logic.txt.
+# Stages that take the tier after the stage you came from (Conduit Canyon: Access Node portals on any
+# tier), so in logic their exit leads nowhere in particular.
+floating_stages: [conduitcanyon]
 
 # Stage-tier shuffle (M7) moves every other normal-path stage. These stay at their tier: the Path
 # of the Colossus (Reformed Altar starts it; Golden Dieback shares its item with Treeborn Colony)
 # and Conduit Canyon (an Access Node path). Helminth Hatchery is a normal stage 5 and is shuffled.
 fixed_tier_stages: [lemuriantemple, habitat, conduitcanyon]
 
-# Hidden realms and special stages: where they are entered from.
-#   from_tier: N   reachable once any stage-N environment is reachable (portal after that stage)
-#   from_scenes:   reachable from any of these environments
-#   events:        extra requirements
-#   items:         Archipelago unlocks needed to use the way in
-# Portal rules come from the game dump's "portal_spawners" (teleporters and Halcyon shrines) and from
-# the decompiled mission code.
+# Hidden realms and special stages: environments without a stage tier. How each one is entered is
+# in data/logic.txt.
 realms:
-  bazaar: {from_tier: 1}
-  arena: {from_scenes: [bazaar]}                       # Void Fields, via the Null Portal
-  # Gilded Coast: the Altar of Gold spawns from the second stage on; Halcyon shrines on stage-4 and
-  # stage-5 environments also open a gold portal.
-  goldshores: {from_tier: 2, interactables_any: [AltarOfGold, HalcyonShrine]}
-  # Celestial Portal: opens on tier-3 environments once you have looped (the mod makes the game use
-  # the environment's tier instead of the stage counter).
-  mysteryspace: {from_tier: 3, events: ["Can Loop"]}  # A Moment, Fractured
-  # A Moment, Whole: Celestial Portal while holding Beads of Fealty, which only drops once Mercenary
-  # is unlocked (Characters.Mercenary also unlocks Beads of Fealty).
-  limbo: {from_tier: 3, events: ["Can Loop"], items: [Characters.Mercenary]}
-  artifactworld: {from_scenes: [skymeadow]}            # Bulwark's Ambry (artifact code)
-  moon2: {from_tier: 5}                                # Commencement
-  voidstage: {from_scenes: [arena]}                    # Void Locus (also 10% from looped teleporters)
-  voidraid: {from_scenes: [voidstage, moon2]}          # The Planetarium
-  # Prime Meridian: the storm portal from a Halcyon shrine on a stage-3 environment, or from the
-  # Treeborn Colony / Golden Dieback teleporter. Gilded Coast's exit opens it too.
-  meridian: {from_tier: 3}
-  # Computational Exchange: the coin slot portal on Alloyed Collective stages, the Eye portal after the
-  # Solus Wing (Solutional Haunt), and the Access Node once the Solus Wing is beaten.
-  computationalexchange: {from_scenes: [nest, ironalluvium, conduitcanyon, repurposedcrater, solutionalhaunt], tags: [verify]}
-  # Solutional Haunt: the Access Node's portal on stages of tier 4-5 (the mod makes the game use the
-  # environment's tier).
-  solutionalhaunt: {from_tier: 4, interactables_any: [AccessNode], tags: [verify]}
-  # Neural Sanctum: hand the Exchange vendor the decrypted core, which comes from the Solus Wing's drop
-  # (fought in Solutional Haunt; its Eye portal leads to the Exchange).
-  solusweb: {from_scenes: [solutionalhaunt], tags: [verify]}
-  # Soulbound Threshold: once enough Pages are held, a Shrine of Catastrophe appears; the next
-  # teleporter's overcharge opens the portal. Pages take a few stages to collect.
-  champrush: {from_tier: 3, interactables_any: [ShrineDescent], tags: [verify]}
-  ultima: {from_scenes: [champrush], tags: [verify]}
-  # The Winnowings (Predation, Mortality, Survival): the Anima portal from a Ritual Gong, which has
-  # fixed spots in these environments (found by the user). Each trial ends with another gong (to a
-  # different Winnowing) and an exit to the next stage.
-  soul1:
-    from_scenes: [fungal, mire, sanctum, bazaar, foggyswamp, ancientloft, wispgraveyard, dampcavesimple,
-                  rootjungle, helminthroost]
-    interactables_any: [RitualGong]
+  - bazaar                  # Bazaar Between Time
+  - arena                   # Void Fields
+  - goldshores              # Gilded Coast
+  - mysteryspace            # A Moment, Fractured
+  - limbo                   # A Moment, Whole
+  - artifactworld           # Bulwark's Ambry
+  - moon2                   # Commencement
+  - voidstage               # Void Locus
+  - voidraid                # The Planetarium
+  - meridian                # Prime Meridian
+  - computationalexchange   # Computational Exchange
+  - solutionalhaunt         # Solutional Haunt
+  - solusweb                # Neural Sanctum
+  - champrush               # Soulbound Threshold
+  - ultima                  # Terminal Lucidity
+  - soul1                   # the Winnowings (with sad1 and surv2 as variants)
 
 endings:
   mithrix: {ending: MainEnding, scene: moon2}
@@ -125,14 +78,13 @@ endings:
   twisted_scavenger: {ending: LimboEnding, scene: limbo}
   voidling: {ending: VoidEnding, scene: voidraid}
   false_son: {ending: RebirthEndingDef, scene: meridian}
-  solus_heart: {ending: DecompileEnding, scene: solusweb, tags: [verify]}
-  nkuhana: {ending: CRSacrificeEndingGood, scene: champrush, tags: [verify]}
+  solus_heart: {ending: DecompileEnding, scene: solusweb}
+  nkuhana: {ending: CRSacrificeEndingGood, scene: champrush}
 
 # ---------------------------------------------------------------------------------------------
 # First-kill checks ("Defeat <monster>"). Four categories, each an option:
 #   normal_monsters / normal_bosses: generated from the game's stage spawn pools ("Standard"
-#     category). Logic: any environment whose pool contains the monster; if the spawn card needs more
-#     cleared stages than you have on the first visit, the loop is needed too.
+#     category). Their spawn lists in data/logic.txt started from these pools.
 #   special_monsters / special_bosses: curated below (event spawns, unique guardians, final bosses).
 # A monster is identified by its logbook entry; bodies without one are grouped by display name.
 # ---------------------------------------------------------------------------------------------
@@ -159,38 +111,38 @@ monster_names:
   LunarGolem: Lunar Chimera (Golem)
   LunarWisp: Lunar Chimera (Wisp)
 
-# Event-spawned monsters. "spawns_like" copies the spawn logic of generated monsters (by body name).
+# Event-spawned monsters (not in the stage spawn pools).
 special_monsters:
-  HealingCore: {name: Healing Core, bodies: [AffixEarthHealerBody], expansions: [DLC1], tags: [verify]}
-  MalachiteUrchin: {name: Malachite Urchin, bodies: [UrchinTurretBody], events: ["Can Loop"], tags: [verify]}
-  Mimic: {name: Mimic, bodies: [MimicBody], tags: [experimental]}
-  Mushling: {name: Mushling, bodies: [PlantMushBody], spawns_like: [BigMushBody], tags: [experimental]}
-  Poltergeist: {name: Poltergeist, bodies: [PoltergeistBody], tags: [verify]}
-  LynxiteSpire: {name: Lynxite Spire, bodies: [TotemPillarBody], spawns_like: [TotemBody], tags: [verify]}
-  SeveredBreaker: {name: Severed Breaker, bodies: [SolusAmalgamatorMissilePodBody], spawns_like: [SolusAmalgamatorBody], tags: [experimental]}
-  SeveredProbe: {name: Severed Probe, bodies: [SolusAmalgamatorThrusterBody], spawns_like: [SolusAmalgamatorBody], tags: [experimental]}
-  SeveredScorcher: {name: Severed Scorcher, bodies: [SolusAmalgamatorFlamethrowerCannonBody], spawns_like: [SolusAmalgamatorBody], tags: [experimental]}
-  SolusMine: {name: Solus Mine, bodies: [SolusMineBody], spawns_like: [MinePodBody], tags: [experimental]}
-  VoidInfestor: {name: Void Infestor, bodies: [VoidInfestorBody], scenes: [voidstage, arena], tags: [verify]}
-  CoolantDistributor: {name: Coolant Distributor, bodies: [FireExtinguisherPodBody], tags: [verify]}
-  HeatVent: {name: Heat Vent, bodies: [BasePodBody, BasePodBody_NoRevive, HeatSinkPodBody, HeaterPodBody, HeaterPodBodyNoRespawn, HeaterPodBodyNoRespawn_Large], tags: [verify]}
-  EchoingUmbra: {name: Echoing Umbra, bodies: [ProvidenceShadowCloneBody, ProvidenceShadowCloneLasorBody], scenes: [ultima], tags: [verify]}
+  HealingCore: {name: Healing Core, bodies: [AffixEarthHealerBody], expansions: [DLC1]}
+  MalachiteUrchin: {name: Malachite Urchin, bodies: [UrchinTurretBody]}
+  Mimic: {name: Mimic, bodies: [MimicBody]}
+  Mushling: {name: Mushling, bodies: [PlantMushBody]}
+  Poltergeist: {name: Poltergeist, bodies: [PoltergeistBody]}
+  LynxiteSpire: {name: Lynxite Spire, bodies: [TotemPillarBody]}
+  SeveredBreaker: {name: Severed Breaker, bodies: [SolusAmalgamatorMissilePodBody]}
+  SeveredProbe: {name: Severed Probe, bodies: [SolusAmalgamatorThrusterBody]}
+  SeveredScorcher: {name: Severed Scorcher, bodies: [SolusAmalgamatorFlamethrowerCannonBody]}
+  SolusMine: {name: Solus Mine, bodies: [SolusMineBody]}
+  VoidInfestor: {name: Void Infestor, bodies: [VoidInfestorBody]}
+  CoolantDistributor: {name: Coolant Distributor, bodies: [FireExtinguisherPodBody]}
+  HeatVent: {name: Heat Vent, bodies: [BasePodBody, BasePodBody_NoRevive, HeatSinkPodBody, HeaterPodBody, HeaterPodBodyNoRespawn, HeaterPodBodyNoRespawn_Large]}
+  EchoingUmbra: {name: Echoing Umbra, bodies: [ProvidenceShadowCloneBody, ProvidenceShadowCloneLasorBody]}
 
 # Unique bosses. Only the body whose death ends the fight counts (Mithrix fired 3 times otherwise).
 special_bosses:
-  AlloyWorshipUnit: {name: Alloy Worship Unit, bodies: [SuperRoboBallBossBody], scenes: [shipgraveyard]}
-  Aurelionite: {name: Aurelionite, bodies: [TitanGoldBody], scenes: [goldshores]}
-  ArtifactReliquary: {name: Artifact Reliquary, bodies: [ArtifactShellBody], scenes: [artifactworld]}
-  Mithrix: {name: Mithrix, bodies: [BrotherHurtBody], scenes: [moon2]}
-  TwistedScavenger: {name: Twisted Scavenger, bodies: [ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body], scenes: [limbo]}
-  Voidling: {name: Voidling, bodies: [MiniVoidRaidCrabBodyPhase3], scenes: [voidraid], tags: [verify]}
-  FalseSon: {name: False Son, bodies: [FalseSonBossBodyBrokenLunarShard], scenes: [meridian], tags: [verify]}
-  AlloyHunter: {name: Alloy Hunter, bodies: [VultureHunterBody], scenes: [conduitcanyon], tags: [experimental]}
-  SolusWing: {name: Solus Wing, bodies: [SolusWingBody], scenes: [solutionalhaunt], tags: [verify]}
-  SolusHeart: {name: Solus Heart, bodies: [SolusHeartBody], scenes: [solusweb], tags: [experimental]}
-  CorrodedWurms: {name: Corroded Wurms, bodies: [GildedWurmLaserBody, GildedWurmOrbBody], events: ["Reached Stage 3"], tags: [experimental]}
-  AnimaHarvester: {name: Anima Harvester, bodies: [ReaperBossBody], scenes: [champrush], tags: [experimental]}
-  EchoOfProvidence: {name: Echo of Providence, bodies: [ProvFinalBody], scenes: [ultima], tags: [verify]}  # sets ULTIMA_COMPLETED
+  AlloyWorshipUnit: {name: Alloy Worship Unit, bodies: [SuperRoboBallBossBody]}
+  Aurelionite: {name: Aurelionite, bodies: [TitanGoldBody]}
+  ArtifactReliquary: {name: Artifact Reliquary, bodies: [ArtifactShellBody]}
+  Mithrix: {name: Mithrix, bodies: [BrotherHurtBody]}
+  TwistedScavenger: {name: Twisted Scavenger, bodies: [ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body]}
+  Voidling: {name: Voidling, bodies: [MiniVoidRaidCrabBodyPhase3]}
+  FalseSon: {name: False Son, bodies: [FalseSonBossBodyBrokenLunarShard]}
+  AlloyHunter: {name: Alloy Hunter, bodies: [VultureHunterBody]}
+  SolusWing: {name: Solus Wing, bodies: [SolusWingBody]}
+  SolusHeart: {name: Solus Heart, bodies: [SolusHeartBody]}
+  CorrodedWurms: {name: Corroded Wurms, bodies: [GildedWurmLaserBody, GildedWurmOrbBody]}
+  AnimaHarvester: {name: Anima Harvester, bodies: [ReaperBossBody]}
+  EchoOfProvidence: {name: Echo of Providence, bodies: [ProvFinalBody]}  # sets ULTIMA_COMPLETED
 
 # Elite kills (2026-10-27): "Defeat a <name> Elite", the first kill of any monster of that elite type.
 # defs: the game's EliteDefs that count, as <content class>.<field> of its Elites class; the Honor
@@ -221,93 +173,6 @@ ignored_bodies: [BrotherBody, BrotherThroneBody, BrotherPhantomBody, BrotherBody
   ScavSanctum3Body, TotemMergedBody, ReaperBody, ReaperBossMalachiteBody, ProvBody, ProvDesperationBody,
   ProvStationaryBody]
 
-# Rules derived from the tracker's base class (see data/achievements_snapshot.csv).
-base_class_rules:
-  BaseStatMilestoneAchievement: {tags: [grind]}
-  BasePerSurvivorClearGameMonsoonAchievement: {events: ["Any Ending"], tags: [monsoon]}
-  BasePerSurvivorClearGameHexesAchievement: {events: ["Any Ending"], tags: [luck], }
-  BasePerSurvivorBeatBrotherMaxKarmaAchievement: {events: ["Ending: mithrix"], tags: [long_run]}
-  BasePerSurvivorPurgeAchievement: {scenes: [solusweb], tags: [experimental]}
-  BasePerSurvivorDecompileAchievement: {events: ["Ending: solus_heart"], tags: [experimental]}
-  BasePerSurvivorClearChampRushAchievement: {scenes: [champrush], tags: [experimental]}
-  BasePerSurvivorClearUltimaAchievement: {scenes: [ultima], tags: [experimental]}
-  BaseObtainArtifactAchievement: {scenes: [artifactworld]}
-
-# Rules matched by identifier suffix (applied after base-class rules).
-suffix_rules:
-  ClearMeridianEvent: {scenes: [meridian]}
-
-achievements:
-  AutomationActivation: {interactables: [GunnerTurret]}
-  DrifterTornadoSlamAchievement: {interactables: [ShrineMountain]}
-  EngiBatteryDrone: {interactables: [EquipmentDrone]}
-  MaxHealingShrine: {interactables: [ShrineWoods]}
-  # --- general / item unlocks ---
-  CarryLunarItems: {tags: [long_run]}
-  CleanupDuty: {scenes: [skymeadow]}
-  Complete20Stages: {events: ["Can Loop"], tags: [long_run]}
-  CompleteMainEnding: {events: ["Ending: mithrix"]}
-  CompleteMainEndingHard: {events: ["Ending: mithrix"], tags: [monsoon]}
-  CompleteMultiBossShrine: {interactables: [ShrineMountain], tags: [luck]}
-  CompletePrismaticTrial: {tags: [online]}
-  CompleteThreeStages: {events: ["Reached Stage 3"]}
-  CompleteThreeStagesWithoutHealing: {events: ["Reached Stage 3"]}
-  CompleteUnknownEnding: {events: ["Ending: obliteration"]}
-  CompleteVoidEnding: {events: ["Ending: voidling"]}
-  DefeatFalseSon: {scenes: [meridian]}
-  DefeatSuperRoboBallBoss: {scenes: [shipgraveyard], kills: [SuperRoboBallBossBody]}
-  FailShrineChance: {interactables: [ShrineChance], tags: [luck]}
-  FindDevilAltar: {tags: [verify]}
-  FindTimedChest: {scenes: [frozenwall], interactables: [TimedSecurityChest]}
-  FindUniqueNewtStatues: {events: ["Reached Stage 5"], interactables: [NewtAltar], tags: [long_run]}
-  FreeDrifter: {scenes: [solutionalhaunt], tags: [experimental]}
-  FreeMage: {tags: [verify]}
-  HardEliteBossKill: {tags: [monsoon]}
-  KillBossQuantityInRun: {events: ["Can Loop"], tags: [long_run]}
-  KillElementalLemurians: {scenes: [goolake]}
-  KillGoldTitanInOneCycle: {scenes: [goldshores], kills: [TitanGoldBody]}
-  LoopOnce: {events: ["Can Loop"]}
-  MultiCombatShrine: {interactables: [ShrineCombat], tags: [luck]}
-  NeverBackDown: {events: ["Reached Stage 4"]}
-  RepeatedlyDuplicateItems: {interactables: [Printer], tags: [luck]}
-  RescueTreebot: {tags: [verify]}
-  StayAlive1: {events: ["Reached Stage 4"], tags: [long_run]}
-  SuicideHermitCrabs: {tags: [long_run]}
-  UnlockFalseSon: {scenes: [meridian], tags: [verify]}
-  ActivateChef: {scenes: [lemuriantemple], interactables: [WanderingChef]}
-  ChampRushRitualCompleted: {scenes: [champrush], tags: [experimental]}
-  BeatArena: {scenes: [arena]}
-  ObtainArtifactRebirth: {scenes: [], tags: [verify]}    # Shrine of Rebirth, not Bulwark's Ambry
-  # --- survivor-specific ---
-  Bandit2RevolverFinale: {events: ["Ending: mithrix"]}
-  BurnMithrix: {scenes: [moon2]}
-  CaptainSupplyDropFinale: {events: ["Ending: mithrix"]}
-  CaptainVisitSeveralStages: {events: ["Can Loop"], tags: [long_run]}
-  CommandoKillOverloadingWorm: {kills: [ElectricWormBody]}
-  CommandoNonLunarEndurance: {events: ["Can Loop"], tags: [long_run]}
-  CrocoClearGameRestack: {events: ["Any Ending"]}
-  CrocoKillScavenger: {kills: [ScavBody]}
-  DrifterTinkerAchievement: {scenes: [solutionalhaunt], tags: [experimental]}
-  DroneTechDefeatVultureBossWhileAirborne: {scenes: [conduitcanyon], tags: [experimental]}
-  Enforcer2RepeatedlyDamageMagmaWorm: {kills: [MagmaWormBody]}
-  FalseSonKillMithrixWithGoldenGal: {scenes: [moon2]}
-  HuntressCollectArtifact: {scenes: [artifactworld]}
-  HuntressCollectCrowbars: {items: [Items.Crowbar]}
-  HuntressMaintainFullHealthOnFrozenWall: {scenes: [frozenwall, wispgraveyard]}
-  LoaderKillLoaders: {scenes: [artifactworld]}
-  LoaderSpeedRun: {scenes: [mysteryspace]}
-  MagePillarSkip: {scenes: [moon2]}
-  MercCompleteTrialWithFullHealth: {tags: [online]}
-  ToolbotBeatArenaLater: {scenes: [arena], events: ["Can Loop"]}
-  ToolbotGuardTeleporter: {kills: [BeetleQueen2Body]}
-  ToolbotKillImpBossWithBfg: {items: [Items.BFG], kills: [ImpBossBody]}
-  TreebotClearGameWithLunars: {events: ["Any Ending"]}
-  TreebotDunkClayBoss: {scenes: [goolake], kills: [ClayBossBody]}
-  Enforcer2ParryVagrant: {kills: [VagrantBody]}
-  Enforcer2TankTitanLaser: {kills: [TitanBody]}
-  AcolyteJuggleLemurian: {kills: [LemurianBruiserBody]}
-  DroneTechJuggleLemurian: {kills: [LemurianBruiserBody]}
-
 # ---------------------------------------------------------------------------------------------
 # Custom challenges: one for each survivor that starts unlocked in the base game (they have no
 # challenge of their own). They are checks in every seed (category survivor_unlocks), and doable
@@ -319,8 +184,7 @@ achievements:
 #   run_interactions {count, match, distinct?}  interactions in one run with objects whose name
 #                                         contains a match (distinct: count different kinds)
 #   drones_at_once {count}                mechanical allies (drones, turrets) alive at once
-# theme: the survivor it stands in for (its expansion gates the challenge). Rules use the same
-# vocabulary as challenges.
+# theme: the survivor it stands in for (its expansion gates the challenge).
 # ---------------------------------------------------------------------------------------------
 custom_challenges:
   CommandoStandardIssue:
@@ -328,50 +192,41 @@ custom_challenges:
     name: Standard Issue
     description: Defeat 100 enemies in a single run.
     tracker: {type: run_kills, count: 100}
-    events: ["Reached Stage 2"]
   HuntressMarkedPrey:
     theme: Huntress
     name: Marked Prey
     description: Defeat 10 elite enemies in a single run.
     tracker: {type: run_kills, count: 10, elite: true}
-    events: ["Reached Stage 3"]
   RailgunnerCleanShot:
     theme: Railgunner
     name: Clean Shot
     description: Defeat a teleporter boss within 10 seconds of it appearing.
     tracker: {type: fast_boss, seconds: 10}
-    events: ["Reached Stage 3"]
   SeekerPilgrimage:
     theme: Seeker
     name: Pilgrimage
     description: Use 5 different kinds of shrines in a single run (Newt Altars count).
     # Objects named "Shrine..." (every shrine, the Cleansing Pool, the Altar of Gold) and Newt Altars ("NewtStatue").
     tracker: {type: run_interactions, count: 5, match: [Shrine, NewtStatue], distinct: true}
-    events: ["Reached Stage 3"]
   DroneTechFleetCommander:
     theme: DroneTech
     name: Fleet Commander
     description: Have 10 drones or turrets fighting for you at the same time.
     tracker: {type: drones_at_once, count: 10}
-    events: ["Reached Stage 3"]
   # Replaced Crowd Control (20 kills in 5 s, too close to "Multikill!") on 2026-10-24.
   Enforcer2RiotShield:
     theme: Enforcer2
     name: Riot Shield
     description: "Prevent 2,000 damage in a single run (blocked hits, armor and other damage reduction all count)."
     tracker: {type: damage_prevented, value: 2000}
-    events: ["Reached Stage 3"]
 
 # ---------------------------------------------------------------------------------------------
 # Interactable shuffle (M6, option interactable_shuffle). Each kind is an item ("Interactable: X")
 # that keeps it from spawning until received, and its first use is a location ("<verb> X").
 # The normal Chest is never shuffled. A kind is recognized by its display-name token, or by its
 # prefab name where tokens are shared or missing (3D Printers, multishops).
-#   spawn_cards: director cards; where they spawn comes from the game's interactable pools
-#   scenes:      fixed spots in these environments (scene-placed objects)
-#   anywhere:    fixed spots on most normal stages
-#   expansion:   for kinds without spawn cards
-#   void_camp:   also spawns inside Void Seed camps
+#   spawn_cards: director cards (the client blocks them; their pools give the kind's DLC)
+#   expansion:   the DLC, for kinds whose spawn cards don't tell it
 #   components:  component class names that identify it (for objects with no name token)
 #   always:      never locked; only its first use is a location (the normal Chest)
 # ---------------------------------------------------------------------------------------------
@@ -395,8 +250,8 @@ interactables:
   TemporaryItemDistributor: {name: Temporary Item Distributor, verb: Use, tokens: [TEMPORARYITEMSSHOP_TERMINAL_NAME], spawn_cards: [iscTemporaryItemsShop]}
   ConceptReliquary: {name: Concept Reliquary, verb: Open, tokens: [HOLLOWCHEST_NAME], spawn_cards: [iscHollowChest]}
   CloakedChest: {name: Cloaked Chest, verb: Open, tokens: [CHEST1_STEALTHED_NAME], spawn_cards: [iscChest1Stealthed, iscChest1StealthedQuest]}
-  VoidCradle: {name: Void Cradle, verb: Open, tokens: [VOID_CHEST_NAME], spawn_cards: [iscVoidChest, iscVoidChestSacrificeOn], void_camp: true}
-  VoidPotential: {name: Void Potential, verb: Open, tokens: [VOID_TRIPLE_NAME], spawn_cards: [iscVoidTriple], void_camp: true}
+  VoidCradle: {name: Void Cradle, verb: Open, tokens: [VOID_CHEST_NAME], spawn_cards: [iscVoidChest, iscVoidChestSacrificeOn]}
+  VoidPotential: {name: Void Potential, verb: Open, tokens: [VOID_TRIPLE_NAME], spawn_cards: [iscVoidTriple]}
   # Shrines
   ShrineBlood: {name: Shrine of Blood, verb: Use, tokens: [SHRINE_BLOOD_NAME], spawn_cards: [iscShrineBlood, iscShrineBloodSandy, iscShrineBloodSnowy]}
   ShrineCombat: {name: Shrine of Combat, verb: Use, tokens: [SHRINE_COMBAT_NAME], spawn_cards: [iscShrineCombat, iscShrineCombatSandy, iscShrineCombatSnowy]}
@@ -406,8 +261,8 @@ interactables:
   CleansingPool: {name: Cleansing Pool, verb: Use, tokens: [SHRINE_CLEANSE_NAME], spawn_cards: [iscShrineCleanse, iscShrineCleanseSandy, iscShrineCleanseSnowy]}
   ShrineOrder: {name: Shrine of Order, verb: Use, tokens: [SHRINE_RESTACK_NAME], spawn_cards: [iscShrineRestack, iscShrineRestackSandy, iscShrineRestackSnowy, iscShrineRestackQuest]}
   ShrineCompulsion: {name: Shrine of Compulsion, verb: Use, tokens: [SHRINE_CURSE_NAME], spawn_cards: [iscShrineCompulsion, iscShrineCompulsionRare]}
-  ShrineDescent: {name: Shrine of Descent, verb: Use, tokens: [SHRINE_CATASTROPHE_NAME], spawn_cards: [iscShrineCatastrophe], anywhere: true, expansion: DLC4, tags: [verify]}
-  HallowedShrine: {name: Hallowed Shrine, verb: Use, tokens: [HALLOWEDCAULDRON_NAME], spawn_cards: [iscHallowedShrine, iscBetterHallowedShrine], anywhere: true, expansion: DLC4, tags: [verify]}
+  ShrineDescent: {name: Shrine of Descent, verb: Use, tokens: [SHRINE_CATASTROPHE_NAME], spawn_cards: [iscShrineCatastrophe], expansion: DLC4}
+  HallowedShrine: {name: Hallowed Shrine, verb: Use, tokens: [HALLOWEDCAULDRON_NAME], spawn_cards: [iscHallowedShrine, iscBetterHallowedShrine], expansion: DLC4}
   AltarOfGold: {name: Altar of Gold, verb: Use, tokens: [SHRINE_GOLDSHORES_NAME], spawn_cards: [iscShrineGoldshoresAccess]}
   ShrineShaping: {name: Shrine of Shaping, verb: Use, tokens: [SHRINE_COLOSSUS_NAME], spawn_cards: [iscShrineColossusAccess]}
   HalcyonShrine: {name: Halcyon Shrine, verb: Use, tokens: [SHRINE_HALCYONITE_NAME], spawn_cards: [iscShrineHalcyonite, iscShrineHalcyoniteTier1]}
@@ -440,22 +295,17 @@ interactables:
   Barrel: {name: Barrel, verb: Open, tokens: [BARREL1_NAME], spawn_cards: [iscBarrel1]}
   RadioScanner: {name: Radio Scanner, verb: Use, tokens: [RADIOTOWER_NAME], spawn_cards: [iscRadarTower]}
   VoidSeed: {name: Void Seed, verb: Defeat, tokens: [VOIDCAMPCENTER_NAME], spawn_cards: [iscVoidCamp]}
-  Stalk: {name: Stalk, verb: Open, tokens: [VOIDCOINBARREL_NAME], spawn_cards: [iscVoidCoinBarrel], void_camp: true}
+  Stalk: {name: Stalk, verb: Open, tokens: [VOIDCOINBARREL_NAME], spawn_cards: [iscVoidCoinBarrel]}
   # Environment-specific (placed in scenes)
-  NewtAltar: {name: Newt Altar, verb: Use, tokens: [NEWT_STATUE_NAME], anywhere: true}
-  AccessNode: {name: Access Node, verb: Use, tokens: [ACCESSCODES_NAME], anywhere: true, expansion: DLC3, tags: [verify]}
-  RitualGong: {name: Ritual Gong, verb: Use, tokens: [TRIALGONG_NAME], components: [TrialGongInteraction], expansion: DLC4,
-               scenes: [fungal, mire, sanctum, bazaar, foggyswamp, ancientloft, wispgraveyard, dampcavesimple, rootjungle, helminthroost]}
-  Fan: {name: Fan, verb: Use, tokens: [FAN_NAME], anywhere: true, tags: [verify]}
-  TimedSecurityChest: {name: Timed Security Chest, verb: Open, tokens: [TIMEDCHEST_NAME], components: [TimedChestController], scenes: [frozenwall]}
-  Cauldron: {name: Cauldron, verb: Use, tokens: [BAZAAR_CAULDRON_NAME, BAZAAR_BETTERCAULDRON_NAME], scenes: [bazaar]}
-  WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], components: [MealPrepController], scenes: [lemuriantemple], expansion: DLC2, tags: [verify]}
-  AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], components: [WakeController], spawn_cards: [iscWake, iscWakePage, iscWakeController], anywhere: true, expansion: DLC4, tags: [verify]}  # a Hallowed Concepts stage event
+  NewtAltar: {name: Newt Altar, verb: Use, tokens: [NEWT_STATUE_NAME]}
+  AccessNode: {name: Access Node, verb: Use, tokens: [ACCESSCODES_NAME], expansion: DLC3}
+  RitualGong: {name: Ritual Gong, verb: Use, tokens: [TRIALGONG_NAME], components: [TrialGongInteraction], expansion: DLC4}
+  Fan: {name: Fan, verb: Use, tokens: [FAN_NAME]}
+  TimedSecurityChest: {name: Timed Security Chest, verb: Open, tokens: [TIMEDCHEST_NAME], components: [TimedChestController]}
+  Cauldron: {name: Cauldron, verb: Use, tokens: [BAZAAR_CAULDRON_NAME, BAZAAR_BETTERCAULDRON_NAME]}
+  WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], components: [MealPrepController], expansion: DLC2}
+  AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], components: [WakeController], spawn_cards: [iscWake, iscWakePage, iscWakeController], expansion: DLC4}  # a Hallowed Concepts stage event
 
-
-# Monsters that a Void Seed camp spawns (from dccsVoidCampMonsters) plus the Void Infestor: with
-# interactable shuffle, the Void Seed is another way to meet them.
-void_camp_monsters: [VoidMegaCrabBody, VoidJailerBody, NullifierBody, VoidBarnacleBody, VoidInfestorBody]
 
 # ---------------------------------------------------------------------------------------------
 # Default skills (M9, options default_skill_lock / default_skill_shuffle). Every skill you get for
@@ -508,19 +358,19 @@ skill_challenges:
   # --- Huntress
   "Huntress:Strafe": {name: Eagle Eye, description: Kill 3 different types of enemies within 1 second., tracker: {type: kills, count: 3, window: 1, distinct_types: true}}
   "Huntress:Laser Glaive": {name: Ricochet, description: Kill 10 enemies with critical hits within 10 seconds., tracker: {type: kills, count: 10, window: 10, crit: true}}
-  "Huntress:Blink": {name: Can't Touch This, description: "After looping, go 2 minutes without taking damage.", tracker: {type: event, event: no_damage_after_loop, seconds: 120}, events: ["Can Loop"]}
+  "Huntress:Blink": {name: Can't Touch This, description: "After looping, go 2 minutes without taking damage.", tracker: {type: event, event: no_damage_after_loop, seconds: 120}}
   "Huntress:Arrow Rain": {name: Downpour, description: Kill 25 flying enemies in a single run., tracker: {type: kills, count: 25, flying: true}}
   # --- Bandit
-  "Bandit2:Burst": {name: Buckshot, description: Kill an enemy with an exploding pot or fuel cell., tracker: {type: kills, count: 1, attackers: [ExplosivePotDestructibleBody, FusionCellDestructibleBody]}, scenes: [goolake], tags: [verify]}
+  "Bandit2:Burst": {name: Buckshot, description: Kill an enemy with an exploding pot or fuel cell., tracker: {type: kills, count: 1, attackers: [ExplosivePotDestructibleBody, FusionCellDestructibleBody]}}
   "Bandit2:Serrated Dagger": {name: Hemorrhage, description: Kill 15 enemies with damage over time in a single run., tracker: {type: kills, count: 15, dot: true}}
   "Bandit2:Smoke Bomb": {name: Backstabber, description: Kill 20 enemies from behind in a single run., tracker: {type: kills, count: 20, backstab: true}}
-  "Bandit2:Lights Out": {name: High Roller, description: Succeed at a Shrine of Chance 3 times in a row., tracker: {type: event, event: chance_streak, count: 3}, interactables: [ShrineChance], tags: [luck]}
+  "Bandit2:Lights Out": {name: High Roller, description: Succeed at a Shrine of Chance 3 times in a row., tracker: {type: event, event: chance_streak, count: 3}}
   # --- MUL-T
   "Toolbot:Auto-Nailgun": {name: Nail Storm, description: Reach +300% attack speed., tracker: {type: state, stat: attack_speed, value: 3.0}}
-  "Toolbot:Rebar Puncher": {name: Pinned, description: Defeat 10 Brass Contraptions in a single run., tracker: {type: kills, count: 10, monsters: [BellBody]}, kills: [BellBody]}
+  "Toolbot:Rebar Puncher": {name: Pinned, description: Defeat 10 Brass Contraptions in a single run., tracker: {type: kills, count: 10, monsters: [BellBody]}}
   "Toolbot:Blast Canister": {name: Demolition, description: Kill a teleporter boss within 5 seconds of using your equipment., tracker: {type: boss, after_equipment: 5}}
-  "Toolbot:Transport Mode": {name: Freight Train, description: Hold 5 Rose Bucklers at once., tracker: {type: state, stat: item, item: SprintArmor, value: 5}, tags: [luck]}
-  "Toolbot:Retool": {name: Toolbox, description: Activate 4 different equipment in a single run., tracker: {type: event, event: distinct_equipment, count: 4}, interactables_any: [EquipmentBarrel, MultishopEquipment]}
+  "Toolbot:Transport Mode": {name: Freight Train, description: Hold 5 Rose Bucklers at once., tracker: {type: state, stat: item, item: SprintArmor, value: 5}}
+  "Toolbot:Retool": {name: Toolbox, description: Activate 4 different equipment in a single run., tracker: {type: event, event: distinct_equipment, count: 4}}
   # --- Engineer
   "Engi:Bouncing Grenades": {name: If You Want Something Done..., description: Complete a stage without placing a turret., tracker: {type: event, event: stage_no_turret}}
   "Engi:Pressure Mines": {name: Minefield, description: Complete a teleporter event without moving., tracker: {type: event, event: teleporter_still, distance: 2}}
@@ -536,17 +386,17 @@ skill_challenges:
   "Merc:Blinding Assault": {name: Dash Strike, description: "While sprinting and without stopping, kill 5 enemies within 5 seconds.", tracker: {type: kills, count: 5, window: 5, sprinting: true}}
   "Merc:Eviscerate": {name: Execution, description: Kill 3 elite enemies within 5 seconds., tracker: {type: kills, count: 3, window: 5, elite: true}}
   # --- REX
-  "Treebot:Seed Barrage": {name: Med Team, description: Control 3 Healing Drones at once., tracker: {type: state, stat: drones_of, bodies: [Drone2Body], value: 3}, interactables: [HealingDrone]}
-  "Treebot:DIRECTIVE: Disperse": {name: Recurse, description: Repair the Broken Robot with a Fuel Array., tracker: {type: interactions, count: 1, tokens: [LOCKEDTREEBOT_NAME]}, tags: [verify]}
+  "Treebot:Seed Barrage": {name: Med Team, description: Control 3 Healing Drones at once., tracker: {type: state, stat: drones_of, bodies: [Drone2Body], value: 3}}
+  "Treebot:DIRECTIVE: Disperse": {name: Recurse, description: Repair the Broken Robot with a Fuel Array., tracker: {type: interactions, count: 1, tokens: [LOCKEDTREEBOT_NAME]}}
   "Treebot:Tangling Growth": {name: Photosynthesis, description: "Heal 20,000 health in a single run.", tracker: {type: event, event: healing_total, value: 20000}}
   # --- Loader
-  "Loader:Grapple Fist": {name: Boxing Match, description: Kill a Parent in a single hit., tracker: {type: kills, count: 1, monsters: [ParentBody], one_hit: true}, kills: [ParentBody]}
+  "Loader:Grapple Fist": {name: Boxing Match, description: Kill a Parent in a single hit., tracker: {type: kills, count: 1, monsters: [ParentBody], one_hit: true}}
   "Loader:Charged Gauntlet": {name: Iron Will, description: Have barrier equal to your full health., tracker: {type: state, stat: barrier_share, value: 0.99}}
   "Loader:M551 Pylon": {name: Short Circuit, description: Kill 10 Overloading elites in a single run., tracker: {type: kills, count: 10, affix: AffixBlue}}
   # --- Acrid
-  "Croco:Poison": {name: Toxic Waste, description: Kill 5 Malachite elites in a single run., tracker: {type: kills, count: 5, affix: AffixPoison}, events: ["Can Loop"]}
-  "Croco:Neurotoxin": {name: Plague Bearer, description: Bring a boss to 1 health using only poison., tracker: {type: event, event: poison_boss}, defskills: ["Croco:Poison"]}
-  "Croco:Caustic Leap": {name: Famine, description: Inflict Blight 500 total times., tracker: {type: event, event: blight_total, value: 500}, items: [Skills.Croco.PassivePoisonLethal]}
+  "Croco:Poison": {name: Toxic Waste, description: Kill 5 Malachite elites in a single run., tracker: {type: kills, count: 5, affix: AffixPoison}}
+  "Croco:Neurotoxin": {name: Plague Bearer, description: Bring a boss to 1 health using only poison., tracker: {type: event, event: poison_boss}}
+  "Croco:Caustic Leap": {name: Famine, description: Inflict Blight 500 total times., tracker: {type: event, event: blight_total, value: 500}}
   "Croco:Epidemic": {name: Patient Zero, description: Kill a boss with damage over time., tracker: {type: kills, count: 1, boss: true, dot: true}}
   # --- Captain
   "Captain:Power Tazer": {name: Shock Therapy, description: Kill 10 stunned or shocked monsters in a single run., tracker: {type: kills, count: 10, stunned: true}}
@@ -556,37 +406,37 @@ skill_challenges:
   # --- Railgunner
   "Railgunner:M99 Sniper": {name: Long Shot, description: Kill 10 enemies from at least 80 m away in a single run., tracker: {type: kills, count: 10, min_distance: 80}}
   "Railgunner:Concussion Device": {name: High Ground, description: Kill 20 enemies from at least 20 m above them in a single run., tracker: {type: kills, count: 20, height_above: 20}}
-  "Railgunner:Supercharge": {name: Highly Trained, description: Finish off any phase of a final boss with a weak-point hit., tracker: {type: event, event: weak_point_finish, value: 0.05, bodies: [BrotherBody, BrotherHurtBody, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2, MiniVoidRaidCrabBodyPhase3, FalseSonBossBody, FalseSonBossBodyLunarShard, FalseSonBossBodyBrokenLunarShard, SolusHeartBody, ProvBody, ProvDesperationBody, ProvFinalBody, ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body]}, events: ["Any Ending"], defskills_any: ["Railgunner:M99 Sniper"], items_any: [Skills.Railgunner.SecondaryAlt1]}
+  "Railgunner:Supercharge": {name: Highly Trained, description: Finish off any phase of a final boss with a weak-point hit., tracker: {type: event, event: weak_point_finish, value: 0.05, bodies: [BrotherBody, BrotherHurtBody, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2, MiniVoidRaidCrabBodyPhase3, FalseSonBossBody, FalseSonBossBodyLunarShard, FalseSonBossBodyBrokenLunarShard, SolusHeartBody, ProvBody, ProvDesperationBody, ProvFinalBody, ScavLunar1Body, ScavLunar2Body, ScavLunar3Body, ScavLunar4Body]}}
   # --- Void Fiend
-  "VoidSurvivor:Flood": {name: Payback, description: Defeat the Voidling., tracker: {type: kills, count: 1, monsters: [MiniVoidRaidCrabBodyPhase3]}, kills: [MiniVoidRaidCrabBodyPhase3]}
-  "VoidSurvivor:Trespass": {name: No Pain No Gain, description: Win a run without picking up any healing items., tracker: {type: event, event: win_no_healing_items}, events: ["Any Ending"], tags: [long_run]}
+  "VoidSurvivor:Flood": {name: Payback, description: Defeat the Voidling., tracker: {type: kills, count: 1, monsters: [MiniVoidRaidCrabBodyPhase3]}}
+  "VoidSurvivor:Trespass": {name: No Pain No Gain, description: Win a run without picking up any healing items., tracker: {type: event, event: win_no_healing_items}}
   "VoidSurvivor:Suppress": {name: Corrupted, description: Hold 10 void items at once., tracker: {type: state, stat: void_items, value: 10}}
   # --- Seeker
-  "Seeker:Unseen Hand": {name: Detachment, description: Complete three stages in a row without picking up any items., tracker: {type: event, event: stages_no_pickups, count: 3}, events: ["Reached Stage 3"]}
-  "Seeker:Sojourn": {name: Enlightenment, description: Die and come back 5 times in a single run., tracker: {type: event, event: revives, count: 5}, tags: [luck]}
-  "Seeker:Meditate": {name: The Mission, description: Activate 4 different Newt Altars in a single run., tracker: {type: interactions, count: 4, tokens: [NEWT_STATUE_NAME]}, interactables: [NewtAltar]}
+  "Seeker:Unseen Hand": {name: Detachment, description: Complete three stages in a row without picking up any items., tracker: {type: event, event: stages_no_pickups, count: 3}}
+  "Seeker:Sojourn": {name: Enlightenment, description: Die and come back 5 times in a single run., tracker: {type: event, event: revives, count: 5}}
+  "Seeker:Meditate": {name: The Mission, description: Activate 4 different Newt Altars in a single run., tracker: {type: interactions, count: 4, tokens: [NEWT_STATUE_NAME]}}
   # --- False Son
-  "FalseSon:Lunar Spikes": {name: Apostate, description: Cleanse 5 Lunar items at a Cleansing Pool in a single run., tracker: {type: interactions, count: 5, tokens: [SHRINE_CLEANSE_NAME]}, interactables: [CleansingPool]}
-  "FalseSon:Step of the Brothers": {name: Gilded, description: Hold 2 Halcyon Seeds., tracker: {type: state, stat: item, item: TitanGoldDuringTP, value: 2}, kills: [TitanGoldBody], events: ["Can Loop"], tags: [long_run]}
-  "FalseSon:Laser of the Father": {name: Familiar, description: Defeat the False Son., tracker: {type: kills, count: 1, monsters: [FalseSonBossBodyBrokenLunarShard]}, kills: [FalseSonBossBodyBrokenLunarShard]}
+  "FalseSon:Lunar Spikes": {name: Apostate, description: Cleanse 5 Lunar items at a Cleansing Pool in a single run., tracker: {type: interactions, count: 5, tokens: [SHRINE_CLEANSE_NAME]}}
+  "FalseSon:Step of the Brothers": {name: Gilded, description: Hold 2 Halcyon Seeds., tracker: {type: state, stat: item, item: TitanGoldDuringTP, value: 2}}
+  "FalseSon:Laser of the Father": {name: Familiar, description: Defeat the False Son., tracker: {type: kills, count: 1, monsters: [FalseSonBossBodyBrokenLunarShard]}}
   # --- CHEF
   "Chef:Sear": {name: Well Done, description: Kill a boss while it's burning., tracker: {type: kills, count: 1, boss: true, burning: true}}
   "Chef:Roll": {name: Dinner Rush, description: Kill 50 enemies during a single teleporter event., tracker: {type: kills, count: 50, scope: teleporter}}
   "Chef:Glaze": {name: Full Course, description: Defeat 3 bosses in a single stage., tracker: {type: kills, count: 3, boss: true, scope: stage}}
   # --- Operator
-  "DroneTech:ADMIN-OVERRIDE": {name: Drone Strike, description: "Recruit a legendary drone (Bombardment Drone, Freeze Drone or TC-280 Prototype).", tracker: {type: interactions, count: 1, tokens: [DRONE_BOMBARDMENT_INTERACTABLE_NAME, DRONE_COPYCAT_INTERACTABLE_NAME, DRONE_MEGA_INTERACTABLE_NAME]}, interactables_any: [BombardmentDrone, FreezeDrone, TC280]}
-  "DroneTech:Ascent Protocol": {name: "Need a Lift?", description: Have three enemies lifted at the same time by Transport Drones., tracker: {type: event, event: lifted_by_transport, count: 3}, interactables: [TransportDrone], tags: [verify]}
-  "DroneTech:Ejection Core": {name: Core Fusion, description: Combine a drone to Tier 3., tracker: {type: state, stat: drone_tier, value: 3}, interactables: [DroneCombiner]}
+  "DroneTech:ADMIN-OVERRIDE": {name: Drone Strike, description: "Recruit a legendary drone (Bombardment Drone, Freeze Drone or TC-280 Prototype).", tracker: {type: interactions, count: 1, tokens: [DRONE_BOMBARDMENT_INTERACTABLE_NAME, DRONE_COPYCAT_INTERACTABLE_NAME, DRONE_MEGA_INTERACTABLE_NAME]}}
+  "DroneTech:Ascent Protocol": {name: "Need a Lift?", description: Have three enemies lifted at the same time by Transport Drones., tracker: {type: event, event: lifted_by_transport, count: 3}}
+  "DroneTech:Ejection Core": {name: Core Fusion, description: Combine a drone to Tier 3., tracker: {type: state, stat: drone_tier, value: 3}}
   "DroneTech:Gunner Drone Mk 2": {name: Firing Line, description: Have your allies land the killing blow on 3 bosses in a single run., tracker: {type: kills, count: 3, boss: true, minions_only: true}}
-  "DroneTech:Healing Drone Mk 2": {name: Patched Up, description: Repair 3 Healing Drones in a single run., tracker: {type: interactions, count: 3, tokens: [DRONE_HEALING_INTERACTABLE_NAME]}, interactables: [HealingDrone]}
+  "DroneTech:Healing Drone Mk 2": {name: Patched Up, description: Repair 3 Healing Drones in a single run., tracker: {type: interactions, count: 3, tokens: [DRONE_HEALING_INTERACTABLE_NAME]}}
   # --- Drifter
-  "Drifter:Cleanup": {name: Tidy Up, description: Open 6 different kinds of chests in a single run (Equipment Barrels count)., tracker: {type: interactions, count: 6, distinct: true, tokens: [CHEST1_NAME, CHEST2_NAME, GOLDCHEST_NAME, CATEGORYCHEST_DAMAGE_NAME, CATEGORYCHEST_HEALING_NAME, CATEGORYCHEST_UTILITY_NAME, CATEGORYCHEST2_DAMAGE_NAME, CATEGORYCHEST2_HEALING_NAME, CATEGORYCHEST2_UTILITY_NAME, CASINOCHEST_NAME, CHEST1_STEALTHED_NAME, HOLLOWCHEST_NAME, TIMEDCHEST_NAME, EQUIPMENTBARREL_NAME]}, events: ["Reached Stage 3"]}
-  "Drifter:Repossess": {name: Repo Man, description: Hold 50 items at once., tracker: {type: state, stat: items, value: 50}, events: ["Can Loop"]}
-  "Drifter:Salvage": {name: Scrap Value, description: "Hold a scrap of each tier at once (white, green, red, yellow).", tracker: {type: state, stat: scrap_tiers, value: 4}, interactables: [Scrapper]}
+  "Drifter:Cleanup": {name: Tidy Up, description: Open 6 different kinds of chests in a single run (Equipment Barrels count)., tracker: {type: interactions, count: 6, distinct: true, tokens: [CHEST1_NAME, CHEST2_NAME, GOLDCHEST_NAME, CATEGORYCHEST_DAMAGE_NAME, CATEGORYCHEST_HEALING_NAME, CATEGORYCHEST_UTILITY_NAME, CATEGORYCHEST2_DAMAGE_NAME, CATEGORYCHEST2_HEALING_NAME, CATEGORYCHEST2_UTILITY_NAME, CASINOCHEST_NAME, CHEST1_STEALTHED_NAME, HOLLOWCHEST_NAME, TIMEDCHEST_NAME, EQUIPMENTBARREL_NAME]}}
+  "Drifter:Repossess": {name: Repo Man, description: Hold 50 items at once., tracker: {type: state, stat: items, value: 50}}
+  "Drifter:Salvage": {name: Scrap Value, description: "Hold a scrap of each tier at once (white, green, red, yellow).", tracker: {type: state, stat: scrap_tiers, value: 4}}
   # --- Acolyte
   "Acolyte:N'kuhana's Grace": {name: Unbroken, description: Go 5 minutes without dropping below 50% health., tracker: {type: event, event: above_health_time, from: 0.5, seconds: 300}}
-  "Acolyte:N'kuhana's Favor": {name: Hallowed, description: Complete a trial in the Winnowings., tracker: {type: event, event: trial_complete}, scenes: [soul1], tags: [verify]}
-  "Acolyte:Bola Throw": {name: Bring Me Their Souls, description: Kill 30 Wisps in a single run., tracker: {type: kills, count: 30, monsters: [WispBody]}, kills: [WispBody]}
+  "Acolyte:N'kuhana's Favor": {name: Hallowed, description: Complete a trial in the Winnowings., tracker: {type: event, event: trial_complete}}
+  "Acolyte:Bola Throw": {name: Bring Me Their Souls, description: Kill 30 Wisps in a single run., tracker: {type: kills, count: 30, monsters: [WispBody]}}
   "Acolyte:Blade Sling": {name: Soul Collector, description: Kill 10 different types of monsters in a single stage., tracker: {type: kills, count: 10, scope: stage, distinct_types: true}}
   "Acolyte:Sacrifice": {name: Devotion, description: Kill 20 enemies while below 25% health in a single run., tracker: {type: kills, count: 20, below_health: 0.25}}
   # --- Enforcer
