@@ -149,6 +149,15 @@ directory junction, so edits apply immediately:
 New-Item -ItemType Junction -Path C:\Users\Joshu\Desktop\Mods\Archipelago\worlds\ror2_challenges -Target C:\Users\Joshu\Desktop\Mods\RiskOfRainCustomArchipelago\apworld\ror2_challenges
 ```
 
+For an installed Archipelago (the launcher, Universal Tracker, other players), build the
+`.apworld`. It goes to `build/ror2_challenges.apworld`; double-click it, or copy it into the
+install's `custom_worlds` folder (`C:\ProgramData\Archipelago\custom_worlds`), and restart the
+launcher. Rebuild it after every change to the world or the catalog.
+
+```bash
+../Archipelago/.venv/Scripts/python.exe tools/build_apworld.py
+```
+
 From `C:\Users\Joshu\Desktop\Mods\Archipelago` (the dev requirements came from
 `pip install -r ci-requirements.txt`):
 
