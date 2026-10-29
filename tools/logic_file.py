@@ -202,6 +202,9 @@ class Parser:
         raise LogicError(f"{self.context}: unknown name {word!r}")
 
 
+# "(after looping)": a full loop's worth of stages cleared; only a looped run gets there.
+LOOP_STAGES = 5
+
 PLACE = re.compile(r"^(?P<name>.+?)(?: \((?P<conditions>(?:after|with|without)[^)]*)\))?$")
 
 
@@ -218,6 +221,8 @@ def parse_place(entry, vocabulary, context):
             after = re.fullmatch(r"after (\d+) stages?", part)
             if after:
                 min_stage = int(after.group(1))
+            elif part == "after looping":
+                min_stage = LOOP_STAGES
             elif part.startswith("with "):
                 requires.append(dlc_code(part[5:], vocabulary, context))
             elif part.startswith("without "):

@@ -40,6 +40,11 @@
 # which replaces its requires: line there. Without one, the block is the same at every level.
 #
 # Spawn conditions: (after N stages) = at least N stages cleared; (with <DLC>) / (without <DLC>).
+# (after looping) = only once the run has looped: 5 or more stages cleared, or a loop-only variant of
+# the environment (Iron Auroras, Viscous Falls, Disturbed Impact, Golden Dieback).
+# The stage counter only goes up along the normal path (the client holds it on an early loop-back), so
+# N stages cleared needs a tier-(N+1) environment reached; on a tier-N+1-or-higher environment it's
+# the first visit. "loop only" in a comment: 4 stages anywhere below tier 5 means a loop, too.
 # A spawn list replaces the derived one once you edit it; untouched lists keep following the game.
 # Lines starting with # are comments.
 #
@@ -1595,13 +1600,13 @@ spawns: (any one of)
   - Conduit Canyon                                      # common (~29% of basic monsters)
   - Treeborn Colony                                     # common (~25% of basic monsters)
   - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# common (~25% of basic monsters)
-  - Iron Alluvium                                       # common (~20% of basic monsters)
+  - Iron Alluvium (after looping)                       # common (~20% of basic monsters)
   - Prime Meridian                                      # common (~20% of basic monsters)
   - Tenebrous Quagmire                                  # common (~20% of basic monsters)
   - Pretender's Precipice                               # common (~25% of basic monsters)
   - Repurposed Crater                                   # common (~29% of basic monsters)
   - Siren's Call                                        # common (~33% of basic monsters)
-  - Scorched Acres (after 4 stages)                     # common (~25% of basic monsters)
+  - Scorched Acres (after 4 stages)                     # common (~25% of basic monsters); loop only on tiers 1-4
 
 === Defeat Alpha Construct ===
 requires: -
@@ -1714,14 +1719,14 @@ spawns: (any one of)
   - Abyssal Depths                                      # common (~33% of minibosses)
   - Gilded Coast                                        # common (~33% of minibosses)
   - Helminth Hatchery                                   # common (~20% of minibosses)
-  - Verdant Falls (with Seekers of the Storm)           # common (~25% of minibosses)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~25% of minibosses)
   - Reformed Altar                                      # common (~40% of minibosses)
-  - Prime Meridian (after 4 stages)                     # common (~25% of minibosses)
+  - Prime Meridian (after 4 stages)                     # common (~25% of minibosses); loop only
   - Repurposed Crater                                   # common (~33% of minibosses)
   - Sundered Grove                                      # common (~33% of minibosses)
   - Siren's Call                                        # common (~25% of minibosses)
   - Sky Meadow                                          # common (~25% of minibosses)
-  - Shattered Abodes (after 5 stages)                   # common (~33% of minibosses)
+  - Shattered Abodes (after looping)                    # common (~33% of minibosses)
 
 === Defeat Geep ===
 requires: -
@@ -1764,26 +1769,26 @@ requires: -
 spawns: (any one of)
   - Abyssal Depths (with Survivors of the Void)         # common (~20% of minibosses)
   - Wetland Aspect (with Survivors of the Void)         # common (~20% of minibosses)
-  - Verdant Falls (with Survivors of the Void, with Seekers of the Storm)# common (~33% of minibosses)
+  - Verdant Falls (after looping, with Survivors of the Void, with Seekers of the Storm)# common (~33% of minibosses)
   - Sundered Grove (with Survivors of the Void)         # common (~20% of minibosses)
   - Sky Meadow (with Survivors of the Void)             # common (~25% of minibosses)
 
 === Defeat Halcyonite ===
 requires: -
 spawns: (any one of)
-  - Distant Roost (after 5 stages, with Seekers of the Storm)# common (~50% of bosses)
-  - Abyssal Depths (after 5 stages, with Seekers of the Storm)# common (~20% of bosses)
-  - Wetland Aspect (after 5 stages, with Seekers of the Storm)# common (~20% of bosses)
+  - Distant Roost (after looping, with Seekers of the Storm)# common (~50% of bosses)
+  - Abyssal Depths (after looping, with Seekers of the Storm)# common (~20% of bosses)
+  - Wetland Aspect (after looping, with Seekers of the Storm)# common (~20% of bosses)
   - Gilded Coast (with Seekers of the Storm)            # common (~50% of minibosses)
-  - Titanic Plains (after 5 stages, with Seekers of the Storm)# common (~25% of bosses)
-  - Abandoned Aqueduct (after 5 stages, with Seekers of the Storm)# common (~25% of bosses)
+  - Titanic Plains (after looping, with Seekers of the Storm)# common (~25% of bosses)
+  - Abandoned Aqueduct (after looping, with Seekers of the Storm)# common (~25% of bosses)
   - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# common (~25% of bosses)
   - Treeborn Colony                                     # common (~25% of bosses)
-  - Verdant Falls (with Seekers of the Storm)           # common (~20% of bosses)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~20% of bosses)
   - Reformed Altar                                      # common (~17% of bosses)
-  - Prime Meridian (after 4 stages)                     # common (~25% of minibosses)
-  - Sundered Grove (after 5 stages, with Seekers of the Storm)# common (~20% of bosses)
-  - Siphoned Forest (after 5 stages, with Seekers of the Storm)# common (~50% of bosses)
+  - Prime Meridian (after 4 stages)                     # common (~25% of minibosses); loop only
+  - Sundered Grove (after looping, with Seekers of the Storm)# common (~20% of bosses)
+  - Siphoned Forest (after looping, with Seekers of the Storm)# common (~50% of bosses)
   - Use Halcyon Shrine
 
 === Defeat Hermit Crab ===
@@ -1798,9 +1803,9 @@ requires: -
 spawns: (any one of)
   - Abyssal Depths                                      # common (~40% of basic monsters)
   - Rallypoint Delta                                    # common (~33% of basic monsters)
-  - Treeborn Colony (with Survivors of the Void)        # common (~17% of basic monsters)
-  - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# common (~17% of basic monsters)
-  - Verdant Falls (with Seekers of the Storm)           # common (~20% of basic monsters)
+  - Treeborn Colony (after looping, with Survivors of the Void)# common (~17% of basic monsters)
+  - Treeborn Colony (after looping, without Survivors of the Void, without Hallowed Concepts)# common (~17% of basic monsters)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~20% of basic monsters)
   - Repurposed Crater                                   # common (~29% of basic monsters)
   - Scorched Acres                                      # common (~25% of basic monsters)
 
@@ -1818,7 +1823,7 @@ spawns: (any one of)
   - Sundered Grove                                      # common (~33% of basic monsters)
   - Lurid Basilica (after 1 stage)                      # common (~33% of basic monsters)
   - Siren's Call (after 1 stage)                        # common (~33% of basic monsters)
-  - Shattered Abodes                                    # common (~50% of basic monsters)
+  - Shattered Abodes (after looping)                    # common (~50% of basic monsters)
 
 === Defeat Larva ===
 requires: -
@@ -1930,12 +1935,11 @@ requires: -
 spawns: (any one of)
   - Conduit Canyon                                      # common (~25% of minibosses)
   - Helminth Hatchery                                   # common (~40% of minibosses)
-  - Iron Alluvium                                       # common (~33% of minibosses)
-  - Verdant Falls (with Seekers of the Storm)           # common (~33% of minibosses)
-  - Verdant Falls (after 4 stages)                      # common (~33% of minibosses)
+  - Iron Alluvium (after looping)                       # common (~33% of minibosses)
+  - Verdant Falls (after 4 stages)                      # common (~33% of minibosses); loop only on tiers 1-4
   - Lurid Basilica                                      # common (~20% of minibosses)
   - Sky Meadow                                          # common (~25% of minibosses)
-  - Shattered Abodes                                    # common (~50% of minibosses)
+  - Shattered Abodes (after looping)                    # common (~50% of minibosses)
 
 === Defeat Scorch Worm ===
 requires: -
@@ -1947,7 +1951,7 @@ spawns: (any one of)
   - Reformed Altar                                      # common (~20% of basic monsters)
   - Siren's Call (with Seekers of the Storm)            # common (~25% of minibosses)
   - Sky Meadow (with Seekers of the Storm)              # common (~25% of minibosses)
-  - Siphoned Forest (after 4 stages, with Seekers of the Storm)# common (~50% of minibosses)
+  - Siphoned Forest (after 4 stages, with Seekers of the Storm)# common (~50% of minibosses); loop only on tiers 1-4
   - Scorched Acres (with Seekers of the Storm)          # common (~33% of basic monsters)
 
 === Defeat Solus Distributor ===
@@ -1963,7 +1967,7 @@ spawns: (any one of)
   - Conduit Canyon                                      # uncommon (~12% of basic monsters)
   - Abyssal Depths (with Alloyed Collective)            # rare (~6% of basic monsters)
   - Rallypoint Delta (with Alloyed Collective)          # common (~25% of basic monsters)
-  - Iron Alluvium                                       # common (~20% of basic monsters)
+  - Iron Alluvium (after looping)                       # common (~20% of basic monsters)
   - Repurposed Crater                                   # uncommon (~12% of basic monsters)
   - Sundered Grove (with Alloyed Collective)            # common (~20% of basic monsters)
   - Lurid Basilica (with Alloyed Collective)            # common (~33% of basic monsters)
@@ -2053,12 +2057,12 @@ spawns: (any one of)
 === Defeat Void Reaver ===
 requires: -
 spawns: (any one of)
-  - Rallypoint Delta (after 4 stages)                   # common (~25% of minibosses)
-  - Verdant Falls (after 4 stages, with Seekers of the Storm)# common (~25% of minibosses)
-  - Lurid Basilica (after 4 stages)                     # common (~20% of minibosses)
-  - Siren's Call (after 4 stages)                       # common (~25% of minibosses)
-  - Sky Meadow (after 5 stages)                         # common (~25% of minibosses)
-  - Siphoned Forest (after 4 stages)                    # common (~33% of minibosses)
+  - Rallypoint Delta (after 4 stages)                   # common (~25% of minibosses); loop only on tiers 1-4
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~25% of minibosses)
+  - Lurid Basilica (after 4 stages)                     # common (~20% of minibosses); loop only on tiers 1-4
+  - Siren's Call (after 4 stages)                       # common (~25% of minibosses); loop only on tiers 1-4
+  - Sky Meadow (after looping)                          # common (~25% of minibosses)
+  - Siphoned Forest (after 4 stages)                    # common (~33% of minibosses); loop only on tiers 1-4
   - Void Locus                                          # common (~50% of basic monsters)
   - Void Seed camp                                      # with the Void Seed (interactable shuffle)
 
@@ -2105,19 +2109,19 @@ spawns: (any one of)
 === Defeat Grandparent ===
 requires: -
 spawns: (any one of)
-  - Iron Alluvium                                       # common (~20% of bosses)
-  - Verdant Falls (with Seekers of the Storm)           # common (~17% of bosses)
+  - Iron Alluvium (after looping)                       # common (~20% of bosses)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~17% of bosses)
   - Sky Meadow                                          # common (~40% of bosses)
-  - Shattered Abodes                                    # common (~25% of bosses)
+  - Shattered Abodes (after looping)                    # common (~25% of bosses)
 
 === Defeat Grovetender ===
 requires: -
 spawns: (any one of)
   - Treeborn Colony                                     # common (~25% of bosses)
-  - Verdant Falls (with Seekers of the Storm)           # common (~17% of bosses)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~17% of bosses)
   - Prime Meridian                                      # common (~25% of bosses)
   - Tenebrous Quagmire                                  # common (~33% of bosses)
-  - Shattered Abodes                                    # common (~25% of bosses)
+  - Shattered Abodes (after looping)                    # common (~25% of bosses)
   - Scorched Acres                                      # common (~33% of bosses)
 
 === Defeat Imp Overlord ===
@@ -2126,10 +2130,10 @@ spawns: (any one of)
   - Conduit Canyon                                      # common (~25% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
   - Rallypoint Delta                                    # common (~25% of bosses)
-  - Treeborn Colony (with Survivors of the Void)        # uncommon (~12% of bosses)
-  - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# uncommon (~12% of bosses)
+  - Treeborn Colony (after looping, with Survivors of the Void)# uncommon (~12% of bosses)
+  - Treeborn Colony (after looping, without Survivors of the Void, without Hallowed Concepts)# uncommon (~12% of bosses)
   - Helminth Hatchery                                   # common (~17% of bosses)
-  - Verdant Falls (with Seekers of the Storm)           # common (~17% of bosses)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~17% of bosses)
   - Repurposed Crater                                   # common (~25% of bosses)
   - Scorched Acres                                      # common (~33% of bosses)
 
@@ -2160,45 +2164,45 @@ spawns: (any one of)
 === Defeat Overloading Worm ===
 requires: -
 spawns: (any one of)
-  - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
+  - Conduit Canyon (after looping)                      # common (~25% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
-  - Rallypoint Delta (after 5 stages)                   # common (~25% of bosses)
-  - Damp Caverns (after 5 stages)                       # common (~25% of bosses)
+  - Rallypoint Delta (after looping)                    # common (~25% of bosses)
+  - Damp Caverns (after looping)                        # common (~25% of bosses)
   - Helminth Hatchery                                   # common (~33% of bosses)
-  - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
+  - Iron Alluvium (after looping)                       # common (~20% of bosses)
   - Sky Meadow                                          # common (~20% of bosses)
 
 === Defeat Scavenger ===
 requires: -
 spawns: (any one of)
-  - Aphelian Sanctuary (after 5 stages)                 # common (~100% of special)
-  - Distant Roost (after 5 stages)                      # common (~100% of special)
-  - Conduit Canyon (after 5 stages)                     # common (~100% of special)
-  - Abyssal Depths (after 5 stages)                     # common (~100% of special)
-  - Wetland Aspect (after 5 stages)                     # common (~100% of special)
-  - Rallypoint Delta (after 5 stages)                   # common (~100% of special)
-  - Damp Caverns (after 5 stages)                       # common (~100% of special)
-  - Titanic Plains (after 5 stages)                     # common (~100% of special)
-  - Abandoned Aqueduct (after 5 stages)                 # common (~100% of special)
-  - Treeborn Colony (after 5 stages)                    # common (~100% of special)
-  - Treeborn Colony (after 5 stages, without Survivors of the Void, without Hallowed Concepts)# common (~100% of special)
-  - Helminth Hatchery (after 5 stages)                  # common (~100% of special)
-  - Iron Alluvium (after 5 stages)                      # common (~100% of special)
-  - Verdant Falls (after 5 stages)                      # common (~100% of special)
-  - Verdant Falls (after 5 stages, with Seekers of the Storm)# common (~100% of special)
-  - Reformed Altar (after 5 stages)                     # common (~100% of special)
-  - Prime Meridian (after 5 stages)                     # common (~100% of special)
-  - Tenebrous Quagmire (after 5 stages)                 # common (~100% of special)
-  - Pretender's Precipice (after 5 stages)              # common (~100% of special)
-  - Repurposed Crater (after 5 stages)                  # common (~100% of special)
+  - Aphelian Sanctuary (after looping)                  # common (~100% of special)
+  - Distant Roost (after looping)                       # common (~100% of special)
+  - Conduit Canyon (after looping)                      # common (~100% of special)
+  - Abyssal Depths (after looping)                      # common (~100% of special)
+  - Wetland Aspect (after looping)                      # common (~100% of special)
+  - Rallypoint Delta (after looping)                    # common (~100% of special)
+  - Damp Caverns (after looping)                        # common (~100% of special)
+  - Titanic Plains (after looping)                      # common (~100% of special)
+  - Abandoned Aqueduct (after looping)                  # common (~100% of special)
+  - Treeborn Colony (after looping)                     # common (~100% of special)
+  - Treeborn Colony (after looping, without Survivors of the Void, without Hallowed Concepts)# common (~100% of special)
+  - Helminth Hatchery (after looping)                   # common (~100% of special)
+  - Iron Alluvium (after looping)                       # common (~100% of special)
+  - Verdant Falls (after looping)                       # common (~100% of special)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~100% of special)
+  - Reformed Altar (after looping)                      # common (~100% of special)
+  - Prime Meridian (after looping)                      # common (~100% of special)
+  - Tenebrous Quagmire (after looping)                  # common (~100% of special)
+  - Pretender's Precipice (after looping)               # common (~100% of special)
+  - Repurposed Crater (after looping)                   # common (~100% of special)
   - Sundered Grove                                      # common (~100% of special)
-  - Lurid Basilica (after 5 stages)                     # common (~100% of special)
-  - Siren's Call (after 5 stages)                       # common (~100% of special)
-  - Sky Meadow (after 5 stages)                         # common (~100% of special)
-  - Siphoned Forest (after 5 stages)                    # common (~100% of special)
-  - Sulfur Pools (after 5 stages)                       # common (~100% of special)
-  - Shattered Abodes (after 5 stages)                   # common (~100% of special)
-  - Scorched Acres (after 5 stages)                     # common (~100% of special)
+  - Lurid Basilica (after looping)                      # common (~100% of special)
+  - Siren's Call (after looping)                        # common (~100% of special)
+  - Sky Meadow (after looping)                          # common (~100% of special)
+  - Siphoned Forest (after looping)                     # common (~100% of special)
+  - Sulfur Pools (after looping)                        # common (~100% of special)
+  - Shattered Abodes (after looping)                    # common (~100% of special)
+  - Scorched Acres (after looping)                      # common (~100% of special)
 
 === Defeat Shruum ===
 requires: -
@@ -2214,16 +2218,16 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
-  - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
-  - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
-  - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
+  - Conduit Canyon (after looping)                      # common (~25% of bosses)
+  - Iron Alluvium (after looping)                       # common (~20% of bosses)
+  - Repurposed Crater (after looping)                   # common (~25% of bosses)
   - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Solus Control Unit ===
 requires: -
 spawns: (any one of)
-  - Treeborn Colony (with Survivors of the Void)        # uncommon (~12% of bosses)
-  - Treeborn Colony (without Survivors of the Void, without Hallowed Concepts)# uncommon (~12% of bosses)
+  - Treeborn Colony (after looping, with Survivors of the Void)# uncommon (~12% of bosses)
+  - Treeborn Colony (after looping, without Survivors of the Void, without Hallowed Concepts)# uncommon (~12% of bosses)
   - Helminth Hatchery                                   # common (~17% of bosses)
   - Iron Alluvium                                       # common (~20% of bosses)
   - Repurposed Crater                                   # common (~25% of bosses)
@@ -2343,9 +2347,9 @@ requires: Open Concept Reliquary OR Winnowings
 requires: -
 spawns: (any one of)
   - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
-  - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
-  - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
-  - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
+  - Conduit Canyon (after looping)                      # common (~25% of bosses)
+  - Iron Alluvium (after looping)                       # common (~20% of bosses)
+  - Repurposed Crater (after looping)                   # common (~25% of bosses)
   - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Severed Probe ===
@@ -2353,9 +2357,9 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
-  - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
-  - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
-  - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
+  - Conduit Canyon (after looping)                      # common (~25% of bosses)
+  - Iron Alluvium (after looping)                       # common (~20% of bosses)
+  - Repurposed Crater (after looping)                   # common (~25% of bosses)
   - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Severed Scorcher ===
@@ -2363,9 +2367,9 @@ spawns: (any one of)
 requires: -
 spawns: (any one of)
   - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
-  - Conduit Canyon (after 5 stages)                     # common (~25% of bosses)
-  - Iron Alluvium (after 5 stages)                      # common (~20% of bosses)
-  - Repurposed Crater (after 5 stages)                  # common (~25% of bosses)
+  - Conduit Canyon (after looping)                      # common (~25% of bosses)
+  - Iron Alluvium (after looping)                       # common (~20% of bosses)
+  - Repurposed Crater (after looping)                   # common (~25% of bosses)
   - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Solus Mine ===
@@ -2717,7 +2721,7 @@ spawns: (any one of)
   - Treeborn Colony (with Survivors of the Void)        # common (~71% per visit)
   - Helminth Hatchery (with Survivors of the Void)      # rare (~7% per visit)
   - Iron Alluvium (after 1 stage, with Survivors of the Void)# rare (~9% per visit)
-  - Verdant Falls (with Survivors of the Void, with Seekers of the Storm)# common (~71% per visit)
+  - Verdant Falls (after 1 stage, with Survivors of the Void, with Seekers of the Storm)# common (~71% per visit)
   - Verdant Falls (after 1 stage, with Survivors of the Void)# common (~71% per visit)
   - Reformed Altar (with Survivors of the Void)         # common (~71% per visit)
   - Prime Meridian (after 1 stage)                      # rare (~14% per visit)
@@ -3066,7 +3070,7 @@ spawns: (any one of)
   - Siren's Call (with Survivors of the Void)           # common (~96% per visit)
   - Sky Meadow (with Survivors of the Void)             # common (~62% per visit)
   - Sulfur Pools                                        # rare (~5% per visit)
-  - Shattered Abodes (with Survivors of the Void)       # common (~98% per visit)
+  - Shattered Abodes (after looping, with Survivors of the Void)# common (~98% per visit)
 
 === Open Large Chest - Utility ===
 # needs Survivors of the Void
@@ -3187,9 +3191,9 @@ spawns: (any one of)
   - Reformed Altar (with Alloyed Collective)            # uncommon (~29% per visit)
   - Pretender's Precipice                               # rare (~21% per visit)
   - Siren's Call (with Alloyed Collective)              # rare (~11% per visit)
-  - Siphoned Forest (after 4 stages, with Alloyed Collective)# uncommon (~26% per visit)
+  - Siphoned Forest (after 4 stages, with Alloyed Collective)# uncommon (~26% per visit); loop only on tiers 1-4
   - Solutional Haunt                                    # rare (~10% per visit)
-  - Shattered Abodes (after 4 stages, with Alloyed Collective)# rare (~20% per visit)
+  - Shattered Abodes (after 4 stages, with Alloyed Collective)# rare (~20% per visit); loop only on tiers 1-4
 
 === Repair Bombardment Drone ===
 # needs Alloyed Collective
@@ -3225,19 +3229,19 @@ spawns: (any one of)
 requires: Emergency Drone
 spawns: (any one of)
   - Bulwark's Ambry (with Seekers of the Storm)         # rare (~21% per visit)
-  - Bulwark's Ambry (after 4 stages)                    # rare (~21% per visit)
-  - Distant Roost (after 4 stages)                      # rare (~24% per visit)
+  - Bulwark's Ambry (after 4 stages)                    # rare (~21% per visit); loop only
+  - Distant Roost (after 4 stages)                      # rare (~24% per visit); loop only on tiers 1-4
   - Damp Caverns                                        # rare (~24% per visit)
-  - Gilded Coast (after 4 stages)                       # rare (~24% per visit)
-  - Titanic Plains (after 4 stages)                     # rare (~24% per visit)
-  - Verdant Falls (after 4 stages)                      # rare (~24% per visit)
-  - Verdant Falls (after 4 stages, with Seekers of the Storm)# rare (~24% per visit)
-  - Reformed Altar (after 4 stages)                     # rare (~24% per visit)
+  - Gilded Coast (after 4 stages)                       # rare (~24% per visit); loop only
+  - Titanic Plains (after 4 stages)                     # rare (~24% per visit); loop only on tiers 1-4
+  - Verdant Falls (after 4 stages)                      # rare (~24% per visit); loop only on tiers 1-4
+  - Verdant Falls (after 4 stages, with Seekers of the Storm)# rare (~24% per visit); loop only on tiers 1-4
+  - Reformed Altar (after 4 stages)                     # rare (~24% per visit); loop only on tiers 1-4
   - Repurposed Crater                                   # uncommon (~42% per visit)
-  - Lurid Basilica (after 4 stages)                     # uncommon (~26% per visit)
+  - Lurid Basilica (after 4 stages)                     # uncommon (~26% per visit); loop only on tiers 1-4
   - Siren's Call                                        # uncommon (~28% per visit)
   - Solutional Haunt                                    # rare (~6% per visit)
-  - Shattered Abodes (after 4 stages)                   # rare (~23% per visit)
+  - Shattered Abodes (after looping)                    # rare (~23% per visit)
 
 === Repair Equipment Drone ===
 requires: Equipment Drone
@@ -3532,7 +3536,7 @@ spawns: (any one of)
   - Siphoned Forest (after 1 stage)                     # very rare (~1% per visit)
   - Solutional Haunt (after 1 stage)                    # very rare (~1% per visit)
   - Sulfur Pools (after 1 stage)                        # very rare (~1% per visit)
-  - Shattered Abodes (after 1 stage)                    # very rare (~1% per visit)
+  - Shattered Abodes (after looping)                    # very rare (~1% per visit)
   - Scorched Acres (after 1 stage)                      # very rare (~1% per visit)
 
 === Use Ancient Sepulcher ===
@@ -3631,39 +3635,39 @@ requires: Hallowed Shrine AND (Concept Reliquary OR Winnowings OR Soulbound Thre
 === Use Mili-Tech Printer ===
 requires: Mili-Tech Printer
 spawns: (any one of)
-  - Aphelian Sanctuary (after 4 stages)                 # very rare (~3% per visit)
-  - Void Fields (after 4 stages)                        # very rare (~4% per visit)
+  - Aphelian Sanctuary (after 4 stages)                 # very rare (~3% per visit); loop only on tiers 1-4
+  - Void Fields (after 4 stages)                        # very rare (~4% per visit); loop only
   - Bulwark's Ambry (with Seekers of the Storm)         # very rare (~3% per visit)
-  - Bulwark's Ambry (after 4 stages)                    # very rare (~3% per visit)
-  - Distant Roost (after 4 stages)                      # very rare (~2% per visit)
-  - Conduit Canyon (after 4 stages)                     # very rare (~2% per visit)
-  - Abyssal Depths (after 4 stages)                     # very rare (~2% per visit)
-  - Wetland Aspect (after 4 stages)                     # very rare (~2% per visit)
-  - Rallypoint Delta (after 4 stages)                   # very rare (~3% per visit)
-  - Damp Caverns (after 4 stages)                       # very rare (~3% per visit)
-  - Gilded Coast (after 4 stages)                       # very rare (~2% per visit)
-  - Titanic Plains (after 4 stages)                     # very rare (~2% per visit)
-  - Abandoned Aqueduct (after 4 stages)                 # very rare (~3% per visit)
-  - Treeborn Colony (after 4 stages)                    # very rare (~3% per visit)
+  - Bulwark's Ambry (after 4 stages)                    # very rare (~3% per visit); loop only
+  - Distant Roost (after 4 stages)                      # very rare (~2% per visit); loop only on tiers 1-4
+  - Conduit Canyon (after 4 stages)                     # very rare (~2% per visit); loop only
+  - Abyssal Depths (after 4 stages)                     # very rare (~2% per visit); loop only on tiers 1-4
+  - Wetland Aspect (after 4 stages)                     # very rare (~2% per visit); loop only on tiers 1-4
+  - Rallypoint Delta (after 4 stages)                   # very rare (~3% per visit); loop only on tiers 1-4
+  - Damp Caverns (after 4 stages)                       # very rare (~3% per visit); loop only on tiers 1-4
+  - Gilded Coast (after 4 stages)                       # very rare (~2% per visit); loop only
+  - Titanic Plains (after 4 stages)                     # very rare (~2% per visit); loop only on tiers 1-4
+  - Abandoned Aqueduct (after 4 stages)                 # very rare (~3% per visit); loop only on tiers 1-4
+  - Treeborn Colony (after 4 stages)                    # very rare (~3% per visit); loop only on tiers 1-4
   - Helminth Hatchery (after 4 stages)                  # very rare (~3% per visit)
-  - Iron Alluvium (after 4 stages)                      # very rare (~3% per visit)
-  - Verdant Falls (after 4 stages)                      # very rare (~2% per visit)
-  - Verdant Falls (after 4 stages, with Seekers of the Storm)# very rare (~2% per visit)
-  - Reformed Altar (after 4 stages)                     # very rare (~2% per visit)
-  - Prime Meridian (after 4 stages)                     # very rare (~2% per visit)
-  - Tenebrous Quagmire (after 4 stages)                 # very rare (~3% per visit)
-  - Commencement (after 4 stages)                       # very rare (~3% per visit)
-  - Pretender's Precipice (after 4 stages)              # very rare (~2% per visit)
-  - Repurposed Crater (after 4 stages)                  # very rare (~2% per visit)
-  - Sundered Grove (after 4 stages)                     # very rare (~2% per visit)
-  - Lurid Basilica (after 4 stages)                     # very rare (~2% per visit)
-  - Siren's Call (after 4 stages)                       # very rare (~3% per visit)
+  - Iron Alluvium (after 4 stages)                      # very rare (~3% per visit); loop only on tiers 1-4
+  - Verdant Falls (after 4 stages)                      # very rare (~2% per visit); loop only on tiers 1-4
+  - Verdant Falls (after 4 stages, with Seekers of the Storm)# very rare (~2% per visit); loop only on tiers 1-4
+  - Reformed Altar (after 4 stages)                     # very rare (~2% per visit); loop only on tiers 1-4
+  - Prime Meridian (after 4 stages)                     # very rare (~2% per visit); loop only
+  - Tenebrous Quagmire (after 4 stages)                 # very rare (~3% per visit); loop only on tiers 1-4
+  - Commencement (after 4 stages)                       # very rare (~3% per visit); loop only
+  - Pretender's Precipice (after 4 stages)              # very rare (~2% per visit); loop only on tiers 1-4
+  - Repurposed Crater (after 4 stages)                  # very rare (~2% per visit); loop only on tiers 1-4
+  - Sundered Grove (after 4 stages)                     # very rare (~2% per visit); loop only on tiers 1-4
+  - Lurid Basilica (after 4 stages)                     # very rare (~2% per visit); loop only on tiers 1-4
+  - Siren's Call (after 4 stages)                       # very rare (~3% per visit); loop only on tiers 1-4
   - Sky Meadow (after 4 stages)                         # very rare (~3% per visit)
-  - Siphoned Forest (after 4 stages)                    # very rare (~2% per visit)
-  - Solutional Haunt (after 4 stages)                   # very rare (~2% per visit)
-  - Sulfur Pools (after 4 stages)                       # very rare (~3% per visit)
-  - Shattered Abodes (after 4 stages)                   # very rare (~2% per visit)
-  - Scorched Acres (after 4 stages)                     # very rare (~3% per visit)
+  - Siphoned Forest (after 4 stages)                    # very rare (~2% per visit); loop only on tiers 1-4
+  - Solutional Haunt (after 4 stages)                   # very rare (~2% per visit); loop only
+  - Sulfur Pools (after 4 stages)                       # very rare (~3% per visit); loop only on tiers 1-4
+  - Shattered Abodes (after 4 stages)                   # very rare (~2% per visit); loop only on tiers 1-4
+  - Scorched Acres (after 4 stages)                     # very rare (~3% per visit); loop only on tiers 1-4
 
 === Use Multishop Terminal (Common) ===
 requires: Multishop Terminal (Common)

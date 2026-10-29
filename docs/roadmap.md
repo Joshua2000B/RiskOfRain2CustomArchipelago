@@ -348,6 +348,16 @@ as sub-milestones like M10.
       (Better With Friends, Minefield, Overwatch, Firing Line, Need a Lift?, Med Team) also accept
       `Use Triple Drone Shop`. Repair locations, turret, Equipment Drone and legendary-drone
       challenges, and Patched Up (repairing broken Healing Drones) are unchanged.
+- [x] Stage counter follows the normal path (2026-10-29, found in a playtest: a Clay Templar and
+      Clay Apothecary on a starting Abandoned Aqueduct that the run kept looping back to, out of
+      logic). An early loop-back no longer advances the counter, so it stops at the highest tier
+      reached − 1 until the run really loops; difficulty still grows every stage. Logic matches:
+      *N* stages cleared needs a tier-(*N*+1) environment reached. Also fixed: 27 spawn lines that
+      only come from loop-only variants (Iron Auroras, Viscous Falls, Disturbed Impact, Golden
+      Dieback) had no loop condition; they are now `(after looping)`, the new spawn condition
+      (it also replaces `after 5 stages`). The early loop-back could also land on Disturbed Impact
+      or Viscous Falls before any loop (seen in the automated test); loop-only variants now wait
+      for 4 stages cleared, as in the game's own lists. New dev command `ap_stage`.
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
 
 ## M13: Polish and release
@@ -383,7 +393,8 @@ as sub-milestones like M10.
   portal also use the counter. Halcyon shrines, the storm portal and the Exchange portal use the
   environment's tier or name, so they already behave. **Fixed in M7** for the Celestial Portal
   (tier 3, after looping) and the Access Node (Conduit Canyon on tiers 1-3, Solutional Haunt on
-  4-5). Spawn cards' minimum stage counts still use the counter, as in vanilla.
+  4-5). **Fixed in M12** (2026-10-29) for everything else: the counter now only goes up along the
+  normal path (`Stages/StageCounter.cs`), so spawn cards, elites and the rest follow logic.
 
 ## For later review
 

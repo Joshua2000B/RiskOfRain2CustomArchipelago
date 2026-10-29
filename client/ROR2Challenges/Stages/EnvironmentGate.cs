@@ -153,12 +153,24 @@ namespace ROR2Challenges.Stages
             var run = Run.instance;
             if (!run) return null;
             List<SceneDef> Candidates(int stageOrder) => SceneCatalog.allStageSceneDefs
-                .Where(s => s && s.stageOrder == stageOrder && IsTeleporterDestination(s) && s != locked && run.CanPickStage(s))
+                .Where(s => s && s.stageOrder == stageOrder && IsTeleporterDestination(s) && s != locked && run.CanPickStage(s)
+                            && LoopVariantAllowed(run, s))
                 .ToList();
             var candidates = IsOrderedStage(locked) ? Candidates(locked.stageOrder) : new List<SceneDef>();
             if (candidates.Count == 0) candidates = Candidates(1);
             return candidates.Count == 0 ? null : run.nextStageRng.NextElementUniform(candidates.ToArray());
         }
+
+        /// <summary>Variants the game only offers once a run loops (logic lists their spawns as "after looping").</summary>
+        private static readonly HashSet<string> LoopVariants = new HashSet<string> { "lakesnight", "villagenight", "habitatfall", "ironalluvium2" };
+
+        /// <summary>
+        /// A loop-only variant only from 4 stages cleared, when the game switches to its looped destination lists
+        /// (SceneDef.AddDestinationsToWeightedSelection). The stage counter holds on early loop-backs, so that
+        /// means standing on tier 5 or later.
+        /// </summary>
+        internal static bool LoopVariantAllowed(Run run, SceneDef scene) =>
+            !scene || !LoopVariants.Contains(scene.cachedName) || (run && run.stageClearCount >= 4);
 
         private static bool Run_CanPickStage(On.RoR2.Run.orig_CanPickStage orig, Run self, SceneDef sceneDef)
         {

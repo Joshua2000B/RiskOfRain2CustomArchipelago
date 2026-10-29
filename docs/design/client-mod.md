@@ -187,12 +187,14 @@ license note in [research](../research/existing-ror2-archipelago.md)), keyed by
 | Hook | Purpose |
 |---|---|
 | `Run.CanPickStage` | Return false for locked scenes |
-| `Run.PickNextStageScene` | If nothing is allowed, fall back to an unlocked environment of the same tier that some teleporter leads to (in a stage's destination list, as the game's own pick needs; this leaves out the green-portal stages Reformed Altar, Treeborn Colony and Golden Dieback), then to stage 1 (counted as a loop), and say why in the log |
+| `Run.PickNextStageScene` | If nothing is allowed, fall back to an unlocked environment of the same tier that some teleporter leads to (in a stage's destination list, as the game's own pick needs; this leaves out the green-portal stages Reformed Altar, Treeborn Colony and Golden Dieback), then to stage 1 (counted as a loop), and say why in the log. Loop-only variants (Viscous Falls, Disturbed Impact, Iron Auroras, Golden Dieback) are left out until 4 stages are cleared, as the game's own looped destination lists do (stage-tier shuffle picks too) |
 | `Run.Start` / first stage | Pick the starting stage only from unlocked stage-1 environments |
 | `TeleporterInteraction.AttemptToSpawnAllEligiblePortals`, `PortalSpawner.Start` | Don't spawn portals to locked realms (Bazaar, Gilded Coast, Void Fields, A Moment, Fractured, Void Locus, DLC paths) |
 | `SeerStationController.SetTargetScene` | Bazaar seers only offer unlocked environments |
 | `PortalDialerController.PerformActionServer` | Bulwark's Ambry needs its environment item |
 | `SceneExitController.Begin` | Final safety net: redirect if the destination is locked |
+| `Run.AdvanceStage` + `Run.modifyAdvanceStage` (`Stages/StageCounter.cs`) | The stage counter only goes up along the normal path: a clear counts only if the stage you land on (the one after a hidden realm) allows it (loop start + its tier − 1). So an early loop-back holds the counter, which never goes down: it stops at the highest tier reached − 1 until a tier-5 stage is left (a real loop). Hidden realms keep the game's rule (entering counts, leaving doesn't) |
+| `Run.RecalculateDifficultyCoefficentInternal` | The held-back stages still count for difficulty (server side) |
 
 `environment_shuffle: false` turns the whole component off.
 

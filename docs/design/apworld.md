@@ -265,9 +265,13 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
   *after* stage N). Before M3.1 it sat one hub earlier, which made "stage 3" content look
   reachable with only stage-2 environments.
 - **Kill rules:** a monster's `spawns:` list in `data/logic.txt` (first generated from the spawn
-  pools, then edited by hand). A spawn that needs more cleared stages than that environment's first
-  visit gives (stage *t* has *t*−1 cleared) needs the loop too; `with DLC` / `without DLC` marks
-  spawns of a variant stage. Challenges depend on a monster with `Kill: X` (MUL-T: Gotcha! needs
+  pools, then edited by hand). The client only advances the stage counter along the normal path
+  (it holds on an early loop-back and never goes down), so a spawn that needs *N* stages cleared
+  is free on a tier-(*N*+1)-or-later environment (the first visit gives *t*−1) and otherwise needs
+  `Reached Stage N+1`: once a tier-(*N*+1) environment is reached, every environment you come back
+  to keeps that count. *N* = 5 (`after looping`) needs `Can Loop`; so does 4 below tier 5. Spawns
+  that only come from a loop-only variant (Iron Auroras, Viscous Falls, Disturbed Impact, Golden
+  Dieback) are `after looping`. `with DLC` / `without DLC` marks spawns of a variant stage. Challenges depend on a monster with `Kill: X` (MUL-T: Gotcha! needs
   an Imp Overlord).
 
 ## Slot data

@@ -227,11 +227,16 @@ class Logic:
         scene, min_stage = node[1], node[2]
         event = env_event(world.environments[scene])
         tier = world.tiers[scene]
-        # More cleared stages than the first visit to this environment gives: only after looping.
-        needs_loop = min_stage > tier - 1 if tier else min_stage >= 5
-        if needs_loop:
-            return lambda state: state.has(event, player) and state.has("Can Loop", player)
-        return lambda state: state.has(event, player)
+        # The first visit to a tier-N environment has N-1 stages cleared. The client's stage counter only
+        # goes up along the normal path and never down, so it reaches N-1 once a tier-N environment can be
+        # stood on, and every environment you come back to (after an early loop-back) keeps that count.
+        # 5 or more only after looping. Hidden realms (no tier) get the count of the stage before them.
+        if tier and min_stage <= tier - 1:
+            return lambda state: state.has(event, player)
+        stage_event = f"Reached Stage {min_stage + 1}" if min_stage <= 4 else "Can Loop"
+        if min_stage <= 0:
+            return lambda state: state.has(event, player)
+        return lambda state: state.has(event, player) and state.has(stage_event, player)
 
     def location_rule(self, key: str, low: int | None = None, high: int | None = None) -> Rule:
         """A location's whole block: requires AND one of its spawns (only places of seed tier low..high)."""

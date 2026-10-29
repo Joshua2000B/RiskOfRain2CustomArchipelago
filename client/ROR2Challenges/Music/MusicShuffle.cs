@@ -36,7 +36,8 @@ namespace ROR2Challenges.Music
         /// <summary>every_stage mode: the songs rolled for the current stage (slot id -> track).</summary>
         private static readonly Dictionary<string, string> Rolled = new Dictionary<string, string>(StringComparer.Ordinal);
         private static Run _rolledRun;
-        private static int _rolledClears;
+        /// <summary>Counts scene loads, so each stage visit rolls once (the stage counter can hold still).</summary>
+        private static int _sceneLoads, _rolledLoad;
         private static SceneDef _rolledScene;
         private static MusicSlot _lastSlot;
         private static MusicTrackDef _lastTrack;
@@ -44,6 +45,7 @@ namespace ROR2Challenges.Music
         internal static void Install()
         {
             On.RoR2.MusicController.PickCurrentTrack += MusicController_PickCurrentTrack;
+            SceneCatalog.onMostRecentSceneDefChanged += _ => _sceneLoads++;
         }
 
         private static ProgressStore Store => ProfileGuard.IsActive ? ProgressStore.For(ProfileGuard.ActiveProfile) : null;
@@ -99,13 +101,13 @@ namespace ROR2Challenges.Music
         /// <summary>every_stage mode: a new random song per slot each time a stage starts.</summary>
         private static string RollFor(ProgressStore store, SceneDef scene, MusicSlot slot)
         {
-            // One roll per stage visit: the same scene later in the run (after a loop) rolls again.
+            // One roll per stage visit: the same scene later in the run rolls again.
             var run = Run.instance;
-            if (_rolledRun != run || _rolledClears != run.stageClearCount || _rolledScene != scene)
+            if (_rolledRun != run || _rolledLoad != _sceneLoads || _rolledScene != scene)
             {
                 Rolled.Clear();
                 _rolledRun = run;
-                _rolledClears = run.stageClearCount;
+                _rolledLoad = _sceneLoads;
                 _rolledScene = scene;
             }
             if (Rolled.TryGetValue(slot.Id, out var track)) return track;

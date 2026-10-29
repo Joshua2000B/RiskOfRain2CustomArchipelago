@@ -747,3 +747,27 @@ class TestTripleDroneShop(RoR2ChallengesTestBase):
         self.assertFalse(self.can_reach_location("Fleet Commander"))
         self.collect_by_name(["Interactable: Triple Drone Shop"])
         self.assertTrue(self.can_reach_location("Fleet Commander"))
+
+
+class TestStageCounter(RoR2ChallengesTestBase):
+    """The client holds the stage counter on an early loop-back, so N stages cleared means a tier-(N+1) environment."""
+
+    def test_clay_templar_on_a_revisited_aqueduct(self) -> None:
+        # Abandoned Aqueduct (tier 2) has the Clay Templar after 2 stages: on a later visit, once a tier-3
+        # environment is reached (an early loop-back keeps the count).
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct"])
+        self.assertFalse(self.can_reach_location("Defeat Clay Templar"))
+        self.collect_by_name(["Environment: Rallypoint Delta"])
+        self.assertTrue(self.can_reach_location("Defeat Clay Templar"))
+
+    def test_loop_variants_need_a_loop(self) -> None:
+        # Spawn lines that only come from a loop-only variant (Iron Auroras, Disturbed Impact, Viscous Falls,
+        # Golden Dieback) are listed under the base environment with a loop condition.
+        by_name = {location["name"]: location["key"] for location in CATALOG["locations"]}
+        for name, scene in (("Defeat Alloy Vulture", "ironalluvium"), ("Defeat Jellyfish", "village"),
+                            ("Defeat Gup", "lakes"), ("Defeat Imp", "habitat")):
+            with self.subTest(name):
+                places = [s for s in CATALOG["logic"]["locations"][by_name[name]]["spawns"]
+                          if s[0] == "place" and s[1] == scene]
+                self.assertTrue(places)
+                self.assertTrue(all(place[2] >= 5 for place in places), places)

@@ -21,7 +21,8 @@ namespace ROR2Challenges.Stages
     ///
     /// Always (shuffle or not): the Celestial Portal follows the environment's tier (tier 3, once you
     /// have looped) instead of the stage counter, and the Access Node opens Conduit Canyon on tiers 1-3
-    /// and Solutional Haunt on tiers 4-5. The counter drifts when runs loop back early.
+    /// and Solutional Haunt on tiers 4-5. (StageCounter keeps the counter in step with the tier, except
+    /// that it never goes down after an early loop-back.)
     /// </summary>
     internal static class StageTierGate
     {
@@ -85,7 +86,10 @@ namespace ROR2Challenges.Stages
             return _lastStageTier > 0 ? _lastStageTier % 5 + 1 : scene.stageOrder;
         }
 
-        private static int CurrentTier => EffectiveTier(Stage.instance ? Stage.instance.sceneDef : SceneCatalog.mostRecentSceneDef);
+        /// <summary>A scene's tier this run (1-5 on the normal path; other values for hidden realms and final stages).</summary>
+        internal static int TierOf(SceneDef scene) => EffectiveTier(scene);
+
+        private static int CurrentTier =>EffectiveTier(Stage.instance ? Stage.instance.sceneDef : SceneCatalog.mostRecentSceneDef);
 
         // ------------------------------------------------------------------ assigned tiers
 
@@ -206,7 +210,8 @@ namespace ROR2Challenges.Stages
             for (var i = 0; i < all.Count; i++)
             {
                 var choice = all.GetChoice(i);
-                if (choice.value && choice.value.stageOrder == tier && seen.Add(choice.value) && run.CanPickStage(choice.value))
+                if (choice.value && choice.value.stageOrder == tier && seen.Add(choice.value) && run.CanPickStage(choice.value)
+                    && EnvironmentGate.LoopVariantAllowed(run, choice.value))
                     choices.AddChoice(choice.value, choice.weight);
             }
             return choices;

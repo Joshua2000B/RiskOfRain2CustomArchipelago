@@ -42,7 +42,23 @@ namespace ROR2Challenges.Dev
                       $"  dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");
         }
 
-        [ConCommand(commandName = "ap_survivors", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list which survivors are unlocked.")]
+        [ConCommand(commandName = "ap_stage", flags = ConVarFlags.None, helpText = "Archipelago Challenges: show the stage, its tier and the stage counter.")]
+        private static void CCStage(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var run = Run.instance;
+            if (!run)
+            {
+                Debug.Log("[AP] No run.");
+                return;
+            }
+            var scene = SceneCatalog.mostRecentSceneDef;
+            Debug.Log($"[AP] Stage {(scene ? scene.cachedName : "?")} (tier {Stages.StageTierGate.TierOf(scene)}): {run.stageClearCount} stage(s) cleared, " +
+                      $"{Stages.StageCounter.Held} held back (difficulty counts them), loop {run.loopClearCount}; " +
+                      $"difficulty coefficient {run.difficultyCoefficient:0.00}; next stage {(run.nextStageScene ? run.nextStageScene.cachedName : "none")}.");
+        }
+
+        [ConCommand(commandName = "ap_survivors",flags = ConVarFlags.None, helpText = "Archipelago Challenges: list which survivors are unlocked.")]
         private static void CCSurvivors(ConCommandArgs args)
         {
             if (!RequireActive()) return;
