@@ -258,7 +258,7 @@ means non-host players would also need to be on profiles named `Archipelago`.
 - **Item popups** (`UI/ApPopups`, M12): each newly received item gets the game's own challenge
   popup (`Prefabs/UI/AchievementNotificationPanel`) with "Received <item>", who it came from and
   where, and the item's icon (its challenge's icon for unlocks; portraits, stage previews, skill
-  icons and the lunar coin otherwise). They take turns with real challenge popups, one at a time;
+  icons, drone and turret pictures (the drone whose broken spawn card is the kind's) and the lunar coin otherwise). They take turns with real challenge popups, one at a time;
   at most four wait, the rest become one "And N more" popup. A progression item plays the
   challenge sound, others the pickup sound. Traps stay silent. Not on the game-over screen.
   A check that finds another player's item gets "Sent <item>" / "to <player> (<location>)" with

@@ -216,6 +216,18 @@ namespace ROR2Challenges.UI
                     var scene = SceneCatalog.FindSceneDef(payload.Substring("env:".Length).Split(',')[0]);
                     if (scene) return (null, ToSprite(Preview(scene)));
                 }
+                else if (payload.StartsWith("interactable:"))
+                {
+                    // Drones and turrets: the drone whose broken spawn card is one of the kind's. The game
+                    // names those cards after the body ("Drone1Body" -> "iscBrokenDrone1"), and its own
+                    // droneBrokenSpawnCard link isn't always set.
+                    var store = Safety.ProfileGuard.IsActive ? Progress.ProgressStore.For(Safety.ProfileGuard.ActiveProfile) : null;
+                    if (store != null && store.InteractableKinds.TryGetValue(payload.Substring("interactable:".Length), out var kind))
+                    {
+                        var drone = DroneCatalog.allDroneDefs.FirstOrDefault(d => d && kind.SpawnCards.Contains(BrokenSpawnCardName(d)));
+                        if (drone) return (drone.GetIconReference(), drone.GetIcon());
+                    }
+                }
                 else if (payload.StartsWith("coins:"))
                 {
                     var coin = RoR2Content.MiscPickups.LunarCoin;
@@ -228,6 +240,10 @@ namespace ROR2Challenges.UI
             }
             return (null, null);
         }
+
+        private static string BrokenSpawnCardName(DroneDef drone) =>
+            drone.droneBrokenSpawnCard ? drone.droneBrokenSpawnCard.name
+            : drone.bodyPrefab ? "iscBroken" + drone.bodyPrefab.name.Replace("Body", "") : null;
 
         private static Texture Preview(SceneDef scene)
         {

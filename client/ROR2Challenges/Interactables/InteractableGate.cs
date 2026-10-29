@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Newtonsoft.Json;
 using RoR2;
 using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
@@ -16,7 +17,7 @@ namespace ROR2Challenges.Interactables
     {
         public List<string> Tokens = new List<string>();
         public List<string> Prefabs = new List<string>();
-        public List<string> SpawnCards = new List<string>();
+        [JsonProperty("spawn_cards")] public List<string> SpawnCards = new List<string>();
         /// <summary>RoR2 component class names that identify it (objects with no name token, e.g. the Ritual Gong).</summary>
         public List<string> Components = new List<string>();
         /// <summary>Never locked; only its first use is a location (the normal Chest).</summary>

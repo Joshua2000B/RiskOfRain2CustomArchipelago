@@ -326,6 +326,10 @@ as sub-milestones like M10.
       objective panel ("Goal: Win as different survivors (1/2)"), below the game's own objectives
       and checked off when done; they glitch along with the Solus Wing's "YOU WILL NOT LEAVE
       ALIVE". Only while connected. `ap_dev_glitch` fakes the glitch for testing.
+- [x] Drone and turret interactables pop up with their in-game picture (2026-10-28). Found on the
+      way: the client never read the seed's `spawn_cards` for interactable kinds (the JSON name
+      didn't match), so kinds were only recognized by prefab, component or name token; now the
+      spawn cards are used too. Takes effect on the next connect.
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games), a PopTracker pack.
 
 ## M13: Polish and release
