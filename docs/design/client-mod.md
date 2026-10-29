@@ -272,7 +272,7 @@ means non-host players would also need to be on profiles named `Archipelago`.
   `ap_challenges`, `ap_unlocks`, `ap_music`, `ap_traps`, `ap_restore_profile`; dev-only:
   `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`, `ap_dev_deathlink`,
   `ap_dev_visit`, `ap_dev_seers`, `ap_dev_block` / `ap_dev_unblock`, `ap_dev_trap`,
-  `ap_dev_exitpod`, `ap_dev_popup`, `ap_dev_log`, `ap_dev_glitch`, `ap_dev_screenshot`, `ap_dump` (see [development](../development.md) for what each does).
+  `ap_dev_exitpod`, `ap_dev_popup`, `ap_dev_log`, `ap_dev_glitch`, `ap_dev_teleporter`, `ap_dev_interactable`, `ap_dev_screenshot`, `ap_dump` (see [development](../development.md) for what each does).
 - **Planned (M12):** challenge-menu labels with each challenge's item, a location tracker,
   in-game hints.
 

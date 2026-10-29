@@ -81,6 +81,8 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_skills` | Default skill lock/shuffle: locked and unlocked default skills |
 | `ap_music` | Music randomization: each environment's songs |
 | `ap_traps` | Traps waiting to spring |
+| `ap_dev_teleporter` | Dev: start the teleporter event as if you had activated it (unattended tests) |
+| `ap_dev_interactable <kind>` | Dev: unlock an interactable kind without a server (interactable shuffle; e.g. `AccessNode`) |
 | `ap_dev_trap <id>` | Dev: queue a trap without a server (`mountain`, `combat`, `pest_control`, `artifact`, `order`, `time_warp`, `heresy`, `hex`, `invalidation`) |
 | `ap_dev_deathlink [source]` | Dev: receive a DeathLink without a server (kills you as if `source` had died) |
 | `ap_log` | Open or close the Archipelago log (also F6) |

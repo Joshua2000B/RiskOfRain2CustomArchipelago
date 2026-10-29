@@ -336,6 +336,13 @@ as sub-milestones like M10.
       way: the client never read the seed's `spawn_cards` for interactable kinds (the JSON name
       didn't match), so kinds were only recognized by prefab, component or name token; now the
       spawn cards are used too. Takes effect on the next connect.
+- [x] No teleporter boss with interactable shuffle and Alloyed Collective (2026-10-29, found in a
+      playthrough on Tenebrous Quagmire): the mod destroyed locked Access Nodes, and the Access
+      Node mission then threw when the teleporter started charging, before the boss was set up.
+      Locked Access Nodes are now moved below the map and switched off, and come back if unlocked
+      mid-stage. Early on a stage moved to a low tier, the game then falls back to a Horde of Many
+      when it can't afford the stage's champions (Tenebrous Quagmire's cost 700-800; the boss gets
+      600 at the start of a run).
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
 
 ## M13: Polish and release

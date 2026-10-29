@@ -35,6 +35,11 @@ namespace ROR2Challenges.Interactables
     /// director keeps locked kinds in its card list: it pays for a pick before trying to spawn it, so a
     /// refused spawn uses up the same credits the real interactable would have, and unlocked kinds keep
     /// their normal counts instead of filling the gap. Server side; in single player that is us.
+    ///
+    /// Placed objects are destroyed, except kinds the game's own systems keep a reference to (the
+    /// Access Node: its mission switches every node off when a teleporter starts charging, and a
+    /// destroyed one made that throw before the boss was set up). Those are moved far below the map
+    /// and switched off, and come back where they were if their item arrives during the stage.
     /// </summary>
     internal static class InteractableGate
     {
@@ -48,6 +53,21 @@ namespace ROR2Challenges.Interactables
         private static readonly Dictionary<string, int> RefusedSpawns = new Dictionary<string, int>(StringComparer.Ordinal);
         private static readonly HashSet<GameObject> Removed = new HashSet<GameObject>();
 
+        /// <summary>Kinds hidden instead of destroyed (see the class summary).</summary>
+        private static readonly HashSet<string> HiddenKinds = new HashSet<string>(StringComparer.Ordinal) { "AccessNode" };
+        private const float HideDepth = 10000f;
+
+        private sealed class HiddenObject
+        {
+            public string Kind;
+            public GameObject Swept; // the object the sweep found (may be a child of Target)
+            public Vector3 Position;
+            public Quaternion Rotation;
+            public bool WasActive;
+        }
+
+        private static readonly Dictionary<GameObject, HiddenObject> Hidden = new Dictionary<GameObject, HiddenObject>();
+
         internal static void Install()
         {
             // Per-stage bookkeeping resets before the director runs (Stage.onServerStageBegin comes later).
@@ -55,6 +75,7 @@ namespace ROR2Challenges.Interactables
             {
                 RefusedSpawns.Clear();
                 Removed.Clear();
+                Hidden.Clear();
                 _blockedThisStage = 0;
             };
             SceneDirector.onPostPopulateSceneServer += _ =>
@@ -92,6 +113,7 @@ namespace ROR2Challenges.Interactables
             var store = Store;
             if (store == null || !store.UnlockedInteractables.Add(kind)) return false;
             store.Save();
+            Unhide(kind);
             return true;
         }
 
@@ -225,6 +247,7 @@ namespace ROR2Challenges.Interactables
         private static void Sweep(bool log)
         {
             if (!Active) return;
+            KeepHidden();
             var candidates = InteractableObjects();
             var removed = new List<string>();
             foreach (var go in candidates)
@@ -246,13 +269,72 @@ namespace ROR2Challenges.Interactables
                 }
                 removed.Add(kind);
                 Removed.Add(go); // destruction happens at the end of the frame
-                if (go.GetComponent<NetworkIdentity>()) NetworkServer.Destroy(go);
+                if (HiddenKinds.Contains(kind)) Hide(go, kind);
+                else if (go.GetComponent<NetworkIdentity>()) NetworkServer.Destroy(go);
                 else UnityEngine.Object.Destroy(go);
             }
             _blockedThisStage += removed.Count;
             if (removed.Count > 0 || log)
-                Log.Info($"Interactable shuffle: removed {removed.Count} placed interactable(s) of locked kinds" +
+                Log.Info($"Interactable shuffle: removed or hid {removed.Count} placed interactable(s) of locked kinds" +
                          (removed.Count > 0 ? $" ({string.Join(", ", removed.Distinct())})" : "") + $"; {_blockedThisStage} this stage.");
+        }
+
+        /// <summary>The whole object to hide: an Access Node's own object when the sweep found a part of it.</summary>
+        private static GameObject HideTarget(GameObject go)
+        {
+            foreach (var mission in UnityEngine.Object.FindObjectsOfType<AccessCodesMissionController>())
+                foreach (var data in mission.nodes ?? Array.Empty<AccessCodesNodeData>())
+                    if (data.node && go.transform.IsChildOf(data.node.transform))
+                        return data.node;
+            return go;
+        }
+
+        private static void Hide(GameObject go, string kind)
+        {
+            var target = HideTarget(go);
+            if (Hidden.ContainsKey(target)) return;
+            target.transform.GetPositionAndRotation(out var position, out var rotation);
+            Hidden[target] = new HiddenObject { Kind = kind, Swept = go, Position = position, Rotation = rotation, WasActive = target.activeSelf };
+            target.transform.position = position + Vector3.down * HideDepth;
+            target.SetActive(false);
+        }
+
+        /// <summary>
+        /// Hides again what the game brought back (the Access Node mission places and switches on its
+        /// nodes when it starts); where it was put becomes the spot to restore.
+        /// </summary>
+        private static void KeepHidden()
+        {
+            foreach (var pair in Hidden)
+            {
+                if (!pair.Key || !pair.Key.activeSelf) continue;
+                pair.Key.transform.GetPositionAndRotation(out var position, out var rotation);
+                if (position.y > pair.Value.Position.y - HideDepth / 2f) // moved back up, not just switched on
+                {
+                    pair.Value.Position = position;
+                    pair.Value.Rotation = rotation;
+                }
+                pair.Value.WasActive = true;
+                pair.Key.transform.position = pair.Value.Position + Vector3.down * HideDepth;
+                pair.Key.SetActive(false);
+                Log.Debug($"Interactable shuffle: hid a {pair.Value.Kind} again.");
+            }
+        }
+
+        /// <summary>Brings back this stage's hidden objects of a kind whose item just arrived.</summary>
+        private static void Unhide(string kind)
+        {
+            var restored = 0;
+            foreach (var pair in Hidden.Where(p => p.Value.Kind == kind).ToList())
+            {
+                Hidden.Remove(pair.Key);
+                Removed.Remove(pair.Value.Swept);
+                if (!pair.Key) continue;
+                pair.Key.transform.SetPositionAndRotation(pair.Value.Position, pair.Value.Rotation);
+                pair.Key.SetActive(pair.Value.WasActive);
+                restored++;
+            }
+            if (restored > 0) Log.Info($"Interactable shuffle: {kind} unlocked; {restored} hidden on this stage brought back.");
         }
 
         /// <summary>Logs interactables the seed doesn't know (once per token), to find kinds the catalog misses.</summary>

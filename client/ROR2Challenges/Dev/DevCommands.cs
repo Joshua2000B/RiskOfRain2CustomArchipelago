@@ -151,6 +151,37 @@ namespace ROR2Challenges.Dev
             Debug.Log($"[AP] Goal objectives glitched: {UI.GoalObjectives.ForceGlitch}.");
         }
 
+        [ConCommand(commandName = "ap_dev_teleporter", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): start the teleporter event as if you had activated it (for automated tests).")]
+        private static void CCDevTeleporter(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var teleporter = TeleporterInteraction.instance;
+            var interactor = LocalUserManager.GetFirstLocalUser()?.cachedBody?.GetComponent<Interactor>();
+            if (!teleporter || !interactor)
+            {
+                Debug.Log("[AP] No teleporter or no body.");
+                return;
+            }
+            teleporter.OnInteractionBegin(interactor);
+            Debug.Log("[AP] Teleporter activated.");
+        }
+
+        [ConCommand(commandName = "ap_dev_interactable", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): unlock an interactable kind without a server (interactable shuffle). ap_dev_interactable <kind>")]
+        private static void CCDevInteractable(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count != 1)
+            {
+                Debug.Log("[AP] Usage: ap_dev_interactable <kind>");
+                return;
+            }
+            Debug.Log(Interactables.InteractableGate.Unlock(args.GetArgString(0))
+                ? $"[AP] Unlocked interactable {args.GetArgString(0)}."
+                : $"[AP] {args.GetArgString(0)} was already unlocked (or there is no seed).");
+        }
+
         [ConCommand(commandName = "ap_dev_screenshot", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): save a screenshot to BepInEx/config/ROR2Challenges/screenshots (for automated tests).")]
         private static void CCDevScreenshot(ConCommandArgs args)
