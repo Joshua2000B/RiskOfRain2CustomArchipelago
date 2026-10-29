@@ -343,6 +343,11 @@ as sub-milestones like M10.
       mid-stage. Early on a stage moved to a low tier, the game then falls back to a Horde of Many
       when it can't afford the stage's champions (Tenebrous Quagmire's cost 700-800; the boss gets
       600 at the start of a run).
+- [x] Triple Drone Shop in logic (2026-10-29): it sells common and uncommon drones (not the
+      Equipment Drone) on any stage, so `Any Drone` and the challenges that need such a drone
+      (Better With Friends, Minefield, Overwatch, Firing Line, Need a Lift?, Med Team) also accept
+      `Use Triple Drone Shop`. Repair locations, turret, Equipment Drone and legendary-drone
+      challenges, and Patched Up (repairing broken Healing Drones) are unchanged.
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
 
 ## M13: Polish and release

@@ -70,7 +70,8 @@ requires: (Open Large Chest OR (Use Multishop Terminal (Common) AND Use Multisho
 requires (hard): -
 
 === Define: Any Drone ===
-requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone
+# The Triple Drone Shop sells common and uncommon drones (not the Equipment Drone).
+requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone OR Use Triple Drone Shop
 
 === Define: Any Shrine ===
 requires: Use Shrine of Blood OR Use Shrine of Combat OR Use Shrine of the Mountain OR Use Shrine of Chance OR Use Shrine of the Woods OR Use Shrine of Order OR Use Shrine of Compulsion OR Use Shrine of Descent OR Use Hallowed Shrine OR Use Altar of Gold OR Use Shrine of Shaping OR Use Halcyon Shrine OR Use Newt Altar OR Use Cleansing Pool
@@ -693,7 +694,7 @@ requires: Survivor: Enforcer AND (Skill: Enforcer - Steel Protection OR Skill: E
 requires: Survivor: Engineer
 
 === Engineer: Better With Friends ===
-requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone)
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone OR Use Triple Drone Shop)
 
 === Engineer: Mad Scientist ===
 # hand-written logic
@@ -813,7 +814,7 @@ requires: Survivor: Railgunner AND Skill: Railgunner - Supercharge
 
 === Seeker: Airborne Souls ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker
+requires: Survivor: Seeker AND Skill: Seeker - Spirit Punch
 
 === Seeker: Clear Mind ===
 # needs Seekers of the Storm
@@ -1318,11 +1319,11 @@ requires: Survivor: Engineer
 tags: [custom]
 
 === Engineer: Minefield ===
-requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone)
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone OR Use Triple Drone Shop)
 tags: [custom]
 
 === Engineer: Overwatch ===
-requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Missile Drone OR Repair TC-280 Prototype)
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Use Triple Drone Shop)
 tags: [custom]
 
 === False Son: Apostate ===
@@ -1412,12 +1413,12 @@ tags: [custom]
 
 === Operator: Firing Line ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND (Skill: Operator - Gunner Drone Mk 2 OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Missile Drone OR Repair TC-280 Prototype)
+requires: Survivor: Operator AND (Skill: Operator - Gunner Drone Mk 2 OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Use Triple Drone Shop)
 tags: [custom]
 
 === Operator: Need a Lift? ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND Repair Transport Drone
+requires: Survivor: Operator AND (Repair Transport Drone OR Use Triple Drone Shop)
 tags: [custom]
 
 === Operator: Patched Up ===
@@ -1426,7 +1427,7 @@ requires: Survivor: Operator AND Repair Healing Drone
 tags: [custom]
 
 === REX: Med Team ===
-requires: Survivor: REX AND Repair Healing Drone
+requires: Survivor: REX AND (Repair Healing Drone OR Use Triple Drone Shop)
 tags: [custom]
 
 === REX: Photosynthesis ===

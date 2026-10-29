@@ -16018,6 +16018,10 @@
      [
       "loc",
       "use:TransportDrone"
+     ],
+     [
+      "loc",
+      "use:TripleDroneShop"
      ]
     ],
     "spawns": null
@@ -16786,6 +16790,10 @@
       [
        "loc",
        "use:TransportDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
       ]
      ]
     ],
@@ -17156,6 +17164,10 @@
       [
        "loc",
        "use:TransportDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
       ]
      ]
     ],
@@ -17230,6 +17242,10 @@
       [
        "loc",
        "use:TransportDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
       ]
      ]
     ],
@@ -17360,8 +17376,15 @@
    },
    "ach:SeekerAirMultiHit": {
     "requires": [
-     "survivor",
-     "Seeker"
+     "and",
+     [
+      "survivor",
+      "Seeker"
+     ],
+     [
+      "item",
+      "Skill: Seeker - Spirit Punch"
+     ]
     ],
     "spawns": null
    },
@@ -18956,6 +18979,10 @@
       [
        "loc",
        "use:TransportDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
       ]
      ]
     ],
@@ -19009,6 +19036,10 @@
       [
        "loc",
        "use:TC280"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
       ]
      ]
     ],
@@ -19292,6 +19323,10 @@
       [
        "loc",
        "use:TransportDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
       ]
      ]
     ],
@@ -19362,6 +19397,10 @@
       [
        "loc",
        "use:TC280"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
       ]
      ]
     ],
@@ -19375,8 +19414,15 @@
       "DroneTech"
      ],
      [
-      "loc",
-      "use:TransportDrone"
+      "or",
+      [
+       "loc",
+       "use:TransportDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
+      ]
      ]
     ],
     "spawns": null
@@ -19403,8 +19449,15 @@
       "Treebot"
      ],
      [
-      "loc",
-      "use:HealingDrone"
+      "or",
+      [
+       "loc",
+       "use:HealingDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
+      ]
      ]
     ],
     "spawns": null

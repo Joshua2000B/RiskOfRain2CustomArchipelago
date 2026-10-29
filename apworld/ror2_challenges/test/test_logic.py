@@ -734,3 +734,16 @@ class TestGreenPortalStages(RoR2ChallengesTestBase):
         self.assertFalse(self.can_reach_location("Visit Prime Meridian"))
         self.collect_by_name(["Interactable: Halcyon Shrine"])
         self.assertTrue(self.can_reach_location("Visit Prime Meridian"))
+
+
+class TestTripleDroneShop(RoR2ChallengesTestBase):
+    """The Triple Drone Shop sells common and uncommon drones, so drone challenges can use it."""
+    # random_single adds the custom survivor challenges, Fleet Commander among them.
+    options = {**ALL_DLC, "interactable_shuffle": True, "starting_survivors": "random_single"}
+
+    def test_fleet_commander_from_the_shop(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct",
+                              "Environment: Rallypoint Delta", "Environment: Abyssal Depths"])
+        self.assertFalse(self.can_reach_location("Fleet Commander"))
+        self.collect_by_name(["Interactable: Triple Drone Shop"])
+        self.assertTrue(self.can_reach_location("Fleet Commander"))
