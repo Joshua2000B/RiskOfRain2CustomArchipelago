@@ -312,8 +312,14 @@ as sub-milestones like M10.
       since they don't reach the profile), with the game logo instead of the reward's picture.
       Wins read "REX via Fealty Ending" (survivor names and readable ending names). The mod's messages no longer go to the game's chat
       (`UI.AlsoInChat` brings them back); check lines gave way to the server's "found"/"sent" lines.
-- [ ] **Location tracker**: a UI of the checks that are in logic right now (and maybe the rest),
-      so you know what to go for.
+- [x] **Universal Tracker support** (2026-10-28): the apworld regenerates a player's world from
+      the slot data alone (`ut_can_gen_without_yaml`; slot data `ut` holds the options, the tier
+      assignment, the starting environment and survivor, and the default-skill starting picks), so
+      Universal Tracker shows the locations in logic from the real logic. A PopTracker pack was
+      considered and dropped: RoR2 has no map to pin locations on, and it would need a second copy
+      of the logic in Lua. Works for seeds generated from now on.
+- [ ] **Location tracker in the game**: a UI of the checks that are in logic right now (and maybe
+      the rest), so you know what to go for without a second window.
 - [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and
       mark challenges that aren't in the seed.
 - [ ] **Connect panel** in the menu instead of console commands (left over from M3).
@@ -330,7 +336,7 @@ as sub-milestones like M10.
       way: the client never read the seed's `spawn_cards` for interactable kinds (the JSON name
       didn't match), so kinds were only recognized by prefab, component or name token; now the
       spawn cards are used too. Takes effect on the next connect.
-- [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games), a PopTracker pack.
+- [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
 
 ## M13: Polish and release
 

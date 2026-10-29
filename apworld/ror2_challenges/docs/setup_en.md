@@ -18,7 +18,9 @@
    survivor.
 4. `ap_status` shows the connection and your goal progress; `ap_reconnect` connects to the last
    server again.
-5. In a run, your goal progress is listed under the objectives at the top right. Received items
+5. [Universal Tracker](https://github.com/FarisTheAncient/Archipelago/releases) works with this
+   game without a YAML: connect it to your slot to see which locations are in logic.
+6. In a run, your goal progress is listed under the objectives at the top right. Received items
    pop up at the top of the screen. Everything else from Archipelago (items you
    send and receive, hints, chat, goal progress, traps) goes to the Archipelago log at the right
    edge: new lines show for a few seconds, and F6 opens the full history (mouse wheel or Page

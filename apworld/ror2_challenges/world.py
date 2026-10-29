@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping
 from typing import Any
 
 from BaseClasses import CollectionState, Item, ItemClassification, Location, LocationProgressType, Region, Tutorial
-from Options import OptionError
+from Options import OptionError, PerGameCommonOptions
 from worlds.AutoWorld import WebWorld, World
 
 from .logic import Logic, env_event
@@ -62,6 +62,11 @@ class RoR2ChallengesWeb(WebWorld):
     )]
 
 
+# Options that shape generation (all but DeathLink and the cosmetic music), for Universal Tracker.
+UT_OPTIONS = [name for name in RoR2ChallengesOptions.type_hints
+              if name not in PerGameCommonOptions.type_hints and name not in ("death_link", "music_randomization")]
+
+
 class RoR2ChallengesWorld(World):
     """
     Risk of Rain 2, randomized around its challenges: completing challenges, first kills of each monster and
@@ -72,6 +77,8 @@ class RoR2ChallengesWorld(World):
     web = RoR2ChallengesWeb()
     options_dataclass = RoR2ChallengesOptions
     options: RoR2ChallengesOptions
+    # Universal Tracker: regenerate from the slot data alone ("ut" below), no YAML needed.
+    ut_can_gen_without_yaml = True
 
     item_name_to_id = {item["name"]: item["id"] for item in CATALOG["items"]}
     location_name_to_id = {location["name"]: location["id"] for location in CATALOG["locations"]}
@@ -117,10 +124,27 @@ class RoR2ChallengesWorld(World):
     default_skills: bool  # default skill lock or shuffle
     skill_starts: dict[str, int]  # skill family -> starting variant (filled in create_items)
     logic: Logic  # the compiled data/logic.txt
+    starting_survivor: str | None  # random_single's starter (filled in create_items)
+    ut: dict[str, Any] | None  # Universal Tracker: the original generation's choices, when regenerating
+
+    @staticmethod
+    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
+        """Universal Tracker: regenerate this world from the slot data (see generate_early)."""
+        return slot_data
 
     # ------------------------------------------------------------------ setup
 
     def generate_early(self) -> None:
+        # Universal Tracker regenerates without a YAML: the options and the random choices that
+        # affect logic come from the original generation's slot data (fill_slot_data, "ut").
+        passthrough = getattr(self.multiworld, "re_gen_passthrough", {}).get(self.game)
+        self.ut = passthrough.get("ut") if passthrough else None
+        if self.ut:
+            for name, value in self.ut["options"].items():
+                option = getattr(self.options, name, None)
+                if option is not None:
+                    setattr(self.options, name, option.from_any(value))
+
         self.enabled_expansions = {dlc for dlc, option in EXPANSION_OPTIONS.items() if getattr(self.options, option).value}
         self.random_starter = self.options.starting_survivors == self.options.starting_survivors.option_random_single
         self.interactable_shuffle = bool(self.options.interactable_shuffle)
@@ -134,7 +158,9 @@ class RoR2ChallengesWorld(World):
 
         # Stage-tier shuffle: deal the movable environments' tiers out again, so each tier keeps its count.
         self.tiers = {scene: env["tier"] for scene, env in self.environments.items()}
-        if self.options.stage_tier_shuffle:
+        if self.ut:
+            self.tiers = {scene: self.ut["tiers"].get(scene, tier) for scene, tier in self.tiers.items()}
+        elif self.options.stage_tier_shuffle:
             movable = sorted(scene for scene, env in self.environments.items() if env["shufflable"])
             slots = sorted(self.tiers[scene] for scene in movable)
             self.random.shuffle(movable)
@@ -176,7 +202,7 @@ class RoR2ChallengesWorld(World):
         self.starting_environment = None
         if self.options.environment_shuffle:
             starts = sorted(env["item"] for scene, env in self.environments.items() if self.tiers[scene] == 1)
-            self.starting_environment = self.random.choice(starts)
+            self.starting_environment = self.ut["starting_environment"] if self.ut else self.random.choice(starts)
 
     def expansions_enabled(self, expansions: list[str | None]) -> bool:
         return all(e is None or e in self.enabled_expansions for e in expansions)
@@ -358,10 +384,12 @@ class RoR2ChallengesWorld(World):
             precollect.append(self.starting_environment)
 
         survivors = self.available_items("survivor")
+        self.starting_survivor = None
         if self.random_starter:
-            starter = self.random.choice(sorted(survivors))
+            starter = self.ut["starting_survivor"] if self.ut else self.random.choice(sorted(survivors))
             survivors.remove(starter)
             precollect.append(starter)
+            self.starting_survivor = starter
 
         # Default skills: the skills each survivor starts with, and the free ones that become items.
         starting_skills, default_skills = self.starting_skills()
@@ -439,7 +467,15 @@ class RoR2ChallengesWorld(World):
                 variants, families = group["variants"], group["families"]
                 # One pick per family of the group, or one for all of them.
                 mode = group["start"]
-                if mode == "primary" and not shuffle:
+                if self.ut:
+                    # The original picks, from the slot data's starting variant of each family.
+                    starts = self.ut["skill_starts"]
+                    picks = []
+                    for family in families:
+                        pick = next((v for v in variants if family in starts and v["index"] == starts[family]), None)
+                        if pick is not None and pick not in picks:
+                            picks.append(pick)
+                elif mode == "primary" and not shuffle:
                     picks = [variants[group["default_index"]]]
                 elif mode == "primary" and lock:
                     picks = [self.random.choice(variants)]
@@ -596,6 +632,14 @@ class RoR2ChallengesWorld(World):
             if self.options.environment_shuffle else []
         return {
             "catalog_version": CATALOG["version"],
+            # Universal Tracker: what regenerating this world needs (see generate_early).
+            "ut": {
+                "options": self.options.as_dict(*UT_OPTIONS),
+                "tiers": self.tiers,
+                "starting_environment": self.starting_environment,
+                "starting_survivor": self.starting_survivor,
+                "skill_starts": self.skill_starts,
+            },
             "goal_survivor_wins": self.goal,
             "goal_final_bosses": self.boss_goal,
             "final_boss_bodies": {body: key for body, key in CATALOG["kill_bodies"].items()

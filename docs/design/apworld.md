@@ -327,6 +327,17 @@ M6 adds `interactable_shuffle` and `interactables` (kind → display tokens, pre
 cards, so the client can recognize each kind); item payloads `interactable:<kind>`, location
 keys `use:<kind>`.
 
+**Universal Tracker** (2026-10-28): slot data `ut` holds what regenerating the world needs:
+`options` (every option that shapes generation; not DeathLink or music), `tiers` (base scene →
+tier after stage-tier shuffle), `starting_environment`, `starting_survivor` (random_single) and
+`skill_starts` (skill family → starting variant). The world sets `ut_can_gen_without_yaml` and
+an `interpret_slot_data` that returns the slot data, so Universal Tracker regenerates it without
+a YAML; `generate_early` then takes the options and those choices from
+`multiworld.re_gen_passthrough` instead of rolling them. Skins, traps and music stay random
+there, since logic never looks at them. `test_universal_tracker.py` checks that a regeneration
+matches the original: tiers, starting items, locations, and what is in logic at several points
+of collection.
+
 **Solo seeds** must have at least 3 checks doable with the starting items, or generation stops
 with an option error (for example with only skin challenges enabled, or only artifact trials and
 special bosses). In a multiworld, other games can provide those early locations.
