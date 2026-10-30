@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
@@ -19,7 +20,8 @@ namespace ROR2Challenges.Connection
     /// <summary>
     /// The Archipelago session for the active Archipelago profile: binds the profile to a seed, sends
     /// checks (live and on reconnect), applies received items, and reports the goal.
-    /// All public members run on the main thread.
+    /// All public members run on the main thread. Logging in runs in the background (a server that
+    /// doesn't answer would otherwise freeze the game); the rest of a connect finishes on the main thread.
     /// </summary>
     internal static class ApConnection
     {
@@ -37,12 +39,22 @@ namespace ROR2Challenges.Connection
         private static HashSet<string> _acceptedEndings = new HashSet<string>();
         private static Dictionary<string, string> _killBodies = new Dictionary<string, string>();
         private static bool _goalSent;
+        private static bool _connecting;
+        private static string _lastReport;
         private static bool _deathLink;
 
         /// <summary>Allows binding a profile that already has gameplay stats. Dev testing only.</summary>
         internal static Func<bool> AllowNonBlankProfile = () => false;
 
         internal static bool IsConnected => _session != null && _session.Socket.Connected;
+
+        internal static bool IsConnecting => _connecting;
+
+        /// <summary>How a connect attempt ended: whether it connected, and the message saying so.</summary>
+        internal static event Action<bool, string> ConnectFinished;
+
+        /// <summary>The slot of the current connection, or null.</summary>
+        internal static string ConnectedSlot { get; private set; }
 
         /// <summary>The seed's locations: key ("ach:KillEliteMonster") -> id.</summary>
         internal static IReadOnlyDictionary<string, long> LocationIds => _locationIds;
@@ -119,58 +131,90 @@ namespace ROR2Challenges.Connection
             var profile = ProfileGuard.ActiveProfile;
             if (profile == null)
             {
-                Notify.Chat($"Cannot connect: sign in to a profile named \"{ProfileGuard.RequiredProfileName}\" first.");
+                Fail($"Cannot connect: sign in to a profile named \"{ProfileGuard.RequiredProfileName}\" first.");
+                return;
+            }
+            if (_connecting)
+            {
+                Notify.Chat("Already connecting; wait for that to finish.");
                 return;
             }
             Disconnect(null);
 
             Notify.Chat($"Connecting to {server} as {slot}...");
-            ArchipelagoSession session;
-            LoginResult result;
-            try
+            _connecting = true;
+            Task.Run(() =>
             {
-                session = ArchipelagoSessionFactory.CreateSession(server);
-                result = session.TryConnectAndLogin(GameName, slot, ItemsHandlingFlags.AllItems, new Version(0, 6, 7),
-                    tags: new string[0], password: string.IsNullOrEmpty(password) ? null : password, requestSlotData: true);
-            }
-            catch (Exception e)
-            {
-                Notify.Chat($"Connection failed: {e.Message}");
-                Log.Error(e);
-                return;
-            }
+                try
+                {
+                    var session = ArchipelagoSessionFactory.CreateSession(server);
+                    var result = session.TryConnectAndLogin(GameName, slot, ItemsHandlingFlags.AllItems, new Version(0, 6, 7),
+                        tags: new string[0], password: string.IsNullOrEmpty(password) ? null : password, requestSlotData: true);
+                    MainThread.Post(() => FinishConnect(profile, session, result, server, slot));
+                }
+                catch (Exception e)
+                {
+                    Log.Error(e);
+                    MainThread.Post(() =>
+                    {
+                        _connecting = false;
+                        Fail($"Connection failed: {e.Message}");
+                    });
+                }
+            });
+        }
 
+        private static void FinishConnect(UserProfile profile, ArchipelagoSession session, LoginResult result, string server, string slot)
+        {
+            _connecting = false;
             if (!(result is LoginSuccessful success))
             {
                 var failure = (LoginFailure)result;
-                Notify.Chat("Connection refused: " + string.Join("; ", failure.Errors.Concat(failure.ErrorCodes.Select(c => c.ToString()))));
+                Fail("Connection refused: " + string.Join("; ", failure.Errors.Concat(failure.ErrorCodes.Select(c => c.ToString()))));
                 TryClose(session);
                 return;
             }
-
-            if (!BindProfile(profile, session, slot, server))
+            if (ProfileGuard.ActiveProfile != profile)
             {
+                Fail("The profile changed while connecting; connect again.");
                 TryClose(session);
                 return;
             }
-            if (!ReadSlotData(success.SlotData))
+            _lastReport = null;
+            if (!BindProfile(profile, session, slot, server) || !ReadSlotData(success.SlotData))
             {
+                ConnectFinished?.Invoke(false, _lastReport ?? "Could not connect; see the log.");
                 TryClose(session);
                 return;
             }
 
             _session = session;
             _goalSent = false;
+            ConnectedSlot = slot;
             session.Items.ItemReceived += OnItemReceived;
             ServerMessages.Attach(session);
             session.Locations.CheckedLocationsUpdated += _ => MainThread.Post(EvaluateGoal);
             session.Socket.SocketClosed += reason => MainThread.Post(() => OnSocketClosed(session, reason));
 
             Notify.Chat($"Connected to Archipelago as <color=#ffd34d>{slot}</color>.");
+            ConnectFinished?.Invoke(true, $"Connected as <color=#ffd34d>{slot}</color>.");
             DeathLinkBridge.Attach(session, slot, _deathLink);
             ApplyReceivedItems();
             ResendAllChecks(profile);
             EvaluateGoal();
+        }
+
+        /// <summary>A connect problem: to the log, and remembered for <see cref="ConnectFinished"/>.</summary>
+        private static void Report(string message)
+        {
+            _lastReport = message;
+            Notify.Chat(message);
+        }
+
+        private static void Fail(string message)
+        {
+            Report(message);
+            ConnectFinished?.Invoke(false, message);
         }
 
         internal static void Disconnect(string reason)
@@ -178,6 +222,7 @@ namespace ROR2Challenges.Connection
             if (_session == null) return;
             var session = _session;
             _session = null;
+            ConnectedSlot = null;
             session.Items.ItemReceived -= OnItemReceived;
             DeathLinkBridge.Detach();
             TryClose(session);
@@ -200,6 +245,7 @@ namespace ROR2Challenges.Connection
         {
             if (!ReferenceEquals(session, _session)) return;
             _session = null;
+            ConnectedSlot = null;
             DeathLinkBridge.Detach();
             Notify.Chat($"Lost connection to Archipelago ({reason}). Use ap_reconnect to reconnect; progress made meanwhile is sent then.");
         }
@@ -216,7 +262,7 @@ namespace ROR2Challenges.Connection
                 var blank = store.IsEmpty && stagesCompleted == 0 && managedUnlocks == 0;
                 if (!blank && !AllowNonBlankProfile())
                 {
-                    Notify.Chat($"This profile is not blank ({stagesCompleted} stages completed, {managedUnlocks} unlocks, " +
+                    Report($"This profile is not blank ({stagesCompleted} stages completed, {managedUnlocks} unlocks, " +
                                 $"{store.CompletedChallenges.Count} challenges). Create a new profile named \"{ProfileGuard.RequiredProfileName}\" for a new seed.");
                     return false;
                 }
@@ -226,7 +272,7 @@ namespace ROR2Challenges.Connection
             }
             else if (store.BoundSeed != seed || store.BoundSlot != slot)
             {
-                Notify.Chat($"This profile belongs to seed {store.BoundSeed}, slot {store.BoundSlot}. " +
+                Report($"This profile belongs to seed {store.BoundSeed}, slot {store.BoundSlot}. " +
                             $"Create a new profile named \"{ProfileGuard.RequiredProfileName}\" for a different seed or slot.");
                 return false;
             }
@@ -242,7 +288,7 @@ namespace ROR2Challenges.Connection
                 var catalog = slotData.TryGetValue("catalog_version", out var version) ? version?.ToString() : null;
                 if (catalog == null || !SupportedCatalogPrefixes.Any(catalog.StartsWith))
                 {
-                    Notify.Chat($"This seed was made with an incompatible apworld (catalog {catalog ?? "missing"}); update the mod or the apworld.");
+                    Report($"This seed was made with an incompatible apworld (catalog {catalog ?? "missing"}); update the mod or the apworld.");
                     return false;
                 }
                 _goalSurvivorWins = Convert.ToInt32(slotData["goal_survivor_wins"]);
@@ -314,7 +360,7 @@ namespace ROR2Challenges.Connection
             }
             catch (Exception e)
             {
-                Notify.Chat("Could not read the seed's slot data; see the log.");
+                Report("Could not read the seed's slot data; see the log.");
                 Log.Error(e);
                 return false;
             }

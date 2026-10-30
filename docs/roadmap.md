@@ -329,7 +329,10 @@ as sub-milestones like M10.
       Archipelago locations have no description. Needs a new seed.
 - [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and
       mark challenges that aren't in the seed.
-- [ ] **Connect panel** in the menu instead of console commands (left over from M3).
+- [x] **Connect panel** (2026-10-29): on the title screen (bottom right) with an Archipelago
+      profile signed in: Server, Slot, optional Password; Connect, Reconnect (the profile's slot on
+      its last server) and Disconnect, a status line and the last attempt's result. Logging in no
+      longer blocks the game (background thread).
 - [x] **DeathLink** (2026-10-27, option `death_link`): a run that ends on a Defeat screen sends a
       death (with the killer and stage as the cause); a revive, a win or N'kuhana's sacrifice
       sends nothing. A received death kills you at once, with a death quote naming who you

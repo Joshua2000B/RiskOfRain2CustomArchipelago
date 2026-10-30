@@ -237,8 +237,18 @@ means non-host players would also need to be on profiles named `Archipelago`.
 
 ## UI
 
-- **Connecting:** console commands (`ap_connect <server> <slot> [password]`, `ap_reconnect`,
-  `ap_disconnect`). A connect panel in the menu is planned for M12.
+- **Connecting:** the connect panel (`UI/ConnectPanel`, M12) at the bottom right of the title
+  screen, only with an Archipelago profile signed in: Server (host:port), Slot and an optional
+  Password, starting from the profile's last server and slot; Connect (or Enter in a field), Reconnect
+  (the profile's own slot on its last server, like `ap_reconnect`) and Disconnect. A status line
+  says whether you're connected; the last attempt's result (`ApConnection.ConnectFinished`: refused,
+  wrong seed for this profile, profile not blank, old apworld, ...) shows under the buttons. Logging
+  in runs on a background thread, so a server that doesn't answer doesn't freeze the game. RoR2 runs
+  several `MPEventSystem`s and swaps `EventSystem.current` between them, which leaves a plain
+  `TMP_InputField` without focus (keys go to menu navigation); the panel handles clicks itself and,
+  like the game's console, keeps the focused field selected in player 1's event system every frame.
+  The console commands (`ap_connect <server> <slot> [password]`, `ap_reconnect`, `ap_disconnect`)
+  still work.
 - **Archipelago log** (`UI/ApLog`, M12): a panel of its own at the right edge, in the menus and
   in runs (a `ScreenSpaceOverlay` canvas built in code, with the game's font). Closed, it shows
   each new line for 10 seconds, like the chat; opened with F6 (config `UI.LogKey`) or `ap_log`,
