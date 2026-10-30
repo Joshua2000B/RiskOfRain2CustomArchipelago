@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATEGORIES = ["general", "survivor_unlocks", "skills", "skins", "artifacts"]
 KILLS = ["normal_monsters", "normal_bosses", "special_monsters", "special_bosses", "elites"]
 ENDINGS = ["mithrix", "obliteration", "twisted_scavenger", "voidling", "false_son", "solus_heart", "nkuhana"]
-TAGS = ["online", "monsoon", "long_run", "luck"]
+TAGS = ["online", "monsoon", "long_run", "luck", "dying"]
 
 
 def random_options(r: random.Random) -> dict:

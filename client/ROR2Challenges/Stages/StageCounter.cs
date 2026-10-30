@@ -1,3 +1,5 @@
+using System;
+using MonoMod.RuntimeDetour;
 using RoR2;
 using ROR2Challenges.Safety;
 using UnityEngine.Networking;
@@ -17,6 +19,9 @@ namespace ROR2Challenges.Stages
     ///
     /// Difficulty still grows with every stage cleared: the held-back stages are added back for the
     /// difficulty calculation (server side).
+    ///
+    /// The game drops you in by pod while no stage has been cleared, so with the counter held at 0 every
+    /// loop-back to a stage 1 would use it. The pod is kept for the run's first stage only.
     /// </summary>
     internal static class StageCounter
     {
@@ -28,6 +33,11 @@ namespace ROR2Challenges.Stages
 
         private static bool _blockNext;
 
+        /// <summary>Stages started this run (any machine; hidden realms count too).</summary>
+        private static int _stagesStarted;
+
+        private static Hook _podHook;
+
         internal static int Held => _held;
 
         internal static void Install()
@@ -37,10 +47,21 @@ namespace ROR2Challenges.Stages
                 _loopStart = 0;
                 _held = 0;
                 _blockNext = false;
+                _stagesStarted = 0;
                 run.modifyAdvanceStage += ModifyAdvanceStage;
             };
             On.RoR2.Run.AdvanceStage += Run_AdvanceStage;
             On.RoR2.Run.RecalculateDifficultyCoefficentInternal += Run_RecalculateDifficultyCoefficentInternal;
+            // Stage.usePod reads spawnWithPod when the Stage is created, before it starts.
+            Stage.onStageStartGlobal += _ => _stagesStarted++;
+            // MMHOOK has no property hooks. Kept alive by the static field.
+            _podHook = new Hook(typeof(Run).GetProperty(nameof(Run.spawnWithPod)).GetGetMethod(),
+                new Func<Func<Run, bool>, Run, bool>(Run_get_spawnWithPod));
+        }
+
+        private static bool Run_get_spawnWithPod(Func<Run, bool> orig, Run self)
+        {
+            return orig(self) && (_stagesStarted == 0 || !ProfileGuard.IsActive);
         }
 
         private static void Run_AdvanceStage(On.RoR2.Run.orig_AdvanceStage orig, Run self, SceneDef nextScene)

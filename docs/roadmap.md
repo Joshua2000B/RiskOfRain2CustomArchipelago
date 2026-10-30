@@ -358,6 +358,10 @@ as sub-milestones like M10.
       (it also replaces `after 5 stages`). The early loop-back could also land on Disturbed Impact
       or Viscous Falls before any loop (seen in the automated test); loop-only variants now wait
       for 4 stages cleared, as in the game's own lists. New dev command `ap_stage`.
+- [x] Drop pod on the run's first stage only (2026-10-29, playtest): the game uses it while no stage
+      is cleared, so with the counter held at 0 every loop-back to a stage 1 used it.
+- [x] `dying` challenge tag, excluded by default (2026-10-29): Learning Process, I Love Dying! and
+      Warm For Life (5, 20 and 3 burning deaths). Seeker: Enlightenment isn't one: it's her revive.
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
 
 ## M13: Polish and release

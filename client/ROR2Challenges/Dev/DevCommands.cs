@@ -42,7 +42,7 @@ namespace ROR2Challenges.Dev
                       $"  dev-blocked scenes: {string.Join(", ", store.DevBlockedScenes)}");
         }
 
-        [ConCommand(commandName = "ap_stage", flags = ConVarFlags.None, helpText = "Archipelago Challenges: show the stage, its tier and the stage counter.")]
+        [ConCommand(commandName = "ap_stage", flags = ConVarFlags.None, helpText = "Archipelago Challenges: show the stage, its tier, the stage counter and whether it used the drop pod.")]
         private static void CCStage(ConCommandArgs args)
         {
             if (!RequireActive()) return;
@@ -55,7 +55,8 @@ namespace ROR2Challenges.Dev
             var scene = SceneCatalog.mostRecentSceneDef;
             Debug.Log($"[AP] Stage {(scene ? scene.cachedName : "?")} (tier {Stages.StageTierGate.TierOf(scene)}): {run.stageClearCount} stage(s) cleared, " +
                       $"{Stages.StageCounter.Held} held back (difficulty counts them), loop {run.loopClearCount}; " +
-                      $"difficulty coefficient {run.difficultyCoefficient:0.00}; next stage {(run.nextStageScene ? run.nextStageScene.cachedName : "none")}.");
+                      $"difficulty coefficient {run.difficultyCoefficient:0.00}; next stage {(run.nextStageScene ? run.nextStageScene.cachedName : "none")}; " +
+                      $"drop pod {(Stage.instance && Stage.instance.usePod ? "yes" : "no")}.");
         }
 
         [ConCommand(commandName = "ap_survivors",flags = ConVarFlags.None, helpText = "Archipelago Challenges: list which survivors are unlocked.")]

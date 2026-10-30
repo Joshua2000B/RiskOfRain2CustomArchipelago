@@ -101,7 +101,7 @@ A default base-game seed has 162 checks; with all four DLCs, 259 (2026-10-27).
 |---|---|
 | DLC toggles | Leave out challenges whose tracker or reward belongs to a disabled expansion. The client warns at run start if the run's expansions differ from the seed's or you don't own one, because `BaseAchievement.Grant()` silently does nothing without the DLC entitlement. |
 | `challenge_categories` (OptionSet: `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts`) | Which challenge kinds become locations. Default: everything except `skins`, since skin challenges are mostly per-survivor Monsoon wins and very long. |
-| `excluded_challenge_tags` (OptionSet) | Leave out challenges with these tags (from `data/logic.txt`): `online` (Prismatic Trials need the weekly online mode), `monsoon`, `long_run` (20 stages in one run, and similar), `luck`. Default: `{online}`. |
+| `excluded_challenge_tags` (OptionSet) | Leave out challenges with these tags (from `data/logic.txt`): `online` (Prismatic Trials need the weekly online mode), `monsoon`, `long_run` (20 stages in one run, and similar), `luck`, `dying` (dying over and over: 5, 20 or 3 burning deaths over many runs). Default: `{online, dying}`. |
 | `grind_challenges` (Choice: `normal`, `no_progression`, `remove`) | Challenges tagged `grind` (lifetime totals: 3000 kills, 500 elites, 30 drones, 30 stages career, $30,480 gold, 20 deaths). `no_progression` marks them `EXCLUDED` (filler only) instead of removing them. Default: `no_progression`. |
 
 The fresh AP profile starts all lifetime stats at zero (see [client design](client-mod.md)),
@@ -207,7 +207,7 @@ Survivor wins in detail:
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
 | `challenge_categories` | OptionSet `general`, `survivor_unlocks`, `skills`, `skins`, `artifacts` | all except `skins` |
-| `excluded_challenge_tags` | OptionSet `online`, `monsoon`, `long_run`, `luck` | `{online}` |
+| `excluded_challenge_tags` | OptionSet `online`, `monsoon`, `long_run`, `luck`, `dying` | `{online, dying}` |
 | `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
 | `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses`, `elites` | all |
 | `skins` | Choice `fill` / `start_with_all` | `start_with_all` (since M10b, to leave room for traps) |

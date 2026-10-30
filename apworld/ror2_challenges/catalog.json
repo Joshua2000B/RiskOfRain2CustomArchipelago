@@ -9957,6 +9957,7 @@
    "category": "general",
    "expansions": [],
    "tags": [
+    "dying",
     "grind"
    ]
   },
@@ -10174,6 +10175,7 @@
    "category": "general",
    "expansions": [],
    "tags": [
+    "dying",
     "grind"
    ]
   },
@@ -10593,6 +10595,7 @@
    "category": "general",
    "expansions": [],
    "tags": [
+    "dying",
     "grind"
    ]
   },
@@ -33420,26 +33423,6 @@
       [
        "item",
        "Interactable: Shrine of Compulsion"
-      ],
-      [
-       "env",
-       "foggyswamp"
-      ],
-      [
-       "env",
-       "solutionalhaunt"
-      ],
-      [
-       "env",
-       "mire"
-      ],
-      [
-       "env",
-       "arena"
-      ],
-      [
-       "env",
-       "meridian"
       ]
      ]
     ],

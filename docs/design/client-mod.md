@@ -195,6 +195,7 @@ license note in [research](../research/existing-ror2-archipelago.md)), keyed by
 | `SceneExitController.Begin` | Final safety net: redirect if the destination is locked |
 | `Run.AdvanceStage` + `Run.modifyAdvanceStage` (`Stages/StageCounter.cs`) | The stage counter only goes up along the normal path: a clear counts only if the stage you land on (the one after a hidden realm) allows it (loop start + its tier − 1). So an early loop-back holds the counter, which never goes down: it stops at the highest tier reached − 1 until a tier-5 stage is left (a real loop). Hidden realms keep the game's rule (entering counts, leaving doesn't) |
 | `Run.RecalculateDifficultyCoefficentInternal` | The held-back stages still count for difficulty (server side) |
+| `Run.spawnWithPod` getter (MonoMod `Hook`; MMHOOK has no property hooks) | The drop pod only on the run's first stage: the game uses it while no stage is cleared, which a held counter would repeat on every loop-back to a stage 1 |
 
 `environment_shuffle: false` turns the whole component off.
 

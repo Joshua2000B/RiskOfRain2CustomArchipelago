@@ -126,11 +126,12 @@ class ExcludedChallengeTags(OptionSet):
     """
     Remove challenges with these tags.
     online: needs the online Prismatic Trials. monsoon: needs Monsoon difficulty. long_run: needs a very
-    long single run. luck: mostly up to chance.
+    long single run. luck: mostly up to chance. dying: needs dying over and over (5, 20 or 3 burning
+    deaths over many runs).
     """
     display_name = "Excluded Challenge Tags"
-    valid_keys = ["online", "monsoon", "long_run", "luck"]
-    default = frozenset(["online"])
+    valid_keys = ["online", "monsoon", "long_run", "luck", "dying"]
+    default = frozenset(["online", "dying"])
 
 
 class GrindChallenges(Choice):

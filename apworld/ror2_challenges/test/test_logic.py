@@ -20,6 +20,11 @@ class TestDefaults(RoR2ChallengesTestBase):
         self.collect_by_name(["Environment: Abandoned Aqueduct"])
         self.assertTrue(self.can_reach_location("Death Do Us Part"))
 
+    def test_no_dying_challenges(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertNotIn("I Love Dying!", names)
+        self.assertNotIn("Learning Process", names)
+
     def test_mithrix_needs_the_route_to_commencement(self) -> None:
         tiers = ["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
                  "Environment: Abyssal Depths", "Environment: Sky Meadow"]
@@ -77,6 +82,19 @@ class TestNoKillChecks(RoR2ChallengesTestBase):
 
     def test_no_kill_locations(self) -> None:
         self.assertFalse(any(location.name.startswith("Defeat ") for location in self.multiworld.get_locations(self.player)))
+
+
+class TestDyingChallenges(RoR2ChallengesTestBase):
+    options = {"excluded_challenge_tags": ["online"]}
+
+    def test_dying_challenges_only_when_asked(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertIn("I Love Dying!", names)
+        self.assertIn("Learning Process", names)
+
+    def test_dying_tags(self) -> None:
+        dying = {location["name"] for location in CATALOG["locations"] if "dying" in location["tags"]}
+        self.assertEqual(dying, {"I Love Dying!", "Learning Process", "Warm For Life"})
 
 
 class TestNoEnvironmentShuffle(RoR2ChallengesTestBase):

@@ -53,6 +53,7 @@
 # ---------------------------------------------------------------------------------------------------
 #   monsoon       needs Monsoon or harder; excluded_challenge_tags, or a forced difficulty below Monsoon
 #   luck          mostly up to chance; excluded_challenge_tags
+#   dying         needs dying over and over; excluded_challenge_tags (excluded by default)
 #   long_run      needs a very long single run; excluded_challenge_tags
 #   online        needs the online Prismatic Trials; excluded_challenge_tags (excluded by default)
 #   grind         lifetime totals over many runs; grind_challenges (normal / no_progression / remove)
@@ -381,7 +382,7 @@ requires: Wetland Aspect
 
 === I Love Dying! ===
 requires: -
-tags: [grind]
+tags: [grind, dying]
 
 === Keyed Up ===
 requires: -
@@ -393,7 +394,7 @@ requires: Prime Meridian
 
 === Learning Process ===
 requires: -
-tags: [grind]
+tags: [grind, dying]
 
 === Macho ===
 requires: -
@@ -461,7 +462,7 @@ tags: [long_run]
 
 === Warm For Life ===
 requires: -
-tags: [grind]
+tags: [grind, dying]
 
 === Warmonger ===
 # hand-written logic
@@ -3956,7 +3957,7 @@ spawns: (any one of)
 === Use Shrine of Descent ===
 # placed by hand, not from spawn tables
 # needs Hallowed Concepts
-requires: Shrine of Descent AND (Winnowings OR Ancient Sepulcher OR Shrine of Compulsion OR Wetland Aspect OR Solutional Haunt OR Tenebrous Quagmire OR Void Fields OR Prime Meridian)
+requires: Shrine of Descent AND (Winnowings OR Ancient Sepulcher OR Shrine of Compulsion)
 
 === Use Shrine of Order ===
 requires: Shrine of Order
