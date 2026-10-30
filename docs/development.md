@@ -69,6 +69,7 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dump` | Write the game data dump |
 | `ap_envs` | List unlocked and locked environments |
 | `ap_interactables` | Interactable shuffle: unlocked, locked and used kinds, interactables seen that aren't shuffled, and what's in the current stage |
+| `ap_tracker` / `ap_tracker pin [on\|off]` | What you can check right now (the TAB tracker's list); `pin` keeps the panel open without TAB |
 | `ap_stage` | The stage, its tier, the stage counter (and how many clears it held back), the difficulty coefficient, the next stage and whether the stage used the drop pod |
 | `ap_survivors` | List which survivors are unlocked, and which are Archipelago items in this seed |
 | `ap_connect <host:port> <slot> [password]` | Connect to an Archipelago server (binds a blank profile to the seed on first connect) |

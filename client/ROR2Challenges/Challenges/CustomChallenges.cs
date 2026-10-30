@@ -277,11 +277,17 @@ namespace ROR2Challenges.Challenges
             foreach (var pair in store.CustomChallenges.OrderBy(p => p.Value.Name))
             {
                 var done = store.CompletedCustom.Contains(pair.Key);
-                RunCounts.TryGetValue(pair.Key, out var count);
-                var progress = done ? "" : pair.Value.Type == "run_kills" || pair.Value.Type == "run_interactions"
-                    ? $" ({count}/{pair.Value.Count} this run)" : SkillTrackers.Progress(pair.Key, pair.Value);
+                var progress = done ? "" : ProgressText(pair.Key, pair.Value);
                 yield return $"{(done ? "[x]" : "[ ]")} {pair.Value.Name}: {pair.Value.Description}{progress}";
             }
+        }
+
+        /// <summary>Progress text, e.g. " (3/10 this run)", or "" when it doesn't count up.</summary>
+        internal static string ProgressText(string key, CustomChallengeSpec spec)
+        {
+            if (spec.Type != "run_kills" && spec.Type != "run_interactions") return SkillTrackers.Progress(key, spec);
+            RunCounts.TryGetValue(key, out var count);
+            return $" ({count}/{spec.Count} this run)";
         }
     }
 }

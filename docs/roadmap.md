@@ -318,8 +318,15 @@ as sub-milestones like M10.
       Universal Tracker shows the locations in logic from the real logic. A PopTracker pack was
       considered and dropped: RoR2 has no map to pin locations on, and it would need a second copy
       of the logic in Lua. Works for seeds generated from now on.
-- [ ] **Location tracker in the game**: a UI of the checks that are in logic right now (and maybe
-      the rest), so you know what to go for without a second window.
+- [x] **Location tracker in the game** (2026-10-29): hold TAB and a panel lists the checks you can
+      do at this moment, not everything in logic: "This stage" (kills, interactables and
+      challenges of the environment you're on; special bosses on their stage) and "This run" (the
+      rest, for the survivor you're playing), each challenge with its description and, where it
+      counts up, its progress ("7/20"). Slot data `tracker` carries the seed's simplified logic;
+      the client evaluates it against the moment (survivor, stage, stages cleared, items
+      received). New `run` group tag (Can Win, Halcyon Seed): looked for over the run, not on the
+      stage. Universal Tracker stays for "what's in logic"; it can't show requirements, since
+      Archipelago locations have no description. Needs a new seed.
 - [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and
       mark challenges that aren't in the seed.
 - [ ] **Connect panel** in the menu instead of console commands (left over from M3).

@@ -44,6 +44,18 @@ namespace ROR2Challenges.Connection
 
         internal static bool IsConnected => _session != null && _session.Socket.Connected;
 
+        /// <summary>The seed's locations: key ("ach:KillEliteMonster") -> id.</summary>
+        internal static IReadOnlyDictionary<string, long> LocationIds => _locationIds;
+
+        internal static HashSet<long> CheckedLocationIds() =>
+            IsConnected ? new HashSet<long>(_session.Locations.AllLocationsChecked) : new HashSet<long>();
+
+        internal static HashSet<long> ReceivedItemIds() =>
+            IsConnected ? new HashSet<long>(_session.Items.AllItemsReceived.Select(item => item.ItemId)) : new HashSet<long>();
+
+        /// <summary>A location's name in the multiworld, or null.</summary>
+        internal static string LocationName(long id) => IsConnected ? _session.Locations.GetLocationNameFromId(id, GameName) : null;
+
         internal static string Describe() =>
             IsConnected
                 ? $"connected to {ProgressStore.For(ProfileGuard.ActiveProfile).LastServer} as {_session.Players.GetPlayerName(_session.ConnectionInfo.Slot)}" +
@@ -292,6 +304,11 @@ namespace ROR2Challenges.Connection
                     .ToDictionary(p => p.Name, p => p.Value.ToObject<CustomChallengeSpec>()));
                 _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());
                 _itemPayloads = ((JObject)slotData["items"]).Properties().ToDictionary(p => long.Parse(p.Name), p => p.Value.Value<string>());
+                UI.TrackerPanel.Configure(slotData.TryGetValue("tracker", out var tracker) && tracker is JObject trackerData
+                        ? Tracker.TrackerLogic.Parse(trackerData) : null,
+                    slotData.TryGetValue("environment_scenes", out var trackerScenes)
+                        ? ((JObject)trackerScenes).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
+                        : new Dictionary<string, string>());
                 Log.Info($"Slot data: catalog {catalog}, goal {_goalSurvivorWins} survivor win(s), {_locationIds.Count} locations, {_itemPayloads.Count} item types.");
                 return true;
             }

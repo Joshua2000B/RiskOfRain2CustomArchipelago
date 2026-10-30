@@ -16835,8 +16835,14 @@
       "kill:Mithrix"
      ],
      [
-      "env",
-      "goldshores"
+      "run",
+      [
+       "or",
+       [
+        "env",
+        "goldshores"
+       ]
+      ]
      ],
      [
       "or",
@@ -24754,40 +24760,43 @@
       "ultima"
      ],
      [
-      "or",
+      "run",
       [
-       "and",
+       "or",
        [
-        "or",
+        "and",
         [
-         "loc",
-         "use:LargeChest"
-        ],
-        [
-         "and",
+         "or",
          [
           "loc",
-          "use:MultishopCommon"
+          "use:LargeChest"
+         ],
+         [
+          "and",
+          [
+           "loc",
+           "use:MultishopCommon"
+          ],
+          [
+           "loc",
+           "use:MultishopUncommon"
+          ]
+         ]
+        ],
+        [
+         "loc",
+         "use:LegendaryChest"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:MultishopEquipment"
          ],
          [
           "loc",
-          "use:MultishopUncommon"
+          "use:EquipmentBarrel"
          ]
-        ]
-       ],
-       [
-        "loc",
-        "use:LegendaryChest"
-       ],
-       [
-        "or",
-        [
-         "loc",
-         "use:MultishopEquipment"
-        ],
-        [
-         "loc",
-         "use:EquipmentBarrel"
         ]
        ]
       ]
@@ -24803,40 +24812,43 @@
       "meridian"
      ],
      [
-      "or",
+      "run",
       [
-       "and",
+       "or",
        [
-        "or",
+        "and",
         [
-         "loc",
-         "use:LargeChest"
-        ],
-        [
-         "and",
+         "or",
          [
           "loc",
-          "use:MultishopCommon"
+          "use:LargeChest"
+         ],
+         [
+          "and",
+          [
+           "loc",
+           "use:MultishopCommon"
+          ],
+          [
+           "loc",
+           "use:MultishopUncommon"
+          ]
+         ]
+        ],
+        [
+         "loc",
+         "use:LegendaryChest"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:MultishopEquipment"
          ],
          [
           "loc",
-          "use:MultishopUncommon"
+          "use:EquipmentBarrel"
          ]
-        ]
-       ],
-       [
-        "loc",
-        "use:LegendaryChest"
-       ],
-       [
-        "or",
-        [
-         "loc",
-         "use:MultishopEquipment"
-        ],
-        [
-         "loc",
-         "use:EquipmentBarrel"
         ]
        ]
       ]
@@ -24852,40 +24864,43 @@
       "moon2"
      ],
      [
-      "or",
+      "run",
       [
-       "and",
+       "or",
        [
-        "or",
+        "and",
         [
-         "loc",
-         "use:LargeChest"
-        ],
-        [
-         "and",
+         "or",
          [
           "loc",
-          "use:MultishopCommon"
+          "use:LargeChest"
+         ],
+         [
+          "and",
+          [
+           "loc",
+           "use:MultishopCommon"
+          ],
+          [
+           "loc",
+           "use:MultishopUncommon"
+          ]
+         ]
+        ],
+        [
+         "loc",
+         "use:LegendaryChest"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:MultishopEquipment"
          ],
          [
           "loc",
-          "use:MultishopUncommon"
+          "use:EquipmentBarrel"
          ]
-        ]
-       ],
-       [
-        "loc",
-        "use:LegendaryChest"
-       ],
-       [
-        "or",
-        [
-         "loc",
-         "use:MultishopEquipment"
-        ],
-        [
-         "loc",
-         "use:EquipmentBarrel"
         ]
        ]
       ]
@@ -24901,40 +24916,43 @@
       "solusweb"
      ],
      [
-      "or",
+      "run",
       [
-       "and",
+       "or",
        [
-        "or",
+        "and",
         [
-         "loc",
-         "use:LargeChest"
-        ],
-        [
-         "and",
+         "or",
          [
           "loc",
-          "use:MultishopCommon"
+          "use:LargeChest"
+         ],
+         [
+          "and",
+          [
+           "loc",
+           "use:MultishopCommon"
+          ],
+          [
+           "loc",
+           "use:MultishopUncommon"
+          ]
+         ]
+        ],
+        [
+         "loc",
+         "use:LegendaryChest"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:MultishopEquipment"
          ],
          [
           "loc",
-          "use:MultishopUncommon"
+          "use:EquipmentBarrel"
          ]
-        ]
-       ],
-       [
-        "loc",
-        "use:LegendaryChest"
-       ],
-       [
-        "or",
-        [
-         "loc",
-         "use:MultishopEquipment"
-        ],
-        [
-         "loc",
-         "use:EquipmentBarrel"
         ]
        ]
       ]
@@ -24957,40 +24975,43 @@
       "limbo"
      ],
      [
-      "or",
+      "run",
       [
-       "and",
+       "or",
        [
-        "or",
+        "and",
         [
-         "loc",
-         "use:LargeChest"
-        ],
-        [
-         "and",
+         "or",
          [
           "loc",
-          "use:MultishopCommon"
+          "use:LargeChest"
+         ],
+         [
+          "and",
+          [
+           "loc",
+           "use:MultishopCommon"
+          ],
+          [
+           "loc",
+           "use:MultishopUncommon"
+          ]
+         ]
+        ],
+        [
+         "loc",
+         "use:LegendaryChest"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:MultishopEquipment"
          ],
          [
           "loc",
-          "use:MultishopUncommon"
+          "use:EquipmentBarrel"
          ]
-        ]
-       ],
-       [
-        "loc",
-        "use:LegendaryChest"
-       ],
-       [
-        "or",
-        [
-         "loc",
-         "use:MultishopEquipment"
-        ],
-        [
-         "loc",
-         "use:EquipmentBarrel"
         ]
        ]
       ]
@@ -25006,40 +25027,43 @@
       "voidraid"
      ],
      [
-      "or",
+      "run",
       [
-       "and",
+       "or",
        [
-        "or",
+        "and",
         [
-         "loc",
-         "use:LargeChest"
-        ],
-        [
-         "and",
+         "or",
          [
           "loc",
-          "use:MultishopCommon"
+          "use:LargeChest"
+         ],
+         [
+          "and",
+          [
+           "loc",
+           "use:MultishopCommon"
+          ],
+          [
+           "loc",
+           "use:MultishopUncommon"
+          ]
+         ]
+        ],
+        [
+         "loc",
+         "use:LegendaryChest"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:MultishopEquipment"
          ],
          [
           "loc",
-          "use:MultishopUncommon"
+          "use:EquipmentBarrel"
          ]
-        ]
-       ],
-       [
-        "loc",
-        "use:LegendaryChest"
-       ],
-       [
-        "or",
-        [
-         "loc",
-         "use:MultishopEquipment"
-        ],
-        [
-         "loc",
-         "use:EquipmentBarrel"
         ]
        ]
       ]
@@ -34715,40 +34739,43 @@
      "moon2"
     ],
     [
-     "or",
+     "run",
      [
-      "and",
+      "or",
       [
-       "or",
+       "and",
        [
-        "loc",
-        "use:LargeChest"
-       ],
-       [
-        "and",
+        "or",
         [
          "loc",
-         "use:MultishopCommon"
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
+       ],
+       [
+        "loc",
+        "use:LegendaryChest"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
         ],
         [
          "loc",
-         "use:MultishopUncommon"
+         "use:EquipmentBarrel"
         ]
-       ]
-      ],
-      [
-       "loc",
-       "use:LegendaryChest"
-      ],
-      [
-       "or",
-       [
-        "loc",
-        "use:MultishopEquipment"
-       ],
-       [
-        "loc",
-        "use:EquipmentBarrel"
        ]
       ]
      ]
@@ -34761,40 +34788,43 @@
      "mysteryspace"
     ],
     [
-     "or",
+     "run",
      [
-      "and",
+      "or",
       [
-       "or",
+       "and",
        [
-        "loc",
-        "use:LargeChest"
-       ],
-       [
-        "and",
+        "or",
         [
          "loc",
-         "use:MultishopCommon"
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
+       ],
+       [
+        "loc",
+        "use:LegendaryChest"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
         ],
         [
          "loc",
-         "use:MultishopUncommon"
+         "use:EquipmentBarrel"
         ]
-       ]
-      ],
-      [
-       "loc",
-       "use:LegendaryChest"
-      ],
-      [
-       "or",
-       [
-        "loc",
-        "use:MultishopEquipment"
-       ],
-       [
-        "loc",
-        "use:EquipmentBarrel"
        ]
       ]
      ]
@@ -34807,40 +34837,43 @@
      "limbo"
     ],
     [
-     "or",
+     "run",
      [
-      "and",
+      "or",
       [
-       "or",
+       "and",
        [
-        "loc",
-        "use:LargeChest"
-       ],
-       [
-        "and",
+        "or",
         [
          "loc",
-         "use:MultishopCommon"
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
+       ],
+       [
+        "loc",
+        "use:LegendaryChest"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
         ],
         [
          "loc",
-         "use:MultishopUncommon"
+         "use:EquipmentBarrel"
         ]
-       ]
-      ],
-      [
-       "loc",
-       "use:LegendaryChest"
-      ],
-      [
-       "or",
-       [
-        "loc",
-        "use:MultishopEquipment"
-       ],
-       [
-        "loc",
-        "use:EquipmentBarrel"
        ]
       ]
      ]
@@ -34853,40 +34886,43 @@
      "voidraid"
     ],
     [
-     "or",
+     "run",
      [
-      "and",
+      "or",
       [
-       "or",
+       "and",
        [
-        "loc",
-        "use:LargeChest"
-       ],
-       [
-        "and",
+        "or",
         [
          "loc",
-         "use:MultishopCommon"
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
+       ],
+       [
+        "loc",
+        "use:LegendaryChest"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
         ],
         [
          "loc",
-         "use:MultishopUncommon"
+         "use:EquipmentBarrel"
         ]
-       ]
-      ],
-      [
-       "loc",
-       "use:LegendaryChest"
-      ],
-      [
-       "or",
-       [
-        "loc",
-        "use:MultishopEquipment"
-       ],
-       [
-        "loc",
-        "use:EquipmentBarrel"
        ]
       ]
      ]
@@ -34899,40 +34935,43 @@
      "meridian"
     ],
     [
-     "or",
+     "run",
      [
-      "and",
+      "or",
       [
-       "or",
+       "and",
        [
-        "loc",
-        "use:LargeChest"
-       ],
-       [
-        "and",
+        "or",
         [
          "loc",
-         "use:MultishopCommon"
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
+       ],
+       [
+        "loc",
+        "use:LegendaryChest"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
         ],
         [
          "loc",
-         "use:MultishopUncommon"
+         "use:EquipmentBarrel"
         ]
-       ]
-      ],
-      [
-       "loc",
-       "use:LegendaryChest"
-      ],
-      [
-       "or",
-       [
-        "loc",
-        "use:MultishopEquipment"
-       ],
-       [
-        "loc",
-        "use:EquipmentBarrel"
        ]
       ]
      ]
@@ -34945,40 +34984,43 @@
      "solusweb"
     ],
     [
-     "or",
+     "run",
      [
-      "and",
+      "or",
       [
-       "or",
+       "and",
        [
-        "loc",
-        "use:LargeChest"
-       ],
-       [
-        "and",
+        "or",
         [
          "loc",
-         "use:MultishopCommon"
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
+       ],
+       [
+        "loc",
+        "use:LegendaryChest"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
         ],
         [
          "loc",
-         "use:MultishopUncommon"
+         "use:EquipmentBarrel"
         ]
-       ]
-      ],
-      [
-       "loc",
-       "use:LegendaryChest"
-      ],
-      [
-       "or",
-       [
-        "loc",
-        "use:MultishopEquipment"
-       ],
-       [
-        "loc",
-        "use:EquipmentBarrel"
        ]
       ]
      ]
@@ -34991,40 +35033,43 @@
      "champrush"
     ],
     [
-     "or",
+     "run",
      [
-      "and",
+      "or",
       [
-       "or",
+       "and",
        [
-        "loc",
-        "use:LargeChest"
-       ],
-       [
-        "and",
+        "or",
         [
          "loc",
-         "use:MultishopCommon"
+         "use:LargeChest"
+        ],
+        [
+         "and",
+         [
+          "loc",
+          "use:MultishopCommon"
+         ],
+         [
+          "loc",
+          "use:MultishopUncommon"
+         ]
+        ]
+       ],
+       [
+        "loc",
+        "use:LegendaryChest"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:MultishopEquipment"
         ],
         [
          "loc",
-         "use:MultishopUncommon"
+         "use:EquipmentBarrel"
         ]
-       ]
-      ],
-      [
-       "loc",
-       "use:LegendaryChest"
-      ],
-      [
-       "or",
-       [
-        "loc",
-        "use:MultishopEquipment"
-       ],
-       [
-        "loc",
-        "use:EquipmentBarrel"
        ]
       ]
      ]
@@ -35303,9 +35348,12 @@
        "ultima"
       ],
       [
-       "or",
+       "run",
        [
-        "true"
+        "or",
+        [
+         "true"
+        ]
        ]
       ]
      ],
@@ -35319,9 +35367,12 @@
        "meridian"
       ],
       [
-       "or",
+       "run",
        [
-        "true"
+        "or",
+        [
+         "true"
+        ]
        ]
       ]
      ],
@@ -35335,9 +35386,12 @@
        "moon2"
       ],
       [
-       "or",
+       "run",
        [
-        "true"
+        "or",
+        [
+         "true"
+        ]
        ]
       ]
      ],
@@ -35351,9 +35405,12 @@
        "solusweb"
       ],
       [
-       "or",
+       "run",
        [
-        "true"
+        "or",
+        [
+         "true"
+        ]
        ]
       ]
      ],
@@ -35367,9 +35424,12 @@
        "limbo"
       ],
       [
-       "or",
+       "run",
        [
-        "true"
+        "or",
+        [
+         "true"
+        ]
        ]
       ]
      ],
@@ -35383,9 +35443,12 @@
        "voidraid"
       ],
       [
-       "or",
+       "run",
        [
-        "true"
+        "or",
+        [
+         "true"
+        ]
        ]
       ]
      ],
@@ -35401,9 +35464,12 @@
       "moon2"
      ],
      [
-      "or",
+      "run",
       [
-       "true"
+       "or",
+       [
+        "true"
+       ]
       ]
      ]
     ],
@@ -35414,9 +35480,12 @@
       "mysteryspace"
      ],
      [
-      "or",
+      "run",
       [
-       "true"
+       "or",
+       [
+        "true"
+       ]
       ]
      ]
     ],
@@ -35427,9 +35496,12 @@
       "limbo"
      ],
      [
-      "or",
+      "run",
       [
-       "true"
+       "or",
+       [
+        "true"
+       ]
       ]
      ]
     ],
@@ -35440,9 +35512,12 @@
       "voidraid"
      ],
      [
-      "or",
+      "run",
       [
-       "true"
+       "or",
+       [
+        "true"
+       ]
       ]
      ]
     ],
@@ -35453,9 +35528,12 @@
       "meridian"
      ],
      [
-      "or",
+      "run",
       [
-       "true"
+       "or",
+       [
+        "true"
+       ]
       ]
      ]
     ],
@@ -35466,9 +35544,12 @@
       "solusweb"
      ],
      [
-      "or",
+      "run",
       [
-       "true"
+       "or",
+       [
+        "true"
+       ]
       ]
      ]
     ],
@@ -35479,9 +35560,12 @@
       "champrush"
      ],
      [
-      "or",
+      "run",
       [
-       "true"
+       "or",
+       [
+        "true"
+       ]
       ]
      ]
     ]

@@ -103,6 +103,8 @@ class Logic:
             return self.location_possible(node[1])
         if kind == "tier":
             return self.possible(node[3], envs)
+        if kind == "run":
+            return self.possible(node[1], envs)
         if kind == "ending":
             return node[1] in self.world.endings and self.possible(self.logic["endings"][node[1]], envs)
         if kind in ("any_ending", "accepted_ending"):
@@ -196,6 +198,8 @@ class Logic:
             return self.place_rule(node)
         if kind == "loc":
             return self.location_rule(node[1])
+        if kind == "run":
+            return self.rule(node[1], scene)
         if kind == "tier":
             low, high, inner = node[1], node[2], node[3]
             if inner[0] == "env":
@@ -274,6 +278,8 @@ class Logic:
             return any(self.free(child) for child in node[1:])
         if kind == "count":
             return sum(self.free(child) for child in node[2:]) >= node[1]
+        if kind == "run":
+            return self.free(node[1])
         return False
 
     def referenced_items(self, node: list[Any], seen: set[str] | None = None) -> set[str]:
@@ -291,6 +297,8 @@ class Logic:
             children = node[2:]
         elif kind == "tier":
             children = [node[3]]
+        elif kind == "run":
+            children = [node[1]]
         elif kind == "loc":
             if node[1] in seen:
                 return set()
@@ -305,3 +313,133 @@ class Logic:
         for child in children:
             result |= self.referenced_items(child, seen)
         return result
+
+    # ------------------------------------------------------------------ in-game tracker
+
+    def tracker_data(self, keys: list[str]) -> dict[str, Any]:
+        """
+        This seed's logic for the client's tracker (slot data "tracker"), simplified: items the seed
+        doesn't randomize are true, what can't happen is false, DLC conditions are resolved. Node shapes:
+        ["true"], ["false"], ["and", ...], ["or", ...], ["count", n, ...], ["item", id],
+        ["survivor", body, item id or 0], ["env", scene], ["place", scene, min stages cleared],
+        ["stage", n], ["loop"], ["run", node], ["loc", key] (in "refs"), ["ending", id] (in "endings").
+        "locations" holds each location's whole block (requires and one of its spawns), "refs" the same for
+        the locations they refer to; "environments" each environment's way in, its Environment item
+        included; "tiers" each environment's tier in this seed (none for hidden realms); "floating" the
+        ones that don't lead on to the next tier (Conduit Canyon, ...).
+        """
+        refs: dict[str, Any] = {}
+        endings: dict[str, Any] = {}
+        pending: list[str] = []
+
+        def block(key: str) -> list[Any]:
+            entry = self.logic["locations"][key]
+            spawns = entry["spawns"]
+            spawn_node = ["true"] if spawns is None else ["or", *spawns]
+            return simplify(["and", export(entry["requires"]), export(spawn_node)])
+
+        def export(node: list[Any], scene: str | None = None) -> list[Any]:
+            kind = node[0]
+            if kind == "true":
+                return ["true"]
+            if kind in ("and", "or"):
+                return simplify([kind, *(export(child, scene) for child in node[1:])])
+            if kind == "count":
+                return simplify(["count", node[1], *(export(child, scene) for child in node[2:])])
+            if kind == "item":
+                if not self.item_exists(node[1]):
+                    return ["false"]
+                return ["item", self.items[node[1]]["id"]] if self.item_randomized(node[1]) else ["true"]
+            if kind == "survivor":
+                survivor = self.world.survivors.get(node[1])
+                if survivor is None:
+                    return ["false"]
+                free = survivor["unlockable"] is None and not self.world.random_starter
+                item = next(i for i in self.items.values() if i["kind"] == "survivor" and i["survivor"] == node[1])
+                return ["survivor", survivor["body"], 0 if free else item["id"]]
+            if kind == "env":
+                return ["env", node[1]] if node[1] in self.env_scenes else ["false"]
+            if kind == "place":
+                return ["place", node[1], node[2]] if self.place_viable(node) else ["false"]
+            if kind == "stage":
+                return ["stage", node[1]] if node[1] > 0 else ["true"]
+            if kind == "prev_tier":
+                tier = self.world.tiers.get(scene) if scene else None
+                return ["stage", tier - 1] if tier and tier > 1 else ["true"]
+            if kind == "loop":
+                return ["loop"]
+            if kind == "run":
+                inner = export(node[1], scene)
+                return inner if inner in (["true"], ["false"]) else ["run", inner]
+            if kind == "loc":
+                if not self.location_possible(node[1]):
+                    return ["false"]
+                if node[1] not in refs:
+                    refs[node[1]] = None
+                    pending.append(node[1])
+                return ["loc", node[1]]
+            if kind == "tier":
+                low, high, inner = node[1], node[2], node[3]
+                if inner[0] == "env":
+                    tier = self.world.tiers.get(inner[1])
+                    return export(inner) if tier is not None and low <= tier <= high else ["false"]
+                entry = self.logic["locations"][inner[1]]
+                spawns = [s for s in entry["spawns"] or [] if s[0] == "place"
+                          and self.world.tiers.get(s[1]) is not None and low <= self.world.tiers[s[1]] <= high]
+                return simplify(["and", export(entry["requires"]), export(["or", *spawns])])
+            if kind == "ending":
+                return export_ending(node[1])
+            if kind == "any_ending":
+                return simplify(["or", *(export_ending(e) for e in self.world.endings)])
+            if kind == "accepted_ending":
+                return simplify(["or", *(export_ending(e) for e in self.world.accepted_endings)])
+            if kind == "void_camp":
+                return export(["item", self.world.interactable_item("VoidSeed")]) if self.possible(node) else ["false"]
+            raise ValueError(f"unknown logic node {node!r}")
+
+        def export_ending(ending_id: str) -> list[Any]:
+            if ending_id not in self.world.endings:
+                return ["false"]
+            if ending_id not in endings:
+                endings[ending_id] = None
+                endings[ending_id] = export(self.logic["endings"][ending_id])
+            return ["ending", ending_id]
+
+        locations = {key: block(key) for key in keys}
+        while pending:
+            key = pending.pop()
+            refs[key] = block(key)
+        environments = {}
+        for scene, env in self.world.environments.items():
+            way_in = export(self.logic["environments"][scene], scene)
+            if self.world.options.environment_shuffle:
+                way_in = simplify(["and", export(["item", env["item"]]), way_in])
+            environments[scene] = way_in
+        return {"locations": locations, "refs": refs, "endings": endings, "environments": environments,
+                "tiers": {scene: tier for scene, tier in sorted(self.world.tiers.items())
+                          if tier and scene in self.world.environments},
+                "floating": sorted(scene for scene, env in self.world.environments.items() if env["floating"])}
+
+
+def simplify(node: list[Any]) -> list[Any]:
+    """Folds true and false out of and / or / count."""
+    kind = node[0]
+    if kind in ("and", "or"):
+        unit, zero = (["true"], ["false"]) if kind == "and" else (["false"], ["true"])
+        children = [child for child in node[1:] if child != unit]
+        if zero in children:
+            return zero
+        if not children:
+            return unit
+        return children[0] if len(children) == 1 else [kind, *children]
+    if kind == "count":
+        needed = node[1]
+        children = [child for child in node[2:] if child != ["false"]]
+        needed -= sum(1 for child in children if child == ["true"])
+        children = [child for child in children if child != ["true"]]
+        if needed <= 0:
+            return ["true"]
+        if len(children) < needed:
+            return ["false"]
+        return ["count", needed, *children]
+    return node

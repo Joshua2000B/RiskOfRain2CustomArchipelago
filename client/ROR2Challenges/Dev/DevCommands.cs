@@ -160,6 +160,20 @@ namespace ROR2Challenges.Dev
                 Notify.Chat($"Test line {i}: <color=#ee00ee>Bob</color> sent <color=#af99ef>Hookshot</color> to <color=#ee00ee>Tester</color> (<color=#00ff7f>Lake Hylia</color>)");
         }
 
+        [ConCommand(commandName = "ap_tracker", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges: list what you can check right now (the TAB tracker). ap_tracker pin [on|off] keeps the panel open (dev).")]
+        private static void CCTracker(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count > 0 && args.GetArgString(0) == "pin")
+            {
+                UI.TrackerPanel.Pinned = args.Count > 1 ? args.GetArgString(1) == "on" : !UI.TrackerPanel.Pinned;
+                Debug.Log($"[AP] Tracker pinned: {UI.TrackerPanel.Pinned}.");
+                return;
+            }
+            Debug.Log("[AP] Tracker:\n" + string.Join("\n", UI.TrackerPanel.Describe()));
+        }
+
         [ConCommand(commandName = "ap_dev_glitch", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): glitch the goal objectives as in the Solus Wing's last phase, or stop. ap_dev_glitch [on|off]")]
         private static void CCDevGlitch(ConCommandArgs args)

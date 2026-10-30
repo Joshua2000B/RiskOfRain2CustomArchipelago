@@ -61,6 +61,8 @@
 #   experimental  Alloyed Collective / Hallowed Concepts logic guessed from game code (to clear)
 #   custom        a challenge made for this mod (automatic)
 #   split         a per-variant visit check (automatic, only with split_variants)
+#   run           (groups) holds over the whole run: the in-game tracker doesn't look for it on the
+#                 stage you're on (Can Win: the chests that built your items needn't be on Commencement)
 # New tags are fine: informational ones need nothing; ones that should drive an option need a code change.
 
 
@@ -74,6 +76,12 @@
 # without interactable shuffle. Hard: normal chests only, which interactable shuffle never locks.
 requires: (Open Large Chest OR (Use Multishop Terminal (Common) AND Use Multishop Terminal (Uncommon))) AND Open Legendary Chest AND (Use Multishop Terminal (Equipment) OR Open Equipment Barrel)
 requires (hard): -
+tags: [run]
+
+=== Define: Halcyon Seed ===
+# Aurelionite's Halcyon Seed (the Golden Gal ally), from Gilded Coast earlier in the run.
+requires: Gilded Coast
+tags: [run]
 
 === Define: Any Drone ===
 # The Triple Drone Shop sells common and uncommon drones (not the Equipment Drone).
@@ -712,7 +720,7 @@ requires: Survivor: Engineer
 === False Son: Family Bonding ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Survivor: False Son AND Kill: Mithrix AND Gilded Coast AND (Skill: False Son - Lunar Spikes OR Skill: False Son - Lunar Stakes)
+requires: Survivor: False Son AND Kill: Mithrix AND Halcyon Seed AND (Skill: False Son - Lunar Spikes OR Skill: False Son - Lunar Stakes)
 
 === False Son: Protein Heavy Diet ===
 # needs Seekers of the Storm

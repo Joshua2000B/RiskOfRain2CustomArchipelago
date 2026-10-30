@@ -250,6 +250,24 @@ means non-host players would also need to be on profiles named `Archipelago`.
   them, chat, server notices, goals and releases; `All` adds everyone's items and joins. Checks
   have no line of their own any more: the server's "found"/"sent" line names the location.
   Server messages also go to the BepInEx log as `Server: ...`.
+- **Tracker** (`UI/TrackerPanel`, `Tracker/`, M12): while the scoreboard is open (TAB), a panel
+  at the left edge lists the unchecked locations you can do **at this moment**, not everything in
+  logic: "This stage" (kills, interactables and challenges tied to the environment you're on) and
+  "This run" (the rest, for the survivor you're playing). `TrackerLogic` evaluates slot data
+  `tracker` (the seed's logic, simplified by the apworld) in two modes. A location's own terms are
+  about now: the survivor is the one you play, an environment or spawn place is the stage you're on
+  (with its stages cleared, counted for real). Stage N, Loop, endings, `run` groups (Can Win) and
+  counts (things gathered over a run, e.g. three portals) are about what logic reaches with the
+  items received so far. So Defeat Mithrix shows on Commencement only, Death Do Us Part on
+  Abandoned Aqueduct as Engineer, REX or Captain, Win as Commando all run as Commando. Skills count
+  when unlocked (not only when equipped). Each row has the challenge's description (the game's, or
+  the custom challenge's) and, where something counts up, its progress
+  (`Tracker/ChallengeProgress`): game challenges the game reports progress for (stat milestones
+  such as I Love Dying!, Logbook entries, ...; the game's fraction times its `statRequirement` or
+  `requirement`, found by reflection) and the mod's own counters. Other game challenges keep their
+  progress in private tracker state and show none. Visits are left out (arriving is the check).
+  Refreshed every second while open; the mouse wheel scrolls. `ap_tracker` prints the list, and
+  `ap_tracker pin` keeps the panel open (unattended tests). Seeds from before the tracker say so.
 - **Goal objectives** (`UI/GoalObjectives`, M12): each enabled goal part is a line in the HUD's
   objective panel (`ObjectivePanelController.collectObjectiveSources`, one source object per part,
   progress from `ApConnection.GoalProgress` every half second), kept below the game's own

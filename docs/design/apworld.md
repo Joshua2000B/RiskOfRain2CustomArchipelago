@@ -342,6 +342,18 @@ there, since logic never looks at them. `test_universal_tracker.py` checks that 
 matches the original: tiers, starting items, locations, and what is in logic at several points
 of collection.
 
+**In-game tracker** (M12, 2026-10-29): slot data `tracker` (`Logic.tracker_data`) holds the
+seed's logic for every location but visits, simplified for the seed: items it doesn't randomize are
+true, what can't happen is false, DLC conditions on spawn places are resolved, `prev_tier` is the
+tier's `stage`, item terms are AP item ids. Node shapes are listed in the method; `locations` holds
+each location's whole block (requires and one of its spawns), `refs` the locations they refer to,
+`endings` and `environments` (with the Environment item) the rest, plus `tiers` and `floating`. A
+group tagged `run` in `data/logic.txt` (Can Win, Halcyon Seed) compiles to a `run` node: logic
+treats it as its contents, the client's tracker looks for it over the whole run rather than on
+the stage you're on. `test_tracker.py` evaluates the data as the client does (every location
+shows somewhere; kills, survivor challenges, interactables, final bosses and wins at the right
+moments). About 20 KB in a default seed.
+
 **Solo seeds** must have at least 3 checks doable with the starting items, or generation stops
 with an option error (for example with only skin challenges enabled, or only artifact trials and
 special bosses). In a multiworld, other games can provide those early locations.

@@ -20,6 +20,8 @@ logic difficulty (compile_difficulties). Nodes are JSON lists:
     ["tier", a, b, n]                n, counting only spawn places / environments of seed tier a..b
     ["place", scene, min_stage, requires, unless]   a spawn place (DLC codes)
     ["void_camp"]                    a Void Seed camp
+    ["run", n]                       n, over the whole run (a group tagged "run"; only the in-game tracker
+                                     tells it apart: it isn't looked for on the stage you're on)
 """
 import re
 
@@ -49,6 +51,7 @@ class Vocabulary:
         self.survivor = {s["display"]: s["name"] for s in catalog["survivors"]}
         self.endings = {e["id"] for e in catalog["endings"]}
         self.groups = {}  # group name -> list of member nodes
+        self.run_groups = set()  # groups tagged "run"
         # Plain phrases, longest first so "Shrine of the Mountain" isn't read as a shorter name.
         phrases = set(self.env_scene) | self.items | set(self.interactable_item) | set(self.location_key) \
             | set(SPECIAL_REQUIREMENTS) | {"start"} | {f"Kill: {k}" for k in self.kill_key} \
@@ -68,7 +71,7 @@ class Vocabulary:
             members = self.groups[phrase]
             if members is None:
                 raise LogicError(f"{context}: group {phrase} is used before it's defined")
-            return ["or", *members]
+            return ["run", ["or", *members]] if phrase in self.run_groups else ["or", *members]
         if phrase.startswith("Kill: ") and phrase[6:] in self.kill_key:
             return ["loc", self.kill_key[phrase[6:]]]
         if phrase.startswith("Survivor: ") and phrase[10:] in self.survivor:
@@ -327,6 +330,8 @@ def compile_logic(catalog, text, difficulty=DIFFICULTIES[0]):
             if name.startswith("Define: "):
                 group = name[len("Define: "):]
                 vocabulary.groups[group] = requires[1:] if requires[0] == "or" else [requires]
+                if "run" in (block["tags"] or []):
+                    vocabulary.run_groups.add(group)
             elif name.startswith("Environment: "):
                 scene = vocabulary.env_scene.get(name[len("Environment: "):])
                 if scene is None:

@@ -674,6 +674,21 @@ namespace ROR2Challenges.Challenges
         internal static string Progress(string key, CustomChallengeSpec spec)
         {
             if (spec.Type == "damage_prevented") return $" ({_damagePreventedThisRun:0}/{spec.Value:0} this run)";
+            if (spec.Type == "event")
+            {
+                switch (spec.Event)
+                {
+                    case "revives": return $" ({_revives}/{spec.Count} this run)";
+                    case "distinct_equipment": return $" ({EquipmentUsed.Count}/{spec.Count} this run)";
+                    case "stages_no_pickups": return $" ({_noPickupStreak}/{spec.Count} in a row)";
+                    case "chance_streak": return $" ({_chanceStreak}/{spec.Count} in a row)";
+                    case "healing_total": return $" ({_healedThisRun:0}/{spec.Value:0} this run)";
+                    case "blight_total":
+                        ProgressStore.For(ProfileGuard.ActiveProfile).ChallengeCounters.TryGetValue("blight_total", out var total);
+                        return $" ({total:0}/{spec.Value:0})";
+                }
+                return "";
+            }
             if ((spec.Type != "kills" && spec.Type != "interactions") || spec.Window > 0) return "";
             Counts.TryGetValue(key, out var count);
             var scope = spec.Scope == "stage" ? "this stage" : spec.Scope == "teleporter" ? "this teleporter event" : "this run";

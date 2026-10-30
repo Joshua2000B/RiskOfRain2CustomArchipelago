@@ -680,4 +680,7 @@ class RoR2ChallengesWorld(World):
             # Elite kills: elite type -> the game's EliteDefs that count ("RoR2Content.Fire", ...).
             "elites": {ident: defs for ident, defs in CATALOG["elites"].items()
                        if f"elite:{ident}" in {l["key"] for l in self.included_locations}},
+            # The in-game tracker: this seed's logic, simplified (Logic.tracker_data). Visits are left
+            # out: arriving is the check.
+            "tracker": self.logic.tracker_data([l["key"] for l in self.included_locations if l["kind"] != "visit"]),
         }
