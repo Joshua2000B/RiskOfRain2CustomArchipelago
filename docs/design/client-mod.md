@@ -266,7 +266,8 @@ means non-host players would also need to be on profiles named `Archipelago`.
   such as I Love Dying!, Logbook entries, ...; the game's fraction times its `statRequirement` or
   `requirement`, found by reflection) and the mod's own counters. Other game challenges keep their
   progress in private tracker state and show none. Visits are left out (arriving is the check).
-  Refreshed every second while open; the mouse wheel scrolls. `ap_tracker` prints the list, and
+  Refreshed every second while open; the mouse wheel scrolls, and the panel keeps its place between
+  openings. `ap_tracker` prints the list, and
   `ap_tracker pin` keeps the panel open (unattended tests). Seeds from before the tracker say so.
 - **Goal objectives** (`UI/GoalObjectives`, M12): each enabled goal part is a line in the HUD's
   objective panel (`ObjectivePanelController.collectObjectiveSources`, one source object per part,

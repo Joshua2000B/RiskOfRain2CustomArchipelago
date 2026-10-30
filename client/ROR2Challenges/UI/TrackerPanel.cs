@@ -19,7 +19,8 @@ namespace ROR2Challenges.UI
     /// "This stage" (kills, interactables and challenges tied to the environment you're on) and "This
     /// run" (everything else, for the survivor you're playing). Challenges show their description and,
     /// where something counts up, their progress (<see cref="ChallengeProgress"/>). Visits are left out:
-    /// arriving is the check. Mouse wheel scrolls. ap_tracker prints the same list to the console.
+    /// arriving is the check. Mouse wheel scrolls; the position stays between openings. ap_tracker prints
+    /// the same list to the console.
     /// </summary>
     internal static class TrackerPanel
     {
@@ -67,8 +68,7 @@ namespace ROR2Challenges.UI
             {
                 _shown = show;
                 _root.SetActive(show);
-                _scroll = 0f;
-                _nextRefresh = 0f;
+                _nextRefresh = 0f; // keeps its scroll position (clamped when the list gets shorter)
             }
             if (!show) return;
             var refreshed = Time.unscaledTime >= _nextRefresh;
