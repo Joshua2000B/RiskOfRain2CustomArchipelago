@@ -469,6 +469,17 @@ music:
 # Traps (M10b, options trap_percentage / trap_weights). See docs/design/traps.md. The client
 # implements each id (Traps/TrapGate.cs); expansion: only in seeds with that DLC.
 # ---------------------------------------------------------------------------------------------
+# Filler gifts (payload gift:<id>), handed out in a run by the client (Gifts/GiftGate); Lunar Coins is
+# the other filler. Weights: option filler_weights.
+gifts:
+  common_items: {name: 5 Common Items}
+  uncommon_items: {name: 2 Uncommon Items}
+  legendary_item: {name: Legendary Item}
+  boss_item: {name: Boss Item}
+  gold: {name: Gold}
+  experience: {name: Experience}
+  drone: {name: Drone Buddy}
+
 traps:
   mountain: {name: Mountain Trap}
   combat: {name: Combat Trap}

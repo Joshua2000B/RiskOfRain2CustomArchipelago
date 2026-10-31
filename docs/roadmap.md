@@ -372,6 +372,11 @@ as sub-milestones like M10.
       is cleared, so with the counter held at 0 every loop-back to a stage 1 used it.
 - [x] `dying` challenge tag, excluded by default (2026-10-29): Learning Process, I Love Dying! and
       Warm For Life (5, 20 and 3 burning deaths). Seeker: Enlightenment isn't one: it's her revive.
+- [x] **More filler** (2026-10-31): besides Lunar Coins, filler can be 5 Common Items, 2 Uncommon
+      Items, a Legendary Item, a Boss Item, Gold (3 small chests at the current price), Experience
+      (two levels) or a Drone Buddy (a random common drone joins you), weighted by `filler_weights`.
+      Gifts arrive in a run, 2 seconds into a stage at the earliest; outside a run they wait.
+      `ap_dev_gift` queues one without a server. Catalog `m10-7`.
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
 
 ## M13: Polish and release

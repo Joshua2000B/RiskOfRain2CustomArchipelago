@@ -26,7 +26,7 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m10-6"
+CATALOG_VERSION = "m10-7"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -282,6 +282,14 @@ def build(dump, ov, registry):
         "id": assign_id(registry["items"], "filler:LunarCoins", ITEM_BLOCKS["filler"]),
         "kind": "filler", "payload": "coins:5", "survivor": None, "expansions": [],
     })
+    # Filler gifts (M12): items, gold, experience or a drone, given in a run.
+    for ident, data in (ov.get("gifts") or {}).items():
+        key = f"gift:{ident}"
+        items.append({
+            "key": key, "name": data["name"],
+            "id": assign_id(registry["items"], key, ITEM_BLOCKS["filler"]),
+            "kind": "filler", "payload": key, "survivor": None, "expansions": [],
+        })
     # Traps (M10b): one item per trap kind.
     for ident, data in (ov.get("traps") or {}).items():
         key = f"trap:{ident}"

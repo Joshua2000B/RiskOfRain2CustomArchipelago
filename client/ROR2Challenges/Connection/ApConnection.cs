@@ -466,6 +466,11 @@ namespace ROR2Challenges.Connection
                 {
                     Traps.TrapGate.Receive(payload.Substring("trap:".Length), item.ItemDisplayName, item.Player?.Name);
                 }
+                else if (payload.StartsWith("gift:") && isNew)
+                {
+                    Gifts.GiftGate.Receive(payload.Substring("gift:".Length), item.ItemDisplayName, item.Player?.Name);
+                    Announce(item, payload);
+                }
                 else if (payload.StartsWith("coins:") && isNew)
                 {
                     var amount = uint.Parse(payload.Substring("coins:".Length));

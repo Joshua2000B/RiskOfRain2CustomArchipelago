@@ -2,6 +2,11 @@ from dataclasses import dataclass
 
 from Options import Choice, DeathLink, DefaultOnToggle, OptionCounter, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle
 
+# Filler item names: Lunar Coins and the gifts (data/logic_overrides.yaml "gifts"; a test checks they
+# match the catalog).
+FILLER_NAMES = ["Lunar Coins", "5 Common Items", "2 Uncommon Items", "Legendary Item", "Boss Item", "Gold",
+                "Experience", "Drone Buddy"]
+
 # Trap item names (data/logic_overrides.yaml "traps"; a test checks they match the catalog).
 TRAP_NAMES = ["Mountain Trap", "Combat Trap", "Pest Control", "Artifact Trap", "Order Trap", "Time Warp",
               "Heresy Trap", "Hex Trap", "Invalidation Trap"]
@@ -290,7 +295,7 @@ class Skins(Choice):
     """
     fill: skins fill otherwise empty item slots; skins that don't fit are given at the start.
     start_with_all: all skins are unlocked from the start and never take item slots (their slots
-    hold Lunar Coins and traps instead).
+    hold filler and traps instead).
     """
     display_name = "Skins"
     option_fill = 0
@@ -298,9 +303,25 @@ class Skins(Choice):
     default = 1
 
 
+class FillerWeights(OptionCounter):
+    """
+    How likely each filler item is (0 switches it off), for the item slots nothing else fills. Lunar
+    Coins: 5 lunar coins. The rest arrive in a run (or early in your next stage): 5 Common Items,
+    2 Uncommon Items, Legendary Item and Boss Item drop at your feet, picked from the items you have
+    unlocked; Gold is three small chests' worth at the current price; Experience is about two levels;
+    Drone Buddy is a random common drone that joins you.
+    """
+    display_name = "Filler Weights"
+    valid_keys = FILLER_NAMES
+    min = 0
+    max = 100
+    default = {"Lunar Coins": 20, "5 Common Items": 20, "2 Uncommon Items": 15, "Legendary Item": 4,
+               "Boss Item": 6, "Gold": 15, "Experience": 12, "Drone Buddy": 8}
+
+
 class TrapPercentage(Range):
     """
-    How much of the filler (the Lunar Coins that fill otherwise empty item slots) is traps instead.
+    How much of the filler (the items that fill otherwise empty item slots) is traps instead.
     A trap fires a few seconds after you receive it, or early in your next stage if you aren't in a
     run (and never in the Bazaar Between Time or the Computational Exchange).
     """
@@ -368,6 +389,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     forced_difficulty: ForcedDifficulty
     logic_difficulty: LogicDifficulty
     music_randomization: MusicRandomization
+    filler_weights: FillerWeights
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
     challenge_lunar_coins: ChallengeLunarCoins
@@ -380,7 +402,7 @@ option_groups = [
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
                            SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
-                          DefaultSkillShuffle, Skins, ChallengeLunarCoins]),
+                          DefaultSkillShuffle, Skins, ChallengeLunarCoins, FillerWeights]),
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
     OptionGroup("Difficulty", [DefaultDifficulty, EclipseDifficulties, ForcedDifficulty, LogicDifficulty]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights]),

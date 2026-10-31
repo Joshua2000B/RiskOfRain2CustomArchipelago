@@ -358,7 +358,7 @@ class RoR2ChallengesWorld(World):
         return RoR2ChallengesItem(name, classification, item["id"], self.player)
 
     def get_filler_item_name(self) -> str:
-        return FILLER_ITEM
+        return self.filler_names(1)[0]
 
     def available_items(self, kind: str) -> list[str]:
         result = []
@@ -444,7 +444,7 @@ class RoR2ChallengesWorld(World):
 
         filler = location_count - len(pool)
         traps = self.trap_names(round(filler * self.options.trap_percentage.value / 100))
-        pool += traps + [FILLER_ITEM] * (filler - len(traps))
+        pool += traps + self.filler_names(filler - len(traps))
         self.multiworld.itempool += [self.create_item(name) for name in pool]
         for name in precollect:
             self.multiworld.push_precollected(self.create_item(name))
@@ -502,6 +502,15 @@ class RoR2ChallengesWorld(World):
         return {variant["key"]: [[family, variant["index"]] for family in group["families"]]
                 for survivor, groups in CATALOG["default_skills"].items() if survivor in self.survivors
                 for group in groups for variant in group["variants"] if "key" in variant}
+
+    def filler_names(self, count: int) -> list[str]:
+        """count filler items picked by the filler weights (Lunar Coins if every weight is 0)."""
+        weights = {item["name"]: self.options.filler_weights.value.get(item["name"], 0) for item in CATALOG["items"]
+                   if item["kind"] == "filler"}
+        weights = {name: weight for name, weight in weights.items() if weight > 0} or {FILLER_ITEM: 1}
+        if count <= 0:
+            return []
+        return self.random.choices(sorted(weights), weights=[weights[name] for name in sorted(weights)], k=count)
 
     def trap_names(self, count: int) -> list[str]:
         """count traps picked by the trap weights, from the traps this seed's DLCs allow."""

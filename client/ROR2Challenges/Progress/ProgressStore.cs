@@ -82,6 +82,9 @@ namespace ROR2Challenges.Progress
         /// <summary>Traps received but not fired yet (they fire early in a stage).</summary>
         public List<Traps.PendingTrap> PendingTraps = new List<Traps.PendingTrap>();
 
+        /// <summary>Filler gifts received but not handed out yet (they arrive in a run).</summary>
+        public List<Gifts.PendingGift> PendingGifts = new List<Gifts.PendingGift>();
+
         /// <summary>Music randomization: mode (off / per_seed / every_stage), slots with their songs, and the pools.</summary>
         public string MusicMode = "off";
         public List<Music.MusicSlot> MusicSlots = new List<Music.MusicSlot>();
@@ -166,6 +169,7 @@ namespace ROR2Challenges.Progress
             UnlockedSurvivors.Clear();
             DefaultSkills.Clear();
             PendingTraps.Clear();
+            PendingGifts.Clear();
             DifficultyDefault = null;
             DifficultyEclipse = false;
             DifficultyForced = null;

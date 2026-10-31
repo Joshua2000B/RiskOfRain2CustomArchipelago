@@ -121,6 +121,21 @@ namespace ROR2Challenges.Dev
             Debug.Log($"[AP] Queued trap {args.GetArgString(0)}.");
         }
 
+        [ConCommand(commandName = "ap_dev_gift", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): queue a filler gift without a server. ap_dev_gift <common_items|uncommon_items|legendary_item|boss_item|gold|experience|drone>")]
+        private static void CCDevGift(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count != 1)
+            {
+                Debug.Log("[AP] Usage: ap_dev_gift <id>");
+                return;
+            }
+            Gifts.GiftGate.Receive(args.GetArgString(0), "Gift: " + args.GetArgString(0), "Tester");
+            Debug.Log($"[AP] Queued gift {args.GetArgString(0)}; common drones here: " +
+                      (Run.instance ? string.Join(", ", Gifts.GiftGate.CommonDrones().Select(d => d.name)) : "(no run)"));
+        }
+
         [ConCommand(commandName = "ap_dev_deathlink", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): receive a DeathLink without a server. ap_dev_deathlink [source]")]
         private static void CCDevDeathLink(ConCommandArgs args)

@@ -1,5 +1,5 @@
 {
- "version": "m10-6",
+ "version": "m10-7",
  "game_build": "1.5.0",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -8282,6 +8282,69 @@
    "id": 2900,
    "kind": "filler",
    "payload": "coins:5",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:common_items",
+   "name": "5 Common Items",
+   "id": 2901,
+   "kind": "filler",
+   "payload": "gift:common_items",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:uncommon_items",
+   "name": "2 Uncommon Items",
+   "id": 2902,
+   "kind": "filler",
+   "payload": "gift:uncommon_items",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:legendary_item",
+   "name": "Legendary Item",
+   "id": 2903,
+   "kind": "filler",
+   "payload": "gift:legendary_item",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:boss_item",
+   "name": "Boss Item",
+   "id": 2904,
+   "kind": "filler",
+   "payload": "gift:boss_item",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:gold",
+   "name": "Gold",
+   "id": 2905,
+   "kind": "filler",
+   "payload": "gift:gold",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:experience",
+   "name": "Experience",
+   "id": 2906,
+   "kind": "filler",
+   "payload": "gift:experience",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:drone",
+   "name": "Drone Buddy",
+   "id": 2907,
+   "kind": "filler",
+   "payload": "gift:drone",
    "survivor": null,
    "expansions": []
   },

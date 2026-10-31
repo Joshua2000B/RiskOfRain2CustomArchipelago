@@ -611,6 +611,30 @@ class TestNoTraps(RoR2ChallengesTestBase):
         self.assertFalse([name for name in pool_items(self) if name in self.world.item_name_groups["Traps"]])
 
 
+class TestFiller(RoR2ChallengesTestBase):
+    options = {"trap_percentage": 0}
+
+    def test_filler_names_match_the_catalog(self) -> None:
+        from ..options import FILLER_NAMES
+        self.assertEqual(sorted(FILLER_NAMES), sorted(i["name"] for i in CATALOG["items"] if i["kind"] == "filler"))
+
+    def test_filler_is_mixed(self) -> None:
+        from ..options import FILLER_NAMES
+        filler = {name for name in pool_items(self) if name in FILLER_NAMES}
+        self.assertGreater(len(filler), 3)
+
+
+class TestFillerWeights(RoR2ChallengesTestBase):
+    options = {"trap_percentage": 0,
+               "filler_weights": {"Lunar Coins": 0, "5 Common Items": 0, "2 Uncommon Items": 0, "Legendary Item": 0,
+                                  "Boss Item": 0, "Gold": 3, "Experience": 0, "Drone Buddy": 0}}
+
+    def test_only_weighted_filler(self) -> None:
+        from ..options import FILLER_NAMES
+        self.assertEqual({name for name in pool_items(self) if name in FILLER_NAMES}, {"Gold"})
+        self.assertEqual(self.world.get_filler_item_name(), "Gold")
+
+
 MONSOON_CHALLENGES = ["The Calm", "Deicide"]
 
 

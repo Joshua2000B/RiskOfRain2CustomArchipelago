@@ -17,7 +17,16 @@ over that data.
 | **Artifacts** | `Artifacts.*` rewards | 20 | useful |
 | **Skins** | `Skins.*` rewards | 62 | filler (see pool balancing) |
 | **Traps** | custom (see [traps](traps.md)) | 9 | trap |
-| **Lunar Coins** (bundle) | custom | as needed | filler |
+| **Lunar Coins** (bundle) and **gifts** | custom | as needed | filler |
+
+Filler (M12, 2026-10-31) is picked by the `filler_weights` option among Lunar Coins (5 coins) and the
+gifts (`gift:<id>`, defined in `data/logic_overrides.yaml` `gifts`), which the client hands out in a run
+(or early in the next stage): **5 Common Items**, **2 Uncommon Items**, **Legendary Item** and **Boss
+Item** (dropped at your feet from the run's drop lists, so only unlocked items of enabled DLCs; no boss
+items in the run gives an uncommon), **Gold** (3 small chests at the current price), **Experience**
+(two levels from your current one) and **Drone Buddy** (a random tier-1 drone of an enabled DLC joins
+you, as if bought; no turrets). Like Lunar Coins and traps each is given once, even when the item list
+is replayed on reconnecting. Filler items count as normal pickups for challenges.
 
 Naming: `"Survivor: Artificer"`, `"Skill: Huntress - Ballista"`, `"Unlock: 57 Leaf Clover"`,
 `"Artifact: Sacrifice"`, `"Skin: Commando - Hornet"`, `"Environment: Sky Meadow"`,
@@ -211,6 +220,7 @@ Survivor wins in detail:
 | `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
 | `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses`, `elites` | all |
 | `skins` | Choice `fill` / `start_with_all` | `start_with_all` (since M10b, to leave room for traps) |
+| `filler_weights` | Counter: weight per filler item (0 = off; all 0 gives Lunar Coins) | Lunar Coins, 5 Common Items 20; 2 Uncommon Items, Gold 15; Experience 12; Drone Buddy 8; Boss Item 6; Legendary Item 4 |
 | `trap_percentage` | Range 0–100: share of the filler that is traps (see [traps](traps.md)) | 25 |
 | `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10; Hex, Invalidation 8; Order 3 |
 | `challenge_lunar_coins` | DefaultOnToggle | on |
@@ -259,7 +269,7 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
   the normal level and `catalog["logic_difficulty"][level]` holds only the entries that differ.
 - **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are
   moved to the starting inventory when there isn't room, so they never crowd out progression or
-  the filler that excluded locations need. Skins and Lunar Coins fill the rest. One random
+  the filler that excluded locations need. Skins and filler (by `filler_weights`) fill the rest. One random
   stage-1 environment is precollected.
 - **"Reached Stage N"** means you can stand on a stage-N environment (the event sits in the hub
   *after* stage N). Before M3.1 it sat one hub earlier, which made "stage 3" content look

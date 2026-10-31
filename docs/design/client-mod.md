@@ -36,6 +36,7 @@ Tracking/     KillTracker, VisitTracker, RunOutcomeTracker   first kills (bodies
 Stages/       EnvironmentGate, StageTierGate, NextStageChoice, DifficultyGate
 Interactables/InteractableGate interactable shuffle
 Traps/        TrapGate         traps
+Gifts/        GiftGate         filler gifts (items, gold, experience, a drone), queued until you're in a stage
 Music/        MusicShuffle     music randomization
 Dev/          DevCommands, GameDataDump   ap_* dev commands; ap_dump
 ```
