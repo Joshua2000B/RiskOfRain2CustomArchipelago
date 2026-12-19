@@ -419,7 +419,7 @@ The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
 
 | Idea | Notes |
 |---|---|
-| Item randomization (on hold since 2026-10-27; was M12) | Randomize which items are *available* (not in-run drops). Two modes considered: **shuffle the unlocks** (the item-unlock challenges stay locations, but which items they unlock is shuffled; no new locations) or a **small starting pool** (every item locked except a random few per tier; needs a location per item or bundles such as "3 random whites"). Room in the pool (2026-10-21): about 33 spare slots in a default base-game seed, about 64 with all DLCs, more with visit checks. Logic would need item requirements for challenges, Beads of Fealty for A Moment, Whole, and items survivors' skills rely on. |
+| Item randomization (on hold since 2026-10-27; was M12) | Randomize which items are *available* (not in-run drops). Two modes considered: **shuffle the unlocks** (the item-unlock challenges stay locations, but which items they unlock is shuffled; no new locations) or a **small starting pool** (every item locked except a random few per tier; needs a location per item or bundles such as "3 random whites"). Room in the pool (2026-12-19, see [pool counts](design/pool-counts.md)): 33 spare slots in a default base-game seed, 73 with all DLCs, up to 140 (202 with skins at the start) with every option on. Logic would need item requirements for challenges, Beads of Fealty for A Moment, Whole, and items survivors' skills rely on. |
 | More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
 | Co-op | Best-effort only. |

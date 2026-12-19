@@ -100,4 +100,5 @@ not a goal).
 - [data pipeline](data-pipeline.md): how tables are generated and IDs kept stable
 - Feature designs: [interactables](interactables.md), [default skills](skill-challenges.md),
   [music](music-randomizer.md), [traps](traps.md), [difficulty](difficulty.md)
+- [locations vs items](pool-counts.md): how much room each option leaves in the item pool
 - [roadmap](../roadmap.md): milestones, unscheduled ideas, risks, decisions
