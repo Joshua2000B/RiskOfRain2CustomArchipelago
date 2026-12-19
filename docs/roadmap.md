@@ -430,20 +430,61 @@ Since 1.5.1, finishing any of the three Winnowings (Predation, Mortality, Surviv
 **Cauldron** ("Rewrite", token `PAGE_CAULDRON_NAME`). It takes 3 pages of any kind (the new `Page`
 cost type) and gives the **Page of Reincarnation**, a guaranteed source in every run. In the game
 code, the trial controller spawns it (`ChampRushMissionController.SpawnCauldrons`), and the page is
-the N'tormat spell `Die` (`CURSEDBOOK_SPELL_DIE`).
+the N'tormat spell `Die` (`CURSEDBOOK_SPELL_DIE`). Per the wiki, the cauldron stands behind the
+back wall of the safe room; consumed pages can pay for it, but the Shredded Page can't.
 
 **Idea (user, 2026-12-19):** stop Reincarnation from dropping anywhere else, so the cauldron is the
 only way to get it. Reincarnation then becomes a concrete logic term, so travelling through it can
 be in logic, and random page drops can't skip ahead out of logic.
 
-- **Logic today.** "Winnowings" stands in for having Reincarnation:
+**User notes (2026-12-19):**
+
+- **Pages are not a logic problem.** A player can reliably get 3 pages from the Winnowing trial
+  itself, so getting Reincarnation can safely be tied to entering a Winnowing. Logic needs no
+  separate page source.
+- **No separate `Reincarnation` term.** Since the page and the Winnowing are now tied together,
+  the rules can keep using the Winnowing term. The logic already has this shape; it used
+  `Winnowings` as a stand-in for "has Reincarnation":
   - Conduit Canyon: `Iron Alluvium AND Winnowings`
   - Commencement: `A Moment, Whole AND Winnowings`
   - Soulbound Threshold: `Neural Sanctum AND Winnowings`
   - Terminal Lucidity: `(...) AND Winnowings`
 
-  These would become `<place> AND Reincarnation`, with Reincarnation a `[run]` group: a Winnowing
-  reached earlier in the run, plus a way to have 3 pages there.
+  The change is to make those rules *correct* rather than approximate: once Reincarnation can only
+  come from the cauldron, no other way to have it is left out. Review the rest of the routes (below)
+  and add any that are missing, each as `<place> AND Winnowings` (plus the cauldron gate, next
+  point).
+- **Interactable shuffle should count the new cauldron** as the existing **Cauldron** kind, not a
+  kind of its own. Work for that:
+  - add `PAGE_CAULDRON_NAME` to the Cauldron's tokens in `data/logic_overrides.yaml`, so
+    `InteractableGate` refuses it while Cauldron is locked;
+  - `Use Cauldron`: `Cauldron AND (Bazaar Between Time OR Commencement OR Winnowings)`;
+  - the Reincarnation routes then need the Cauldron too: `<place> AND Winnowings AND Cauldron`.
+    The `Cauldron` term is always true without interactable shuffle, so this only matters with it
+    on. If the repetition gets noisy, a group such as `Reincarnation: Winnowings AND Cauldron` is
+    fine as a shorthand.
+- **Where Reincarnation leads:** the wiki page
+  [Reincarnation](https://riskofrain2.wiki.gg/wiki/Reincarnation) has a "Sacrifice Zones" table with
+  every spot, its destination and conditions, plus how the page is cast. A first read
+  (2026-12-19, the table was only partly readable through a fetch, so recheck it):
+  - **Any normal stage, in the first 30 seconds:** rerolls to a *different environment of the same
+    stage number*. The stage count doesn't change, and post-loop variants can appear before the
+    loop (and the other way round). This is an environment route the mod must handle: check that
+    `EnvironmentGate` sees this transition, or a reroll could land on a locked environment.
+  - Tenebrous Quagmire (skull on the left side): a random Winnowing.
+  - Iron Alluvium: Conduit Canyon, only if the Conduit Canyon portal hasn't been taken this run.
+  - Soulbound Threshold (paw-shaped altar) and the Anima Harvester altar: the Veil of Memory to
+    Terminal Lucidity.
+  - A Moment, Whole route: Commencement (the wiki says as early as stage 3).
+  - Void Locus (top of the spiral stairs): The Planetarium.
+  - Spots whose destinations didn't come through: Wetland Aspect (the cave to N'kuhana's altar),
+    Helminth Hatchery (the crystalline blade), Reformed Altar (the statue's feet), Gilded Coast
+    (the first large ring), Prime Meridian (Shrine of Rebirth area), Void Fields (centre canyon
+    crossing), and an Echo of Providence entry (only if Terminal Lucidity isn't done this run).
+  - A Shrine of Descent's soul-binding trial: the teleporter goes to the next stage (not on Conduit
+    Canyon).
+  - Casting: once per stage, recharges at the next stage. Only moves the group if a player holding
+    The N'tormat stands in the circle inside a sacrifice zone.
 - **Where pages drop in 1.5.1** (all of these would need Reincarnation filtered out or rerolled):
   - the run's page list, `Run.availablePageTierDropList`, which drop tables read through their
     page weight;
@@ -454,13 +495,14 @@ be in logic, and random page drops can't skip ahead out of logic.
 - **To check before building it:**
   - The cauldron's own drop table must still give Reincarnation once it's out of the run's lists.
     It's probably a fixed table.
-  - Interactable shuffle must leave the cauldron alone. Its token isn't a shuffled kind today, so it
-    does.
-  - How reliably a run has 3 pages by its first Winnowing. Logic needs a page source.
-  - Where Reincarnation leads. The routes are scene objects (`CursedBookSacrificeZone`), not in the
-    game dump, and 1.5.1 added one. Extend `ap_dump`, or record them in game.
-  - The order: the page comes from a Winnowing and is used later on another stage. `AND` doesn't
-    express order, so the term should be a `[run]` group, like Halcyon Seed.
+  - The wiki's route table against the game. The routes are scene objects
+    (`CursedBookSacrificeZone`), not in the game dump; extending `ap_dump` to list them would keep
+    them current after future updates.
+  - The 30-second same-tier reroll against environment locks and stage-tier shuffle (see above).
+  - The order: the page comes from a Winnowing and is used later on another stage, which plain
+    `AND` doesn't express. Probably fine, because Winnowings are reached from early stages and the
+    routes lead later in the run, but check the fuzz/tests for a case where it isn't (Halcyon Seed
+    used a `[run]` group for the same kind of problem).
 
 ## Known issues
 
