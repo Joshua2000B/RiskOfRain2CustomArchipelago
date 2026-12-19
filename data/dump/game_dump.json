@@ -1,10 +1,10 @@
 {
   "meta": {
     "format_version": 4,
-    "game_build": "1.5.0",
+    "game_build": "1.5.1.1",
     "unity_version": "2021.3.45f2",
     "mod_version": "0.1.0",
-    "dumped_at": "2026-10-23T20:55:46.3388714Z",
+    "dumped_at": "2026-12-19T16:27:52.8157415Z",
     "language": "en",
     "problems": []
   },
@@ -1314,7 +1314,7 @@
     {
       "identifier": "HuntressMaintainFullHealthOnFrozenWall",
       "name": "Huntress: Piercing Wind",
-      "description": "As Huntress, start and finish either Rallypoint Delta or Scorched Acres without falling below 100% health.",
+      "description": "As Huntress, start and finish the third stage without falling below 100% health.",
       "unlockable": "Skills.Huntress.Snipe",
       "unlockable_expansion": null,
       "prerequisite": null,
@@ -7080,7 +7080,7 @@
     },
     {
       "name": "Skins.VoidSurvivor.AltSkinFungal",
-      "display_name": "Crypsis",
+      "display_name": "???",
       "hidden": false,
       "expansion": "DLC4",
       "achievement": "VoidSurvivorClearGameHexes",
@@ -8262,6 +8262,13 @@
       "achievement": null
     },
     {
+      "name": "Logs.GildedWurmBody.0",
+      "display_name": "Monster Log: Corroded Wurms",
+      "hidden": false,
+      "expansion": null,
+      "achievement": null
+    },
+    {
       "name": "Logs.HollowmanBody.0",
       "display_name": "Monster Log: Lesser Wisp",
       "hidden": false,
@@ -9273,7 +9280,7 @@
             {
               "skill": "LaserCyclone",
               "name": "Laser Cyclone",
-              "description": "Throw a spinning glaive for <style=cIsDamage>400% damage per second</style>. When catching the glaive, repeat the input to juggle the cyclone. Damage increases by <style=cIsDamage>+400%</style> per juggle.",
+              "description": "Throw a spinning glaive for <style=cIsDamage>600% damage per second</style>. When catching the glaive, repeat the input to juggle the cyclone. Damage increases by <style=cIsDamage>+600%</style> per juggle.",
               "unlockable": "Skills.Huntress.LaserCyclone"
             }
           ]
@@ -10255,7 +10262,7 @@
             {
               "skill": "UnseenHand",
               "name": "Unseen Hand",
-              "description": "<style=cIsDamage>Stunning</style>. Launch a <style=cIsDamage>piercing</style> phantasmal hand from the ground, dealing <style=cIsDamage>600% damage</style>. <style=cIsHealing>Heals for 3.5% of the damage dealt</style>.",
+              "description": "<style=cIsDamage>Stunning</style>. Launch a <style=cIsDamage>piercing</style> phantasmal hand from the ground, dealing <style=cIsDamage>750% damage</style>. <style=cIsHealing>Heals for 2.6% of the damage dealt</style>.",
               "unlockable": null
             },
             {
@@ -10303,7 +10310,7 @@
             {
               "skill": "PalmBlast",
               "name": "Palm Blast",
-              "description": "<style=cIsUtility>Charge</style> a <style=cIsDamage>piercing</style>, spectral hand that deals <style=cIsDamage>400%-700% damage</style> and <style=cIsHealing>heals</style> allies. <style=cIsDamage>Multihit</style> three characters to gain <style=cIsUtility>Tranquility</style> and <style=cIsHealing>barrier</style>.",
+              "description": "<style=cIsUtility>Charge</style> a <style=cIsDamage>piercing</style>, spectral hand that deals <style=cIsDamage>400%-700% damage</style> and <style=cIsHealing>heals</style> allies. <style=cIsDamage>Multihit</style> three characters to gain <style=cIsUtility>Tranquility</style> and <style=cIsHealing>barrier</style>. Reaching max Tranquility <style=cIsHealing>Revives</style> and grants <style=cIsHealing>Saving Grace</style>.",
               "unlockable": "Skills.Seeker.PalmBlast"
             }
           ]
@@ -10739,7 +10746,7 @@
             {
               "skill": "KineticCharge2",
               "name": "Surge Protection",
-              "description": "Take an <style=cIsUtility>Expanded, Time-Limited, Defensive Stance</style>. On expiration, <style=cIsHealth>expend all extra health</style> into a large explosion for <style=cIsDamage>up to 1800% damage</style>.",
+              "description": "Take an <style=cIsUtility>Expanded, Time-Limited, Defensive Stance</style>. On expiration, <style=cIsHealth>expend all extra health</style> into a large explosion for <style=cIsDamage>250% damage</style> which scales with <style=cIsHealth>shield and barrier</style>.",
               "unlockable": "Skills.Enforcer2.KineticCharge"
             }
           ]
@@ -10754,13 +10761,13 @@
             {
               "skill": "EnforcerShieldTackle2",
               "name": "Shield Tackle",
-              "description": "Charge forwards, knocking enemies back for <style=cIsDamage>600% damage per second</style>. <style=cIsUtility>Hold</style> to consume more charges for <style=cIsUtility>increased distance</style>.",
+              "description": "Take a <style=cIsUtility>Defensive Stance</style> and charge forwards, knocking enemies back for <style=cIsDamage>600% damage per second</style>. <style=cIsUtility>Hold</style> to consume more charges for <style=cIsUtility>increased distance</style>.",
               "unlockable": null
             },
             {
               "skill": "EnforcerTearGas",
               "name": "Ripcord",
-              "description": "<style=cIsUtility>Launch</style> a remote-detonated grenade. <style=cIsUtility>Retrigger</style> to create a <style=cIsDamage>Pulling Blast</style> for <style=cIsDamage>300% damage</style>, <style=cIsHealth>Taunting</style> enemies.",
+              "description": "<style=cIsUtility>Launch</style> a remote-detonated grenade. <style=cIsUtility>Retrigger</style> to create a <style=cIsDamage>Pulling Blast</style> for <style=cIsDamage>300% damage</style>, <style=cIsHealth>Taunting</style> enemies and <style=cIsUtility>knocking yourself back</style>.",
               "unlockable": "Skills.Enforcer2.RageGas"
             }
           ]
@@ -12988,7 +12995,7 @@
       "base_name": "sad1",
       "display_name": "Hidden Realm: Winnowing of Predation",
       "subtitle": "Trial of the Hunt",
-      "scene_type": "Intermission",
+      "scene_type": "TimedIntermission",
       "stage_order": 999,
       "offline": false,
       "valid_for_random_selection": true,
@@ -13268,7 +13275,7 @@
       "base_name": "soul1",
       "display_name": "Hidden Realm: Winnowing of Mortality",
       "subtitle": "Trial of Speed",
-      "scene_type": "Intermission",
+      "scene_type": "TimedIntermission",
       "stage_order": 999,
       "offline": false,
       "valid_for_random_selection": true,
@@ -13384,7 +13391,7 @@
       "base_name": "surv2",
       "display_name": "Hidden Realm: Winnowing of Survival",
       "subtitle": "Trial of Annihilation",
-      "scene_type": "Intermission",
+      "scene_type": "TimedIntermission",
       "stage_order": 999,
       "offline": false,
       "valid_for_random_selection": true,
@@ -14574,7 +14581,7 @@
       "subtitle": "Faithful to the Grave",
       "is_champion": true,
       "is_survivor": false,
-      "log": "Logs.ElectricWormBody.0",
+      "log": "Logs.GildedWurmBody.0",
       "expansion": "DLC4"
     },
     {
@@ -14583,7 +14590,7 @@
       "subtitle": "Faithful to the Grave",
       "is_champion": true,
       "is_survivor": false,
-      "log": "Logs.MagmaWormBody.0",
+      "log": "Logs.GildedWurmBody.0",
       "expansion": "DLC4"
     },
     {
@@ -14903,6 +14910,15 @@
     },
     {
       "name": "LunarWispBody",
+      "display_name": "Lunar Chimera",
+      "subtitle": "Zenith Designs",
+      "is_champion": false,
+      "is_survivor": false,
+      "log": "Logs.LunarWisp.0",
+      "expansion": null
+    },
+    {
+      "name": "LunarWispBodyKarma",
       "display_name": "Lunar Chimera",
       "subtitle": "Zenith Designs",
       "is_champion": false,
@@ -15308,11 +15324,11 @@
     },
     {
       "name": "ProvStationaryBody",
-      "display_name": "Echo of Providence",
-      "subtitle": "Fading Memory",
+      "display_name": "???",
+      "subtitle": "???",
       "is_champion": true,
       "is_survivor": false,
-      "log": "Logs.ProvBody.0",
+      "log": null,
       "expansion": "DLC4"
     },
     {
@@ -15627,7 +15643,7 @@
       "subtitle": "Item Hoarder",
       "is_champion": true,
       "is_survivor": false,
-      "log": "Logs.Scav.0",
+      "log": null,
       "expansion": null
     },
     {
@@ -15636,7 +15652,7 @@
       "subtitle": "Item Hoarder",
       "is_champion": true,
       "is_survivor": false,
-      "log": "Logs.Scav.0",
+      "log": null,
       "expansion": null
     },
     {
@@ -15645,7 +15661,7 @@
       "subtitle": "Item Hoarder",
       "is_champion": true,
       "is_survivor": false,
-      "log": "Logs.Scav.0",
+      "log": null,
       "expansion": null
     },
     {
@@ -19949,6 +19965,13 @@
               "required_expansions": [
                 "DLC2"
               ]
+            },
+            {
+              "table": "dccsIronalluvium2InteractablesDLC4",
+              "weight": 1.0,
+              "required_expansions": [
+                "DLC4"
+              ]
             }
           ],
           "if_no_conditions_met": []
@@ -21732,7 +21755,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -21741,7 +21764,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -23721,8 +23744,8 @@
           "weight": 3.0,
           "cards": [
             {
-              "spawn_card": "cscMajorConstruct",
-              "body": "MajorConstructBody",
+              "spawn_card": "cscMegaConstruct",
+              "body": "MegaConstructBody",
               "weight": 1,
               "min_stage_completions": 0,
               "required_unlockable": null,
@@ -24761,7 +24784,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -24770,7 +24793,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -26097,7 +26120,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -26106,7 +26129,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -27165,7 +27188,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -27174,7 +27197,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -27884,7 +27907,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -27893,7 +27916,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -28609,7 +28632,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -28618,7 +28641,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -29139,7 +29162,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -29148,7 +29171,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -30819,7 +30842,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -30828,7 +30851,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -31443,7 +31466,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -31452,7 +31475,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -32010,7 +32033,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -32019,7 +32042,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -32918,7 +32941,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -32927,7 +32950,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -33972,7 +33995,7 @@
             {
               "spawn_card": "cscTanker",
               "body": "TankerBody",
-              "weight": 10,
+              "weight": 1,
               "min_stage_completions": 0,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -33981,7 +34004,7 @@
             {
               "spawn_card": "cscExtractorUnit",
               "body": "ExtractorUnitBody",
-              "weight": 4,
+              "weight": 1,
               "min_stage_completions": 0,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -34556,45 +34579,6 @@
               "forbidden_as_boss": false
             }
           ]
-        },
-        {
-          "name": "Minibosses",
-          "weight": 2.0,
-          "cards": [
-            {
-              "spawn_card": null,
-              "body": null,
-              "weight": 1,
-              "min_stage_completions": 0,
-              "required_unlockable": null,
-              "forbidden_unlockable": null,
-              "forbidden_as_boss": false
-            }
-          ]
-        },
-        {
-          "name": "Basic Monsters",
-          "weight": 4.0,
-          "cards": [
-            {
-              "spawn_card": null,
-              "body": null,
-              "weight": 1,
-              "min_stage_completions": 0,
-              "required_unlockable": null,
-              "forbidden_unlockable": null,
-              "forbidden_as_boss": false
-            },
-            {
-              "spawn_card": null,
-              "body": null,
-              "weight": 1,
-              "min_stage_completions": 0,
-              "required_unlockable": null,
-              "forbidden_unlockable": null,
-              "forbidden_as_boss": false
-            }
-          ]
         }
       ]
     },
@@ -34908,6 +34892,43 @@
       ],
       "family_min_stage_completions": 4,
       "family_max_stage_completions": 2147483647
+    },
+    {
+      "name": "dccsImpFamilyPolymorphQuest",
+      "kind": "DirectorCardCategorySelection",
+      "expansions_in_effect": [],
+      "categories": [
+        {
+          "name": "Champions",
+          "weight": 1.0,
+          "cards": [
+            {
+              "spawn_card": "cscImpBoss",
+              "body": "ImpBossBody",
+              "weight": 1,
+              "min_stage_completions": 2,
+              "required_unlockable": null,
+              "forbidden_unlockable": null,
+              "forbidden_as_boss": false
+            }
+          ]
+        },
+        {
+          "name": "Basic Monsters",
+          "weight": 4.0,
+          "cards": [
+            {
+              "spawn_card": "cscImp",
+              "body": "ImpBody",
+              "weight": 1,
+              "min_stage_completions": 0,
+              "required_unlockable": null,
+              "forbidden_unlockable": null,
+              "forbidden_as_boss": false
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "dccsInfiniteTowerInteractables",
@@ -35508,6 +35529,46 @@
               "body": null,
               "weight": 3,
               "min_stage_completions": 0,
+              "required_unlockable": null,
+              "forbidden_unlockable": null,
+              "forbidden_as_boss": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dccsIronalluvium2InteractablesDLC4",
+      "kind": "DirectorCardCategorySelection",
+      "expansions_in_effect": [],
+      "categories": [
+        {
+          "name": "Hallow Stuff",
+          "weight": 3.0,
+          "cards": [
+            {
+              "spawn_card": "iscHollowChest",
+              "body": null,
+              "weight": 15,
+              "min_stage_completions": 0,
+              "required_unlockable": null,
+              "forbidden_unlockable": null,
+              "forbidden_as_boss": false
+            },
+            {
+              "spawn_card": "iscShrineCompulsion",
+              "body": null,
+              "weight": 10,
+              "min_stage_completions": 1,
+              "required_unlockable": null,
+              "forbidden_unlockable": null,
+              "forbidden_as_boss": false
+            },
+            {
+              "spawn_card": "iscShrineCompulsionRare",
+              "body": null,
+              "weight": 2,
+              "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
               "forbidden_as_boss": false
@@ -36152,7 +36213,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -36161,7 +36222,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -36780,7 +36841,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -36789,7 +36850,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -37114,7 +37175,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -37123,7 +37184,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -37826,7 +37887,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -37835,7 +37896,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -39549,7 +39610,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -39558,7 +39619,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -41166,7 +41227,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -41175,7 +41236,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -41803,7 +41864,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -41812,7 +41873,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -42474,7 +42535,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -42483,7 +42544,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -43522,7 +43583,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -43531,7 +43592,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -44397,7 +44458,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -44406,7 +44467,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -45211,7 +45272,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -45220,7 +45281,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -45885,7 +45946,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -45894,7 +45955,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -47852,7 +47913,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -47861,7 +47922,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -48376,8 +48437,8 @@
               "forbidden_as_boss": false
             },
             {
-              "spawn_card": "cscClayBruiser",
-              "body": "ClayBruiserBody",
+              "spawn_card": "cscParent",
+              "body": "ParentBody",
               "weight": 1,
               "min_stage_completions": 0,
               "required_unlockable": null,
@@ -48385,13 +48446,13 @@
               "forbidden_as_boss": false
             },
             {
-              "spawn_card": "cscLemurianBruiser",
-              "body": "LemurianBruiserBody",
+              "spawn_card": "cscGupBody",
+              "body": "GupBody",
               "weight": 1,
               "min_stage_completions": 0,
               "required_unlockable": null,
               "forbidden_unlockable": null,
-              "forbidden_as_boss": false
+              "forbidden_as_boss": true
             }
           ]
         },
@@ -48409,8 +48470,8 @@
               "forbidden_as_boss": false
             },
             {
-              "spawn_card": "cscLemurian",
-              "body": "LemurianBody",
+              "spawn_card": "cscVermin",
+              "body": "VerminBody",
               "weight": 1,
               "min_stage_completions": 0,
               "required_unlockable": null,
@@ -48418,8 +48479,8 @@
               "forbidden_as_boss": false
             },
             {
-              "spawn_card": "cscHermitCrab",
-              "body": "HermitCrabBody",
+              "spawn_card": "cscMiniMushroom",
+              "body": "MiniMushroomBody",
               "weight": 1,
               "min_stage_completions": 0,
               "required_unlockable": null,
@@ -48988,7 +49049,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -48997,7 +49058,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -49868,7 +49929,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -49877,7 +49938,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -51218,7 +51279,7 @@
             {
               "spawn_card": "iscShrineCompulsion",
               "body": null,
-              "weight": 5,
+              "weight": 10,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -51227,7 +51288,7 @@
             {
               "spawn_card": "iscShrineCompulsionRare",
               "body": null,
-              "weight": 1,
+              "weight": 2,
               "min_stage_completions": 1,
               "required_unlockable": null,
               "forbidden_unlockable": null,
@@ -54988,6 +55049,7 @@
         "ProxyInteraction",
         "GenericDisplayNameProvider",
         "AkGameObj",
+        "AkTriggerDisable",
         "AkBank",
         "AkEvent"
       ]
@@ -55016,7 +55078,8 @@
         "SfxLocator",
         "DitherModel",
         "GenericInspectInfoProvider",
-        "SpecialObjectAttributes"
+        "SpecialObjectAttributes",
+        "ExpansionRequirementComponent"
       ]
     },
     {
@@ -55297,7 +55360,7 @@
       "spawn_card": "iscShrineDread",
       "prefab": "ShrineDread",
       "token": "SHRINE_DREAD_NAME",
-      "name": "N'Kuhana's Endowment",
+      "name": "N'kuhana's Endowment",
       "cost_type": "None",
       "cost": 50,
       "director_cost": 20,
@@ -55610,7 +55673,8 @@
         "SfxLocator",
         "PingInfoProvider",
         "GenericInspectInfoProvider",
-        "HallowingShrineSplitBase"
+        "HallowingShrineSplitBase",
+        "AkBank"
       ]
     },
     {
@@ -55709,7 +55773,8 @@
         "SfxLocator",
         "PingInfoProvider",
         "GenericInspectInfoProvider",
-        "HallowingShrineSplitBase"
+        "HallowingShrineSplitBase",
+        "AkBank"
       ]
     },
     {
@@ -56068,7 +56133,7 @@
     {
       "name": "CRSacrificeEndingGood",
       "is_win": true,
-      "text": "Cherished in N'Kuhana's Embrace"
+      "text": "Cherished in N'kuhana's Embrace"
     },
     {
       "name": "DecompileEnding",

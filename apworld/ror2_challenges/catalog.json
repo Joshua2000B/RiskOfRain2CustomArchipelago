@@ -1,6 +1,6 @@
 {
- "version": "m10-7",
- "game_build": "1.5.0",
+ "version": "m10-8",
+ "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
   "DLC2": "Seekers of the Storm",
@@ -977,6 +977,7 @@
   "LunarExploderBody": "kill:LunarExploder",
   "LunarGolemBody": "kill:LunarGolem",
   "LunarWispBody": "kill:LunarWisp",
+  "LunarWispBodyKarma": "kill:LunarWisp",
   "Lynx2Body": "kill:Lynx2Body",
   "LynxAmbusherBody": "kill:LynxAmbusherBody",
   "LynxArcherBody": "kill:LynxArcherBody",
@@ -16989,15 +16990,8 @@
       "Huntress"
      ],
      [
-      "or",
-      [
-       "env",
-       "frozenwall"
-      ],
-      [
-       "env",
-       "wispgraveyard"
-      ]
+      "stage",
+      3
      ]
     ],
     "spawns": null
@@ -19634,6 +19628,10 @@
       [
        "item",
        "Skill: Seeker - Meditate"
+      ],
+      [
+       "item",
+       "Skill: Seeker - Palm Blast"
       ]
      ]
     ],

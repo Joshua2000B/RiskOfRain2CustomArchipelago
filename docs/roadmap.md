@@ -386,6 +386,35 @@ as sub-milestones like M10.
 - [ ] Playtest balance: defaults, presets, logic difficulty levels.
 - [ ] Thunderstore package. `.apworld` release on GitHub.
 
+## Game update 1.5.1 (2026-12-19)
+
+The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
+
+- [x] The client compiles against the new `RoR2.dll` and the regenerated `MMHOOK_RoR2.dll`. Every
+      call into the game resolves to the same signature as before, and the names read by reflection
+      still exist. Two automated runs on a fresh seed covered these:
+      - connecting;
+      - stage-tier and interactable shuffle;
+      - music;
+      - the tracker and its counts;
+      - gifts and a trap;
+      - the default skill lock;
+      - stage advancing (the counter held on loop-backs, the drop pod only on the first stage).
+- [x] New game dump. The catalog is unchanged apart from the build number. The renames
+      (N'kuhana's Endowment, the Sacrifice ending's text) don't reach item or location names.
+- [x] Logic updated for the patch:
+      - **Huntress: Piercing Wind** now counts on any third stage: `Stage 3`. It was Rallypoint
+        Delta or Scorched Acres. The game reads the tier, so it follows stage-tier shuffle.
+      - **Seeker: Enlightenment** also accepts Palm Blast, which now fills Tranquility and grants
+        Saving Grace.
+- [x] The Lunar Chimeras that Mithrix summons with Karma (`LunarWispBodyKarma`, new) count as
+      "Defeat Lunar Chimera (Wisp)" (`extra_kill_bodies` in `logic_overrides.yaml`). Catalog `m10-8`.
+- Left as they are (logic only gets looser; to review with the logic):
+  - Bulwark's Ambry's third variant now has the Xi Construct as its boss.
+  - Iron Auroras now spawns Concept Reliquaries and Shrines of Compulsion; Iron Alluvium's spawn
+    lists already have them.
+  - Winnowing of Survival's monster pool changed; no location relies on it.
+
 ## Ideas not yet scheduled
 
 | Idea | Notes |
@@ -394,6 +423,44 @@ as sub-milestones like M10.
 | More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
 | Co-op | Best-effort only. |
+
+### Reincarnation only from the Winnowing cauldron
+
+Since 1.5.1, finishing any of the three Winnowings (Predation, Mortality, Survival) spawns a
+**Cauldron** ("Rewrite", token `PAGE_CAULDRON_NAME`). It takes 3 pages of any kind (the new `Page`
+cost type) and gives the **Page of Reincarnation**, a guaranteed source in every run. In the game
+code, the trial controller spawns it (`ChampRushMissionController.SpawnCauldrons`), and the page is
+the N'tormat spell `Die` (`CURSEDBOOK_SPELL_DIE`).
+
+**Idea (user, 2026-12-19):** stop Reincarnation from dropping anywhere else, so the cauldron is the
+only way to get it. Reincarnation then becomes a concrete logic term, so travelling through it can
+be in logic, and random page drops can't skip ahead out of logic.
+
+- **Logic today.** "Winnowings" stands in for having Reincarnation:
+  - Conduit Canyon: `Iron Alluvium AND Winnowings`
+  - Commencement: `A Moment, Whole AND Winnowings`
+  - Soulbound Threshold: `Neural Sanctum AND Winnowings`
+  - Terminal Lucidity: `(...) AND Winnowings`
+
+  These would become `<place> AND Reincarnation`, with Reincarnation a `[run]` group: a Winnowing
+  reached earlier in the run, plus a way to have 3 pages there.
+- **Where pages drop in 1.5.1** (all of these would need Reincarnation filtered out or rerolled):
+  - the run's page list, `Run.availablePageTierDropList`, which drop tables read through their
+    page weight;
+  - `DLC4ProgressionController.pageDropTable`, the choice options of `CursedBookDramaticPickup`;
+  - `DLC4ProgressionController.pagePickupDropTable` (`SpawnPageReward`);
+  - N'kuhana's Endowment (`EntityStates.NkuhanaChest.OpenPageReward`);
+  - Wetland Aspect's Discarded Page.
+- **To check before building it:**
+  - The cauldron's own drop table must still give Reincarnation once it's out of the run's lists.
+    It's probably a fixed table.
+  - Interactable shuffle must leave the cauldron alone. Its token isn't a shuffled kind today, so it
+    does.
+  - How reliably a run has 3 pages by its first Winnowing. Logic needs a page source.
+  - Where Reincarnation leads. The routes are scene objects (`CursedBookSacrificeZone`), not in the
+    game dump, and 1.5.1 added one. Extend `ap_dump`, or record them in game.
+  - The order: the page comes from a Winnowing and is used later on another stage. `AND` doesn't
+    express order, so the term should be a `[run]` group, like Halcyon Seed.
 
 ## Known issues
 

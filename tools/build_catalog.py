@@ -26,7 +26,7 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m10-7"
+CATALOG_VERSION = "m10-8"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -389,6 +389,10 @@ def build(dump, ov, registry):
         display = bodies[body]["display_name"]
         target = next((gid for gid, members in groups.items() if bodies[members[0]]["display_name"] == display), None)
         groups.setdefault(target or body, []).append(body)
+    for body, gid in ov.get("extra_kill_bodies", {}).items():
+        if gid not in groups or body not in bodies:
+            raise BuildError(f"extra_kill_bodies: unknown monster {gid} or body {body}")
+        groups[gid].append(body)
 
     kill_bodies = {}
 

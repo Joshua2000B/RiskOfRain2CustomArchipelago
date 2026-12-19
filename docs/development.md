@@ -127,6 +127,23 @@ nothing can hit it; `ap_dev_exitpod` leaves the pod. These commands run as the s
 DebugToolkit's `give_item` needs all its arguments (`give_item Bear 5 Permanent <player name>`) and
 `spawn_ai` doesn't work; `ap_dev_trap combat` spawns monsters instead.
 
+## After a game update
+
+1. Launch the game once with the dev profile. HookGenPatcher regenerates `MMHOOK_RoR2.dll`, and a
+   dump (above) records the new game data.
+2. Compare `data/dump/game_dump.json` with the committed one (new or renamed achievements, bodies,
+   spawn tables), and rebuild the catalog. A catalog diff beyond `game_build` needs a look.
+3. Compile the client against the installed game, not the NuGet reference assemblies:
+   - publicize the game's DLLs with `BepInEx.AssemblyPublicizer.Cli`;
+   - build a copy of the project that references them and the regenerated MMHOOK.
+
+   Compiler errors are API changes. Then compare the member references in both builds' IL
+   (`ilspycmd -il`); a difference means a changed signature.
+4. Check the names read by reflection (`GetField`, `GetMethod` and `GetProperty` with string names).
+5. Run the apworld tests, a fuzz, and an automated run in game.
+
+This was done for 1.5.1 on 2026-12-19 (see the roadmap).
+
 ## Rebuilding the catalog
 
 After changing `data/logic.txt`, `data/logic_overrides.yaml` or regenerating the game dump:

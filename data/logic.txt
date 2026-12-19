@@ -740,7 +740,8 @@ requires: Survivor: Huntress AND Unlock: Crowbar AND Use 3D Printer
 
 === Huntress: Piercing Wind ===
 # hand-written logic
-requires: Survivor: Huntress AND (Rallypoint Delta OR Scorched Acres)
+# Since 1.5.1 any third-stage environment counts (the game reads the tier, so it follows stage-tier shuffle).
+requires: Survivor: Huntress AND Stage 3
 
 === Huntress: Tomb Raider ===
 # hand-written logic
@@ -1474,7 +1475,8 @@ tags: [custom]
 
 === Seeker: Enlightenment ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker AND (Use Shrine of Shaping OR Skill: Seeker - Meditate)
+# Since 1.5.1 Palm Blast also fills Tranquility and grants Saving Grace, like Meditate.
+requires: Survivor: Seeker AND (Use Shrine of Shaping OR Skill: Seeker - Meditate OR Skill: Seeker - Palm Blast)
 tags: [custom, luck]
 
 === Seeker: The Mission ===
