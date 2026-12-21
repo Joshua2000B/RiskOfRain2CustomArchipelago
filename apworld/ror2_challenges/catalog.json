@@ -1,5 +1,5 @@
 {
- "version": "m14-2",
+ "version": "m14-3",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -26590,6 +26590,42 @@
        "DLC2"
       ],
       []
+     ],
+     [
+      "place",
+      "dampcavesimple",
+      0,
+      [
+       "DLC1"
+      ],
+      []
+     ],
+     [
+      "place",
+      "foggyswamp",
+      0,
+      [
+       "DLC1"
+      ],
+      []
+     ],
+     [
+      "place",
+      "rootjungle",
+      0,
+      [
+       "DLC1"
+      ],
+      []
+     ],
+     [
+      "place",
+      "skymeadow",
+      0,
+      [
+       "DLC1"
+      ],
+      []
      ]
     ]
    },
@@ -26601,6 +26637,42 @@
      [
       "place",
       "lakes",
+      0,
+      [
+       "DLC1"
+      ],
+      []
+     ],
+     [
+      "place",
+      "dampcavesimple",
+      0,
+      [
+       "DLC1"
+      ],
+      []
+     ],
+     [
+      "place",
+      "foggyswamp",
+      0,
+      [
+       "DLC1"
+      ],
+      []
+     ],
+     [
+      "place",
+      "rootjungle",
+      0,
+      [
+       "DLC1"
+      ],
+      []
+     ],
+     [
+      "place",
+      "skymeadow",
       0,
       [
        "DLC1"
@@ -40014,8 +40086,142 @@
    },
    "use:EquipmentDrone": {
     "requires": [
-     "item",
-     "Interactable: Equipment Drone"
+     "and",
+     [
+      "item",
+      "Interactable: Equipment Drone"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Unlock: Blast Shower"
+      ],
+      [
+       "item",
+       "Unlock: Deus Ex Machina"
+      ],
+      [
+       "item",
+       "Unlock: Disposable Missile Launcher"
+      ],
+      [
+       "item",
+       "Unlock: Eccentric Vase"
+      ],
+      [
+       "item",
+       "Unlock: Effigy of Grief"
+      ],
+      [
+       "item",
+       "Unlock: Executive Card"
+      ],
+      [
+       "item",
+       "Unlock: Foreign Fruit"
+      ],
+      [
+       "item",
+       "Unlock: Forgive Me Please"
+      ],
+      [
+       "item",
+       "Unlock: Glowing Meteorite"
+      ],
+      [
+       "item",
+       "Unlock: Gnarled Woodsprite"
+      ],
+      [
+       "item",
+       "Unlock: Goobo Jr."
+      ],
+      [
+       "item",
+       "Unlock: Gorag's Opus"
+      ],
+      [
+       "item",
+       "Unlock: Helfire Tincture"
+      ],
+      [
+       "item",
+       "Unlock: Jade Elephant"
+      ],
+      [
+       "item",
+       "Unlock: Milky Chrysalis"
+      ],
+      [
+       "item",
+       "Unlock: Molotov (6-Pack)"
+      ],
+      [
+       "item",
+       "Unlock: Ocular HUD"
+      ],
+      [
+       "item",
+       "Unlock: Preon Accumulator"
+      ],
+      [
+       "item",
+       "Unlock: Primordial Cube"
+      ],
+      [
+       "item",
+       "Unlock: Radar Scanner"
+      ],
+      [
+       "item",
+       "Unlock: Recycler"
+      ],
+      [
+       "item",
+       "Unlock: Remote Caffeinator"
+      ],
+      [
+       "item",
+       "Unlock: Royal Capacitor"
+      ],
+      [
+       "item",
+       "Unlock: Sawmerang"
+      ],
+      [
+       "item",
+       "Unlock: Seed of Life"
+      ],
+      [
+       "item",
+       "Unlock: Spinel Tonic"
+      ],
+      [
+       "item",
+       "Unlock: Super Massive Leech"
+      ],
+      [
+       "item",
+       "Unlock: The Back-up"
+      ],
+      [
+       "item",
+       "Unlock: The Crowdfunder"
+      ],
+      [
+       "item",
+       "Unlock: Totem of Sacrifice"
+      ],
+      [
+       "item",
+       "Unlock: Trophy Hunter's Tricorn"
+      ],
+      [
+       "item",
+       "Unlock: Volcanic Egg"
+      ]
+     ]
     ],
     "spawns": [
      [

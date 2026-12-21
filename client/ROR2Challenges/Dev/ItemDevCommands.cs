@@ -32,7 +32,7 @@ namespace ROR2Challenges.Dev
                 case "unlock":
                     var names = Expand(rest);
                     var changed = ItemPoolGate.DevSet(names, mode == "unlock");
-                    Log.Info($"[items] {mode}: {changed} of {names.Count} changed.");
+                    Debug.Log($"[AP] {mode}: {changed} of {names.Count} changed.");
                     if (Run.instance && NetworkServer.active) ItemPoolGate.RefreshRun();
                     Status();
                     break;
@@ -65,7 +65,7 @@ namespace ROR2Challenges.Dev
         {
             var gated = ItemPoolGate.Gated.ToList();
             var locked = gated.Count(ItemPoolGate.IsLocked);
-            Log.Info($"[items] gated {gated.Count}, locked {locked}, blocked pickups {ItemPoolGate.Blocked.Count}");
+            Debug.Log($"[AP] gated {gated.Count}, locked {locked}, blocked pickups {ItemPoolGate.Blocked.Count}");
             var run = Run.instance;
             if (!run) return;
             var blocked = ItemPoolGate.Blocked;
@@ -77,12 +77,12 @@ namespace ROR2Challenges.Dev
                          ("void1", run.availableVoidTier1DropList), ("void2", run.availableVoidTier2DropList), ("void3", run.availableVoidTier3DropList),
                          ("cursed", run.availableCursedTierDropList), ("hex", run.availableHexTierDropList), ("page", run.availablePageTierDropList),
                      })
-                Log.Info($"[items]   {label}: {list.Count} ({list.Count(blocked.Contains)} locked) {string.Join(", ", list.Take(12).Select(Name))}{(list.Count > 12 ? ", ..." : "")}");
+                Debug.Log($"[AP]   {label}: {list.Count} ({list.Count(blocked.Contains)} locked) {string.Join(", ", list.Take(12).Select(Name))}{(list.Count > 12 ? ", ..." : "")}");
             foreach (var pair in run.allAvailableTierDroplists)
-                Log.Info($"[items]   all-tier {pair.Key}: {pair.Value.Count} ({pair.Value.Count(blocked.Contains)} locked, {pair.Value.Count - pair.Value.Distinct().Count()} duplicates)");
+                Debug.Log($"[AP]   all-tier {pair.Key}: {pair.Value.Count} ({pair.Value.Count(blocked.Contains)} locked, {pair.Value.Count - pair.Value.Distinct().Count()} duplicates)");
             var first = run.availableTier1DropList.FirstOrDefault();
             var group = PickupTransmutationManager.GetAvailableGroupFromPickupIndex(first);
-            Log.Info($"[items]   Command/Recycler group of {Name(first)}: {group?.Length} ({group?.Count(blocked.Contains)} locked)");
+            Debug.Log($"[AP]   Command/Recycler group of {Name(first)}: {group?.Length} ({group?.Count(blocked.Contains)} locked)");
         }
 
         private static void Sample()
@@ -107,9 +107,9 @@ namespace ROR2Challenges.Dev
                 var locked = picks.Where(blocked.Contains).ToList();
                 bad += locked.Count;
                 if (locked.Count > 0)
-                    Log.Info($"[items] {table.GetType().Name} {table.name} gave locked: {string.Join(", ", locked.Distinct().Select(Name))} ({locked.Count}/300)");
+                    Debug.Log($"[AP] {table.GetType().Name} {table.name} gave locked: {string.Join(", ", locked.Distinct().Select(Name))} ({locked.Count}/300)");
             }
-            Log.Info($"[items] sample: {tables} tables, {draws} draws, {bad} locked draws.");
+            Debug.Log($"[AP] sample: {tables} tables, {draws} draws, {bad} locked draws.");
         }
     }
 }

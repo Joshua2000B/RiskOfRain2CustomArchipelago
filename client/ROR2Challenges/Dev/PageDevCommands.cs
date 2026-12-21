@@ -40,7 +40,7 @@ namespace ROR2Challenges.Dev
             var die = ReincarnationGate.Reincarnation;
             var list = picks.ToList();
             var counts = list.GroupBy(p => p).OrderByDescending(g => g.Count()).Select(g => $"{Name(g.Key)} {g.Count()}");
-            Log.Info($"[pages] {what}: {list.Count} draws, Reincarnation {list.Count(p => p == die)}; {string.Join(", ", counts)}");
+            Debug.Log($"[AP] {what}: {list.Count} draws, Reincarnation {list.Count(p => p == die)}; {string.Join(", ", counts)}");
         }
 
         private static void Sample()
@@ -48,7 +48,7 @@ namespace ROR2Challenges.Dev
             var run = Run.instance;
             var die = ReincarnationGate.Reincarnation;
             var rng = new Xoroshiro128Plus(12345UL);
-            Log.Info($"[pages] Reincarnation pickup {die.value}; run page list ({run.availablePageTierDropList.Count}) has it: " +
+            Debug.Log($"[AP] Reincarnation pickup {die.value}; run page list ({run.availablePageTierDropList.Count}) has it: " +
                      $"{run.availablePageTierDropList.Contains(die)}; tier list has it: " +
                      $"{run.allAvailableTierDroplists.TryGetValue(ItemTier.Page, out var tier) && tier.Contains(die)}");
             if (DLC4ProgressionController.pageDropTable)
@@ -58,12 +58,12 @@ namespace ROR2Challenges.Dev
             if (controller && controller.pagePickupDropTable)
                 Report($"pagePickupDropTable ({controller.pagePickupDropTable.GetType().Name} {controller.pagePickupDropTable.name})",
                     Enumerable.Range(0, 1000).Select(_ => controller.pagePickupDropTable.GeneratePickup(rng).pickupIndex));
-            else Log.Info("[pages] no DLC4ProgressionController (or no pagePickupDropTable) in this run.");
+            else Debug.Log("[AP] no DLC4ProgressionController (or no pagePickupDropTable) in this run.");
             var other = run.availablePageTierDropList.FirstOrDefault();
             var group = PickupTransmutationManager.GetAvailableGroupFromPickupIndex(other);
-            Log.Info($"[pages] Command/Recycler group of {Name(other)}: {group?.Length} pages, Reincarnation in it: {group?.Contains(die)}");
+            Debug.Log($"[AP] Command/Recycler group of {Name(other)}: {group?.Length} pages, Reincarnation in it: {group?.Contains(die)}");
             var own = PickupTransmutationManager.GetAvailableGroupFromPickupIndex(die);
-            Log.Info($"[pages] Command/Recycler group of Reincarnation itself: {own?.Length} pages, Reincarnation in it: {own?.Contains(die)}");
+            Debug.Log($"[AP] Command/Recycler group of Reincarnation itself: {own?.Length} pages, Reincarnation in it: {own?.Contains(die)}");
             // Every loaded drop table that can still give Reincarnation.
             foreach (var table in Resources.FindObjectsOfTypeAll<PickupDropTable>())
             {
@@ -84,7 +84,7 @@ namespace ROR2Challenges.Dev
         private static void Cauldron()
         {
             var placed = Object.FindObjectsOfType<PurchaseInteraction>().Where(p => p.displayNameToken == "PAGE_CAULDRON_NAME").ToList();
-            if (placed.Count > 0) Log.Info($"[pages] cauldrons already in the scene: {placed.Count} ({string.Join(", ", placed.Select(p => p.name))})");
+            if (placed.Count > 0) Debug.Log($"[AP] cauldrons already in the scene: {placed.Count} ({string.Join(", ", placed.Select(p => p.name))})");
             var mission = Object.FindObjectOfType<ChampRushMissionController>();
             if (!mission)
             {
@@ -92,7 +92,7 @@ namespace ROR2Challenges.Dev
                 return;
             }
             var card = mission.cauldronSpawnCard;
-            Log.Info($"[pages] cauldron spawn card {card?.name}, prefab {card?.prefab?.name}");
+            Debug.Log($"[AP] cauldron spawn card {card?.name}, prefab {card?.prefab?.name}");
             if (card && card.prefab)
             {
                 foreach (var component in card.prefab.GetComponentsInChildren<Component>(true))
@@ -100,7 +100,7 @@ namespace ROR2Challenges.Dev
                     if (!component) continue;
                     var fields = component.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
                         .Where(f => typeof(PickupDropTable).IsAssignableFrom(f.FieldType)).ToList();
-                    Log.Info($"[pages]   component {component.GetType().Name}{(fields.Count > 0 ? " tables: " + string.Join(", ", fields.Select(f => f.Name + "=" + ((f.GetValue(component) as Object)?.name ?? "null"))) : "")}");
+                    Debug.Log($"[AP]   component {component.GetType().Name}{(fields.Count > 0 ? " tables: " + string.Join(", ", fields.Select(f => f.Name + "=" + ((f.GetValue(component) as Object)?.name ?? "null"))) : "")}");
                     foreach (var field in fields)
                     {
                         var table = field.GetValue(component) as PickupDropTable;
@@ -111,7 +111,7 @@ namespace ROR2Challenges.Dev
                 }
             }
             mission.SpawnCauldrons();
-            Log.Info("[pages] cauldrons spawned at the trial's spawn points.");
+            Debug.Log("[AP] cauldrons spawned at the trial's spawn points.");
         }
 
         private static void Buy()
@@ -126,22 +126,22 @@ namespace ROR2Challenges.Dev
             var die = ReincarnationGate.Reincarnation;
             var pages = Run.instance.availablePageTierDropList.Where(p => p != die).Take(3).ToList();
             foreach (var page in pages) body.inventory.GiveItemPermanent(PickupCatalog.GetPickupDef(page).itemIndex, 1);
-            Log.Info($"[pages] gave {string.Join(", ", pages.Select(Name))}; cauldron cost {cauldron.cost} ({cauldron.costType}); " +
+            Debug.Log($"[AP] gave {string.Join(", ", pages.Select(Name))}; cauldron cost {cauldron.cost} ({cauldron.costType}); " +
                      $"can afford: {cauldron.CanBeAffordedByInteractor(body.GetComponent<Interactor>())}");
             body.transform.position = cauldron.transform.position + Vector3.up * 2f;
             cauldron.OnInteractionBegin(body.GetComponent<Interactor>());
-            Log.Info("[pages] cauldron used.");
+            Debug.Log("[AP] cauldron used.");
         }
 
         private static void Ground()
         {
             foreach (var pickup in Object.FindObjectsOfType<GenericPickupController>())
-                Log.Info($"[pages] on the ground: {Name(pickup.pickup.pickupIndex)}");
+                Debug.Log($"[AP] on the ground: {Name(pickup.pickup.pickupIndex)}");
             foreach (var picker in Object.FindObjectsOfType<PickupPickerController>())
-                Log.Info($"[pages] picker {picker.name}: {string.Join(", ", (picker.options ?? new PickupPickerController.Option[0]).Select(o => Name(o.pickup.pickupIndex)))}");
+                Debug.Log($"[AP] picker {picker.name}: {string.Join(", ", (picker.options ?? new PickupPickerController.Option[0]).Select(o => Name(o.pickup.pickupIndex)))}");
             var body = LocalUserManager.GetFirstLocalUser()?.cachedBody;
             var die = DLC4Content.Items.PageDie;
-            if (body && die) Log.Info($"[pages] you hold Reincarnation: {body.inventory.GetItemCountPermanent(die.itemIndex)}");
+            if (body && die) Debug.Log($"[AP] you hold Reincarnation: {body.inventory.GetItemCountPermanent(die.itemIndex)}");
         }
     }
 }

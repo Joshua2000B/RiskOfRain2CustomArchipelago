@@ -164,3 +164,15 @@ Decided with the user and done in `data/logic.txt` (catalog `m14-2`):
 6. **Starting pool:** at least 1 of each kind (the option's minimum; a kind left out keeps its
    default), so no tier is ever empty. Holding more never breaks logic, so when the pool has to
    grow, items logic counts may move to the start too.
+
+## First playtest fixes (2026-12-21)
+
+From the user's first item-randomization playtest (catalog `m14-3`):
+
+- **Repair Equipment Drone** was missing from this review. Repairing the drone takes the
+  equipment you're carrying, so it now also needs `Equipment Unlocks` (any equipment). Without
+  item randomization that group is free. Checks built on it (Engineer: Mad Scientist; the
+  Equipment Drone in Any Drone and in the drone lists for Overwatch and Firing Line) follow.
+- Not an item fix: **Defeat Geep** and **Defeat Gip** now also list every place a Gup spawns
+  (Abyssal Depths, Wetland Aspect, Sundered Grove, Sky Meadow, all with Survivors of the Void).
+  A Gup splits into Geeps, and each Geep splits into Gips.

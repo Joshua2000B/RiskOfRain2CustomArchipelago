@@ -118,6 +118,34 @@ class TestItemRandomizationLogic(ItemRandomizationBase):
         self.assertFalse(logic.location_rule(rapidfire)(state))
 
 
+    def test_equipment_drone_needs_an_equipment(self) -> None:
+        logic = self.world.logic
+        state = self.multiworld.get_all_state(False)
+        drone = next(l["key"] for l in CATALOG["locations"] if l["name"] == "Repair Equipment Drone")
+        self.assertTrue(logic.location_rule(drone)(state))
+        for item in CATALOG["items"]:
+            if item.get("pool", {}).get("category") in ("equipment", "lunar_equipment"):
+                state.remove(self.world.create_item(item["name"]))
+        self.assertFalse(logic.location_rule(drone)(state))
+
+
+class TestGupSplits(RoR2ChallengesTestBase):
+    options = dict(ALL_DLC)
+
+    def test_gip_and_geep_where_gup_spawns(self) -> None:
+        locations = self.world.logic.logic["locations"]
+
+        def places(key: str) -> set:
+            return {(s[1], tuple(s[3])) for s in locations[key]["spawns"] if s[0] == "place" and s[2] == 0}
+
+        gup = places("kill:GupBody")
+        self.assertTrue(gup)
+        for key in ("kill:GeepBody", "kill:GipBody"):
+            scenes = {scene for scene, _ in places(key)}
+            for scene, _ in gup:
+                self.assertIn(scene, scenes, key)
+
+
 class TestItemRandomizationOffLogic(ItemRandomizationBase):
     options = dict(ALL_DLC)
 

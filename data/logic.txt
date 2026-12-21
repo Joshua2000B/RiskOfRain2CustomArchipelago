@@ -2233,15 +2233,25 @@ spawns: (any one of)
   - Shattered Abodes (after looping)                    # common (~33% of minibosses)
 
 === Defeat Geep ===
+# Also wherever a Gup spawns: a Gup splits into two Geeps.
 requires: -
 spawns: (any one of)
   - Verdant Falls (with Survivors of the Void)          # common (~33% of basic monsters)
   - Verdant Falls (with Survivors of the Void, with Seekers of the Storm)# common (~33% of basic monsters)
+  - Abyssal Depths (with Survivors of the Void)         # from a Gup (~20% of minibosses)
+  - Wetland Aspect (with Survivors of the Void)         # from a Gup (~20% of minibosses)
+  - Sundered Grove (with Survivors of the Void)         # from a Gup (~20% of minibosses)
+  - Sky Meadow (with Survivors of the Void)             # from a Gup (~25% of minibosses)
 
 === Defeat Gip ===
+# Also wherever a Gup or Geep spawns: a Geep splits into two Gips.
 requires: -
 spawns: (any one of)
   - Verdant Falls (with Survivors of the Void)          # uncommon (~13% of basic monsters)
+  - Abyssal Depths (with Survivors of the Void)         # from a Gup (~20% of minibosses)
+  - Wetland Aspect (with Survivors of the Void)         # from a Gup (~20% of minibosses)
+  - Sundered Grove (with Survivors of the Void)         # from a Gup (~20% of minibosses)
+  - Sky Meadow (with Survivors of the Void)             # from a Gup (~25% of minibosses)
 
 === Defeat Greater Wisp ===
 requires: -
@@ -3748,7 +3758,8 @@ spawns: (any one of)
   - Shattered Abodes (after looping)                    # rare (~23% per visit)
 
 === Repair Equipment Drone ===
-requires: Equipment Drone
+# Repairing it takes the equipment you're carrying.
+requires: Equipment Drone AND Equipment Unlocks
 spawns: (any one of)
   - Aphelian Sanctuary                                  # uncommon (~33% per visit)
   - Conduit Canyon                                      # uncommon (~32% per visit)
