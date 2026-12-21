@@ -199,25 +199,31 @@ requires: Unlock: 57 Leaf Clover
   OR Unlock: Wake of Vultures
   OR Unlock: War Bonds
 
+=== Define: Can Get Lunar Items ===
+# Somewhere to find lunar items and lunar equipment, at any point in the run: a Lunar Pod or the Bazaar.
+# Every lunar member of the item groups below asks for it.
+requires: Open Lunar Pod OR Bazaar Between Time
+tags: [run]
+
 === Define: Lunar Unlocks ===
 # Every lunar item. 17 items.
-requires: Unlock: Beads of Fealty
-  OR Unlock: Brittle Crown
-  OR Unlock: Corpsebloom
-  OR Unlock: Defiant Gouge
-  OR Unlock: Egocentrism
-  OR Unlock: Eulogy Zero
-  OR Unlock: Focused Convergence
-  OR Unlock: Gesture of the Drowned
-  OR Unlock: Light Flux Pauldron
-  OR Unlock: Longstanding Solitude
-  OR Unlock: Mercurial Rachis
-  OR Unlock: Neutronium Weight
-  OR Unlock: Purity
-  OR Unlock: Shaped Glass
-  OR Unlock: Stone Flux Pauldron
-  OR Unlock: Transcendence
-  OR Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy
+requires: (Unlock: Beads of Fealty AND Can Get Lunar Items)
+  OR (Unlock: Brittle Crown AND Can Get Lunar Items)
+  OR (Unlock: Corpsebloom AND Can Get Lunar Items)
+  OR (Unlock: Defiant Gouge AND Can Get Lunar Items)
+  OR (Unlock: Egocentrism AND Can Get Lunar Items)
+  OR (Unlock: Eulogy Zero AND Can Get Lunar Items)
+  OR (Unlock: Focused Convergence AND Can Get Lunar Items)
+  OR (Unlock: Gesture of the Drowned AND Can Get Lunar Items)
+  OR (Unlock: Light Flux Pauldron AND Can Get Lunar Items)
+  OR (Unlock: Longstanding Solitude AND Can Get Lunar Items)
+  OR (Unlock: Mercurial Rachis AND Can Get Lunar Items)
+  OR (Unlock: Neutronium Weight AND Can Get Lunar Items)
+  OR (Unlock: Purity AND Can Get Lunar Items)
+  OR (Unlock: Shaped Glass AND Can Get Lunar Items)
+  OR (Unlock: Stone Flux Pauldron AND Can Get Lunar Items)
+  OR (Unlock: Transcendence AND Can Get Lunar Items)
+  OR (Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy AND Can Get Lunar Items)
 
 === Define: Equipment Unlocks ===
 # Every equipment, lunar equipment included. 32 items.
@@ -225,15 +231,15 @@ requires: Unlock: Blast Shower
   OR Unlock: Deus Ex Machina
   OR Unlock: Disposable Missile Launcher
   OR Unlock: Eccentric Vase
-  OR Unlock: Effigy of Grief
+  OR (Unlock: Effigy of Grief AND Can Get Lunar Items)
   OR Unlock: Executive Card
   OR Unlock: Foreign Fruit
   OR Unlock: Forgive Me Please
-  OR Unlock: Glowing Meteorite
+  OR (Unlock: Glowing Meteorite AND Can Get Lunar Items)
   OR Unlock: Gnarled Woodsprite
   OR Unlock: Goobo Jr.
   OR Unlock: Gorag's Opus
-  OR Unlock: Helfire Tincture
+  OR (Unlock: Helfire Tincture AND Can Get Lunar Items)
   OR Unlock: Jade Elephant
   OR Unlock: Milky Chrysalis
   OR Unlock: Molotov (6-Pack)
@@ -246,21 +252,21 @@ requires: Unlock: Blast Shower
   OR Unlock: Royal Capacitor
   OR Unlock: Sawmerang
   OR Unlock: Seed of Life
-  OR Unlock: Spinel Tonic
+  OR (Unlock: Spinel Tonic AND Can Get Lunar Items)
   OR Unlock: Super Massive Leech
   OR Unlock: The Back-up
   OR Unlock: The Crowdfunder
-  OR Unlock: Totem of Sacrifice
+  OR (Unlock: Totem of Sacrifice AND Can Get Lunar Items)
   OR Unlock: Trophy Hunter's Tricorn
   OR Unlock: Volcanic Egg
 
 === Define: Lunar Equipment Unlocks ===
 # The lunar equipment (also in Equipment Unlocks). 5 items.
-requires: Unlock: Effigy of Grief
-  OR Unlock: Glowing Meteorite
-  OR Unlock: Helfire Tincture
-  OR Unlock: Spinel Tonic
-  OR Unlock: Totem of Sacrifice
+requires: (Unlock: Effigy of Grief AND Can Get Lunar Items)
+  OR (Unlock: Glowing Meteorite AND Can Get Lunar Items)
+  OR (Unlock: Helfire Tincture AND Can Get Lunar Items)
+  OR (Unlock: Spinel Tonic AND Can Get Lunar Items)
+  OR (Unlock: Totem of Sacrifice AND Can Get Lunar Items)
 
 === Define: Healing Unlocks ===
 # Common, uncommon and legendary items the game tags Healing (first pass: the game's own tags). 17 items.
@@ -439,7 +445,7 @@ requires: Unlock: Chronobauble
 # Give shields. 3 items.
 requires: Unlock: Kinetic Dampener
   OR Unlock: Personal Shield Generator
-  OR Unlock: Transcendence
+  OR (Unlock: Transcendence AND Can Get Lunar Items)
 
 === Define: Barrier Items ===
 # Give barrier. 3 items.
@@ -458,7 +464,7 @@ requires: Unlock: Armor-Piercing Rounds
   OR Unlock: Lens-Maker's Glasses
   OR Unlock: Luminous Shot
   OR Unlock: Runic Lens
-  OR Unlock: Shaped Glass
+  OR (Unlock: Shaped Glass AND Can Get Lunar Items)
 
 === Define: Area Damage Items ===
 # Damage groups of enemies (multikills). 9 items.
@@ -479,8 +485,8 @@ requires: Unlock: Alien Head
   OR Unlock: Bandolier
   OR Unlock: Brainstalks
   OR Unlock: Hardlight Afterburner
-  OR Unlock: Light Flux Pauldron
-  OR Unlock: Purity
+  OR (Unlock: Light Flux Pauldron AND Can Get Lunar Items)
+  OR (Unlock: Purity AND Can Get Lunar Items)
 
 === Define: Jump and Flight Items ===
 # Extra jumps, higher jumps or flight. Earthbound Vessel is a guess from its game name (RechargeableJump). 5 items.
@@ -496,7 +502,7 @@ requires: Unlock: Bison Steak
   OR Unlock: Growth Nectar
   OR Unlock: Infusion
   OR Unlock: Prayer Beads
-  OR Unlock: Stone Flux Pauldron
+  OR (Unlock: Stone Flux Pauldron AND Can Get Lunar Items)
 
 === Define: Burst Healing Items ===
 # Heal a lot at once. 5 items.
@@ -517,7 +523,7 @@ requires: Unlock: Jade Elephant
 === Define: Burn Items ===
 # Set enemies on fire, or make burns stronger. 5 items.
 requires: Unlock: Gasoline
-  OR Unlock: Helfire Tincture
+  OR (Unlock: Helfire Tincture AND Can Get Lunar Items)
   OR Unlock: Ignition Tank
   OR Unlock: Kjaro's Band & Runald's Band
   OR Unlock: Molotov (6-Pack)
@@ -548,8 +554,8 @@ tags: [run]
 
 === Define: Can Get Equipment ===
 # An unlocked equipment and somewhere to pick one up, at any point in the run (it's carried along).
-requires: Equipment Unlocks
-  AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment) OR (Open Lunar Pod AND Lunar Equipment Unlocks))
+# (Lunar equipment from a Lunar Pod or the Bazaar: the lunar members of the groups ask for that.)
+requires: Lunar Equipment Unlocks OR ((Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND Equipment Unlocks)
 tags: [run]
 
 === Define: Any Drone ===
@@ -693,7 +699,7 @@ requires: Stage 3 AND Loop
 === Environment: A Moment, Whole ===
 # hidden realm / special
 # Beads of Fealty (a lunar item: lunar pods or the Bazaar). Without item randomization the item term means Survivor: Mercenary, who unlocks it in the game.
-requires: A Moment, Fractured AND Unlock: Beads of Fealty AND (Open Lunar Pod OR Bazaar Between Time)
+requires: A Moment, Fractured AND Unlock: Beads of Fealty AND Can Get Lunar Items
 
 === Environment: Bazaar Between Time ===
 # hidden realm / special
@@ -899,7 +905,7 @@ tags: [grind]
 
 === Moon Worshipper ===
 # hand-written logic
-requires: Open Lunar Pod OR Bazaar Between Time
+requires: Lunar Unlocks
 
 === Multikill! ===
 requires: Area Damage Items
@@ -1312,7 +1318,7 @@ tags: [long_run]
 
 === REX: Invasive Growth ===
 # hand-written logic
-requires: Survivor: REX AND Any Ending AND (Bazaar Between Time OR Open Lunar Pod) AND 5 OF Lunar Unlocks
+requires: Survivor: REX AND Any Ending AND 5 OF Lunar Unlocks
 
 === Railgunner: Annihilator ===
 # needs Survivors of the Void
@@ -1847,7 +1853,7 @@ tags: [custom]
 
 === False Son: Apostate ===
 # needs Seekers of the Storm
-requires: Survivor: False Son AND Use Cleansing Pool AND (Open Lunar Pod OR Bazaar Between Time)
+requires: Survivor: False Son AND Use Cleansing Pool AND Lunar Unlocks
 tags: [custom]
 
 === False Son: Familiar ===

@@ -1,5 +1,5 @@
 {
- "version": "m14-4",
+ "version": "m14-5",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -19420,8 +19420,25 @@
        "Unlock: Eccentric Vase"
       ],
       [
-       "item",
-       "Unlock: Effigy of Grief"
+       "and",
+       [
+        "item",
+        "Unlock: Effigy of Grief"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -19436,8 +19453,25 @@
        "Unlock: Forgive Me Please"
       ],
       [
-       "item",
-       "Unlock: Glowing Meteorite"
+       "and",
+       [
+        "item",
+        "Unlock: Glowing Meteorite"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -19452,8 +19486,25 @@
        "Unlock: Gorag's Opus"
       ],
       [
-       "item",
-       "Unlock: Helfire Tincture"
+       "and",
+       [
+        "item",
+        "Unlock: Helfire Tincture"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -19504,8 +19555,25 @@
        "Unlock: Seed of Life"
       ],
       [
-       "item",
-       "Unlock: Spinel Tonic"
+       "and",
+       [
+        "item",
+        "Unlock: Spinel Tonic"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -19520,8 +19588,25 @@
        "Unlock: The Crowdfunder"
       ],
       [
-       "item",
-       "Unlock: Totem of Sacrifice"
+       "and",
+       [
+        "item",
+        "Unlock: Totem of Sacrifice"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -19648,8 +19733,25 @@
       "Unlock: Runic Lens"
      ],
      [
-      "item",
-      "Unlock: Shaped Glass"
+      "and",
+      [
+       "item",
+       "Unlock: Shaped Glass"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -19707,8 +19809,25 @@
       "Unlock: Runic Lens"
      ],
      [
-      "item",
-      "Unlock: Shaped Glass"
+      "and",
+      [
+       "item",
+       "Unlock: Shaped Glass"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -19723,12 +19842,361 @@
     "requires": [
      "or",
      [
-      "loc",
-      "use:LunarPod"
+      "and",
+      [
+       "item",
+       "Unlock: Beads of Fealty"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
      ],
      [
-      "env",
-      "bazaar"
+      "and",
+      [
+       "item",
+       "Unlock: Brittle Crown"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Corpsebloom"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Defiant Gouge"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Egocentrism"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Eulogy Zero"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Focused Convergence"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Gesture of the Drowned"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Light Flux Pauldron"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Longstanding Solitude"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Mercurial Rachis"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Neutronium Weight"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Purity"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Shaped Glass"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Stone Flux Pauldron"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Transcendence"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -20111,8 +20579,25 @@
       "Unlock: Runic Lens"
      ],
      [
-      "item",
-      "Unlock: Shaped Glass"
+      "and",
+      [
+       "item",
+       "Unlock: Shaped Glass"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:LunarPod"
+        ],
+        [
+         "env",
+         "bazaar"
+        ]
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -20571,8 +21056,25 @@
        "Unlock: Runic Lens"
       ],
       [
-       "item",
-       "Unlock: Shaped Glass"
+       "and",
+       [
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -20782,8 +21284,25 @@
        "Unlock: Gasoline"
       ],
       [
-       "item",
-       "Unlock: Helfire Tincture"
+       "and",
+       [
+        "item",
+        "Unlock: Helfire Tincture"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -21121,8 +21640,25 @@
        "Unlock: Runic Lens"
       ],
       [
-       "item",
-       "Unlock: Shaped Glass"
+       "and",
+       [
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -21430,8 +21966,25 @@
         "Unlock: Personal Shield Generator"
        ],
        [
-        "item",
-        "Unlock: Transcendence"
+        "and",
+        [
+         "item",
+         "Unlock: Transcendence"
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:LunarPod"
+          ],
+          [
+           "env",
+           "bazaar"
+          ]
+         ]
+        ]
        ]
       ],
       [
@@ -21624,12 +22177,46 @@
         "Unlock: Hardlight Afterburner"
        ],
        [
-        "item",
-        "Unlock: Light Flux Pauldron"
+        "and",
+        [
+         "item",
+         "Unlock: Light Flux Pauldron"
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:LunarPod"
+          ],
+          [
+           "env",
+           "bazaar"
+          ]
+         ]
+        ]
        ],
        [
-        "item",
-        "Unlock: Purity"
+        "and",
+        [
+         "item",
+         "Unlock: Purity"
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:LunarPod"
+          ],
+          [
+           "env",
+           "bazaar"
+          ]
+         ]
+        ]
        ]
       ]
      ]
@@ -21706,12 +22293,46 @@
        "Unlock: Hardlight Afterburner"
       ],
       [
-       "item",
-       "Unlock: Light Flux Pauldron"
+       "and",
+       [
+        "item",
+        "Unlock: Light Flux Pauldron"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Purity"
+       "and",
+       [
+        "item",
+        "Unlock: Purity"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -21959,8 +22580,25 @@
        "Unlock: Prayer Beads"
       ],
       [
-       "item",
-       "Unlock: Stone Flux Pauldron"
+       "and",
+       [
+        "item",
+        "Unlock: Stone Flux Pauldron"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -21977,86 +22615,364 @@
       "any_ending"
      ],
      [
-      "or",
-      [
-       "env",
-       "bazaar"
-      ],
-      [
-       "loc",
-       "use:LunarPod"
-      ]
-     ],
-     [
       "count",
       5,
       [
-       "item",
-       "Unlock: Beads of Fealty"
+       "and",
+       [
+        "item",
+        "Unlock: Beads of Fealty"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Brittle Crown"
+       "and",
+       [
+        "item",
+        "Unlock: Brittle Crown"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Corpsebloom"
+       "and",
+       [
+        "item",
+        "Unlock: Corpsebloom"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Defiant Gouge"
+       "and",
+       [
+        "item",
+        "Unlock: Defiant Gouge"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Egocentrism"
+       "and",
+       [
+        "item",
+        "Unlock: Egocentrism"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Eulogy Zero"
+       "and",
+       [
+        "item",
+        "Unlock: Eulogy Zero"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Focused Convergence"
+       "and",
+       [
+        "item",
+        "Unlock: Focused Convergence"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Gesture of the Drowned"
+       "and",
+       [
+        "item",
+        "Unlock: Gesture of the Drowned"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Light Flux Pauldron"
+       "and",
+       [
+        "item",
+        "Unlock: Light Flux Pauldron"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Longstanding Solitude"
+       "and",
+       [
+        "item",
+        "Unlock: Longstanding Solitude"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Mercurial Rachis"
+       "and",
+       [
+        "item",
+        "Unlock: Mercurial Rachis"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Neutronium Weight"
+       "and",
+       [
+        "item",
+        "Unlock: Neutronium Weight"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Purity"
+       "and",
+       [
+        "item",
+        "Unlock: Purity"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Shaped Glass"
+       "and",
+       [
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Stone Flux Pauldron"
+       "and",
+       [
+        "item",
+        "Unlock: Stone Flux Pauldron"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Transcendence"
+       "and",
+       [
+        "item",
+        "Unlock: Transcendence"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "item",
-       "Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy"
+       "and",
+       [
+        "item",
+        "Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -22108,8 +23024,25 @@
        "Unlock: Runic Lens"
       ],
       [
-       "item",
-       "Unlock: Shaped Glass"
+       "and",
+       [
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -22221,8 +23154,25 @@
        "Unlock: Runic Lens"
       ],
       [
-       "item",
-       "Unlock: Shaped Glass"
+       "and",
+       [
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -23442,8 +24392,25 @@
        "Unlock: Personal Shield Generator"
       ],
       [
-       "item",
-       "Unlock: Transcendence"
+       "and",
+       [
+        "item",
+        "Unlock: Transcendence"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -23810,8 +24777,25 @@
         "Unlock: Prayer Beads"
        ],
        [
-        "item",
-        "Unlock: Stone Flux Pauldron"
+        "and",
+        [
+         "item",
+         "Unlock: Stone Flux Pauldron"
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:LunarPod"
+          ],
+          [
+           "env",
+           "bazaar"
+          ]
+         ]
+        ]
        ]
       ],
       [
@@ -24017,12 +25001,361 @@
      [
       "or",
       [
-       "loc",
-       "use:LunarPod"
+       "and",
+       [
+        "item",
+        "Unlock: Beads of Fealty"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
-       "env",
-       "bazaar"
+       "and",
+       [
+        "item",
+        "Unlock: Brittle Crown"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Corpsebloom"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Defiant Gouge"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Egocentrism"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Eulogy Zero"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Focused Convergence"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Gesture of the Drowned"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Light Flux Pauldron"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Longstanding Solitude"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Mercurial Rachis"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Neutronium Weight"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Purity"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Stone Flux Pauldron"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Transcendence"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -24170,8 +25503,25 @@
        "Unlock: Runic Lens"
       ],
       [
-       "item",
-       "Unlock: Shaped Glass"
+       "and",
+       [
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ]
      ]
     ],
@@ -24221,7 +25571,126 @@
       [
        "or",
        [
+        "or",
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Effigy of Grief"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Glowing Meteorite"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Helfire Tincture"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Spinel Tonic"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Totem of Sacrifice"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
         "and",
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ],
         [
          "or",
          [
@@ -24241,8 +25710,25 @@
           "Unlock: Eccentric Vase"
          ],
          [
-          "item",
-          "Unlock: Effigy of Grief"
+          "and",
+          [
+           "item",
+           "Unlock: Effigy of Grief"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -24257,8 +25743,25 @@
           "Unlock: Forgive Me Please"
          ],
          [
-          "item",
-          "Unlock: Glowing Meteorite"
+          "and",
+          [
+           "item",
+           "Unlock: Glowing Meteorite"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -24273,8 +25776,25 @@
           "Unlock: Gorag's Opus"
          ],
          [
-          "item",
-          "Unlock: Helfire Tincture"
+          "and",
+          [
+           "item",
+           "Unlock: Helfire Tincture"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -24325,8 +25845,25 @@
           "Unlock: Seed of Life"
          ],
          [
-          "item",
-          "Unlock: Spinel Tonic"
+          "and",
+          [
+           "item",
+           "Unlock: Spinel Tonic"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -24341,8 +25878,25 @@
           "Unlock: The Crowdfunder"
          ],
          [
-          "item",
-          "Unlock: Totem of Sacrifice"
+          "and",
+          [
+           "item",
+           "Unlock: Totem of Sacrifice"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -24351,47 +25905,6 @@
          [
           "item",
           "Unlock: Volcanic Egg"
-         ]
-        ],
-        [
-         "or",
-         [
-          "loc",
-          "use:EquipmentBarrel"
-         ],
-         [
-          "loc",
-          "use:MultishopEquipment"
-         ],
-         [
-          "and",
-          [
-           "loc",
-           "use:LunarPod"
-          ],
-          [
-           "or",
-           [
-            "item",
-            "Unlock: Effigy of Grief"
-           ],
-           [
-            "item",
-            "Unlock: Glowing Meteorite"
-           ],
-           [
-            "item",
-            "Unlock: Helfire Tincture"
-           ],
-           [
-            "item",
-            "Unlock: Spinel Tonic"
-           ],
-           [
-            "item",
-            "Unlock: Totem of Sacrifice"
-           ]
-          ]
          ]
         ]
        ]
@@ -24511,8 +26024,25 @@
        "Unlock: Eccentric Vase"
       ],
       [
-       "item",
-       "Unlock: Effigy of Grief"
+       "and",
+       [
+        "item",
+        "Unlock: Effigy of Grief"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -24527,8 +26057,25 @@
        "Unlock: Forgive Me Please"
       ],
       [
-       "item",
-       "Unlock: Glowing Meteorite"
+       "and",
+       [
+        "item",
+        "Unlock: Glowing Meteorite"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -24543,8 +26090,25 @@
        "Unlock: Gorag's Opus"
       ],
       [
-       "item",
-       "Unlock: Helfire Tincture"
+       "and",
+       [
+        "item",
+        "Unlock: Helfire Tincture"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -24595,8 +26159,25 @@
        "Unlock: Seed of Life"
       ],
       [
-       "item",
-       "Unlock: Spinel Tonic"
+       "and",
+       [
+        "item",
+        "Unlock: Spinel Tonic"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -24611,8 +26192,25 @@
        "Unlock: The Crowdfunder"
       ],
       [
-       "item",
-       "Unlock: Totem of Sacrifice"
+       "and",
+       [
+        "item",
+        "Unlock: Totem of Sacrifice"
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
+        ]
+       ]
       ],
       [
        "item",
@@ -40277,7 +41875,126 @@
       [
        "or",
        [
+        "or",
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Effigy of Grief"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Glowing Meteorite"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Helfire Tincture"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Spinel Tonic"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ],
+        [
+         "and",
+         [
+          "item",
+          "Unlock: Totem of Sacrifice"
+         ],
+         [
+          "run",
+          [
+           "or",
+           [
+            "loc",
+            "use:LunarPod"
+           ],
+           [
+            "env",
+            "bazaar"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
         "and",
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ],
         [
          "or",
          [
@@ -40297,8 +42014,25 @@
           "Unlock: Eccentric Vase"
          ],
          [
-          "item",
-          "Unlock: Effigy of Grief"
+          "and",
+          [
+           "item",
+           "Unlock: Effigy of Grief"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -40313,8 +42047,25 @@
           "Unlock: Forgive Me Please"
          ],
          [
-          "item",
-          "Unlock: Glowing Meteorite"
+          "and",
+          [
+           "item",
+           "Unlock: Glowing Meteorite"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -40329,8 +42080,25 @@
           "Unlock: Gorag's Opus"
          ],
          [
-          "item",
-          "Unlock: Helfire Tincture"
+          "and",
+          [
+           "item",
+           "Unlock: Helfire Tincture"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -40381,8 +42149,25 @@
           "Unlock: Seed of Life"
          ],
          [
-          "item",
-          "Unlock: Spinel Tonic"
+          "and",
+          [
+           "item",
+           "Unlock: Spinel Tonic"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -40397,8 +42182,25 @@
           "Unlock: The Crowdfunder"
          ],
          [
-          "item",
-          "Unlock: Totem of Sacrifice"
+          "and",
+          [
+           "item",
+           "Unlock: Totem of Sacrifice"
+          ],
+          [
+           "run",
+           [
+            "or",
+            [
+             "loc",
+             "use:LunarPod"
+            ],
+            [
+             "env",
+             "bazaar"
+            ]
+           ]
+          ]
          ],
          [
           "item",
@@ -40407,47 +42209,6 @@
          [
           "item",
           "Unlock: Volcanic Egg"
-         ]
-        ],
-        [
-         "or",
-         [
-          "loc",
-          "use:EquipmentBarrel"
-         ],
-         [
-          "loc",
-          "use:MultishopEquipment"
-         ],
-         [
-          "and",
-          [
-           "loc",
-           "use:LunarPod"
-          ],
-          [
-           "or",
-           [
-            "item",
-            "Unlock: Effigy of Grief"
-           ],
-           [
-            "item",
-            "Unlock: Glowing Meteorite"
-           ],
-           [
-            "item",
-            "Unlock: Helfire Tincture"
-           ],
-           [
-            "item",
-            "Unlock: Spinel Tonic"
-           ],
-           [
-            "item",
-            "Unlock: Totem of Sacrifice"
-           ]
-          ]
          ]
         ]
        ]
@@ -45909,14 +47670,17 @@
      "Unlock: Beads of Fealty"
     ],
     [
-     "or",
+     "run",
      [
-      "loc",
-      "use:LunarPod"
-     ],
-     [
-      "env",
-      "bazaar"
+      "or",
+      [
+       "loc",
+       "use:LunarPod"
+      ],
+      [
+       "env",
+       "bazaar"
+      ]
      ]
     ]
    ],

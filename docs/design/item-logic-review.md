@@ -167,18 +167,29 @@ Decided with the user and done in `data/logic.txt` (catalog `m14-2`):
 
 ## First playtest fixes (2026-12-21)
 
-From the user's first item-randomization playtest (catalog `m14-4`):
+From the user's first item-randomization playtest (catalog `m14-5`):
 
 - **Repair Equipment Drone** was missing from this review. Repairing the drone takes the
   equipment you're carrying, so it now also needs the new group `Can Get Equipment` (user): an
-  unlocked equipment (always true, since the pool starts with at least 1) and a way to pick one
-  up, which is an Equipment Barrel, an Equipment Multishop Terminal, or a Lunar Pod with a lunar
-  equipment unlocked (new group `Lunar Equipment Unlocks`). The group is tagged `run`, so the
-  equipment can come from an earlier stage. Checks built on the drone (Engineer: Mad Scientist; the
-  Equipment Drone in Any Drone and in the drone lists for Overwatch and Firing Line) follow.
-- Same rule elsewhere: **MUL-T: Demolition** now uses `Can Get Equipment` (so the lunar route
-  counts), and **MUL-T: Gotcha!** now also needs an Equipment Barrel or Equipment Multishop to find
-  its Preon Accumulator.
+  unlocked equipment and a way to pick one up. That's an Equipment Barrel or an Equipment Multishop
+  Terminal for an equipment, or a Lunar Pod or the Bazaar for a lunar equipment. The group is
+  tagged `run`, so the equipment can come from an earlier stage. Checks built on the drone
+  (Engineer: Mad Scientist; the Equipment Drone in Any Drone and in the drone lists for Overwatch
+  and Firing Line) follow.
+- Same rule elsewhere: **MUL-T: Demolition** now uses `Can Get Equipment`, and **MUL-T: Gotcha!**
+  now also needs an Equipment Barrel or Equipment Multishop to find its Preon Accumulator.
+- **Lunar items need a Lunar Pod or the Bazaar** (user). New run-wide group `Can Get Lunar Items`
+  (Open Lunar Pod or Bazaar Between Time). Every lunar item and lunar equipment in the item groups
+  is now `(Unlock: X AND Can Get Lunar Items)`:
+  - in Lunar Unlocks, Equipment Unlocks and the new Lunar Equipment Unlocks;
+  - in the kinds: Transcendence (Shield), Shaped Glass (Big Hit), Purity and Light Flux Pauldron
+    (Cooldown), Stone Flux Pauldron (Max Health), Helfire Tincture (Burn).
+
+  So a count or kind only takes a lunar item when one can be found. The checks that named "a pod
+  or the Bazaar" now use the groups instead, so they also ask for an unlocked lunar item:
+  Moon Worshipper and False Son: Apostate (`Lunar Unlocks`), REX: Invasive Growth (`5 OF Lunar
+  Unlocks`) and A Moment, Whole (Beads of Fealty and `Can Get Lunar Items`). A test checks that no
+  lunar item appears in logic without the source.
 - Not an item fix: **Defeat Geep** and **Defeat Gip** now also list every place a Gup spawns
   (Abyssal Depths, Wetland Aspect, Sundered Grove, Sky Meadow, all with Survivors of the Void).
   A Gup splits into Geeps, and each Geep splits into Gips.

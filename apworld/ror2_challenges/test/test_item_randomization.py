@@ -148,6 +148,29 @@ class TestEquipmentDroneSources(ItemRandomizationBase):
         self.assertTrue(drone(state))
 
 
+class TestLunarItemsNeedASource(RoR2ChallengesTestBase):
+    def test_every_lunar_item_with_a_pod_or_the_bazaar(self) -> None:
+        lunar = {item["name"] for item in POOLED if item["pool"]["category"] in ("lunar", "lunar_equipment")}
+        source = ["run", ["or", ["loc", "use:LunarPod"], ["env", "bazaar"]]]
+        unguarded = []
+
+        def walk(node, guarded, where):
+            if not isinstance(node, list) or not node:
+                return
+            if node[0] == "item" and node[1] in lunar and not guarded:
+                unguarded.append((where, node[1]))
+            if node[0] == "and" and source in node[1:]:
+                guarded = True
+            for child in node[1:]:
+                walk(child, guarded, where)
+
+        for logic in (CATALOG["logic"], *CATALOG["logic_difficulty"].values()):
+            for section in ("locations", "environments", "endings"):
+                for key, entry in logic[section].items():
+                    walk(entry.get("requires") if isinstance(entry, dict) else entry, False, key)
+        self.assertEqual(unguarded, [])
+
+
 class TestGupSplits(RoR2ChallengesTestBase):
     options = dict(ALL_DLC)
 
