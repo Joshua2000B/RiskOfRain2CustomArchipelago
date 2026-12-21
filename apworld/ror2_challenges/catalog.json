@@ -1,5 +1,5 @@
 {
- "version": "m10-8",
+ "version": "m10-9",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -8288,7 +8288,7 @@
   },
   {
    "key": "gift:common_items",
-   "name": "5 Common Items",
+   "name": "Common Item",
    "id": 2901,
    "kind": "filler",
    "payload": "gift:common_items",
@@ -8297,7 +8297,7 @@
   },
   {
    "key": "gift:uncommon_items",
-   "name": "2 Uncommon Items",
+   "name": "Uncommon Item",
    "id": 2902,
    "kind": "filler",
    "payload": "gift:uncommon_items",
@@ -8346,6 +8346,33 @@
    "id": 2907,
    "kind": "filler",
    "payload": "gift:drone",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:lunar_item",
+   "name": "Lunar Item",
+   "id": 2908,
+   "kind": "filler",
+   "payload": "gift:lunar_item",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:equipment",
+   "name": "Equipment",
+   "id": 2909,
+   "kind": "filler",
+   "payload": "gift:equipment",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "gift:elite_aspect",
+   "name": "Elite Aspect",
+   "id": 2910,
+   "kind": "filler",
+   "payload": "gift:elite_aspect",
    "survivor": null,
    "expansions": []
   },

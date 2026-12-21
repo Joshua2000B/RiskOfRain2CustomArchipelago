@@ -626,8 +626,9 @@ class TestFiller(RoR2ChallengesTestBase):
 
 class TestFillerWeights(RoR2ChallengesTestBase):
     options = {"trap_percentage": 0,
-               "filler_weights": {"Lunar Coins": 0, "5 Common Items": 0, "2 Uncommon Items": 0, "Legendary Item": 0,
-                                  "Boss Item": 0, "Gold": 3, "Experience": 0, "Drone Buddy": 0}}
+               "filler_weights": {"Lunar Coins": 0, "Common Item": 0, "Uncommon Item": 0, "Legendary Item": 0,
+                                  "Boss Item": 0, "Lunar Item": 0, "Equipment": 0, "Elite Aspect": 0, "Gold": 3,
+                                  "Experience": 0, "Drone Buddy": 0}}
 
     def test_only_weighted_filler(self) -> None:
         from ..options import FILLER_NAMES

@@ -377,6 +377,12 @@ as sub-milestones like M10.
       (two levels) or a Drone Buddy (a random common drone joins you), weighted by `filler_weights`.
       Gifts arrive in a run, 2 seconds into a stage at the earliest; outside a run they wait.
       `ap_dev_gift` queues one without a server. Catalog `m10-7`.
+- [x] **Filler as a lasting reward** (2026-12-20, after real attempts: runs are long, and in a big
+      group that delays everyone). Every gift received so far is handed out again at the start of
+      each run, as in the original randomizer; Lunar Coins and traps stay once. Item gifts are one
+      item each (Common Item, Uncommon Item, ...; ids kept). New gifts: Lunar Item, Equipment and
+      Elite Aspect, weighted low (Equipment 6, Elite Aspect 2, Lunar Item 4 like Legendary Item).
+      Drops wait 2 seconds after you first move, or 5 seconds out of the drop pod. Catalog `m10-9`.
 - [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
 
 ## M13: Polish and release
@@ -385,6 +391,23 @@ as sub-milestones like M10.
       finish them for the release.
 - [ ] Playtest balance: defaults, presets, logic difficulty levels.
 - [ ] Thunderstore package. `.apworld` release on GitHub.
+
+## M14: Item randomization (future)
+
+Noted 2026-12-20. The game has 232 items and 46 equipment (1.5.1, all DLCs), but only 30 items and
+14 equipment are challenge unlocks today; the rest are always available. Making the others
+Archipelago items would turn the item pool itself into something to collect.
+
+- [ ] Pick a mode. The two from the earlier idea: **shuffle the unlocks** (the item-unlock
+      challenges stay the locations, but which items they unlock is shuffled; no new items or
+      locations) or a **small starting pool** (every item locked except a few per tier, the rest are
+      items: about 230 more items, more than any seed has room for).
+- [ ] Room: a seed with every option on and all DLCs has 140 free slots (202 with skins given at
+      the start; see [pool counts](design/pool-counts.md)), so a starting-pool mode needs bundles
+      ("3 random commons", or one item per tier step), new locations, or only some tiers.
+- [ ] Logic: challenges that need specific items, Beads of Fealty for A Moment, Whole, and items
+      survivors' skills rely on.
+- [ ] Client: block drops of locked items (the run's drop lists), as with interactables.
 
 ## Game update 1.5.1 (2026-12-19)
 
@@ -419,7 +442,7 @@ The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
 
 | Idea | Notes |
 |---|---|
-| Item randomization (on hold since 2026-10-27; was M12) | Randomize which items are *available* (not in-run drops). Two modes considered: **shuffle the unlocks** (the item-unlock challenges stay locations, but which items they unlock is shuffled; no new locations) or a **small starting pool** (every item locked except a random few per tier; needs a location per item or bundles such as "3 random whites"). Room in the pool (2026-12-19, see [pool counts](design/pool-counts.md)): 33 spare slots in a default base-game seed, 73 with all DLCs, up to 140 (202 with skins at the start) with every option on. Logic would need item requirements for challenges, Beads of Fealty for A Moment, Whole, and items survivors' skills rely on. |
+| Item randomization | Now [M14](#m14-item-randomization-future). |
 | More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
 | Co-op | Best-effort only. |

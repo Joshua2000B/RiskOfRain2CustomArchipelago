@@ -19,14 +19,31 @@ over that data.
 | **Traps** | custom (see [traps](traps.md)) | 9 | trap |
 | **Lunar Coins** (bundle) and **gifts** | custom | as needed | filler |
 
-Filler (M12, 2026-10-31) is picked by the `filler_weights` option among Lunar Coins (5 coins) and the
-gifts (`gift:<id>`, defined in `data/logic_overrides.yaml` `gifts`), which the client hands out in a run
-(or early in the next stage): **5 Common Items**, **2 Uncommon Items**, **Legendary Item** and **Boss
-Item** (dropped at your feet from the run's drop lists, so only unlocked items of enabled DLCs; no boss
-items in the run gives an uncommon), **Gold** (3 small chests at the current price), **Experience**
-(two levels from your current one) and **Drone Buddy** (a random tier-1 drone of an enabled DLC joins
-you, as if bought; no turrets). Like Lunar Coins and traps each is given once, even when the item list
-is replayed on reconnecting. Filler items count as normal pickups for challenges.
+Filler (M12, 2026-10-31; reworked 2026-12-20) is picked by the `filler_weights` option among Lunar
+Coins (5 coins) and the gifts (`gift:<id>`, defined in `data/logic_overrides.yaml` `gifts`):
+
+- **Common Item**, **Uncommon Item**, **Legendary Item**, **Boss Item**, **Lunar Item** and
+  **Equipment**: one each, dropped at your feet from the run's drop lists, so only unlocked items of
+  enabled DLCs. No boss items in the run gives an uncommon; Equipment has no lunar equipment.
+- **Elite Aspect**: one random aspect of the run's elite types (the 12 of the elite kills).
+- **Gold**: 3 small chests at the current price. **Experience**: two levels from your current one.
+- **Drone Buddy**: a random tier-1 drone of an enabled DLC joins you, as if bought; no turrets.
+
+**Gifts are given again at the start of every run.** Runs are long, so gifts are a lasting reward,
+as in the original randomizer: the client counts every gift received from the seed so far
+(`GiftTotals`, rebuilt from the server's item list) and hands them all out early in each run's first
+stage. A gift received during a run also arrives at once. Outside a run it waits for the next run's
+starting gifts. Lunar Coins (a profile unlock) and traps are given once.
+
+**Drops wait until you're ready**, clear of drop pods and spawn animations: 2 seconds after you first
+move a metre, or 5 seconds after you're out of the drop pod, whichever comes first. The starting
+gifts' items drop in one fan of droplets. Filler items count as normal pickups for challenges.
+
+Default weights: Lunar Coins and Common Item 20, Uncommon Item and Gold 15, Experience 12, Drone
+Buddy 8, Boss Item 6, Equipment 6, Legendary Item and Lunar Item 4, Elite Aspect 2 (112 in all).
+Equipment and Elite Aspect are kept low because you have one equipment slot. In a default all-DLC
+seed (55 filler) that is about 3 Equipment and 1 Elite Aspect; see
+[pool counts](pool-counts.md) for the filler in other setups.
 
 Naming: `"Survivor: Artificer"`, `"Skill: Huntress - Ballista"`, `"Unlock: 57 Leaf Clover"`,
 `"Artifact: Sacrifice"`, `"Skin: Commando - Hornet"`, `"Environment: Sky Meadow"`,
@@ -220,7 +237,7 @@ Survivor wins in detail:
 | `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
 | `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses`, `elites` | all |
 | `skins` | Choice `fill` / `start_with_all` | `start_with_all` (since M10b, to leave room for traps) |
-| `filler_weights` | Counter: weight per filler item (0 = off; all 0 gives Lunar Coins) | Lunar Coins, 5 Common Items 20; 2 Uncommon Items, Gold 15; Experience 12; Drone Buddy 8; Boss Item 6; Legendary Item 4 |
+| `filler_weights` | Counter: weight per filler item (0 = off; all 0 gives Lunar Coins) | Lunar Coins, Common Item 20; Uncommon Item, Gold 15; Experience 12; Drone Buddy 8; Boss Item, Equipment 6; Legendary Item, Lunar Item 4; Elite Aspect 2 |
 | `trap_percentage` | Range 0–100: share of the filler that is traps (see [traps](traps.md)) | 25 |
 | `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10; Hex, Invalidation 8; Order 3 |
 | `challenge_lunar_coins` | DefaultOnToggle | on |

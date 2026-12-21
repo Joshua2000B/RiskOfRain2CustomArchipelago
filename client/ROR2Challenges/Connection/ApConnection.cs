@@ -423,6 +423,7 @@ namespace ROR2Challenges.Connection
             if (_session == null || ProfileGuard.ActiveProfile == null) return;
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
             var items = _session.Items.AllItemsReceived;
+            var gifts = new Dictionary<string, int>(StringComparer.Ordinal);
             for (var index = 0; index < items.Count; index++)
             {
                 var item = items[index];
@@ -466,9 +467,13 @@ namespace ROR2Challenges.Connection
                 {
                     Traps.TrapGate.Receive(payload.Substring("trap:".Length), item.ItemDisplayName, item.Player?.Name);
                 }
-                else if (payload.StartsWith("gift:") && isNew)
+                else if (payload.StartsWith("gift:"))
                 {
-                    Gifts.GiftGate.Receive(payload.Substring("gift:".Length), item.ItemDisplayName, item.Player?.Name);
+                    // Every gift so far is in each run's starting gifts; a new one also arrives now.
+                    var gift = payload.Substring("gift:".Length);
+                    gifts[gift] = gifts.TryGetValue(gift, out var count) ? count + 1 : 1;
+                    if (!isNew) continue;
+                    Gifts.GiftGate.Receive(gift, item.ItemDisplayName, item.Player?.Name);
                     Announce(item, payload);
                 }
                 else if (payload.StartsWith("coins:") && isNew)
@@ -478,6 +483,7 @@ namespace ROR2Challenges.Connection
                     Announce(item, payload);
                 }
             }
+            Gifts.GiftGate.SetTotals(gifts);
             if (store.ItemsApplied != items.Count)
             {
                 store.ItemsApplied = items.Count;

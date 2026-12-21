@@ -122,18 +122,28 @@ namespace ROR2Challenges.Dev
         }
 
         [ConCommand(commandName = "ap_dev_gift", flags = ConVarFlags.None,
-            helpText = "Archipelago Challenges (dev): queue a filler gift without a server. ap_dev_gift <common_items|uncommon_items|legendary_item|boss_item|gold|experience|drone>")]
+            helpText = "Archipelago Challenges (dev): a filler gift without a server, now (in a run) and in every run's starting gifts. ap_dev_gift <common_items|uncommon_items|legendary_item|boss_item|lunar_item|equipment|elite_aspect|gold|experience|drone> [count], or ap_dev_gift clear")]
         private static void CCDevGift(ConCommandArgs args)
         {
             if (!RequireActive()) return;
-            if (args.Count != 1)
+            if (args.Count < 1 || args.Count > 2)
             {
-                Debug.Log("[AP] Usage: ap_dev_gift <id>");
+                Debug.Log("[AP] Usage: ap_dev_gift <id> [count], or ap_dev_gift clear");
                 return;
             }
-            Gifts.GiftGate.Receive(args.GetArgString(0), "Gift: " + args.GetArgString(0), "Tester");
-            Debug.Log($"[AP] Queued gift {args.GetArgString(0)}; common drones here: " +
-                      (Run.instance ? string.Join(", ", Gifts.GiftGate.CommonDrones().Select(d => d.name)) : "(no run)"));
+            var id = args.GetArgString(0);
+            if (id == "clear")
+            {
+                Gifts.GiftGate.DevClear();
+                Debug.Log("[AP] Dev gifts cleared (starting gifts from the seed stay).");
+                return;
+            }
+            var count = args.Count == 2 ? args.GetArgInt(1) : 1;
+            for (var i = 0; i < count; i++) Gifts.GiftGate.DevGift(id);
+            Debug.Log($"[AP] Gift {id} x{count} added; common drones here: " +
+                      (Run.instance ? string.Join(", ", Gifts.GiftGate.CommonDrones().Select(d => d.name)) : "(no run)") +
+                      "; elite aspects here: " +
+                      (Run.instance ? Gifts.GiftGate.EliteAspects().Count.ToString() : "(no run)"));
         }
 
         [ConCommand(commandName = "ap_dev_deathlink", flags = ConVarFlags.None,

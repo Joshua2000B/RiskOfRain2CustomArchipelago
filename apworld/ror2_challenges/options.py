@@ -4,8 +4,8 @@ from Options import Choice, DeathLink, DefaultOnToggle, OptionCounter, OptionGro
 
 # Filler item names: Lunar Coins and the gifts (data/logic_overrides.yaml "gifts"; a test checks they
 # match the catalog).
-FILLER_NAMES = ["Lunar Coins", "5 Common Items", "2 Uncommon Items", "Legendary Item", "Boss Item", "Gold",
-                "Experience", "Drone Buddy"]
+FILLER_NAMES = ["Lunar Coins", "Common Item", "Uncommon Item", "Legendary Item", "Boss Item", "Lunar Item",
+                "Equipment", "Elite Aspect", "Gold", "Experience", "Drone Buddy"]
 
 # Trap item names (data/logic_overrides.yaml "traps"; a test checks they match the catalog).
 TRAP_NAMES = ["Mountain Trap", "Combat Trap", "Pest Control", "Artifact Trap", "Order Trap", "Time Warp",
@@ -305,18 +305,23 @@ class Skins(Choice):
 
 class FillerWeights(OptionCounter):
     """
-    How likely each filler item is (0 switches it off), for the item slots nothing else fills. Lunar
-    Coins: 5 lunar coins. The rest arrive in a run (or early in your next stage): 5 Common Items,
-    2 Uncommon Items, Legendary Item and Boss Item drop at your feet, picked from the items you have
-    unlocked; Gold is three small chests' worth at the current price; Experience is about two levels;
-    Drone Buddy is a random common drone that joins you.
+    How likely each filler item is (0 switches it off), for the item slots nothing else fills.
+    Lunar Coins: 5 lunar coins, once. Every other filler is a gift: it arrives as soon as you
+    receive it in a run, and again at the start of every run after that, so your runs grow
+    stronger as the seed goes on. Common Item, Uncommon Item, Legendary Item, Boss Item, Lunar Item
+    and Equipment drop one item at your feet, picked from the ones you have unlocked; Elite Aspect
+    drops a random elite aspect (Ifrit's Distinction, ...). Gold is three small chests' worth at
+    the current price; Experience is two levels; Drone Buddy is a random common drone that joins
+    you. Gifts drop 2 seconds after you first move in a stage (5 seconds at most), clear of drop pods
+    and spawn animations.
     """
     display_name = "Filler Weights"
     valid_keys = FILLER_NAMES
     min = 0
     max = 100
-    default = {"Lunar Coins": 20, "5 Common Items": 20, "2 Uncommon Items": 15, "Legendary Item": 4,
-               "Boss Item": 6, "Gold": 15, "Experience": 12, "Drone Buddy": 8}
+    # Equipment and Elite Aspect low (one equipment slot): about 3 and 1 in a default all-DLC seed.
+    default = {"Lunar Coins": 20, "Common Item": 20, "Uncommon Item": 15, "Legendary Item": 4, "Boss Item": 6,
+               "Lunar Item": 4, "Equipment": 6, "Elite Aspect": 2, "Gold": 15, "Experience": 12, "Drone Buddy": 8}
 
 
 class TrapPercentage(Range):

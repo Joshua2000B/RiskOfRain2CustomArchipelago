@@ -474,13 +474,17 @@ music:
 # Traps (M10b, options trap_percentage / trap_weights). See docs/design/traps.md. The client
 # implements each id (Traps/TrapGate.cs); expansion: only in seeds with that DLC.
 # ---------------------------------------------------------------------------------------------
-# Filler gifts (payload gift:<id>), handed out in a run by the client (Gifts/GiftGate); Lunar Coins is
-# the other filler. Weights: option filler_weights.
+# Filler gifts (payload gift:<id>), handed out in a run by the client (Gifts/GiftGate), and again at
+# the start of every run; Lunar Coins is the other filler. Weights: option filler_weights.
+# common_items / uncommon_items were 5 and 2 items until 2026-12-20 (one each now; ids kept).
 gifts:
-  common_items: {name: 5 Common Items}
-  uncommon_items: {name: 2 Uncommon Items}
+  common_items: {name: Common Item}
+  uncommon_items: {name: Uncommon Item}
   legendary_item: {name: Legendary Item}
   boss_item: {name: Boss Item}
+  lunar_item: {name: Lunar Item}
+  equipment: {name: Equipment}
+  elite_aspect: {name: Elite Aspect}
   gold: {name: Gold}
   experience: {name: Experience}
   drone: {name: Drone Buddy}

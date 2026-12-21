@@ -85,6 +85,13 @@ namespace ROR2Challenges.Progress
         /// <summary>Filler gifts received but not handed out yet (they arrive in a run).</summary>
         public List<Gifts.PendingGift> PendingGifts = new List<Gifts.PendingGift>();
 
+        /// <summary>
+        /// Every filler gift received from the seed so far, by id: each run starts with all of them
+        /// (rebuilt from the server's item list on every replay). DevGiftTotals: the same from ap_dev_gift.
+        /// </summary>
+        public Dictionary<string, int> GiftTotals = new Dictionary<string, int>(StringComparer.Ordinal);
+        public Dictionary<string, int> DevGiftTotals = new Dictionary<string, int>(StringComparer.Ordinal);
+
         /// <summary>Music randomization: mode (off / per_seed / every_stage), slots with their songs, and the pools.</summary>
         public string MusicMode = "off";
         public List<Music.MusicSlot> MusicSlots = new List<Music.MusicSlot>();
@@ -170,6 +177,8 @@ namespace ROR2Challenges.Progress
             DefaultSkills.Clear();
             PendingTraps.Clear();
             PendingGifts.Clear();
+            GiftTotals.Clear();
+            DevGiftTotals.Clear();
             DifficultyDefault = null;
             DifficultyEclipse = false;
             DifficultyForced = null;
