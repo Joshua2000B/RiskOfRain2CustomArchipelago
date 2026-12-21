@@ -424,10 +424,13 @@ numbers: [item randomization](design/item-randomization.md).
     unlocks too. Checked unattended:
     - no locked item in 20,100 draws;
     - an item received mid-run joined the lists at once.
-- [ ] Logic (next, with the user): challenges that need items, for example:
-      - Beads of Fealty for A Moment, Whole;
-      - challenges that need item stacks;
-      - items survivors' skills rely on.
+- [x] Logic review (2026-12-21): [which checks need items](design/item-logic-review.md).
+      25 challenges definitely need items and 25 likely do; 85 need a strong build; 149 don't.
+      A Moment, Whole needs Beads of Fealty.
+- [ ] Logic changes from the review (to decide with the user):
+      - Beads of Fealty;
+      - counts the starting pool doesn't cover (5 equipment, 4 equipment, 5 lunar);
+      - item-kind groups such as attack speed or movement speed.
 - [ ] Playtest: printers, the Bazaar, Void Fields and Eulogy Zero with a locked pool; check whether
       the hexes, which are negative, should be filler or traps.
 

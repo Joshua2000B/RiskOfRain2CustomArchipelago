@@ -111,8 +111,8 @@ all DLCs would have 11.
 
 ## Open
 
-- **Logic:** some challenges need items, for example Beads of Fealty for A Moment, Whole, or
-  challenges that need item stacks. To review after this, with the user.
+- **Logic:** reviewed in [which checks need items](item-logic-review.md) (2026-12-21). The logic
+  changes are to decide.
 - Hex items are negative. They are useful-class items like the rest; it may be better to mark them
   filler or traps.
 - Not checked in a real playthrough yet: printers, the Bazaar, Void Fields, Eulogy Zero.
