@@ -171,13 +171,17 @@ and `ap_status` shows its progress.
 
 With `death_link` on, the connection enables MultiClient.Net's DeathLink service.
 `Run.onClientGameOverGlobal`: an ending that isn't a win and isn't `CRSacrificeEndingBad`
-(offering yourself to N'kuhana too early) is a Defeat screen, so a death is sent, with the killer
-and stage from the run report as its cause. The game only ends a run once nobody can revive, so a
+(offering yourself to N'kuhana too early) is a Defeat screen, so a death is sent. Its cause is the
+game's own death quote as other players read it: the run report's `finalMessageToken` (the quote
+your Defeat screen shows as its `_2P` text) in English with the slot name, so "Choose a new
+character?" goes out as "Tester should select a different character." Without one (or for the
+moon's escape timer) it falls back to the killer and stage. The game only ends a run once nobody can revive, so a
 revive sends nothing. A received death (handled on the main thread) waits for a living body in a
 run, then `HealthComponent.Suicide()`; outside a run it is ignored. That death's quote is
 replaced (`GlobalEventManager.OnPlayerCharacterDeath`): a token `ROR2CHALLENGES_DEATHLINK` (and
 `_2P`) is set to a random variation naming the source, used for the chat line and the game-over
-screen's final message. A run lost to a received death sends nothing back; a revive clears that.
+screen's final message. The variations are the `Quotes` list at the top of `DeathLinkBridge.cs`
+(`{0}` the victim, `{1}` the player who died first). A run lost to a received death sends nothing back; a revive clears that.
 
 ## Environment gating (`EnvironmentGate`)
 

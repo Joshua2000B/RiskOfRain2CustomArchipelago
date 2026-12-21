@@ -157,7 +157,11 @@ namespace ROR2Challenges.Connection
             }
         }
 
-        /// <summary>"Slot was killed by a Stone Golem on Distant Roost.", for the other players.</summary>
+        /// <summary>
+        /// The game's own death quote, as the other players read it ("Slot should select a different
+        /// character." for your "Choose a new character?"), in English. Without one: "Slot was killed by a
+        /// Stone Golem on Distant Roost."
+        /// </summary>
         private static string Cause(RunReport report, GameEndingDef ending)
         {
             var scene = SceneCatalog.mostRecentSceneDef;
@@ -173,9 +177,33 @@ namespace ROR2Challenges.Connection
                     break;
                 }
             }
+            var quote = DeathQuote(player?.finalMessageToken);
+            if (quote != null) return quote;
             var killer = player != null && player.killerBodyIndex != BodyIndex.None ? BodyCatalog.GetBodyPrefabBodyComponent(player.killerBodyIndex) : null;
             var killerName = killer ? Language.GetString(killer.baseNameToken) : null;
             return string.IsNullOrEmpty(killerName) ? $"{_slot} died{where}." : $"{_slot} was killed by {killerName}{where}.";
+        }
+
+        /// <summary>
+        /// A death quote token's third-person text ("{0} should select a different character.") with
+        /// the slot name; the game shows you its "_2P" twin. Null if there's no such text.
+        /// </summary>
+        private static string DeathQuote(string token)
+        {
+            if (string.IsNullOrEmpty(token) || token == QuoteToken) return null;
+            try
+            {
+                var language = Language.english ?? Language.currentLanguage;
+                var text = language?.GetLocalizedStringByToken(token);
+                if (string.IsNullOrEmpty(text) || text == token) return null;
+                var quote = string.Format(text, _slot).Trim();
+                // The protocol asks for the player's name in the cause.
+                return quote.Contains(_slot) ? quote : $"{_slot}: {quote}";
+            }
+            catch (FormatException)
+            {
+                return null;
+            }
         }
     }
 }
