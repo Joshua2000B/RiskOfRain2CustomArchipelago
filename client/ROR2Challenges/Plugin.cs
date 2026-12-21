@@ -69,6 +69,7 @@ namespace ROR2Challenges
             VisitTracker.Install();
             RunOutcomeTracker.Install();
             EnvironmentGate.Install();
+            ReincarnationGate.Install();
             StageTierGate.Install();
             StageCounter.Install();
             NextStageChoice.Install();

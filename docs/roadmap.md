@@ -503,18 +503,38 @@ counts the new cauldron as the existing Cauldron kind.
     isn't a valid zone, so the game neither kills nor moves anyone there.
   - **Not tested in game:** reaching a Winnowing and its cauldron can't be done unattended.
 
-**Still to do: stop Reincarnation dropping anywhere else.** It still drops at random today, which
-is ahead of logic, not wrong. Where pages drop in 1.5.1 (each needs Reincarnation filtered out or
-rerolled):
-- the run's page list, `Run.availablePageTierDropList`, which drop tables read through their page
-  weight;
-- `DLC4ProgressionController.pageDropTable`, the choice options of `CursedBookDramaticPickup`;
-- `DLC4ProgressionController.pagePickupDropTable` (`SpawnPageReward`);
-- N'kuhana's Endowment (`EntityStates.NkuhanaChest.OpenPageReward`);
-- Wetland Aspect's Discarded Page.
+**Done (2026-12-20): Reincarnation only from the cauldron** (client, `Stages/ReincarnationGate`,
+Archipelago profile only).
 
-To check first: the cauldron's own drop table must still give Reincarnation once it's out of the
-run's lists (probably a fixed table).
+Page sources (per the user): completing a Winnowing, the Wake event at an Ancient Sepulcher, a Shrine
+of Compulsion objective, and Discarded Pages on Wetland Aspect, Tenebrous Quagmire, Void Fields,
+Prime Meridian and Solutional Haunt. In the game code they all draw from drop tables:
+- the trials' and Shrine of Compulsion's rewards: `DLC4ProgressionController.pagePickupDropTable`;
+- the dramatic page pickups: `pageDropTable`;
+- the Wake: its `rewardDropTable`;
+- the Discarded Pages: page pickers.
+
+The page tables are `BasicPickupDropTable`s (`dtPageOnly`) that read the run's page list.
+
+What the gate does:
+- **The run's page list:** removes Reincarnation from `Run.availablePageTierDropList` and from the
+  page entry of `allAvailableTierDroplists` (the page upgrade spell reads that one).
+- **Explicit tables:** an `ExplicitPickupDropTable` that offers Reincarnation among other pages
+  loses it. One that offers nothing else keeps it; the cauldron's is `dtPageDie`.
+- **Command and Recycler choices:** the transmutation groups leave Reincarnation out, unless the
+  pickup being changed already is Reincarnation.
+
+**Checked in game (unattended):**
+- Both page tables, over 1000 draws each, gave every other page and Reincarnation 0 times.
+- The Command/Recycler group of a page no longer holds it, and `dtPageDie` is the only loaded table
+  that still gives it.
+- In Winnowing of Mortality (`sad1`), using the cauldron with 3 pages dropped the Page of Reincarnation
+  (and The N'tormat for a survivor without one).
+
+**Not checked (user to test):**
+- a real trial, a Wake, a Shrine of Compulsion and the Discarded Pages, dropped and picked;
+- the Artifact of Command, and the Recycler on a page;
+- interactable shuffle with Cauldron locked hiding the Winnowing's cauldron.
 
 ## Known issues
 
