@@ -42,6 +42,7 @@ def random_options(r: random.Random) -> dict:
         "challenge_categories": r.sample(CATEGORIES, r.randint(1, 5)), "kill_checks": r.sample(KILLS, r.randint(0, 5)),
         "accepted_endings": r.sample(ENDINGS, r.randint(1, 7)),
         "excluded_challenge_tags": r.sample(TAGS, r.randint(0, 4)),
+        "item_randomization": r.random() < .5,
     }
 
 

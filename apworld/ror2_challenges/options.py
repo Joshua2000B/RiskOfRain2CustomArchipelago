@@ -7,6 +7,11 @@ from Options import Choice, DeathLink, DefaultOnToggle, OptionCounter, OptionGro
 FILLER_NAMES = ["Lunar Coins", "Common Item", "Uncommon Item", "Legendary Item", "Boss Item", "Lunar Item",
                 "Equipment", "Elite Aspect", "Gold", "Experience", "Drone Buddy"]
 
+# Item randomization pool categories (catalog item "pool" categories, apart from void, which rides
+# with its group).
+STARTING_POOL_KEYS = ["common", "uncommon", "legendary", "lunar", "hallowed", "hex", "page", "equipment",
+                      "lunar_equipment"]
+
 # Trap item names (data/logic_overrides.yaml "traps"; a test checks they match the catalog).
 TRAP_NAMES = ["Mountain Trap", "Combat Trap", "Pest Control", "Artifact Trap", "Order Trap", "Time Warp",
               "Heresy Trap", "Hex Trap", "Invalidation Trap"]
@@ -303,6 +308,35 @@ class Skins(Choice):
     default = 1
 
 
+class ItemRandomization(Toggle):
+    """
+    Items and equipment are locked until you receive them. Each run starts with a small random pool
+    (see Starting Item Pool), and every other item is an Archipelago item; a locked item never drops
+    at random, but can still be given by something that names it (a Wandering CHEF recipe, ...).
+    Items you receive in a run join it from the next roll on (chests already on the stage keep what
+    they hold). A void item comes with the item it corrupts, and some items come together (Kjaro's
+    and Runald's Band, the four Heresy items). Not locked: boss, planet and meal items, scrap,
+    elite aspects, Reincarnation and the Shredded Page.
+    With too few locations for all of them, the starting pool grows until they fit, so filler
+    becomes rare.
+    """
+    display_name = "Item Randomization"
+
+
+class StartingItemPool(OptionCounter):
+    """
+    With Item Randomization: the fewest items of each kind you start with (more if the seed has too
+    few locations). With Survivors of the Void, the commons, uncommons and legendaries each include
+    one item that comes with its void item. Hallowed, hex and page items need Hallowed Concepts.
+    """
+    display_name = "Starting Item Pool"
+    valid_keys = STARTING_POOL_KEYS
+    min = 0
+    max = 100
+    default = {"common": 12, "uncommon": 8, "legendary": 3, "lunar": 3, "hallowed": 2, "hex": 1, "page": 1,
+               "equipment": 2, "lunar_equipment": 1}
+
+
 class FillerWeights(OptionCounter):
     """
     How likely each filler item is (0 switches it off), for the item slots nothing else fills.
@@ -389,6 +423,8 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     default_skill_lock: DefaultSkillLock
     default_skill_shuffle: DefaultSkillShuffle
     skins: Skins
+    item_randomization: ItemRandomization
+    starting_item_pool: StartingItemPool
     default_difficulty: DefaultDifficulty
     eclipse_difficulties: EclipseDifficulties
     forced_difficulty: ForcedDifficulty
@@ -407,7 +443,8 @@ option_groups = [
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
                            SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
-                          DefaultSkillShuffle, Skins, ChallengeLunarCoins, FillerWeights]),
+                          DefaultSkillShuffle, Skins, ItemRandomization, StartingItemPool, ChallengeLunarCoins,
+                          FillerWeights]),
     OptionGroup("World", [StageTierShuffle, NextStageChoice]),
     OptionGroup("Difficulty", [DefaultDifficulty, EclipseDifficulties, ForcedDifficulty, LogicDifficulty]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights]),

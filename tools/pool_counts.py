@@ -29,6 +29,8 @@ MAX = {"starting_survivors": "random_single", "environment_shuffle": True,
        "visit_checks": True, "split_variants": True, "interactable_shuffle": True,
        "default_skill_lock": True, "default_skill_shuffle": True, "skins": "fill"}
 
+ITEMS = {"item_randomization": True}
+
 CONFIGS = {
     "default, base game": {},
     "default, all DLCs": DLC,
@@ -36,6 +38,12 @@ CONFIGS = {
     "max, all DLCs": {**DLC, **MAX},
     "max, all DLCs, skins start_with_all": {**DLC, **MAX, "skins": "start_with_all"},
     "max, all DLCs, skill shuffle without lock": {**DLC, **MAX, "default_skill_lock": False},
+    # Item randomization (M14), on top of the sets above.
+    "items: default, base game": ITEMS,
+    "items: default, all DLCs": {**DLC, **ITEMS},
+    "items: max, base game": {**MAX, **ITEMS},
+    "items: max, all DLCs": {**DLC, **MAX, **ITEMS},
+    "items: max, all DLCs, skins start_with_all": {**DLC, **MAX, **ITEMS, "skins": "start_with_all"},
 }
 FILL_KINDS = ("filler", "trap", "skin")
 
@@ -94,9 +102,10 @@ def main() -> int:
     if args.json:
         print(json.dumps(results, indent=1))
         return 0
-    print(f"{'option set':45} {'locations':>9} {'required':>9} {'skins':>6} {'filler+traps':>13}")
+    print(f"{'option set':45} {'locations':>9} {'required':>9} {'skins':>6} {'filler+traps':>13} {'start pool':>11}")
     for name, r in results.items():
-        print(f"{name:45} {r['locations']:9} {r['required_items']:9} {r['skins']:6} {r['filler_and_traps']:13}")
+        start = r["starting"].get("item", 0) + r["starting"].get("equipment", 0) if name.startswith("items:") else 0
+        print(f"{name:45} {r['locations']:9} {r['required_items']:9} {r['skins']:6} {r['filler_and_traps']:13} {start:11}")
     return 0
 
 

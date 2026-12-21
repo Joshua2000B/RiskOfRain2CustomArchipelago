@@ -101,4 +101,5 @@ not a goal).
 - Feature designs: [interactables](interactables.md), [default skills](skill-challenges.md),
   [music](music-randomizer.md), [traps](traps.md), [difficulty](difficulty.md)
 - [locations vs items](pool-counts.md): how much room each option leaves in the item pool
+- [item randomization](item-randomization.md): locked items and the starting pool (M14)
 - [roadmap](../roadmap.md): milestones, unscheduled ideas, risks, decisions

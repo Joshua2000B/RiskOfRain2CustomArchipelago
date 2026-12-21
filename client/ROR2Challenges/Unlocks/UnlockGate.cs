@@ -25,15 +25,16 @@ namespace ROR2Challenges.Unlocks
         }
 
         /// <summary>
-        /// Server side: when a player's unlock list changes mid-run, refresh the run's unlock availability.
-        /// Item drop tables are fixed by the lobby's rule book, so newly unlocked items only start
-        /// dropping from the next run.
+        /// Server side: when a player's unlock list changes mid-run, refresh the run's unlock availability,
+        /// then its drop lists (ItemPoolGate adds the newly unlocked items, which the lobby's rule book
+        /// left out).
         /// </summary>
         private static void OnNetworkUserUnlockablesUpdated(NetworkUser networkUser)
         {
             if (!ProfileGuard.IsActive || !NetworkServer.active || !Run.instance) return;
             Run.instance.RefreshUnlockAvailability();
             Log.Debug("Refreshed run unlock availability after an unlock update.");
+            ItemPoolGate.RefreshRun();
         }
 
         internal static bool IsManaged(UnlockableDef def)

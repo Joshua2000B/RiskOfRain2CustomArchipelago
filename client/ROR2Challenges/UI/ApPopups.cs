@@ -228,6 +228,15 @@ namespace ROR2Challenges.UI
                         if (drone) return (drone.GetIconReference(), drone.GetIcon());
                     }
                 }
+                else if (payload.StartsWith("pool:"))
+                {
+                    // Item randomization: the item's (or equipment's) own icon.
+                    var name = payload.Substring("pool:".Length);
+                    var item = ItemCatalog.GetItemDef(ItemCatalog.FindItemIndex(name));
+                    if (item) return (item.GetIconReference(), item.GetIcon());
+                    var equipment = EquipmentCatalog.GetEquipmentDef(EquipmentCatalog.FindEquipmentIndex(name));
+                    if (equipment) return (equipment.GetIconReference(), equipment.GetIcon());
+                }
                 else if (payload.StartsWith("coins:"))
                 {
                     var coin = RoR2Content.MiscPickups.LunarCoin;

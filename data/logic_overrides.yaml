@@ -478,6 +478,34 @@ music:
 # Filler gifts (payload gift:<id>), handed out in a run by the client (Gifts/GiftGate), and again at
 # the start of every run; Lunar Coins is the other filler. Weights: option filler_weights.
 # common_items / uncommon_items were 5 and 2 items until 2026-12-20 (one each now; ids kept).
+# M14 item randomization: which items and equipment the option turns into Archipelago items.
+# Randomized: every item of these tiers that the run's drop lists can hold (not hidden, not scrap,
+# not WorldUnique), and every equipment that can drop and isn't an elite aspect. Not randomized: boss,
+# planet (WorldUnique) and meal items, scrap, elite aspects, and the items listed in "excluded".
+# A group is one Archipelago item for several game items, named after its non-void members; void
+# items must be in a group (they come with what they corrupt). Starting pool minimums are the
+# starting_item_pool option.
+item_randomization:
+  tiers: {Tier1: common, Tier2: uncommon, Tier3: legendary, Lunar: lunar, VoidTier1: void, VoidTier2: void,
+          VoidTier3: void, Cursed: hallowed, Hex: hex, Page: page}
+  # Reincarnation comes only from the Winnowings' cauldron (logic); the Shredded Page can't drop.
+  excluded: [PageDie, PageShredded]
+  groups:
+    - [Bear, BearVoid]                       # Tougher Times + Safer Spaces
+    - [CritGlasses, CritGlassesVoid]         # Lens-Maker's Glasses + Lost Seer's Lenses
+    - [Mushroom, MushroomVoid]               # Bustling Fungus + Weeping Fungus
+    - [TreasureCache, TreasureCacheVoid]     # Rusted Key + Encrusted Key
+    - [BleedOnHit, BleedOnHitVoid]           # Tri-Tip Dagger + Needletick
+    - [EquipmentMagazine, EquipmentMagazineVoid]  # Fuel Cell + Lysate Cell
+    - [Missile, MissileVoid]                 # AtG Missile Mk. 1 + Plasma Shrimp
+    - [ChainLightning, ChainLightningVoid]   # Ukulele + Polylute
+    - [FireRing, IceRing, ElementalRingVoid] # Kjaro's Band + Runald's Band + Singularity Band
+    - [SlowOnHit, SlowOnHitVoid]             # Chronobauble + Tentabauble
+    - [ExplodeOnDeath, ExplodeOnDeathVoid]   # Will-o'-the-wisp + Voidsent Flame
+    - [Clover, CloverVoid]                   # 57 Leaf Clover + Benthic Bloom
+    - [ExtraLife, ExtraLifeVoid]             # Dio's Best Friend + Pluripotent Larva
+    - [LunarPrimaryReplacement, LunarSecondaryReplacement, LunarUtilityReplacement, LunarSpecialReplacement]  # Heresy
+
 gifts:
   common_items: {name: Common Item}
   uncommon_items: {name: Uncommon Item}

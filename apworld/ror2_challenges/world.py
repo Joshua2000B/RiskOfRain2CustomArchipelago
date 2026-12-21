@@ -8,7 +8,7 @@ from Options import OptionError, PerGameCommonOptions
 from worlds.AutoWorld import WebWorld, World
 
 from .logic import Logic, env_event
-from .options import RoR2ChallengesOptions, option_groups, option_presets
+from .options import STARTING_POOL_KEYS, RoR2ChallengesOptions, option_groups, option_presets
 
 GAME = "Risk of Rain 2 Challenges"
 CATALOG: dict[str, Any] = json.loads(pkgutil.get_data(__package__, "catalog.json").decode("utf-8"))
@@ -148,6 +148,7 @@ class RoR2ChallengesWorld(World):
         self.enabled_expansions = {dlc for dlc, option in EXPANSION_OPTIONS.items() if getattr(self.options, option).value}
         self.random_starter = self.options.starting_survivors == self.options.starting_survivors.option_random_single
         self.interactable_shuffle = bool(self.options.interactable_shuffle)
+        self.item_randomization = bool(self.options.item_randomization)
         self.default_skills = bool(self.options.default_skill_lock or self.options.default_skill_shuffle)
         self.survivors = {name: s for name, s in SURVIVORS.items() if self.expansions_enabled([s["expansion"]])}
         self.logic = Logic(self, CATALOG)
@@ -371,6 +372,8 @@ class RoR2ChallengesWorld(World):
                 continue
             if item["key"].startswith("survivor:") and not self.random_starter:
                 continue  # starts unlocked
+            if item.get("rando_only") and not self.item_randomization:
+                continue  # an item that is always available without item randomization
             result.append(item["name"])
         return result
 
@@ -405,6 +408,12 @@ class RoR2ChallengesWorld(World):
         optional["default_skill"] = default_skills
         for kind in optional:
             self.random.shuffle(optional[kind])
+        # Item randomization: the starting pool goes to the starting inventory.
+        self.starting_items = []
+        if self.item_randomization:
+            self.starting_items = self.starting_item_pool(optional["item"] + optional["equipment"])
+            for kind in ("item", "equipment"):
+                optional[kind] = [name for name in optional[kind] if name not in self.starting_items]
         core_optional = [name for kind in ("item", "equipment", "skill", "artifact", "default_skill")
                          for name in optional[kind]]
         pool = core + core_optional
@@ -413,6 +422,18 @@ class RoR2ChallengesWorld(World):
         # items must fit in the remaining locations. Move the least important to the starting inventory.
         excluded = sum(1 for l in self.included_locations if "grind" in l["tags"])             if self.options.grind_challenges == self.options.grind_challenges.option_no_progression else 0
         capacity = location_count - excluded
+        # Too few locations: the starting item pool grows first (random items of any kind).
+        if self.item_randomization and len(pool) > capacity and not self.ut:
+            extra = [name for kind in ("item", "equipment") for name in optional[kind]
+                     if name not in self.progression_items]
+            self.random.shuffle(extra)
+            extra = extra[:len(pool) - capacity]
+            for name in extra:
+                pool.remove(name)
+            self.starting_items += extra
+            for kind in ("item", "equipment"):
+                optional[kind] = [name for name in optional[kind] if name not in extra]
+        precollect += self.starting_items
         for kind in ("artifact", "skill", "item", "equipment", "default_skill"):
             for name in optional[kind]:
                 if len(pool) <= capacity:
@@ -448,6 +469,36 @@ class RoR2ChallengesWorld(World):
         self.multiworld.itempool += [self.create_item(name) for name in pool]
         for name in precollect:
             self.multiworld.push_precollected(self.create_item(name))
+
+    def starting_item_pool(self, candidates: list[str]) -> list[str]:
+        """
+        Item randomization: the starting pool, the starting_item_pool count of each category drawn at
+        random. With Survivors of the Void, a category with void pairs (common, uncommon, legendary)
+        includes one. Universal Tracker takes the original's (it also holds the items added for room).
+        """
+        if self.ut:
+            return [name for name in self.ut.get("starting_items", []) if name in candidates]
+        chosen = []
+        void_pairs = "DLC1" in self.enabled_expansions
+        for category in STARTING_POOL_KEYS:
+            count = self.options.starting_item_pool.value.get(category, 0)
+            names = sorted(name for name in candidates if ITEMS_BY_NAME[name]["pool"]["category"] == category)
+            if count <= 0 or not names:
+                continue
+            self.random.shuffle(names)
+            pair = next((name for name in names if ITEMS_BY_NAME[name]["pool"]["void_pair"]), None) if void_pairs else None
+            if pair is not None:
+                names.remove(pair)
+                names.insert(0, pair)
+            chosen += names[:count]
+        return chosen
+
+    def item_pool_data(self) -> dict[str, list[str]]:
+        """Item randomization: each Archipelago item -> the game items and equipment it unlocks."""
+        if not self.item_randomization:
+            return {}
+        return {str(item["id"]): [m["name"] for m in item["pool"]["members"] if self.expansions_enabled([m["expansion"]])]
+                for item in CATALOG["items"] if "pool" in item and self.expansions_enabled(item["expansions"])}
 
     def starting_skills(self) -> tuple[list[str], list[str]]:
         """
@@ -648,6 +699,7 @@ class RoR2ChallengesWorld(World):
                 "starting_environment": self.starting_environment,
                 "starting_survivor": self.starting_survivor,
                 "skill_starts": self.skill_starts,
+                "starting_items": self.starting_items,
             },
             "goal_survivor_wins": self.goal,
             "goal_final_bosses": self.boss_goal,
@@ -685,6 +737,9 @@ class RoR2ChallengesWorld(World):
             "gated_scenes": gated_scenes,
             "locations": {l["key"]: l["id"] for l in self.included_locations},
             "items": {str(i["id"]): i["payload"] for i in CATALOG["items"]},
+            # Item randomization (M14): Archipelago item id -> the game items/equipment it unlocks; every
+            # game item named here is locked until one of its items is received. Empty when off.
+            "item_pool": self.item_pool_data(),
             "kill_bodies": {body: key for body, key in CATALOG["kill_bodies"].items() if key in included_kills},
             # Elite kills: elite type -> the game's EliteDefs that count ("RoR2Content.Fire", ...).
             "elites": {ident: defs for ident, defs in CATALOG["elites"].items()

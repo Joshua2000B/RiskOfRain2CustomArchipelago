@@ -396,29 +396,47 @@ as sub-milestones like M10.
 - [x] TrapLink (trading traps with other games): decided against, 2026-12-20. It's a community
       convention (a `TrapLink` Bounce with `trap_name`), not core Archipelago, and too niche for us.
 
+## M14: Item randomization
+
+Moved ahead of M13 on 2026-12-21. Noted 2026-12-20: the game has 232 items and 46 equipment, but
+only 30 items and 14 equipment were challenge unlocks; the rest were always available. Design and
+numbers: [item randomization](design/item-randomization.md).
+
+- [x] Mode (user, 2026-12-21): a **small starting pool**. Each run starts with random items, at
+      least `starting_item_pool` of each kind (12 common, 8 uncommon, 3 legendary, 3 lunar,
+      2 hallowed, 1 hex, 1 page, 2 equipment, 1 lunar equipment). Each of common, uncommon and
+      legendary includes one void pair. The pool grows when the seed has too few locations.
+      Every other item is an Archipelago item.
+- [x] Which items (user): boss, planet and meal items, scrap, elite aspects, Reincarnation and the
+      Shredded Page stay out. Void items ride with what they corrupt; the Bands and the Heresy
+      items are one item each. That leaves 206 game items in 189 Archipelago items (103 in the base
+      game), and 145 of those are new.
+- [x] Room: with every option on and all DLCs, the minimum pool still leaves 28 filler slots, or
+      90 with skins at the start. The default seeds grow their pool (82 with all DLCs) and keep
+      filler only in the grind challenges.
+- [x] Done (2026-12-21):
+  - **apworld:** options `item_randomization` and `starting_item_pool`; catalog `m14-1`
+    (`item_randomization` in `logic_overrides.yaml`; dump format 5 adds items and equipment).
+    Slot data `item_pool`. Universal Tracker keeps the starting pool. Tests: 281. Fuzz: 20 seeds.
+  - **client:** `Unlocks/ItemPoolGate.cs` keeps locked items out of every drop list, the Command
+    and Recycler groups and Enigma. A source that names its item can still give it (the Wandering
+    CHEF). A mid-run unlock rebuilds the drop lists and tables at once, for the existing 30 item
+    unlocks too. Checked unattended:
+    - no locked item in 20,100 draws;
+    - an item received mid-run joined the lists at once.
+- [ ] Logic (next, with the user): challenges that need items, for example:
+      - Beads of Fealty for A Moment, Whole;
+      - challenges that need item stacks;
+      - items survivors' skills rely on.
+- [ ] Playtest: printers, the Bazaar, Void Fields and Eulogy Zero with a locked pool; check whether
+      the hexes, which are negative, should be filler or traps.
+
 ## M13: Polish and release
 
 - [ ] Game-info and setup docs for the apworld (`docs/en_<Game>.md`, `setup_en.md`): drafts exist,
       finish them for the release.
 - [ ] Playtest balance: defaults, presets, logic difficulty levels.
 - [ ] Thunderstore package. `.apworld` release on GitHub.
-
-## M14: Item randomization (future)
-
-Noted 2026-12-20. The game has 232 items and 46 equipment (1.5.1, all DLCs), but only 30 items and
-14 equipment are challenge unlocks today; the rest are always available. Making the others
-Archipelago items would turn the item pool itself into something to collect.
-
-- [ ] Pick a mode. The two from the earlier idea: **shuffle the unlocks** (the item-unlock
-      challenges stay the locations, but which items they unlock is shuffled; no new items or
-      locations) or a **small starting pool** (every item locked except a few per tier, the rest are
-      items: about 230 more items, more than any seed has room for).
-- [ ] Room: a seed with every option on and all DLCs has 140 free slots (202 with skins given at
-      the start; see [pool counts](design/pool-counts.md)), so a starting-pool mode needs bundles
-      ("3 random commons", or one item per tier step), new locations, or only some tiers.
-- [ ] Logic: challenges that need specific items, Beads of Fealty for A Moment, Whole, and items
-      survivors' skills rely on.
-- [ ] Client: block drops of locked items (the run's drop lists), as with interactables.
 
 ## Game update 1.5.1 (2026-12-19)
 
@@ -453,7 +471,7 @@ The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
 
 | Idea | Notes |
 |---|---|
-| Item randomization | Now [M14](#m14-item-randomization-future). |
+| Item randomization | Now [M14](#m14-item-randomization). |
 | More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
 | Co-op | Best-effort only. |

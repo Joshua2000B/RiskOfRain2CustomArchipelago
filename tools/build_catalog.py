@@ -26,7 +26,7 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m10-10"
+CATALOG_VERSION = "m14-1"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -766,6 +766,83 @@ def build(dump, ov, registry):
                                      "expansion": None if None in used_in else sorted(used_in)[0]})
     music = {"slots": music_slots, "soundtrack": soundtrack,
              "titles": {name: track_title(name) for name in tracks}}
+
+    # ---------------- item randomization (M14) ----------------
+    # Every randomized item or equipment belongs to one Archipelago item ("pool"): the unlock item
+    # that already covers it, or a new one (key pool:<first member>) that only item_randomization adds.
+    pool_ov = ov.get("item_randomization") or {}
+    tier_category = pool_ov.get("tiers", {})
+    pool_excluded = set(pool_ov.get("excluded", []))
+    pool_things = {}  # game name -> {category, expansion, display, kind}
+    for item in dump.get("items", []):
+        category = tier_category.get(item["tier"])
+        if (category is None or item["hidden"] or not item["in_drop_lists"] or "Scrap" in item["tags"]
+                or item["name"] in pool_excluded):
+            continue
+        pool_things[item["name"]] = {"category": category, "expansion": item["expansion"],
+                                     "display": clean(item["display_name"], fixes), "kind": "item"}
+    for equipment in dump.get("equipment", []):
+        if not equipment["can_drop"] or equipment["is_elite"] or equipment["name"] in pool_excluded:
+            continue
+        pool_things[equipment["name"]] = {"category": "lunar_equipment" if equipment["is_lunar"] else "equipment",
+                                          "expansion": equipment["expansion"],
+                                          "display": clean(equipment["display_name"], fixes), "kind": "equipment"}
+    if not pool_things:
+        raise BuildError("The game dump has no items or equipment (dump format 5 or newer is needed).")
+    pool_groups = []
+    grouped = set()
+    for group in pool_ov.get("groups", []):
+        for member in group:
+            if member not in pool_things:
+                raise BuildError(f"item_randomization group member {member} is not a randomized item")
+            if member in grouped:
+                raise BuildError(f"item_randomization: {member} is in two groups")
+            grouped.add(member)
+        pool_groups.append(list(group))
+    for name, thing in pool_things.items():
+        if name in grouped:
+            continue
+        if thing["category"] == "void":
+            raise BuildError(f"item_randomization: void item {name} needs a group with the item it corrupts")
+        pool_groups.append([name])
+    # Unlockable -> the game items/equipment it unlocks.
+    unlock_members = {}
+    for unlock in dump["unlockables"]:
+        names = [l.get("item") or l.get("equipment") for l in unlock.get("links", []) if l["kind"] in ("item", "equipment")]
+        if names:
+            unlock_members[unlock["name"]] = set(names)
+    items_by_key = {i["key"]: i for i in items}
+    for group in pool_groups:
+        base = group[0]
+        category = pool_things[base]["category"]
+        if category == "void":
+            raise BuildError(f"item_randomization group {group} must start with the non-void item")
+        pool = {"category": category,
+                "members": [{"name": m, "expansion": pool_things[m]["expansion"]} for m in group],
+                "void_pair": any(pool_things[m]["category"] == "void" for m in group)}
+        unlock = next((u for u, names in unlock_members.items() if names & set(group) and f"unlock:{u}" in items_by_key
+                       and items_by_key[f"unlock:{u}"]["kind"] in ("item", "equipment")), None)
+        if unlock is not None:
+            if not unlock_members[unlock] <= set(group):
+                raise BuildError(f"item_randomization group {group} splits the unlock {unlock}")
+            items_by_key[f"unlock:{unlock}"]["pool"] = pool
+            continue
+        shown = [pool_things[m]["display"] for m in group if pool_things[m]["category"] != "void"]
+        key = f"pool:{base}"
+        items.append({
+            "key": key,
+            "name": "Unlock: " + (shown[0] if len(shown) == 1 else ", ".join(shown[:-1]) + " & " + shown[-1]),
+            "id": assign_id(registry["items"], key, ITEM_BLOCKS[pool_things[base]["kind"]]),
+            "kind": pool_things[base]["kind"],
+            "payload": key,
+            "survivor": None,
+            "expansions": [pool_things[base]["expansion"]] if pool_things[base]["expansion"] else [],
+            "pool": pool,
+            "rando_only": True,
+        })
+    unpooled = [i["name"] for i in items if i["kind"] in ("item", "equipment") and "pool" not in i]
+    if unpooled:
+        report.append(f"note: item unlocks outside item randomization: {', '.join(unpooled)}")
 
     # ---------------- uniqueness ----------------
     for label, entries in (("item", items), ("location", locations)):

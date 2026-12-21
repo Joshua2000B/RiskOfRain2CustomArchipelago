@@ -11,6 +11,7 @@ over that data.
 | **Survivors** | `Characters.*` challenge rewards, plus the default survivors with `random_single` | 20 | progression |
 | **Environments** | Stage and hidden-realm `SceneDef`s (variants share one item) | 41 | progression |
 | **Item / equipment unlocks** | `Items.*` / `Equipment.*` rewards | 44 | useful, or **progression** if `data/logic.txt` references it |
+| **Item pool** | with `item_randomization`, every other randomized item and equipment (see [item randomization](item-randomization.md)) | +145 | useful, or progression if referenced |
 | **Skills** | `Skills.*` rewards | 65 | useful, or progression if referenced |
 | **Default skills** | the free skills, with `default_skill_lock` / `default_skill_shuffle` | 87 | useful, or progression if referenced |
 | **Interactables** | with `interactable_shuffle` | 67 | progression |
@@ -237,6 +238,8 @@ Survivor wins in detail:
 | `grind_challenges` | Choice `normal` / `no_progression` / `remove` | `no_progression` |
 | `kill_checks` | OptionSet `normal_monsters`, `normal_bosses`, `special_monsters`, `special_bosses`, `elites` | all |
 | `skins` | Choice `fill` / `start_with_all` | `start_with_all` (since M10b, to leave room for traps) |
+| `item_randomization` | Toggle: items and equipment are locked until received; each run starts with a small pool (see [item randomization](item-randomization.md)) | off |
+| `starting_item_pool` | Counter: with `item_randomization`, the fewest of each kind to start with (`common`, `uncommon`, `legendary`, `lunar`, `hallowed`, `hex`, `page`, `equipment`, `lunar_equipment`); grows when the seed has too few locations | 12, 8, 3, 3, 2, 1, 1, 2, 1 |
 | `filler_weights` | Counter: weight per filler item (0 = off; all 0 gives Lunar Coins) | Lunar Coins, Common Item 20; Uncommon Item, Gold 15; Experience 12; Drone Buddy 8; Boss Item, Equipment 6; Legendary Item, Lunar Item 4; Elite Aspect 2 |
 | `trap_percentage` | Range 0–100: share of the filler that is traps (see [traps](traps.md)) | 25 |
 | `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10; Hex, Invalidation 8; Order 3 |

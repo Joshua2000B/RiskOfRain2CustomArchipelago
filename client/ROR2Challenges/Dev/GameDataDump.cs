@@ -20,7 +20,7 @@ namespace ROR2Challenges.Dev
     /// </summary>
     internal static class GameDataDump
     {
-        internal const int FormatVersion = 4;
+        internal const int FormatVersion = 5;
 
         private static JArray _problems;
 
@@ -70,6 +70,8 @@ namespace ROR2Challenges.Dev
                 ["portal_spawners"] = Section("portal_spawners", DumpPortalSpawners),
                 ["interactables"] = Section("interactables", DumpInteractables),
                 ["endings"] = Section("endings", DumpEndings),
+                ["items"] = Section("items", DumpItems),
+                ["equipment"] = Section("equipment", DumpEquipment),
                 ["music_tracks"] = Section("music_tracks", DumpMusicTracks),
                 ["teleporter_sounds"] = Section("teleporter_sounds", DumpTeleporterSounds),
             };
@@ -753,6 +755,88 @@ namespace ROR2Challenges.Dev
                 {
                     Problem($"interactable {key}", e);
                 }
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Every item: tier, tags, expansion, unlockable, and whether the run's drop lists can hold it
+        /// (Run.BuildDropTable skips IgnoreForDropList and WorldUnique). Void items name the items they
+        /// corrupt.
+        /// </summary>
+        private static JArray DumpItems()
+        {
+            var corrupts = new Dictionary<ItemDef, JArray>();
+            try
+            {
+                foreach (var pair in ItemCatalog.GetItemPairsForRelationship(DLC1Content.ItemRelationshipTypes.ContagiousItem))
+                {
+                    if (!pair.itemDef1 || !pair.itemDef2) continue;
+                    if (!corrupts.TryGetValue(pair.itemDef2, out var list)) corrupts[pair.itemDef2] = list = new JArray();
+                    list.Add(pair.itemDef1.name);
+                }
+            }
+            catch (Exception e)
+            {
+                Problem("void item pairs", e);
+            }
+
+            var result = new JArray();
+            foreach (var item in ItemCatalog.allItemDefs)
+            {
+                if (!item) continue;
+                try
+                {
+                    var tags = item.tags ?? Array.Empty<ItemTag>();
+                    var entry = new JObject
+                    {
+                        ["name"] = item.name,
+                        ["display_name"] = En(item.nameToken),
+                        ["tier"] = item.tier.ToString(),
+                        ["tags"] = new JArray(tags.Select(t => t.ToString())),
+                        ["expansion"] = ExpansionName(item.requiredExpansion),
+                        ["unlockable"] = item.unlockableDef ? item.unlockableDef.cachedName : null,
+                        ["hidden"] = item.hidden,
+                        ["can_remove"] = item.canRemove,
+                        ["is_consumed"] = item.isConsumed,
+                        ["in_drop_lists"] = !tags.Contains(ItemTag.IgnoreForDropList) && !tags.Contains(ItemTag.WorldUnique),
+                    };
+                    if (corrupts.TryGetValue(item, out var from)) entry["corrupts"] = from;
+                    result.Add(entry);
+                }
+                catch (Exception e)
+                {
+                    Problem($"item {item.name}", e);
+                }
+            }
+            return result;
+        }
+
+        private static JArray DumpEquipment()
+        {
+            var elite = new HashSet<EquipmentDef>();
+            foreach (var def in EliteCatalog.eliteDefs)
+                if (def && def.eliteEquipmentDef) elite.Add(def.eliteEquipmentDef);
+
+            var result = new JArray();
+            for (var i = 0; i < EquipmentCatalog.equipmentCount; i++)
+            {
+                var equipment = EquipmentCatalog.GetEquipmentDef((EquipmentIndex)i);
+                if (!equipment) continue;
+                result.Add(new JObject
+                {
+                    ["name"] = equipment.name,
+                    ["display_name"] = En(equipment.nameToken),
+                    ["is_lunar"] = equipment.isLunar,
+                    ["is_boss"] = equipment.isBoss,
+                    ["is_elite"] = elite.Contains(equipment),
+                    ["can_drop"] = equipment.canDrop,
+                    ["enigma_compatible"] = equipment.enigmaCompatible,
+                    ["single_player"] = equipment.appearsInSinglePlayer,
+                    ["multi_player"] = equipment.appearsInMultiPlayer,
+                    ["expansion"] = ExpansionName(equipment.requiredExpansion),
+                    ["unlockable"] = equipment.unlockableDef ? equipment.unlockableDef.cachedName : null,
+                });
             }
             return result;
         }

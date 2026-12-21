@@ -19,6 +19,7 @@ OPTION_SETS: list[dict[str, Any]] = [
      "goal_exploration": True, "kill_checks": ["normal_monsters", "special_monsters", "elites"]},
     {**ALL_DLC, "default_skill_shuffle": True, "logic_difficulty": "hard", "interactable_shuffle": True,
      "split_variants": True, "visit_checks": True, "accepted_endings": ["mithrix", "voidling"]},
+    {**ALL_DLC, "item_randomization": True},
 ]
 
 

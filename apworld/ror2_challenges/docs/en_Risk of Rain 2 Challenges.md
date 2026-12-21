@@ -18,7 +18,10 @@ challenge of their own, doable with any survivor. With `starting_survivors: rand
 start with one random survivor and receive the rest as items.
 
 The items you pick up during a run are **not** randomized. They drop normally, but only from
-the items you have unlocked.
+the items you have unlocked. With the optional **Item Randomization**, almost every item and
+equipment is locked: each run starts with a small random pool, and the rest arrive as items. A
+void item comes with the item it corrupts. An item you receive mid-run can drop from the next
+chest, shrine or boss on.
 
 ## What is the goal?
 

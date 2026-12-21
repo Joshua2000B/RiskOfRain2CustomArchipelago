@@ -26,11 +26,13 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-", "m9-", "m10-" };
+        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-", "m9-", "m10-", "m14-" };
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();
         private static Dictionary<long, string> _itemPayloads = new Dictionary<long, string>();
+        // Item randomization: Archipelago item id -> the game items/equipment it unlocks (slot data "item_pool").
+        private static Dictionary<long, string[]> _itemPool = new Dictionary<long, string[]>();
         private static int _goalSurvivorWins = int.MaxValue;
         private static int _goalFinalBosses;
         private static Dictionary<string, string> _finalBossBodies = new Dictionary<string, string>();
@@ -366,6 +368,10 @@ namespace ROR2Challenges.Connection
                     .ToDictionary(p => p.Name, p => p.Value.ToObject<CustomChallengeSpec>()));
                 _locationIds = ((JObject)slotData["locations"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<long>());
                 _itemPayloads = ((JObject)slotData["items"]).Properties().ToDictionary(p => long.Parse(p.Name), p => p.Value.Value<string>());
+                _itemPool = slotData.TryGetValue("item_pool", out var itemPool) && itemPool is JObject poolData
+                    ? poolData.Properties().ToDictionary(p => long.Parse(p.Name), p => p.Value.Values<string>().ToArray())
+                    : new Dictionary<long, string[]>();
+                ItemPoolGate.Configure(_itemPool.Values.SelectMany(m => m));
                 UI.TrackerPanel.Configure(slotData.TryGetValue("tracker", out var tracker) && tracker is JObject trackerData
                         ? Tracker.TrackerLogic.Parse(trackerData) : null,
                     slotData.TryGetValue("environment_scenes", out var trackerScenes)
@@ -440,6 +446,7 @@ namespace ROR2Challenges.Connection
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
             var items = _session.Items.AllItemsReceived;
             var gifts = new Dictionary<string, int>(StringComparer.Ordinal);
+            var poolUnlocks = new HashSet<string>(StringComparer.Ordinal);
             for (var index = 0; index < items.Count; index++)
             {
                 var item = items[index];
@@ -448,6 +455,14 @@ namespace ROR2Challenges.Connection
                 {
                     if (isNew) Log.Warning($"Received unknown item id {item.ItemId}.");
                     continue;
+                }
+
+                // Item randomization: the game items this unlocks (an "unlock:" item also grants its unlockable below).
+                if (_itemPool.TryGetValue(item.ItemId, out var members))
+                {
+                    var fresh = members.Any(m => !store.UnlockedItems.Contains(m) && !poolUnlocks.Contains(m));
+                    poolUnlocks.UnionWith(members);
+                    if (fresh && payload.StartsWith("pool:")) Announce(item, payload);
                 }
 
                 if (payload.StartsWith("unlock:"))
@@ -500,6 +515,7 @@ namespace ROR2Challenges.Connection
                 }
             }
             Gifts.GiftGate.SetTotals(gifts);
+            ItemPoolGate.Unlock(poolUnlocks);
             if (store.ItemsApplied != items.Count)
             {
                 store.ItemsApplied = items.Count;

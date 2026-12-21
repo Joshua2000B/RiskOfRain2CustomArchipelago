@@ -17,7 +17,9 @@ focuses on the game's **challenges** (achievements) instead of chest drops:
 - **Goal:** any combination of winning runs with *N* different survivors, killing *X* final
   bosses, and visiting every environment.
 - Normal in-run item drops are **not** randomized. Chests, shrines and printers work as usual, but
-  only items you've unlocked through Archipelago can drop.
+  only items you've unlocked through Archipelago can drop. With **item randomization** (optional),
+  that covers almost every item: each run starts with a small random pool, and the rest arrive as
+  Archipelago items ([details](docs/design/item-randomization.md)).
 
 Kindasneaki's [Archipelago.RiskOfRain2](https://github.com/kindasneaki/Archipelago.RiskOfRain2)
 already has "Classic" and "Explore" modes. This project is a separate game in Archipelago with its
@@ -48,6 +50,7 @@ comes from the hand-reviewed [`data/logic.txt`](data/logic.txt), with elite kill
 | [Design: interactable shuffle](docs/design/interactables.md) | M6: which interactables become items, how spawns are blocked, logic |
 | [Design: music](docs/design/music-randomizer.md), [traps](docs/design/traps.md), [difficulty](docs/design/difficulty.md) | M10a–c |
 | [Design: locations vs items](docs/design/pool-counts.md) | Location and item counts per option, and the room left for filler |
+| [Design: item randomization](docs/design/item-randomization.md) | Locked items, the starting pool, and its room for filler (M14) |
 | [Logic](data/logic.txt) | Every location's, environment's and ending's requirements (source of truth since M11) |
 | [Roadmap](docs/roadmap.md) | Milestones, unscheduled ideas, known issues, risks, decisions log |
 | [Development guide](docs/development.md) | Building, deploying, launching, dumping game data, and running Archipelago locally |

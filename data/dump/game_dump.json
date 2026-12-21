@@ -1,10 +1,10 @@
 {
   "meta": {
-    "format_version": 4,
+    "format_version": 5,
     "game_build": "1.5.1.1",
     "unity_version": "2021.3.45f2",
     "mod_version": "0.1.0",
-    "dumped_at": "2026-12-19T16:27:52.8157415Z",
+    "dumped_at": "2026-12-21T14:02:50.4559149Z",
     "language": "en",
     "problems": []
   },
@@ -56179,6 +56179,5750 @@
       "name": "VoidEnding",
       "is_win": true,
       "text": "Fate Unknown.."
+    }
+  ],
+  "items": [
+    {
+      "name": "AACannon",
+      "display_name": "ITEM_AACANNON_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "AcolyteSoul",
+      "display_name": "ITEM_ACOLYTESOUL_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "AdaptiveArmor",
+      "display_name": "ITEM_ADAPTIVEARMOR_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "AlienHead",
+      "display_name": "Alien Head",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "AllStatBoost",
+      "display_name": "ITEM_ALLSTATBOOST_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ArmorPlate",
+      "display_name": "Repulsion Armor Plate",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ArmorReductionOnHit",
+      "display_name": "Shattering Justice",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ArtifactKey",
+      "display_name": "Artifact Key",
+      "tier": "Boss",
+      "tags": [
+        "WorldUnique",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ObjectiveRelated",
+        "CannotMagnify",
+        "AlchemyBlacklist",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "AttackSpeedAndMoveSpeed",
+      "display_name": "Mocha",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "Utility",
+        "FoodRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "AttackSpeedOnCrit",
+      "display_name": "Predatory Instincts",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.AttackSpeedOnCrit",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "AttackSpeedPerNearbyAllyOrEnemy",
+      "display_name": "Bolstering Lantern",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "HalcyoniteShrine",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "AutoCastEquipment",
+      "display_name": "Gesture of the Drowned",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "EquipmentRelated"
+      ],
+      "expansion": null,
+      "unlockable": "Items.AutoCastEquipment",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Bandolier",
+      "display_name": "Bandolier",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BarrageOnBoss",
+      "display_name": "War Bonds",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "HalcyoniteShrine",
+        "AIBlacklist",
+        "Technology",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BarrierEnemiesOnKill",
+      "display_name": "Hex of Ossification",
+      "tier": "Hex",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BarrierOnCooldown",
+      "display_name": "Eclipse Lite",
+      "tier": "Tier1",
+      "tags": [
+        "Healing",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BarrierOnKill",
+      "display_name": "Topaz Brooch",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "Healing",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BarrierOnOverHeal",
+      "display_name": "Aegis",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "Healing",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Bear",
+      "display_name": "Tougher Times",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "BrotherBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Bear",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BearVoid",
+      "display_name": "Safer Spaces",
+      "tier": "VoidTier1",
+      "tags": [
+        "Utility",
+        "BrotherBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "Bear"
+      ]
+    },
+    {
+      "name": "BeetleGland",
+      "display_name": "Queen's Gland",
+      "tier": "Boss",
+      "tags": [
+        "Utility",
+        "CannotCopy",
+        "FoodRelated",
+        "ExtractorUnitBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Behemoth",
+      "display_name": "Brilliant Behemoth",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BleedOnHit",
+      "display_name": "Tri-Tip Dagger",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BleedOnHitAndExplode",
+      "display_name": "Shatterspleen",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BleedOnHitVoid",
+      "display_name": "Needletick",
+      "tier": "VoidTier1",
+      "tags": [
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "BleedOnHit"
+      ]
+    },
+    {
+      "name": "BlightZone",
+      "display_name": "Corpse Lily",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "Damage",
+        "HoldoutZoneRelated",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Blindness",
+      "display_name": "Hex of Blindness",
+      "tier": "Hex",
+      "tags": [
+        "ReaperBoss"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BonusGoldPackOnKill",
+      "display_name": "Ghor's Tome",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BonusHealthBoost",
+      "display_name": "Quick Fix",
+      "tier": "FoodTier",
+      "tags": [
+        "Healing",
+        "WorldUnique",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "BoostAllStats",
+      "display_name": "Growth Nectar",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "HalcyoniteShrine",
+        "FoodRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BoostAttackSpeed",
+      "display_name": "ITEM_BOOSTATTACKSPEED_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BoostCharacterScale",
+      "display_name": "ITEM_BOOSTCHARACTERSCALE_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BoostDamage",
+      "display_name": "ITEM_BOOSTDAMAGE_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BoostEquipmentRecharge",
+      "display_name": "ITEM_BOOSTEQUIPMENTRECHARGE_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "EquipmentRelated",
+        "HiddenForDroneBuffIcon"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BoostHp",
+      "display_name": "ITEM_BOOSTHP_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BossDamageBonus",
+      "display_name": "Armor-Piercing Rounds",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": "Items.BossDamageBonus",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BounceNearby",
+      "display_name": "Sentient Meat Hook",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": "Items.BounceNearby",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "BurnNearby",
+      "display_name": "ITEM_BURNNEARBY_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CaptainDefenseMatrix",
+      "display_name": "Defensive Microbots",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "WorldUnique",
+        "RebirthBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "CausticPheromones",
+      "display_name": "Infernal Mark",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "Utility",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ChainLightning",
+      "display_name": "Ukulele",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ChainLightningVoid",
+      "display_name": "Polylute",
+      "tier": "VoidTier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "ChainLightning"
+      ]
+    },
+    {
+      "name": "Clover",
+      "display_name": "57 Leaf Clover",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Clover",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CloverVoid",
+      "display_name": "Benthic Bloom",
+      "tier": "VoidTier3",
+      "tags": [
+        "Utility",
+        "OnStageBeginEffect",
+        "AIBlacklist",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "Clover"
+      ]
+    },
+    {
+      "name": "ConvertCritChanceToCritDamage",
+      "display_name": "ITEM_CONVERTCRITCHANCETOCRITDAMAGE_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ConvertHealingToAttackSpeed",
+      "display_name": "ITEM_CONVERTHEALINGTOATTACKSPEED_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CookedSteak",
+      "display_name": "Seared Steak",
+      "tier": "FoodTier",
+      "tags": [
+        "Healing",
+        "WorldUnique",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "CooldownOnCrit",
+      "display_name": "Wicked Ring",
+      "tier": "NoTier",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CrippleWardOnLevel",
+      "display_name": "ITEM_CRIPPLEWARDONLEVEL_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "CannotCopy"
+      ],
+      "expansion": null,
+      "unlockable": "Items.CrippleWardOnLevel",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CritAtLowerElevation",
+      "display_name": "Hiker's Boots",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CritDamage",
+      "display_name": "Laser Scope",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CritGlasses",
+      "display_name": "Lens-Maker's Glasses",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CritGlassesVoid",
+      "display_name": "Lost Seer's Lenses",
+      "tier": "VoidTier1",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "CritGlasses"
+      ]
+    },
+    {
+      "name": "CritHeal",
+      "display_name": "ITEM_CRITHEAL_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Healing"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Crowbar",
+      "display_name": "Crowbar",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Crowbar",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "CutHp",
+      "display_name": "ITEM_CUTHP_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Dagger",
+      "display_name": "Ceremonial Dagger",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DeathMark",
+      "display_name": "Death Mark",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DelayedDamage",
+      "display_name": "Warped Echo",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "HalcyoniteShrine",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DestructibleSpawner",
+      "display_name": "ITEM_DESTRUCTIBLESPAWNER_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage",
+        "HiddenForDroneBuffIcon"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Doppelganger",
+      "display_name": "ITEM_DOPPELGANGER_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DreamDemon",
+      "display_name": "Nightmare Demon",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "AIBlacklist",
+        "Damage",
+        "OnKillEffect"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DrizzlePlayerHelper",
+      "display_name": "ITEM_DRIZZLEPLAYERHELPER_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DroneDynamiteDisplay",
+      "display_name": "ITEM_DRONEDYNAMITEDISPLAY_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DroneUpgradeHidden",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "CannotSteal",
+        "CannotCopy",
+        "ExtractorUnitBlacklist",
+        "HiddenForDroneBuffIcon"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DroneWeapons",
+      "display_name": "Spare Drone Parts",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CannotCopy",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "ExtractorUnitBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DroneWeaponsBoost",
+      "display_name": "ITEM_DRONEWEAPONSBOOST_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DroneWeaponsDisplay1",
+      "display_name": "ITEM_DRONEWEAPONSDISPLAY1_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DroneWeaponsDisplay2",
+      "display_name": "ITEM_DRONEWEAPONSDISPLAY2_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "DronesDropDynamite",
+      "display_name": "Box of Dynamite",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "ExtractorUnitBlacklist",
+        "CannotCopy",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Duplicator",
+      "display_name": "Substandard Duplicator",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology",
+        "AIBlacklist",
+        "DevotionBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ElementalRingVoid",
+      "display_name": "Singularity Band",
+      "tier": "VoidTier2",
+      "tags": [
+        "Damage",
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "FireRing",
+        "IceRing"
+      ]
+    },
+    {
+      "name": "EliteDeathGhost",
+      "display_name": "ITEM_GHOST_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "DeathAffixBlacklist",
+        "Ghost"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "EnergizedOnEquipmentUse",
+      "display_name": "War Horn",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "EquipmentRelated",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.EnergizedOnEquipmentUse",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "EquipmentMagazine",
+      "display_name": "Fuel Cell",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "EquipmentRelated",
+        "AIBlacklist",
+        "Technology",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.EquipmentMagazine",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "EquipmentMagazineVoid",
+      "display_name": "Lysate Cell",
+      "tier": "VoidTier2",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "EquipmentMagazine"
+      ]
+    },
+    {
+      "name": "ExecuteLowHealthElite",
+      "display_name": "Old Guillotine",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.ExecuteLowHealthElite",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ExplodeOnDeath",
+      "display_name": "Will-o'-the-wisp",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ExplodeOnDeathVoid",
+      "display_name": "Voidsent Flame",
+      "tier": "VoidTier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "ExplodeOnDeath"
+      ]
+    },
+    {
+      "name": "ExtraEquipment",
+      "display_name": "Functional Coupler",
+      "tier": "Boss",
+      "tags": [
+        "EquipmentRelated",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ExtraLife",
+      "display_name": "Dio's Best Friend",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "ExtractorUnitBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.ExtraLife",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ExtraLifeConsumed",
+      "display_name": "Dio's Best Friend (Consumed)",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "AllowedForUseAsCraftingIngredient"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ExtraLifeVoid",
+      "display_name": "Pluripotent Larva",
+      "tier": "VoidTier3",
+      "tags": [
+        "Utility",
+        "FoodRelated",
+        "ExtractorUnitBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "ExtraLife"
+      ]
+    },
+    {
+      "name": "ExtraLifeVoidConsumed",
+      "display_name": "Pluripotent Larva (Consumed)",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "AllowedForUseAsCraftingIngredient"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ExtraShrineItem",
+      "display_name": "Chance Doll",
+      "tier": "Tier2",
+      "tags": [
+        "CannotDuplicate",
+        "Utility",
+        "HalcyoniteShrine",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ExtraStatsOnLevelUp",
+      "display_name": "Prayer Beads",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "HalcyoniteShrine",
+        "CannotDuplicate",
+        "AIBlacklist",
+        "IgnoreSafekeep"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FallBoots",
+      "display_name": "H3AD-5T v2",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "Damage",
+        "AIBlacklist",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Feather",
+      "display_name": "Hopoo Feather",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FireRing",
+      "display_name": "Kjaro's Band",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.ElementalRings",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FireballsOnHit",
+      "display_name": "Molten Perforator",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Firework",
+      "display_name": "Bundle of Fireworks",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "InteractableRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Firework",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FlatHealth",
+      "display_name": "Bison Steak",
+      "tier": "Tier1",
+      "tags": [
+        "Healing",
+        "OnKillEffect",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FocusConvergence",
+      "display_name": "Focused Convergence",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "CannotCopy",
+        "HoldoutZoneRelated"
+      ],
+      "expansion": null,
+      "unlockable": "Items.FocusConvergence",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FragileDamageBonus",
+      "display_name": "Delicate Watch",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "LowHealth",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FragileDamageBonusConsumed",
+      "display_name": "Delicate Watch (Broken)",
+      "tier": "NoTier",
+      "tags": [
+        "AllowedForUseAsCraftingIngredient"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "FreeChest",
+      "display_name": "Shipping Request Form",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "OnStageBeginEffect",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Ghost",
+      "display_name": "ITEM_GHOST_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "DeathAffixBlacklist",
+        "Ghost"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "GhostBlades",
+      "display_name": "Stained Scimitar",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "Damage",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "GhostOnKill",
+      "display_name": "Happiest Mask",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "Damage",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "GoldOnHit",
+      "display_name": "Brittle Crown",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "GoldOnHurt",
+      "display_name": "Roll of Pennies",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "GoldenGoose",
+      "display_name": "Totem of Avarice",
+      "tier": "Cursed",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "GooLakeSecretRingLemurianHelper",
+      "display_name": "ITEM_GOOLAKESECRETRINGLEMURIANHELPER_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "CannotSteal",
+        "CannotDisable",
+        "CannotTransform"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "GummyCloneIdentifier",
+      "display_name": "ITEM_GUMMYCLONEIDENTIFIER_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "DeathAffixBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HalfAttackSpeedHalfCooldowns",
+      "display_name": "Light Flux Pauldron",
+      "tier": "Lunar",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HalfSpeedDoubleHealth",
+      "display_name": "Stone Flux Pauldron",
+      "tier": "Lunar",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HeadHunter",
+      "display_name": "Wake of Vultures",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "Damage",
+        "AIBlacklist",
+        "OnKillEffect",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HealOnCrit",
+      "display_name": "Harvester's Scythe",
+      "tier": "Tier2",
+      "tags": [
+        "Healing",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.HealOnCrit",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HealWhileSafe",
+      "display_name": "Cautious Slug",
+      "tier": "Tier1",
+      "tags": [
+        "Healing",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HealingPotion",
+      "display_name": "Power Elixir",
+      "tier": "Tier1",
+      "tags": [
+        "Healing",
+        "LowHealth",
+        "AIBlacklist",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HealingPotionConsumed",
+      "display_name": "Empty Bottle",
+      "tier": "NoTier",
+      "tags": [
+        "Healing",
+        "AllowedForUseAsCraftingIngredient"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HealthDecay",
+      "display_name": "ITEM_HEALTHDECAY_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HelpWake",
+      "display_name": "Peace Flower",
+      "tier": "Boss",
+      "tags": [
+        "WorldUnique",
+        "CanBeTemporary",
+        "CanBeRental",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "HexCurse",
+      "display_name": "Hex of Pain",
+      "tier": "Hex",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HexHaunting",
+      "display_name": "Hex of Haunting",
+      "tier": "Hex",
+      "tags": [
+        "CannotCopy"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HexMountain",
+      "display_name": "Hex of Strife",
+      "tier": "Hex",
+      "tags": [
+        "HoldoutZoneRelated",
+        "InteractableRelated",
+        "CannotCopy"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "HitOnJump",
+      "display_name": "ITEM_HITONJUMP_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Hoof",
+      "display_name": "Paul's Goat Hoof",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Hoof",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "IceRing",
+      "display_name": "Runald's Band",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.ElementalRings",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Icicle",
+      "display_name": "Frost Relic",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "IgniteOnKill",
+      "display_name": "Gasoline",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "IgnoreMapZonesUntilRemoval",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "CannotDisable",
+        "CannotTransform",
+        "CannotCopy",
+        "CannotSteal",
+        "BrotherBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ImmuneToDebuff",
+      "display_name": "Ben's Raincoat",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "Healing",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "IncreaseDamageOnMultiKill",
+      "display_name": "Chronic Expansion",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "HalcyoniteShrine",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "IncreaseHealing",
+      "display_name": "Rejuvenation Rack",
+      "tier": "Tier3",
+      "tags": [
+        "Healing",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.IncreaseHealing",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "IncreasePrimaryDamage",
+      "display_name": "Luminous Shot",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "Utility",
+        "HalcyoniteShrine",
+        "DevotionBlacklist",
+        "AIBlacklist",
+        "Technology",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "IncreasedDifficulty",
+      "display_name": "Hex of Rain",
+      "tier": "Hex",
+      "tags": [
+        "CannotCopy"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Incubator",
+      "display_name": "Ancestral Incubator",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "OnKillEffect"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Infusion",
+      "display_name": "Infusion",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "Healing",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Infusion",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "InvadingDoppelganger",
+      "display_name": "ITEM_INVADINGDOPPELGANGER_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ItemDropChanceOnKill",
+      "display_name": "Sonorous Whispers",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "CannotDuplicate",
+        "HalcyoniteShrine",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "JumpBoost",
+      "display_name": "Wax Quail",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "SprintRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.JumpBoost",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "JumpDamageStrike",
+      "display_name": "Faraday Spur",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "SprintRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology",
+        "AIBlacklist",
+        "DevotionBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Junk",
+      "display_name": "Junk",
+      "tier": "NoTier",
+      "tags": [
+        "CannotSteal",
+        "CannotCopy",
+        "CannotDuplicate",
+        "RebirthBlacklist",
+        "BrotherBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Karma",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "CannotSteal",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "KillEliteFrenzy",
+      "display_name": "Brainstalks",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "OnKillEffect",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.KillEliteFrenzy",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "KnockBackHitEnemies",
+      "display_name": "Breaching Fin",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "HalcyoniteShrine",
+        "AIBlacklist",
+        "Damage",
+        "DevotionBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "KnockBackHitEnemiesNoCooldown",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Knurl",
+      "display_name": "Titanic Knurl",
+      "tier": "Boss",
+      "tags": [
+        "Utility",
+        "Healing",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LaserTurbine",
+      "display_name": "Resonance Disc",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LemurianHarness",
+      "display_name": "ITEM_LEMURIANHARNESS_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LevelBonus",
+      "display_name": "ITEM_LEVELBONUS_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LightningStrikeOnHit",
+      "display_name": "Charged Perforator",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LowHealthOrbSpawner",
+      "display_name": "Dream Crucible",
+      "tier": "Cursed",
+      "tags": [
+        "ExtractorUnitBlacklist",
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LowHealthOrbSpawnerConsumed",
+      "display_name": "Dream Crucible (Consumed)",
+      "tier": "NoTier",
+      "tags": [
+        "ExtractorUnitBlacklist",
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LowerHealing",
+      "display_name": "Hex of Famine",
+      "tier": "Hex",
+      "tags": [
+        "ReaperBoss",
+        "Healing"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LowerPricedChests",
+      "display_name": "Sale Star",
+      "tier": "Tier2",
+      "tags": [
+        "CannotDuplicate",
+        "Utility",
+        "HalcyoniteShrine",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LowerPricedChestsConsumed",
+      "display_name": "Sale Star (Consumed)",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "OnStageBeginEffect"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarBadLuck",
+      "display_name": "Purity",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "FoodRelated"
+      ],
+      "expansion": null,
+      "unlockable": "Items.LunarBadLuck",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarDagger",
+      "display_name": "Shaped Glass",
+      "tier": "Lunar",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarPrimaryReplacement",
+      "display_name": "Visions of Heresy",
+      "tier": "Lunar",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CannotSteal",
+        "FoodRelated",
+        "ExtractorUnitBlacklist",
+        "IgnoreSafekeep"
+      ],
+      "expansion": null,
+      "unlockable": "Items.LunarSkillReplacements",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarSecondaryReplacement",
+      "display_name": "Hooks of Heresy",
+      "tier": "Lunar",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CannotSteal",
+        "FoodRelated",
+        "ExtractorUnitBlacklist",
+        "IgnoreSafekeep"
+      ],
+      "expansion": null,
+      "unlockable": "Items.LunarSkillReplacements",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarSpecialReplacement",
+      "display_name": "Essence of Heresy",
+      "tier": "Lunar",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CannotSteal",
+        "FoodRelated",
+        "ExtractorUnitBlacklist",
+        "IgnoreSafekeep"
+      ],
+      "expansion": null,
+      "unlockable": "Items.LunarSkillReplacements",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarSun",
+      "display_name": "Egocentrism",
+      "tier": "Lunar",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarTrinket",
+      "display_name": "Beads of Fealty",
+      "tier": "Lunar",
+      "tags": [
+        "ObliterationRelated",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": "Characters.Mercenary",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "LunarUtilityReplacement",
+      "display_name": "Strides of Heresy",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "CannotSteal",
+        "FoodRelated",
+        "ExtractorUnitBlacklist",
+        "IgnoreSafekeep"
+      ],
+      "expansion": null,
+      "unlockable": "Items.LunarSkillReplacements",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MageAttunement",
+      "display_name": "ITEM_MAGEATTUNEMENT_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MasterBattery",
+      "display_name": "Encrypted Cerebellum",
+      "tier": "Boss",
+      "tags": [
+        "CannotSteal",
+        "ExtractorUnitBlacklist",
+        "CannotDuplicate",
+        "WorldUnique",
+        "CannotCopy",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "AllowedForUseAsCraftingIngredient",
+        "ObjectiveRelated",
+        "CannotMagnify",
+        "AlchemyBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "MasterCore",
+      "display_name": "Exposed Cerebellum",
+      "tier": "Boss",
+      "tags": [
+        "CannotSteal",
+        "ExtractorUnitBlacklist",
+        "CannotDuplicate",
+        "WorldUnique",
+        "CannotCopy",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "ObjectiveRelated",
+        "RebirthBlacklist",
+        "CannotMagnify",
+        "AlchemyBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "MaxRegainableHealth",
+      "display_name": "MAX_REGAINABLE_HEALTH_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Medkit",
+      "display_name": "Medkit",
+      "tier": "Tier1",
+      "tags": [
+        "Healing",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Medkit",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MedusaShard",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "CannotSteal",
+        "CannotCopy",
+        "CannotDuplicate",
+        "RebirthBlacklist",
+        "DevotionBlacklist",
+        "ExtractorUnitBlacklist",
+        "IgnoreForDropList",
+        "HiddenForDroneBuffIcon",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "MeteorAttackOnHighDamage",
+      "display_name": "Runic Lens",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "HalcyoniteShrine",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Mimicry",
+      "display_name": "Hex of Mimicry",
+      "tier": "Hex",
+      "tags": [
+        "CannotCopy"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MinHealthPercentage",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MinionLeash",
+      "display_name": "ITEM_MINIONLEASH_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "HiddenForDroneBuffIcon"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MinorConstructOnKill",
+      "display_name": "Defense Nucleus",
+      "tier": "Boss",
+      "tags": [
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Missile",
+      "display_name": "AtG Missile Mk. 1",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MissileVoid",
+      "display_name": "Plasma Shrimp",
+      "tier": "VoidTier2",
+      "tags": [
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "Missile"
+      ]
+    },
+    {
+      "name": "MoneyLoan",
+      "display_name": "Ominous Loan Note",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MonsoonPlayerHelper",
+      "display_name": "ITEM_MONSOONPLAYERHELPER_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MonstersOnShrineUse",
+      "display_name": "Defiant Gouge",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MoreMissile",
+      "display_name": "Pocket I.C.B.M.",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MoveSpeedOnKill",
+      "display_name": "Hunter's Harpoon",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MushShot",
+      "display_name": "Mycelium Cap",
+      "tier": "Boss",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "Utility",
+        "MobilityRelated",
+        "FoodRelated"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Mushroom",
+      "display_name": "Bustling Fungus",
+      "tier": "Tier1",
+      "tags": [
+        "Healing",
+        "AIBlacklist",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "MushroomVoid",
+      "display_name": "Weeping Fungus",
+      "tier": "VoidTier1",
+      "tags": [
+        "Healing",
+        "FoodRelated",
+        "MobilityRelated",
+        "SprintRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "Mushroom"
+      ]
+    },
+    {
+      "name": "NearbyDamageBonus",
+      "display_name": "Focus Crystal",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "NovaOnHeal",
+      "display_name": "N'kuhana's Opinion",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "AIBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": "Items.NovaOnHeal",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "NovaOnLowHealth",
+      "display_name": "Genesis Loop",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "LowHealth",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "OnLevelUpFreeUnlock",
+      "display_name": "Longstanding Solitude",
+      "tier": "Lunar",
+      "tags": [
+        "HalcyoniteShrine",
+        "Utility",
+        "Damage",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "OutOfCombatArmor",
+      "display_name": "Oddly-shaped Opal",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "OutOfTPRadius",
+      "display_name": "Hex of Patience",
+      "tier": "Hex",
+      "tags": [
+        "HoldoutZoneRelated",
+        "CannotCopy"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageClarity",
+      "display_name": "Clarity",
+      "tier": "Page",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageClarityConsumed",
+      "display_name": "Clarity",
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageDie",
+      "display_name": "Reincarnation",
+      "tier": "Page",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageDieConsumed",
+      "display_name": "Reincarnation",
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageDieCooldown",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PagePurify",
+      "display_name": "Purify",
+      "tier": "Page",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PagePurifyConsumed",
+      "display_name": "Purify",
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageShredded",
+      "display_name": "Shredded Page",
+      "tier": "Page",
+      "tags": [
+        "WorldUnique",
+        "CannotMagnify",
+        "Scrap"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "PageSummonFeralToddlers",
+      "display_name": "Fanatic Summons",
+      "tier": "Page",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageSummonFeralToddlersConsumed",
+      "display_name": "Fanatic Summons",
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageTeamInvisibility",
+      "display_name": "Shadow Cloak",
+      "tier": "Page",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageTeamInvisibilityConsumed",
+      "display_name": "Shadow Cloak",
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageUpgradeItem",
+      "display_name": "Dark Alchemy",
+      "tier": "Page",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageUpgradeItemConsumed",
+      "display_name": "Dark Alchemy",
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageWarpGate",
+      "display_name": "Warp Gate",
+      "tier": "Page",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PageWarpGateConsumed",
+      "display_name": "Warp Gate",
+      "tier": "NoTier",
+      "tags": [
+        "Page",
+        "AIBlacklist",
+        "BrotherBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ParentEgg",
+      "display_name": "Planula",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PassiveBigMan",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "AIBlacklist",
+        "RebirthBlacklist",
+        "IgnoreForDropList"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "Pearl",
+      "display_name": "Pearl",
+      "tier": "Boss",
+      "tags": [
+        "Utility",
+        "WorldUnique",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "PercentMaxHealth",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PermanentDebuffOnHit",
+      "display_name": "Symbiotic Scorpion",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PersonalShield",
+      "display_name": "Personal Shield Generator",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Phasing",
+      "display_name": "Old War Stealthkit",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "LowHealth",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PhysicsProjectile",
+      "display_name": "Orphaned Core",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "ExtractorUnitBlacklist",
+        "CannotSteal",
+        "BrotherBlacklist",
+        "CannotCopy",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Plant",
+      "display_name": "Interstellar Desk Plant",
+      "tier": "Tier3",
+      "tags": [
+        "Healing",
+        "OnKillEffect",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PlantOnHit",
+      "display_name": "ITEM_PLANTONHIT_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PlasmaCore",
+      "display_name": "ITEM_PLASMACORE_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "PowerCube",
+      "display_name": "Prison Matrix",
+      "tier": "Boss",
+      "tags": [
+        "ExtractorUnitBlacklist",
+        "WorldUnique",
+        "IgnoreForDropList",
+        "CannotCopy",
+        "AIBlacklist",
+        "CommandArtifactBlacklist",
+        "AllowedForUseAsCraftingIngredient",
+        "ObjectiveRelated",
+        "CannotMagnify",
+        "AlchemyBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "PowerOrbSphere",
+      "display_name": "Ocular Battery",
+      "tier": "NoTier",
+      "tags": [
+        "ExtractorUnitBlacklist",
+        "IgnoreForDropList",
+        "WorldUnique",
+        "ObjectiveRelated",
+        "CannotMagnify",
+        "AlchemyBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "PowerPyramid",
+      "display_name": "Sentry Key",
+      "tier": "Boss",
+      "tags": [
+        "ExtractorUnitBlacklist",
+        "IgnoreForDropList",
+        "WorldUnique",
+        "CannotCopy",
+        "AllowedForUseAsCraftingIngredient",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ObjectiveRelated",
+        "CannotMagnify",
+        "AlchemyBlacklist",
+        "CannotTransform"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "PrimarySkillShuriken",
+      "display_name": "Shuriken",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RandomDamageZone",
+      "display_name": "Mercurial Rachis",
+      "tier": "Lunar",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RandomDebuffOnInteract",
+      "display_name": "Hex of Misfortune",
+      "tier": "Hex",
+      "tags": [
+        "ReaperBoss"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RandomEquipmentTrigger",
+      "display_name": "Bottled Chaos",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "EquipmentRelated",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RandomlyLunar",
+      "display_name": "Eulogy Zero",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RechargeableJump",
+      "display_name": "Earthbound Vessel",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "FoodRelated",
+        "Utility",
+        "MobilityRelated",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ReduceCharacterScale",
+      "display_name": "ITEM_REDUCECHARACTERSCALE_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Utility"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ReduceDamage",
+      "display_name": "ITEM_REDUCEDAMAGE_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RegeneratingScrap",
+      "display_name": "Regenerating Scrap",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "PriorityScrap",
+        "CannotDuplicate",
+        "OnStageBeginEffect",
+        "CommandArtifactBlacklist",
+        "AIBlacklist",
+        "CannotMagnify"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RegeneratingScrapConsumed",
+      "display_name": "Regenerating Scrap (Consumed)",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "OnStageBeginEffect"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RepeatHeal",
+      "display_name": "Corpsebloom",
+      "tier": "Lunar",
+      "tags": [
+        "Healing",
+        "FoodRelated"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RoamingItemDisable",
+      "display_name": "Hex of Loss",
+      "tier": "Hex",
+      "tags": [
+        "ReaperBoss"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "RoboBallBuddy",
+      "display_name": "Empathy Cores",
+      "tier": "Boss",
+      "tags": [
+        "Utility",
+        "CannotCopy",
+        "ExtractorUnitBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SanguineChalice",
+      "display_name": "Sanguine Chalice",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "Healing",
+        "FoodRelated",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ScrapGreen",
+      "display_name": "Item Scrap, Green",
+      "tier": "Tier2",
+      "tags": [
+        "WorldUnique",
+        "Scrap",
+        "CannotMagnify"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "ScrapGreenSuppressed",
+      "display_name": "Strange Scrap, Green",
+      "tier": "NoTier",
+      "tags": [
+        "WorldUnique",
+        "Scrap"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "ScrapRed",
+      "display_name": "Item Scrap, Red",
+      "tier": "Tier3",
+      "tags": [
+        "WorldUnique",
+        "Scrap",
+        "CannotMagnify"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "ScrapRedSuppressed",
+      "display_name": "Strange Scrap, Red",
+      "tier": "NoTier",
+      "tags": [
+        "WorldUnique",
+        "Scrap"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "ScrapWhite",
+      "display_name": "Item Scrap, White",
+      "tier": "Tier1",
+      "tags": [
+        "WorldUnique",
+        "Scrap",
+        "CannotMagnify"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "ScrapWhiteSuppressed",
+      "display_name": "Strange Scrap, White",
+      "tier": "NoTier",
+      "tags": [
+        "WorldUnique",
+        "Scrap"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "ScrapYellow",
+      "display_name": "Item Scrap, Yellow",
+      "tier": "Boss",
+      "tags": [
+        "WorldUnique",
+        "Scrap",
+        "CannotMagnify"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "SecondarySkillMagazine",
+      "display_name": "Backup Magazine",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": "Items.SecondarySkillMagazine",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Seed",
+      "display_name": "Leeching Seed",
+      "tier": "Tier2",
+      "tags": [
+        "Healing",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ShareItemsWithEnemies",
+      "display_name": "Hex of Greed",
+      "tier": "Hex",
+      "tags": [
+        "CannotCopy"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SharedSuffering",
+      "display_name": "Networked Suffering",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ShieldBooster",
+      "display_name": "Kinetic Dampener",
+      "tier": "Tier2",
+      "tags": [
+        "Healing",
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ShieldOnly",
+      "display_name": "Transcendence",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "FoodRelated",
+        "CannotShare"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ShinyPearl",
+      "display_name": "Irradiant Pearl",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "Healing",
+        "Utility",
+        "WorldUnique",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "ShockDamageAura",
+      "display_name": "Faulty Conductor",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "ShockNearby",
+      "display_name": "Unstable Tesla Coil",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": "Items.ShockNearby",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SiphonOnLowHealth",
+      "display_name": "Mired Urn",
+      "tier": "Boss",
+      "tags": [
+        "Healing",
+        "BrotherBlacklist",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SkullCounter",
+      "display_name": "Skull Token",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SlipperyGround",
+      "display_name": "Hex of Acceleration",
+      "tier": "Hex",
+      "tags": [
+        "ReaperBoss",
+        "MobilityRelated"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SlowOnHit",
+      "display_name": "Chronobauble",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SlowOnHitVoid",
+      "display_name": "Tentabauble",
+      "tier": "VoidTier2",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "SlowOnHit"
+      ]
+    },
+    {
+      "name": "SpeedBoostPickup",
+      "display_name": "Elusive Antlers",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "HalcyoniteShrine",
+        "AIBlacklist",
+        "FoodRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SpeedOnPickup",
+      "display_name": "Collector's Compulsion",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "InteractableRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SprintArmor",
+      "display_name": "Rose Buckler",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "SprintRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SprintBonus",
+      "display_name": "Energy Drink",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "SprintRelated",
+        "FoodRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SprintDamage",
+      "display_name": "Ritual Helmet",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "Damage",
+        "SprintRelated",
+        "MobilityRelated"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SprintOutOfCombat",
+      "display_name": "Red Whip",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SprintWisp",
+      "display_name": "Little Disciple",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "SprintRelated",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Squid",
+      "display_name": "Squid Polyp",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "InteractableRelated",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Squid",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "StatsFromScrap",
+      "display_name": "ITEM_STATSFROMSCRAP_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Any"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "StealBackHealth",
+      "display_name": "ITEM_STEALBACKHEALTH_NAME",
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Stew",
+      "display_name": "Hearty Stew",
+      "tier": "FoodTier",
+      "tags": [
+        "Utility",
+        "Healing",
+        "WorldUnique",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "StickyBomb",
+      "display_name": "Sticky Bomb",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "StrengthenBurn",
+      "display_name": "Ignition Tank",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "StunAndPierce",
+      "display_name": "Electric Boomerang",
+      "tier": "Tier3",
+      "tags": [
+        "Damage",
+        "HalcyoniteShrine",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "StunChanceOnHit",
+      "display_name": "Stun Grenade",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "SummonedEcho",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Syringe",
+      "display_name": "Soldier's Syringe",
+      "tier": "Tier1",
+      "tags": [
+        "Damage",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TPHealingNova",
+      "display_name": "Lepton Daisy",
+      "tier": "Tier2",
+      "tags": [
+        "Healing",
+        "AIBlacklist",
+        "CannotCopy",
+        "HoldoutZoneRelated",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Talisman",
+      "display_name": "Soulbound Catalyst",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "OnKillEffect",
+        "EquipmentRelated",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.Talisman",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TeamSizeDamageBonus",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "Damage"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TeleportOnLowHealth",
+      "display_name": "Unstable Transmitter",
+      "tier": "Tier2",
+      "tags": [
+        "Utility",
+        "HalcyoniteShrine",
+        "LowHealth",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist",
+        "Technology"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TeleportOnLowHealthConsumed",
+      "display_name": "Unstable Transmitter (Consumed)",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "OnStageBeginEffect"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TeleportWhenOob",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TempestOnKill",
+      "display_name": "ITEM_TEMPESTONKILL_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Utility",
+        "OnKillEffect"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Thorns",
+      "display_name": "Razorwire",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TitanGoldDuringTP",
+      "display_name": "Halcyon Seed",
+      "tier": "Boss",
+      "tags": [
+        "Utility",
+        "WorldUnique",
+        "CannotSteal",
+        "CannotCopy",
+        "HoldoutZoneRelated",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "TonicAffliction",
+      "display_name": "Tonic Affliction",
+      "tier": "NoTier",
+      "tags": [
+        "Cleansable"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "Tooth",
+      "display_name": "Monster Tooth",
+      "tier": "Tier1",
+      "tags": [
+        "Healing",
+        "OnKillEffect",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TrackEnemyDamageHidden",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "CannotDuplicate",
+        "CannotCopy",
+        "CannotSteal",
+        "HiddenForDroneBuffIcon",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TransferDebuffOnHit",
+      "display_name": "Neutronium Weight",
+      "tier": "Lunar",
+      "tags": [
+        "Utility",
+        "OnKillEffect",
+        "Cleansable",
+        "BrotherBlacklist",
+        "CannotSteal",
+        "CannotCopy",
+        "ExtractorUnitBlacklist",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TreasureCache",
+      "display_name": "Rusted Key",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "OnStageBeginEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.TreasureCache",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "TreasureCacheVoid",
+      "display_name": "Encrusted Key",
+      "tier": "VoidTier1",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "OnStageBeginEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "TreasureCache"
+      ]
+    },
+    {
+      "name": "TriggerEnemyDebuffs",
+      "display_name": "Noxious Thorn",
+      "tier": "Tier2",
+      "tags": [
+        "HalcyoniteShrine",
+        "Damage",
+        "FoodRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC2",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "UltimateMeal",
+      "display_name": "Ultimate Meal",
+      "tier": "FoodTier",
+      "tags": [
+        "Healing",
+        "WorldUnique",
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    },
+    {
+      "name": "UrchinOnDeath",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "UseAmbientLevel",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [
+        "CannotSteal",
+        "CannotCopy",
+        "HiddenForDroneBuffIcon"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "UtilitySkillMagazine",
+      "display_name": "Hardlight Afterburner",
+      "tier": "Tier3",
+      "tags": [
+        "Utility",
+        "CanBeTemporary",
+        "CanBeRental",
+        "Technology"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "VengefulSpirit",
+      "display_name": "Vengeful Spirit",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "ExtractorUnitBlacklist",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "VengefulSpiritRageMode",
+      "display_name": "Dormant Spirit",
+      "tier": "NoTier",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "WorldUnique"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": false,
+      "is_consumed": true,
+      "in_drop_lists": false
+    },
+    {
+      "name": "VileCenser",
+      "display_name": "Vile Censer",
+      "tier": "Cursed",
+      "tags": [
+        "CanBeTemporary",
+        "CanBeRental",
+        "Damage",
+        "AIBlacklist"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "VoidMegaCrabItem",
+      "display_name": "Newly Hatched Zoea",
+      "tier": "VoidBoss",
+      "tags": [
+        "Utility",
+        "CannotCopy",
+        "FoodRelated",
+        "ExtractorUnitBlacklist",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true,
+      "corrupts": [
+        "Knurl",
+        "BleedOnHitAndExplode",
+        "BeetleGland",
+        "ParentEgg",
+        "Pearl",
+        "ShinyPearl",
+        "FireballsOnHit",
+        "SiphonOnLowHealth",
+        "SprintWisp",
+        "TitanGoldDuringTP",
+        "NovaOnLowHealth",
+        "RoboBallBuddy",
+        "LightningStrikeOnHit",
+        "MinorConstructOnKill",
+        "ScrapYellow",
+        "ExtraEquipment",
+        "WispOnKill",
+        "MushShot"
+      ]
+    },
+    {
+      "name": "VoidmanPassiveItem",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC1",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "WakeHiddenOverlay",
+      "display_name": null,
+      "tier": "NoTier",
+      "tags": [],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": true,
+      "can_remove": false,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "WarCryOnCombat",
+      "display_name": "ITEM_WARCRYONCOMBAT_NAME",
+      "tier": "NoTier",
+      "tags": [
+        "Damage",
+        "MobilityRelated"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "WarCryOnMultiKill",
+      "display_name": "Berzerker's Pauldron",
+      "tier": "Tier2",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": "Items.WarCryOnMultiKill",
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "WardOnLevel",
+      "display_name": "Warbanner",
+      "tier": "Tier1",
+      "tags": [
+        "Utility",
+        "AIBlacklist",
+        "CannotCopy",
+        "MobilityRelated",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": null,
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "WeakAssHamstring",
+      "display_name": "Hex of Leaping",
+      "tier": "Hex",
+      "tags": [
+        "ReaperBoss",
+        "MobilityRelated"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "WispOnKill",
+      "display_name": "Whispering Fragment",
+      "tier": "Boss",
+      "tags": [
+        "Damage",
+        "OnKillEffect",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC4",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": true
+    },
+    {
+      "name": "WyrmOnHit",
+      "display_name": "Sautéed Worms",
+      "tier": "FoodTier",
+      "tags": [
+        "Damage",
+        "AIBlacklist",
+        "WorldUnique",
+        "CannotDuplicate",
+        "CanBeTemporary",
+        "CanBeRental"
+      ],
+      "expansion": "DLC3",
+      "unlockable": null,
+      "hidden": false,
+      "can_remove": true,
+      "is_consumed": false,
+      "in_drop_lists": false
+    }
+  ],
+  "equipment": [
+    {
+      "name": "BFG",
+      "display_name": "Preon Accumulator",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.BFG"
+    },
+    {
+      "name": "Blackhole",
+      "display_name": "Primordial Cube",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "BossHunter",
+      "display_name": "Trophy Hunter's Tricorn",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "BossHunterConsumed",
+      "display_name": "Trophy Hunter's Tricorn (Consumed)",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "BurnNearby",
+      "display_name": "Helfire Tincture",
+      "is_lunar": true,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.BurnNearby"
+    },
+    {
+      "name": "Cleanse",
+      "display_name": "Blast Shower",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.Cleanse"
+    },
+    {
+      "name": "CommandMissile",
+      "display_name": "Disposable Missile Launcher",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "CrippleWard",
+      "display_name": "Effigy of Grief",
+      "is_lunar": true,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "CritOnUse",
+      "display_name": "Ocular HUD",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "DeathProjectile",
+      "display_name": "Forgive Me Please",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.DeathProjectile"
+    },
+    {
+      "name": "DroneBackup",
+      "display_name": "The Back-up",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.DroneBackup"
+    },
+    {
+      "name": "DroneShockDamage",
+      "display_name": "Faulty Conductor",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": false,
+      "multi_player": false,
+      "expansion": "DLC3",
+      "unlockable": null
+    },
+    {
+      "name": "EliteAurelioniteEquipment",
+      "display_name": "Aurelionite's Blessing",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC2",
+      "unlockable": null
+    },
+    {
+      "name": "EliteBeadEquipment",
+      "display_name": "His Spiteful Boon",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC2",
+      "unlockable": null
+    },
+    {
+      "name": "EliteCollectiveEquipment",
+      "display_name": "Of One Mind",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC3",
+      "unlockable": null
+    },
+    {
+      "name": "EliteDeathEquipment",
+      "display_name": "N'kuhana's Rebirth",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC4",
+      "unlockable": null
+    },
+    {
+      "name": "EliteEarthEquipment",
+      "display_name": "His Reassurance",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "EliteEchoEquipment",
+      "display_name": null,
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "EliteFireEquipment",
+      "display_name": "Ifrit's Distinction",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "EliteGoldEquipment",
+      "display_name": "Coven of Gold",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "EliteHauntedEquipment",
+      "display_name": "Spectral Circlet",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "EliteIceEquipment",
+      "display_name": "Her Biting Embrace",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "EliteLightningEquipment",
+      "display_name": "Silence Between Two Strikes",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "EliteLunarEquipment",
+      "display_name": "Shared Design",
+      "is_lunar": true,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "ElitePoisonEquipment",
+      "display_name": "N'kuhana's Retort",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "EliteVoidEquipment",
+      "display_name": "EQUIPMENT_AFFIXVOID_NAME",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": true,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "EliteYellowEquipment",
+      "display_name": null,
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Enigma",
+      "display_name": "EQUIPMENT_ENIGMA_NAME",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "FireBallDash",
+      "display_name": "Volcanic Egg",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Fruit",
+      "display_name": "Foreign Fruit",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "GainArmor",
+      "display_name": "Jade Elephant",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Gateway",
+      "display_name": "Eccentric Vase",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.Gateway"
+    },
+    {
+      "name": "GhostGun",
+      "display_name": "Reaper's Remorse",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "GoldGat",
+      "display_name": "The Crowdfunder",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.GoldGat"
+    },
+    {
+      "name": "GroundEnemies",
+      "display_name": "G-Force Accelerator",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": false,
+      "multi_player": false,
+      "expansion": "DLC3",
+      "unlockable": null
+    },
+    {
+      "name": "GummyClone",
+      "display_name": "Goobo Jr.",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "HealAndRevive",
+      "display_name": "Seed of Life",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC2",
+      "unlockable": "Items.HealAndRevive"
+    },
+    {
+      "name": "HealAndReviveConsumed",
+      "display_name": "Seed of Life (Consumed)",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC2",
+      "unlockable": null
+    },
+    {
+      "name": "Jetpack",
+      "display_name": "Milky Chrysalis",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "LifestealOnHit",
+      "display_name": "Super Massive Leech",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Lightning",
+      "display_name": "Royal Capacitor",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.Lightning"
+    },
+    {
+      "name": "LunarPortalOnUse",
+      "display_name": "Elegy of Extinction",
+      "is_lunar": true,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "LunarPotion",
+      "display_name": "EQUIPMENT_LUNARPOTION_NAME",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Meteor",
+      "display_name": "Glowing Meteorite",
+      "is_lunar": true,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.Meteor"
+    },
+    {
+      "name": "Molotov",
+      "display_name": "Molotov (6-Pack)",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "MultiShopCard",
+      "display_name": "Executive Card",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
+    },
+    {
+      "name": "OrbitalLaser",
+      "display_name": "EQUIPMENT_ORBITALLASER_NAME",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Parry",
+      "display_name": "Deus Ex Machina",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC3",
+      "unlockable": null
+    },
+    {
+      "name": "PassiveHealing",
+      "display_name": "Gnarled Woodsprite",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.PassiveHealing"
+    },
+    {
+      "name": "QuestVolatileBattery",
+      "display_name": "Fuel Array",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Recycle",
+      "display_name": "Recycler",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.Recycle"
+    },
+    {
+      "name": "Saw",
+      "display_name": "Sawmerang",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Scanner",
+      "display_name": "Radar Scanner",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.Scanner"
+    },
+    {
+      "name": "SoulCorruptor",
+      "display_name": "EQUIPMENT_SOULCORRUPTOR_NAME",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "SoulJar",
+      "display_name": "Jar of Souls",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": false,
+      "enigma_compatible": false,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "SpawnAltar",
+      "display_name": "Totem of Sacrifice",
+      "is_lunar": true,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC4",
+      "unlockable": null
+    },
+    {
+      "name": "TeamWarCry",
+      "display_name": "Gorag's Opus",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": null
+    },
+    {
+      "name": "Tonic",
+      "display_name": "Spinel Tonic",
+      "is_lunar": true,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": null,
+      "unlockable": "Items.Tonic"
+    },
+    {
+      "name": "VendingMachine",
+      "display_name": "Remote Caffeinator",
+      "is_lunar": false,
+      "is_boss": false,
+      "is_elite": false,
+      "can_drop": true,
+      "enigma_compatible": true,
+      "single_player": true,
+      "multi_player": true,
+      "expansion": "DLC1",
+      "unlockable": null
     }
   ],
   "music_tracks": [

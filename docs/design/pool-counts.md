@@ -15,6 +15,9 @@ and then filler and traps.
 
 ## Summary
 
+These counts are without item randomization; [item randomization](item-randomization.md#room-for-filler)
+has its own table (`pool_counts.py` prints both).
+
 | Option set | Locations | Items to place | Skins | Filler + traps |
 |---|---:|---:|---:|---:|
 | Default, base game | 159 | 126 | 0 | **33** |

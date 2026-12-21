@@ -1,5 +1,5 @@
 {
- "version": "m10-10",
+ "version": "m14-1",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -7288,7 +7288,17 @@
    "kind": "item",
    "payload": "unlock:Items.Medkit",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Medkit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.BossDamageBonus",
@@ -7297,7 +7307,17 @@
    "kind": "item",
    "payload": "unlock:Items.BossDamageBonus",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "BossDamageBonus",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.SecondarySkillMagazine",
@@ -7306,7 +7326,17 @@
    "kind": "item",
    "payload": "unlock:Items.SecondarySkillMagazine",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "SecondarySkillMagazine",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Bear",
@@ -7315,7 +7345,21 @@
    "kind": "item",
    "payload": "unlock:Items.Bear",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Bear",
+      "expansion": null
+     },
+     {
+      "name": "BearVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   }
   },
   {
    "key": "unlock:Items.Crowbar",
@@ -7324,7 +7368,17 @@
    "kind": "item",
    "payload": "unlock:Items.Crowbar",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Crowbar",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.AttackSpeedOnCrit",
@@ -7333,7 +7387,17 @@
    "kind": "item",
    "payload": "unlock:Items.AttackSpeedOnCrit",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "AttackSpeedOnCrit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.AutoCastEquipment",
@@ -7342,7 +7406,17 @@
    "kind": "item",
    "payload": "unlock:Items.AutoCastEquipment",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "AutoCastEquipment",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.BFG",
@@ -7351,7 +7425,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.BFG",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "BFG",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.BounceNearby",
@@ -7360,7 +7444,17 @@
    "kind": "item",
    "payload": "unlock:Items.BounceNearby",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "BounceNearby",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.BurnNearby",
@@ -7369,7 +7463,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.BurnNearby",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "lunar_equipment",
+    "members": [
+     {
+      "name": "BurnNearby",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Cleanse",
@@ -7378,7 +7482,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.Cleanse",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Cleanse",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Clover",
@@ -7387,7 +7501,21 @@
    "kind": "item",
    "payload": "unlock:Items.Clover",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "Clover",
+      "expansion": null
+     },
+     {
+      "name": "CloverVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   }
   },
   {
    "key": "unlock:Items.DeathProjectile",
@@ -7396,7 +7524,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.DeathProjectile",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "DeathProjectile",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.DroneBackup",
@@ -7405,7 +7543,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.DroneBackup",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "DroneBackup",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.ElementalRings",
@@ -7414,7 +7562,25 @@
    "kind": "item",
    "payload": "unlock:Items.ElementalRings",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "FireRing",
+      "expansion": null
+     },
+     {
+      "name": "IceRing",
+      "expansion": null
+     },
+     {
+      "name": "ElementalRingVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   }
   },
   {
    "key": "unlock:Items.EnergizedOnEquipmentUse",
@@ -7423,7 +7589,17 @@
    "kind": "item",
    "payload": "unlock:Items.EnergizedOnEquipmentUse",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "EnergizedOnEquipmentUse",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.EquipmentMagazine",
@@ -7432,7 +7608,21 @@
    "kind": "item",
    "payload": "unlock:Items.EquipmentMagazine",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "EquipmentMagazine",
+      "expansion": null
+     },
+     {
+      "name": "EquipmentMagazineVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   }
   },
   {
    "key": "unlock:Items.ExecuteLowHealthElite",
@@ -7441,7 +7631,17 @@
    "kind": "item",
    "payload": "unlock:Items.ExecuteLowHealthElite",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "ExecuteLowHealthElite",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.ExtraLife",
@@ -7450,7 +7650,21 @@
    "kind": "item",
    "payload": "unlock:Items.ExtraLife",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "ExtraLife",
+      "expansion": null
+     },
+     {
+      "name": "ExtraLifeVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   }
   },
   {
    "key": "unlock:Items.Firework",
@@ -7459,7 +7673,17 @@
    "kind": "item",
    "payload": "unlock:Items.Firework",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Firework",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.FocusConvergence",
@@ -7468,7 +7692,17 @@
    "kind": "item",
    "payload": "unlock:Items.FocusConvergence",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "FocusConvergence",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Gateway",
@@ -7477,7 +7711,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.Gateway",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Gateway",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.GoldGat",
@@ -7486,7 +7730,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.GoldGat",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "GoldGat",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.HealAndRevive",
@@ -7497,7 +7751,17 @@
    "survivor": null,
    "expansions": [
     "DLC2"
-   ]
+   ],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "HealAndRevive",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.HealOnCrit",
@@ -7506,7 +7770,17 @@
    "kind": "item",
    "payload": "unlock:Items.HealOnCrit",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "HealOnCrit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Hoof",
@@ -7515,7 +7789,17 @@
    "kind": "item",
    "payload": "unlock:Items.Hoof",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Hoof",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.IncreaseHealing",
@@ -7524,7 +7808,17 @@
    "kind": "item",
    "payload": "unlock:Items.IncreaseHealing",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "IncreaseHealing",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Infusion",
@@ -7533,7 +7827,17 @@
    "kind": "item",
    "payload": "unlock:Items.Infusion",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Infusion",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.JumpBoost",
@@ -7542,7 +7846,17 @@
    "kind": "item",
    "payload": "unlock:Items.JumpBoost",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "JumpBoost",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.KillEliteFrenzy",
@@ -7551,7 +7865,17 @@
    "kind": "item",
    "payload": "unlock:Items.KillEliteFrenzy",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "KillEliteFrenzy",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Lightning",
@@ -7560,7 +7884,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.Lightning",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Lightning",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.LunarBadLuck",
@@ -7569,7 +7903,17 @@
    "kind": "item",
    "payload": "unlock:Items.LunarBadLuck",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "LunarBadLuck",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.LunarSkillReplacements",
@@ -7578,7 +7922,29 @@
    "kind": "item",
    "payload": "unlock:Items.LunarSkillReplacements",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "LunarPrimaryReplacement",
+      "expansion": null
+     },
+     {
+      "name": "LunarSecondaryReplacement",
+      "expansion": null
+     },
+     {
+      "name": "LunarUtilityReplacement",
+      "expansion": null
+     },
+     {
+      "name": "LunarSpecialReplacement",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Meteor",
@@ -7587,7 +7953,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.Meteor",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "lunar_equipment",
+    "members": [
+     {
+      "name": "Meteor",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.NovaOnHeal",
@@ -7596,7 +7972,17 @@
    "kind": "item",
    "payload": "unlock:Items.NovaOnHeal",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "NovaOnHeal",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.PassiveHealing",
@@ -7605,7 +7991,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.PassiveHealing",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "PassiveHealing",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Recycle",
@@ -7614,7 +8010,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.Recycle",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Recycle",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Scanner",
@@ -7623,7 +8029,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.Scanner",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Scanner",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.ShockNearby",
@@ -7632,7 +8048,17 @@
    "kind": "item",
    "payload": "unlock:Items.ShockNearby",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "ShockNearby",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Squid",
@@ -7641,7 +8067,17 @@
    "kind": "item",
    "payload": "unlock:Items.Squid",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Squid",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Talisman",
@@ -7650,7 +8086,17 @@
    "kind": "item",
    "payload": "unlock:Items.Talisman",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "Talisman",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.Tonic",
@@ -7659,7 +8105,17 @@
    "kind": "equipment",
    "payload": "unlock:Items.Tonic",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "lunar_equipment",
+    "members": [
+     {
+      "name": "Tonic",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
   },
   {
    "key": "unlock:Items.TreasureCache",
@@ -7668,7 +8124,21 @@
    "kind": "item",
    "payload": "unlock:Items.TreasureCache",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "TreasureCache",
+      "expansion": null
+     },
+     {
+      "name": "TreasureCacheVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   }
   },
   {
    "key": "unlock:Items.WarCryOnMultiKill",
@@ -7677,7 +8147,3115 @@
    "kind": "item",
    "payload": "unlock:Items.WarCryOnMultiKill",
    "survivor": null,
-   "expansions": []
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "WarCryOnMultiKill",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   }
+  },
+  {
+   "key": "pool:CritGlasses",
+   "name": "Unlock: Lens-Maker's Glasses",
+   "id": 2044,
+   "kind": "item",
+   "payload": "pool:CritGlasses",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "CritGlasses",
+      "expansion": null
+     },
+     {
+      "name": "CritGlassesVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Mushroom",
+   "name": "Unlock: Bustling Fungus",
+   "id": 2045,
+   "kind": "item",
+   "payload": "pool:Mushroom",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Mushroom",
+      "expansion": null
+     },
+     {
+      "name": "MushroomVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BleedOnHit",
+   "name": "Unlock: Tri-Tip Dagger",
+   "id": 2046,
+   "kind": "item",
+   "payload": "pool:BleedOnHit",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "BleedOnHit",
+      "expansion": null
+     },
+     {
+      "name": "BleedOnHitVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Missile",
+   "name": "Unlock: AtG Missile Mk. 1",
+   "id": 2047,
+   "kind": "item",
+   "payload": "pool:Missile",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Missile",
+      "expansion": null
+     },
+     {
+      "name": "MissileVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ChainLightning",
+   "name": "Unlock: Ukulele",
+   "id": 2048,
+   "kind": "item",
+   "payload": "pool:ChainLightning",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "ChainLightning",
+      "expansion": null
+     },
+     {
+      "name": "ChainLightningVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SlowOnHit",
+   "name": "Unlock: Chronobauble",
+   "id": 2049,
+   "kind": "item",
+   "payload": "pool:SlowOnHit",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "SlowOnHit",
+      "expansion": null
+     },
+     {
+      "name": "SlowOnHitVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ExplodeOnDeath",
+   "name": "Unlock: Will-o'-the-wisp",
+   "id": 2050,
+   "kind": "item",
+   "payload": "pool:ExplodeOnDeath",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "ExplodeOnDeath",
+      "expansion": null
+     },
+     {
+      "name": "ExplodeOnDeathVoid",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": true
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:AlienHead",
+   "name": "Unlock: Alien Head",
+   "id": 2051,
+   "kind": "item",
+   "payload": "pool:AlienHead",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "AlienHead",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ArmorPlate",
+   "name": "Unlock: Repulsion Armor Plate",
+   "id": 2052,
+   "kind": "item",
+   "payload": "pool:ArmorPlate",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "ArmorPlate",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ArmorReductionOnHit",
+   "name": "Unlock: Shattering Justice",
+   "id": 2053,
+   "kind": "item",
+   "payload": "pool:ArmorReductionOnHit",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "ArmorReductionOnHit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:AttackSpeedAndMoveSpeed",
+   "name": "Unlock: Mocha",
+   "id": 2054,
+   "kind": "item",
+   "payload": "pool:AttackSpeedAndMoveSpeed",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "AttackSpeedAndMoveSpeed",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:AttackSpeedPerNearbyAllyOrEnemy",
+   "name": "Unlock: Bolstering Lantern",
+   "id": 2055,
+   "kind": "item",
+   "payload": "pool:AttackSpeedPerNearbyAllyOrEnemy",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "AttackSpeedPerNearbyAllyOrEnemy",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Bandolier",
+   "name": "Unlock: Bandolier",
+   "id": 2056,
+   "kind": "item",
+   "payload": "pool:Bandolier",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Bandolier",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BarrageOnBoss",
+   "name": "Unlock: War Bonds",
+   "id": 2057,
+   "kind": "item",
+   "payload": "pool:BarrageOnBoss",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "BarrageOnBoss",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BarrierEnemiesOnKill",
+   "name": "Unlock: Hex of Ossification",
+   "id": 2058,
+   "kind": "item",
+   "payload": "pool:BarrierEnemiesOnKill",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "BarrierEnemiesOnKill",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BarrierOnCooldown",
+   "name": "Unlock: Eclipse Lite",
+   "id": 2059,
+   "kind": "item",
+   "payload": "pool:BarrierOnCooldown",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "BarrierOnCooldown",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BarrierOnKill",
+   "name": "Unlock: Topaz Brooch",
+   "id": 2060,
+   "kind": "item",
+   "payload": "pool:BarrierOnKill",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "BarrierOnKill",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BarrierOnOverHeal",
+   "name": "Unlock: Aegis",
+   "id": 2061,
+   "kind": "item",
+   "payload": "pool:BarrierOnOverHeal",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "BarrierOnOverHeal",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Behemoth",
+   "name": "Unlock: Brilliant Behemoth",
+   "id": 2062,
+   "kind": "item",
+   "payload": "pool:Behemoth",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "Behemoth",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BlightZone",
+   "name": "Unlock: Corpse Lily",
+   "id": 2063,
+   "kind": "item",
+   "payload": "pool:BlightZone",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "BlightZone",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Blindness",
+   "name": "Unlock: Hex of Blindness",
+   "id": 2064,
+   "kind": "item",
+   "payload": "pool:Blindness",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "Blindness",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BonusGoldPackOnKill",
+   "name": "Unlock: Ghor's Tome",
+   "id": 2065,
+   "kind": "item",
+   "payload": "pool:BonusGoldPackOnKill",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "BonusGoldPackOnKill",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BoostAllStats",
+   "name": "Unlock: Growth Nectar",
+   "id": 2066,
+   "kind": "item",
+   "payload": "pool:BoostAllStats",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "BoostAllStats",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:CausticPheromones",
+   "name": "Unlock: Infernal Mark",
+   "id": 2067,
+   "kind": "item",
+   "payload": "pool:CausticPheromones",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "CausticPheromones",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:CritAtLowerElevation",
+   "name": "Unlock: Hiker's Boots",
+   "id": 2068,
+   "kind": "item",
+   "payload": "pool:CritAtLowerElevation",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "CritAtLowerElevation",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:CritDamage",
+   "name": "Unlock: Laser Scope",
+   "id": 2069,
+   "kind": "item",
+   "payload": "pool:CritDamage",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "CritDamage",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Dagger",
+   "name": "Unlock: Ceremonial Dagger",
+   "id": 2070,
+   "kind": "item",
+   "payload": "pool:Dagger",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "Dagger",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:DeathMark",
+   "name": "Unlock: Death Mark",
+   "id": 2071,
+   "kind": "item",
+   "payload": "pool:DeathMark",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "DeathMark",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:DelayedDamage",
+   "name": "Unlock: Warped Echo",
+   "id": 2072,
+   "kind": "item",
+   "payload": "pool:DelayedDamage",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "DelayedDamage",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:DreamDemon",
+   "name": "Unlock: Nightmare Demon",
+   "id": 2073,
+   "kind": "item",
+   "payload": "pool:DreamDemon",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "DreamDemon",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:DroneWeapons",
+   "name": "Unlock: Spare Drone Parts",
+   "id": 2074,
+   "kind": "item",
+   "payload": "pool:DroneWeapons",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "DroneWeapons",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:DronesDropDynamite",
+   "name": "Unlock: Box of Dynamite",
+   "id": 2075,
+   "kind": "item",
+   "payload": "pool:DronesDropDynamite",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "DronesDropDynamite",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Duplicator",
+   "name": "Unlock: Substandard Duplicator",
+   "id": 2076,
+   "kind": "item",
+   "payload": "pool:Duplicator",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "Duplicator",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ExtraShrineItem",
+   "name": "Unlock: Chance Doll",
+   "id": 2077,
+   "kind": "item",
+   "payload": "pool:ExtraShrineItem",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "ExtraShrineItem",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ExtraStatsOnLevelUp",
+   "name": "Unlock: Prayer Beads",
+   "id": 2078,
+   "kind": "item",
+   "payload": "pool:ExtraStatsOnLevelUp",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "ExtraStatsOnLevelUp",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:FallBoots",
+   "name": "Unlock: H3AD-5T v2",
+   "id": 2079,
+   "kind": "item",
+   "payload": "pool:FallBoots",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "FallBoots",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Feather",
+   "name": "Unlock: Hopoo Feather",
+   "id": 2080,
+   "kind": "item",
+   "payload": "pool:Feather",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Feather",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:FlatHealth",
+   "name": "Unlock: Bison Steak",
+   "id": 2081,
+   "kind": "item",
+   "payload": "pool:FlatHealth",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "FlatHealth",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:FragileDamageBonus",
+   "name": "Unlock: Delicate Watch",
+   "id": 2082,
+   "kind": "item",
+   "payload": "pool:FragileDamageBonus",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "FragileDamageBonus",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:FreeChest",
+   "name": "Unlock: Shipping Request Form",
+   "id": 2083,
+   "kind": "item",
+   "payload": "pool:FreeChest",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "FreeChest",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:GhostBlades",
+   "name": "Unlock: Stained Scimitar",
+   "id": 2084,
+   "kind": "item",
+   "payload": "pool:GhostBlades",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "GhostBlades",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:GhostOnKill",
+   "name": "Unlock: Happiest Mask",
+   "id": 2085,
+   "kind": "item",
+   "payload": "pool:GhostOnKill",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "GhostOnKill",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:GoldOnHit",
+   "name": "Unlock: Brittle Crown",
+   "id": 2086,
+   "kind": "item",
+   "payload": "pool:GoldOnHit",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "GoldOnHit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:GoldOnHurt",
+   "name": "Unlock: Roll of Pennies",
+   "id": 2087,
+   "kind": "item",
+   "payload": "pool:GoldOnHurt",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "GoldOnHurt",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:GoldenGoose",
+   "name": "Unlock: Totem of Avarice",
+   "id": 2088,
+   "kind": "item",
+   "payload": "pool:GoldenGoose",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "GoldenGoose",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HalfAttackSpeedHalfCooldowns",
+   "name": "Unlock: Light Flux Pauldron",
+   "id": 2089,
+   "kind": "item",
+   "payload": "pool:HalfAttackSpeedHalfCooldowns",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "HalfAttackSpeedHalfCooldowns",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HalfSpeedDoubleHealth",
+   "name": "Unlock: Stone Flux Pauldron",
+   "id": 2090,
+   "kind": "item",
+   "payload": "pool:HalfSpeedDoubleHealth",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "HalfSpeedDoubleHealth",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HeadHunter",
+   "name": "Unlock: Wake of Vultures",
+   "id": 2091,
+   "kind": "item",
+   "payload": "pool:HeadHunter",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "HeadHunter",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HealWhileSafe",
+   "name": "Unlock: Cautious Slug",
+   "id": 2092,
+   "kind": "item",
+   "payload": "pool:HealWhileSafe",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "HealWhileSafe",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HealingPotion",
+   "name": "Unlock: Power Elixir",
+   "id": 2093,
+   "kind": "item",
+   "payload": "pool:HealingPotion",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "HealingPotion",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HexCurse",
+   "name": "Unlock: Hex of Pain",
+   "id": 2094,
+   "kind": "item",
+   "payload": "pool:HexCurse",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "HexCurse",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HexHaunting",
+   "name": "Unlock: Hex of Haunting",
+   "id": 2095,
+   "kind": "item",
+   "payload": "pool:HexHaunting",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "HexHaunting",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:HexMountain",
+   "name": "Unlock: Hex of Strife",
+   "id": 2096,
+   "kind": "item",
+   "payload": "pool:HexMountain",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "HexMountain",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Icicle",
+   "name": "Unlock: Frost Relic",
+   "id": 2097,
+   "kind": "item",
+   "payload": "pool:Icicle",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "Icicle",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:IgniteOnKill",
+   "name": "Unlock: Gasoline",
+   "id": 2098,
+   "kind": "item",
+   "payload": "pool:IgniteOnKill",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "IgniteOnKill",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ImmuneToDebuff",
+   "name": "Unlock: Ben's Raincoat",
+   "id": 2099,
+   "kind": "item",
+   "payload": "pool:ImmuneToDebuff",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "ImmuneToDebuff",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:IncreaseDamageOnMultiKill",
+   "name": "Unlock: Chronic Expansion",
+   "id": 2100,
+   "kind": "item",
+   "payload": "pool:IncreaseDamageOnMultiKill",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "IncreaseDamageOnMultiKill",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:IncreasePrimaryDamage",
+   "name": "Unlock: Luminous Shot",
+   "id": 2101,
+   "kind": "item",
+   "payload": "pool:IncreasePrimaryDamage",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "IncreasePrimaryDamage",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:IncreasedDifficulty",
+   "name": "Unlock: Hex of Rain",
+   "id": 2102,
+   "kind": "item",
+   "payload": "pool:IncreasedDifficulty",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "IncreasedDifficulty",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ItemDropChanceOnKill",
+   "name": "Unlock: Sonorous Whispers",
+   "id": 2103,
+   "kind": "item",
+   "payload": "pool:ItemDropChanceOnKill",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "ItemDropChanceOnKill",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:JumpDamageStrike",
+   "name": "Unlock: Faraday Spur",
+   "id": 2104,
+   "kind": "item",
+   "payload": "pool:JumpDamageStrike",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "JumpDamageStrike",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:KnockBackHitEnemies",
+   "name": "Unlock: Breaching Fin",
+   "id": 2105,
+   "kind": "item",
+   "payload": "pool:KnockBackHitEnemies",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "KnockBackHitEnemies",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LaserTurbine",
+   "name": "Unlock: Resonance Disc",
+   "id": 2106,
+   "kind": "item",
+   "payload": "pool:LaserTurbine",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "LaserTurbine",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LowHealthOrbSpawner",
+   "name": "Unlock: Dream Crucible",
+   "id": 2107,
+   "kind": "item",
+   "payload": "pool:LowHealthOrbSpawner",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "LowHealthOrbSpawner",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LowerHealing",
+   "name": "Unlock: Hex of Famine",
+   "id": 2108,
+   "kind": "item",
+   "payload": "pool:LowerHealing",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "LowerHealing",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LowerPricedChests",
+   "name": "Unlock: Sale Star",
+   "id": 2109,
+   "kind": "item",
+   "payload": "pool:LowerPricedChests",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "LowerPricedChests",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LunarDagger",
+   "name": "Unlock: Shaped Glass",
+   "id": 2110,
+   "kind": "item",
+   "payload": "pool:LunarDagger",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "LunarDagger",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LunarSun",
+   "name": "Unlock: Egocentrism",
+   "id": 2111,
+   "kind": "item",
+   "payload": "pool:LunarSun",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "LunarSun",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LunarTrinket",
+   "name": "Unlock: Beads of Fealty",
+   "id": 2112,
+   "kind": "item",
+   "payload": "pool:LunarTrinket",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "LunarTrinket",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:MeteorAttackOnHighDamage",
+   "name": "Unlock: Runic Lens",
+   "id": 2113,
+   "kind": "item",
+   "payload": "pool:MeteorAttackOnHighDamage",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "MeteorAttackOnHighDamage",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Mimicry",
+   "name": "Unlock: Hex of Mimicry",
+   "id": 2114,
+   "kind": "item",
+   "payload": "pool:Mimicry",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "Mimicry",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:MonstersOnShrineUse",
+   "name": "Unlock: Defiant Gouge",
+   "id": 2115,
+   "kind": "item",
+   "payload": "pool:MonstersOnShrineUse",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "MonstersOnShrineUse",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:MoreMissile",
+   "name": "Unlock: Pocket I.C.B.M.",
+   "id": 2116,
+   "kind": "item",
+   "payload": "pool:MoreMissile",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "MoreMissile",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:MoveSpeedOnKill",
+   "name": "Unlock: Hunter's Harpoon",
+   "id": 2117,
+   "kind": "item",
+   "payload": "pool:MoveSpeedOnKill",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "MoveSpeedOnKill",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:NearbyDamageBonus",
+   "name": "Unlock: Focus Crystal",
+   "id": 2118,
+   "kind": "item",
+   "payload": "pool:NearbyDamageBonus",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "NearbyDamageBonus",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:OnLevelUpFreeUnlock",
+   "name": "Unlock: Longstanding Solitude",
+   "id": 2119,
+   "kind": "item",
+   "payload": "pool:OnLevelUpFreeUnlock",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "OnLevelUpFreeUnlock",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:OutOfCombatArmor",
+   "name": "Unlock: Oddly-shaped Opal",
+   "id": 2120,
+   "kind": "item",
+   "payload": "pool:OutOfCombatArmor",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "OutOfCombatArmor",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:OutOfTPRadius",
+   "name": "Unlock: Hex of Patience",
+   "id": 2121,
+   "kind": "item",
+   "payload": "pool:OutOfTPRadius",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "OutOfTPRadius",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PageClarity",
+   "name": "Unlock: Clarity",
+   "id": 2122,
+   "kind": "item",
+   "payload": "pool:PageClarity",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "page",
+    "members": [
+     {
+      "name": "PageClarity",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PagePurify",
+   "name": "Unlock: Purify",
+   "id": 2123,
+   "kind": "item",
+   "payload": "pool:PagePurify",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "page",
+    "members": [
+     {
+      "name": "PagePurify",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PageSummonFeralToddlers",
+   "name": "Unlock: Fanatic Summons",
+   "id": 2124,
+   "kind": "item",
+   "payload": "pool:PageSummonFeralToddlers",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "page",
+    "members": [
+     {
+      "name": "PageSummonFeralToddlers",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PageTeamInvisibility",
+   "name": "Unlock: Shadow Cloak",
+   "id": 2125,
+   "kind": "item",
+   "payload": "pool:PageTeamInvisibility",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "page",
+    "members": [
+     {
+      "name": "PageTeamInvisibility",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PageUpgradeItem",
+   "name": "Unlock: Dark Alchemy",
+   "id": 2126,
+   "kind": "item",
+   "payload": "pool:PageUpgradeItem",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "page",
+    "members": [
+     {
+      "name": "PageUpgradeItem",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PageWarpGate",
+   "name": "Unlock: Warp Gate",
+   "id": 2127,
+   "kind": "item",
+   "payload": "pool:PageWarpGate",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "page",
+    "members": [
+     {
+      "name": "PageWarpGate",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PermanentDebuffOnHit",
+   "name": "Unlock: Symbiotic Scorpion",
+   "id": 2128,
+   "kind": "item",
+   "payload": "pool:PermanentDebuffOnHit",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "PermanentDebuffOnHit",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PersonalShield",
+   "name": "Unlock: Personal Shield Generator",
+   "id": 2129,
+   "kind": "item",
+   "payload": "pool:PersonalShield",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "PersonalShield",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Phasing",
+   "name": "Unlock: Old War Stealthkit",
+   "id": 2130,
+   "kind": "item",
+   "payload": "pool:Phasing",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Phasing",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PhysicsProjectile",
+   "name": "Unlock: Orphaned Core",
+   "id": 2131,
+   "kind": "item",
+   "payload": "pool:PhysicsProjectile",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "PhysicsProjectile",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Plant",
+   "name": "Unlock: Interstellar Desk Plant",
+   "id": 2132,
+   "kind": "item",
+   "payload": "pool:Plant",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "Plant",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:PrimarySkillShuriken",
+   "name": "Unlock: Shuriken",
+   "id": 2133,
+   "kind": "item",
+   "payload": "pool:PrimarySkillShuriken",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "PrimarySkillShuriken",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RandomDamageZone",
+   "name": "Unlock: Mercurial Rachis",
+   "id": 2134,
+   "kind": "item",
+   "payload": "pool:RandomDamageZone",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "RandomDamageZone",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RandomDebuffOnInteract",
+   "name": "Unlock: Hex of Misfortune",
+   "id": 2135,
+   "kind": "item",
+   "payload": "pool:RandomDebuffOnInteract",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "RandomDebuffOnInteract",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RandomEquipmentTrigger",
+   "name": "Unlock: Bottled Chaos",
+   "id": 2136,
+   "kind": "item",
+   "payload": "pool:RandomEquipmentTrigger",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "RandomEquipmentTrigger",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RandomlyLunar",
+   "name": "Unlock: Eulogy Zero",
+   "id": 2137,
+   "kind": "item",
+   "payload": "pool:RandomlyLunar",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "RandomlyLunar",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RechargeableJump",
+   "name": "Unlock: Earthbound Vessel",
+   "id": 2138,
+   "kind": "item",
+   "payload": "pool:RechargeableJump",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "RechargeableJump",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RegeneratingScrap",
+   "name": "Unlock: Regenerating Scrap",
+   "id": 2139,
+   "kind": "item",
+   "payload": "pool:RegeneratingScrap",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "RegeneratingScrap",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RepeatHeal",
+   "name": "Unlock: Corpsebloom",
+   "id": 2140,
+   "kind": "item",
+   "payload": "pool:RepeatHeal",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "RepeatHeal",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:RoamingItemDisable",
+   "name": "Unlock: Hex of Loss",
+   "id": 2141,
+   "kind": "item",
+   "payload": "pool:RoamingItemDisable",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "RoamingItemDisable",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SanguineChalice",
+   "name": "Unlock: Sanguine Chalice",
+   "id": 2142,
+   "kind": "item",
+   "payload": "pool:SanguineChalice",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "SanguineChalice",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Seed",
+   "name": "Unlock: Leeching Seed",
+   "id": 2143,
+   "kind": "item",
+   "payload": "pool:Seed",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Seed",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ShareItemsWithEnemies",
+   "name": "Unlock: Hex of Greed",
+   "id": 2144,
+   "kind": "item",
+   "payload": "pool:ShareItemsWithEnemies",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "ShareItemsWithEnemies",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SharedSuffering",
+   "name": "Unlock: Networked Suffering",
+   "id": 2145,
+   "kind": "item",
+   "payload": "pool:SharedSuffering",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "SharedSuffering",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ShieldBooster",
+   "name": "Unlock: Kinetic Dampener",
+   "id": 2146,
+   "kind": "item",
+   "payload": "pool:ShieldBooster",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "ShieldBooster",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:ShieldOnly",
+   "name": "Unlock: Transcendence",
+   "id": 2147,
+   "kind": "item",
+   "payload": "pool:ShieldOnly",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "ShieldOnly",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SlipperyGround",
+   "name": "Unlock: Hex of Acceleration",
+   "id": 2148,
+   "kind": "item",
+   "payload": "pool:SlipperyGround",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "SlipperyGround",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SpeedBoostPickup",
+   "name": "Unlock: Elusive Antlers",
+   "id": 2149,
+   "kind": "item",
+   "payload": "pool:SpeedBoostPickup",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "SpeedBoostPickup",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SpeedOnPickup",
+   "name": "Unlock: Collector's Compulsion",
+   "id": 2150,
+   "kind": "item",
+   "payload": "pool:SpeedOnPickup",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "SpeedOnPickup",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SprintArmor",
+   "name": "Unlock: Rose Buckler",
+   "id": 2151,
+   "kind": "item",
+   "payload": "pool:SprintArmor",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "SprintArmor",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SprintBonus",
+   "name": "Unlock: Energy Drink",
+   "id": 2152,
+   "kind": "item",
+   "payload": "pool:SprintBonus",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "SprintBonus",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SprintDamage",
+   "name": "Unlock: Ritual Helmet",
+   "id": 2153,
+   "kind": "item",
+   "payload": "pool:SprintDamage",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "SprintDamage",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SprintOutOfCombat",
+   "name": "Unlock: Red Whip",
+   "id": 2154,
+   "kind": "item",
+   "payload": "pool:SprintOutOfCombat",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "SprintOutOfCombat",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:StickyBomb",
+   "name": "Unlock: Sticky Bomb",
+   "id": 2155,
+   "kind": "item",
+   "payload": "pool:StickyBomb",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "StickyBomb",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:StrengthenBurn",
+   "name": "Unlock: Ignition Tank",
+   "id": 2156,
+   "kind": "item",
+   "payload": "pool:StrengthenBurn",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "StrengthenBurn",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:StunAndPierce",
+   "name": "Unlock: Electric Boomerang",
+   "id": 2157,
+   "kind": "item",
+   "payload": "pool:StunAndPierce",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "StunAndPierce",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:StunChanceOnHit",
+   "name": "Unlock: Stun Grenade",
+   "id": 2158,
+   "kind": "item",
+   "payload": "pool:StunChanceOnHit",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "StunChanceOnHit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Syringe",
+   "name": "Unlock: Soldier's Syringe",
+   "id": 2159,
+   "kind": "item",
+   "payload": "pool:Syringe",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Syringe",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:TPHealingNova",
+   "name": "Unlock: Lepton Daisy",
+   "id": 2160,
+   "kind": "item",
+   "payload": "pool:TPHealingNova",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "TPHealingNova",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:TeleportOnLowHealth",
+   "name": "Unlock: Unstable Transmitter",
+   "id": 2161,
+   "kind": "item",
+   "payload": "pool:TeleportOnLowHealth",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "TeleportOnLowHealth",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Thorns",
+   "name": "Unlock: Razorwire",
+   "id": 2162,
+   "kind": "item",
+   "payload": "pool:Thorns",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "Thorns",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Tooth",
+   "name": "Unlock: Monster Tooth",
+   "id": 2163,
+   "kind": "item",
+   "payload": "pool:Tooth",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "Tooth",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:TransferDebuffOnHit",
+   "name": "Unlock: Neutronium Weight",
+   "id": 2164,
+   "kind": "item",
+   "payload": "pool:TransferDebuffOnHit",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "lunar",
+    "members": [
+     {
+      "name": "TransferDebuffOnHit",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:TriggerEnemyDebuffs",
+   "name": "Unlock: Noxious Thorn",
+   "id": 2165,
+   "kind": "item",
+   "payload": "pool:TriggerEnemyDebuffs",
+   "survivor": null,
+   "expansions": [
+    "DLC2"
+   ],
+   "pool": {
+    "category": "uncommon",
+    "members": [
+     {
+      "name": "TriggerEnemyDebuffs",
+      "expansion": "DLC2"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:UtilitySkillMagazine",
+   "name": "Unlock: Hardlight Afterburner",
+   "id": 2166,
+   "kind": "item",
+   "payload": "pool:UtilitySkillMagazine",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "legendary",
+    "members": [
+     {
+      "name": "UtilitySkillMagazine",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:VengefulSpirit",
+   "name": "Unlock: Vengeful Spirit",
+   "id": 2167,
+   "kind": "item",
+   "payload": "pool:VengefulSpirit",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "VengefulSpirit",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:VileCenser",
+   "name": "Unlock: Vile Censer",
+   "id": 2168,
+   "kind": "item",
+   "payload": "pool:VileCenser",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hallowed",
+    "members": [
+     {
+      "name": "VileCenser",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:WardOnLevel",
+   "name": "Unlock: Warbanner",
+   "id": 2169,
+   "kind": "item",
+   "payload": "pool:WardOnLevel",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "common",
+    "members": [
+     {
+      "name": "WardOnLevel",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:WeakAssHamstring",
+   "name": "Unlock: Hex of Leaping",
+   "id": 2170,
+   "kind": "item",
+   "payload": "pool:WeakAssHamstring",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "hex",
+    "members": [
+     {
+      "name": "WeakAssHamstring",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Blackhole",
+   "name": "Unlock: Primordial Cube",
+   "id": 2171,
+   "kind": "equipment",
+   "payload": "pool:Blackhole",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Blackhole",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:BossHunter",
+   "name": "Unlock: Trophy Hunter's Tricorn",
+   "id": 2172,
+   "kind": "equipment",
+   "payload": "pool:BossHunter",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "BossHunter",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:CommandMissile",
+   "name": "Unlock: Disposable Missile Launcher",
+   "id": 2173,
+   "kind": "equipment",
+   "payload": "pool:CommandMissile",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "CommandMissile",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:CrippleWard",
+   "name": "Unlock: Effigy of Grief",
+   "id": 2174,
+   "kind": "equipment",
+   "payload": "pool:CrippleWard",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "lunar_equipment",
+    "members": [
+     {
+      "name": "CrippleWard",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:CritOnUse",
+   "name": "Unlock: Ocular HUD",
+   "id": 2175,
+   "kind": "equipment",
+   "payload": "pool:CritOnUse",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "CritOnUse",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:FireBallDash",
+   "name": "Unlock: Volcanic Egg",
+   "id": 2176,
+   "kind": "equipment",
+   "payload": "pool:FireBallDash",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "FireBallDash",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Fruit",
+   "name": "Unlock: Foreign Fruit",
+   "id": 2177,
+   "kind": "equipment",
+   "payload": "pool:Fruit",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Fruit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:GainArmor",
+   "name": "Unlock: Jade Elephant",
+   "id": 2178,
+   "kind": "equipment",
+   "payload": "pool:GainArmor",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "GainArmor",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:GummyClone",
+   "name": "Unlock: Goobo Jr.",
+   "id": 2179,
+   "kind": "equipment",
+   "payload": "pool:GummyClone",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "GummyClone",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Jetpack",
+   "name": "Unlock: Milky Chrysalis",
+   "id": 2180,
+   "kind": "equipment",
+   "payload": "pool:Jetpack",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Jetpack",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:LifestealOnHit",
+   "name": "Unlock: Super Massive Leech",
+   "id": 2181,
+   "kind": "equipment",
+   "payload": "pool:LifestealOnHit",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "LifestealOnHit",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Molotov",
+   "name": "Unlock: Molotov (6-Pack)",
+   "id": 2182,
+   "kind": "equipment",
+   "payload": "pool:Molotov",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Molotov",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:MultiShopCard",
+   "name": "Unlock: Executive Card",
+   "id": 2183,
+   "kind": "equipment",
+   "payload": "pool:MultiShopCard",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "MultiShopCard",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Parry",
+   "name": "Unlock: Deus Ex Machina",
+   "id": 2184,
+   "kind": "equipment",
+   "payload": "pool:Parry",
+   "survivor": null,
+   "expansions": [
+    "DLC3"
+   ],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Parry",
+      "expansion": "DLC3"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:Saw",
+   "name": "Unlock: Sawmerang",
+   "id": 2185,
+   "kind": "equipment",
+   "payload": "pool:Saw",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "Saw",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:SpawnAltar",
+   "name": "Unlock: Totem of Sacrifice",
+   "id": 2186,
+   "kind": "equipment",
+   "payload": "pool:SpawnAltar",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
+   ],
+   "pool": {
+    "category": "lunar_equipment",
+    "members": [
+     {
+      "name": "SpawnAltar",
+      "expansion": "DLC4"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:TeamWarCry",
+   "name": "Unlock: Gorag's Opus",
+   "id": 2187,
+   "kind": "equipment",
+   "payload": "pool:TeamWarCry",
+   "survivor": null,
+   "expansions": [],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "TeamWarCry",
+      "expansion": null
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
+  },
+  {
+   "key": "pool:VendingMachine",
+   "name": "Unlock: Remote Caffeinator",
+   "id": 2188,
+   "kind": "equipment",
+   "payload": "pool:VendingMachine",
+   "survivor": null,
+   "expansions": [
+    "DLC1"
+   ],
+   "pool": {
+    "category": "equipment",
+    "members": [
+     {
+      "name": "VendingMachine",
+      "expansion": "DLC1"
+     }
+    ],
+    "void_pair": false
+   },
+   "rando_only": true
   },
   {
    "key": "unlock:Artifacts.Bomb",
