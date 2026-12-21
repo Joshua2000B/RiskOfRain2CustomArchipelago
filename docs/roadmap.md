@@ -383,7 +383,13 @@ as sub-milestones like M10.
       item each (Common Item, Uncommon Item, ...; ids kept). New gifts: Lunar Item, Equipment and
       Elite Aspect, weighted low (Equipment 6, Elite Aspect 2, Lunar Item 4 like Legendary Item).
       Drops wait 2 seconds after you first move, or 5 seconds out of the drop pod. Catalog `m10-9`.
-- [ ] Other ideas to discuss: chat to and from the Archipelago server, TrapLink (trading traps with other games).
+- [x] **Chat link** (2026-12-20): what you type in the game's chat also goes to the server as your
+      slot's chat (`Chat.SendToArchipelago`, on by default); the server's chat already showed in
+      the Archipelago log. Lines starting with `!` are Archipelago commands (`!hint`, `!status`,
+      ...): server only, answers in the log. So hints can be asked for from the game now (the
+      in-game hints item above is still open for showing them better). Checked against a local
+      server: chat arrived, `!status` and `!hint` answered, own chat not shown twice.
+- [ ] Other ideas to discuss: TrapLink (trading traps with other games).
 
 ## M13: Polish and release
 

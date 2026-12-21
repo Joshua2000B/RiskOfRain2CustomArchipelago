@@ -146,6 +146,17 @@ namespace ROR2Challenges.Dev
                       (Run.instance ? Gifts.GiftGate.EliteAspects().Count.ToString() : "(no run)"));
         }
 
+        [ConCommand(commandName = "ap_dev_chat", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): send a line as if typed in the chat box. ap_dev_chat \"<text>\" (\"!hint ...\" for a command)")]
+        private static void CCDevChat(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var text = string.Join(" ", Enumerable.Range(0, args.Count).Select(args.GetArgString));
+            if (!Connection.ChatLink.Handle(text) && Run.instance == null && !PreGameController.instance)
+                Debug.Log("[AP] (not in a lobby or run: the game's chat would not show it)");
+            else if (!text.StartsWith("!")) RoR2.Console.instance.SubmitCmd(NetworkUser.readOnlyLocalPlayersList.FirstOrDefault(), $"say \"{text}\"");
+        }
+
         [ConCommand(commandName = "ap_dev_deathlink", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): receive a DeathLink without a server. ap_dev_deathlink [source]")]
         private static void CCDevDeathLink(ConCommandArgs args)

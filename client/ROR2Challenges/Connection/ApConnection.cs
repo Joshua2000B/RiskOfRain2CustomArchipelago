@@ -50,6 +50,22 @@ namespace ROR2Challenges.Connection
 
         internal static bool IsConnecting => _connecting;
 
+        /// <summary>Sends a chat message or an Archipelago command (!hint, ...) as this slot. False when not connected.</summary>
+        internal static bool Say(string text)
+        {
+            if (!IsConnected) return false;
+            try
+            {
+                _session.Say(text);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Log.Warning($"Could not send chat: {e.Message}");
+                return false;
+            }
+        }
+
         /// <summary>How a connect attempt ended: whether it connected, and the message saying so.</summary>
         internal static event Action<bool, string> ConnectFinished;
 

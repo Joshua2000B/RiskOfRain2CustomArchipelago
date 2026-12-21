@@ -74,6 +74,7 @@ namespace ROR2Challenges
             NextStageChoice.Install();
             ExpansionCheck.Install();
             ApConnection.Install();
+            ChatLink.Install();
             UI.ApLog.Install();
             UI.ApPopups.Install();
             UI.GoalObjectives.Install();
@@ -136,6 +137,7 @@ namespace ROR2Challenges
             UI.ApLog.BindConfig(Config);
             Notify.BindConfig(Config);
             ServerMessages.BindConfig(Config);
+            ChatLink.BindConfig(Config);
         }
 
         private static void SaveSystem_LoadUserProfiles(On.RoR2.SaveSystem.orig_LoadUserProfiles orig, SaveSystem self)

@@ -26,3 +26,7 @@
    edge: new lines show for a few seconds, and F6 opens the full history (mouse wheel or Page
    Up/Down to scroll). The `[UI]` section of the mod's config changes the key and which server
    messages appear.
+7. What you type in the game's chat also goes to the Archipelago server, so the whole multiworld
+   sees it (`Chat.SendToArchipelago` in the config turns that off). Messages starting with `!` are
+   Archipelago commands (`!hint <item>`, `!status`, `!help`, ...): they go to the server only,
+   and the answer shows in the Archipelago log.

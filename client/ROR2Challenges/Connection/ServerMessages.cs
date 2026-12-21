@@ -47,6 +47,8 @@ namespace ROR2Challenges.Connection
                     MainThread.Post(() => ApPopups.ItemSent(item.ItemName, receiver, item.LocationName, progression));
                 }
                 if (!Shows(message)) return;
+                // Your own chat sent from the game: the game's chat already shows it.
+                if (message is ChatLogMessage chat && chat.IsActivePlayer && ChatLink.IsEcho(chat.Message)) return;
                 var text = Format(message);
                 MainThread.Post(() =>
                 {

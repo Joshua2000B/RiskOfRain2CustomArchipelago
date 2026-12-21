@@ -87,6 +87,7 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_interactable <kind>` | Dev: unlock an interactable kind without a server (interactable shuffle; e.g. `AccessNode`) |
 | `ap_dev_trap <id>` | Dev: queue a trap without a server (`mountain`, `combat`, `pest_control`, `artifact`, `order`, `time_warp`, `heresy`, `hex`, `invalidation`) |
 | `ap_dev_gift <id> [count]` | Dev: a filler gift without a server (`common_items`, `uncommon_items`, `legendary_item`, `boss_item`, `lunar_item`, `equipment`, `elite_aspect`, `gold`, `experience`, `drone`): arrives now in a run, and is in every run's starting gifts from then on. `ap_dev_gift clear` drops the dev ones. Also lists the common drones and counts the elite aspects of this run |
+| `ap_dev_chat "<text>"` | Dev: send a line as if typed in the chat box (`"!hint ..."` for an Archipelago command; plain text also goes to the game's chat in a lobby or run) |
 | `ap_dev_deathlink [source]` | Dev: receive a DeathLink without a server (kills you as if `source` had died) |
 | `ap_log` | Open or close the Archipelago log (also F6) |
 | `ap_dev_popup <payload> [name]` | Dev: show an item popup without a server (e.g. `unlock:Characters.Mage Artificer`, `env:goolake`, `survivor:Huntress`) |

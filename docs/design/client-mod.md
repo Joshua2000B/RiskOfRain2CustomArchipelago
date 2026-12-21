@@ -261,6 +261,13 @@ means non-host players would also need to be on profiles named `Archipelago`.
   them, chat, server notices, goals and releases; `All` adds everyone's items and joins. Checks
   have no line of their own any more: the server's "found"/"sent" line names the location.
   Server messages also go to the BepInEx log as `Server: ...`.
+- **Chat link** (`Connection/ChatLink`, M12): a hook on `ChatBox.SubmitChat` also sends what you
+  type to the server as your slot's chat (`Say`; config `Chat.SendToArchipelago`, on by default),
+  on the Archipelago profile while connected. A line starting with `!` is an Archipelago command:
+  it goes to the server only (the field is emptied before the game's own handling, which then
+  just closes the box). The server repeats every chat line to everyone, commands included; the
+  repeat of a plain line you sent is left out of the log, since the game's chat shows it.
+  `ap_dev_chat` sends a line through the same path.
 - **Tracker** (`UI/TrackerPanel`, `Tracker/`, M12): while the scoreboard is open (TAB), a panel
   at the left edge lists the unchecked locations you can do **at this moment**, not everything in
   logic: "This stage" (kills, interactables and challenges tied to the environment you're on) and
