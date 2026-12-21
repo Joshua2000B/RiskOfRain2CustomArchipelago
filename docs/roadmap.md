@@ -389,7 +389,8 @@ as sub-milestones like M10.
       ...): server only, answers in the log. So hints can be asked for from the game now (the
       in-game hints item above is still open for showing them better). Checked against a local
       server: chat arrived, `!status` and `!hint` answered, own chat not shown twice.
-- [ ] Other ideas to discuss: TrapLink (trading traps with other games).
+- [x] TrapLink (trading traps with other games): decided against, 2026-12-20. It's a community
+      convention (a `TrapLink` Bounce with `trap_name`), not core Archipelago, and too niche for us.
 
 ## M13: Polish and release
 
