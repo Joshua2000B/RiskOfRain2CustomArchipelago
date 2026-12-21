@@ -167,12 +167,18 @@ Decided with the user and done in `data/logic.txt` (catalog `m14-2`):
 
 ## First playtest fixes (2026-12-21)
 
-From the user's first item-randomization playtest (catalog `m14-3`):
+From the user's first item-randomization playtest (catalog `m14-4`):
 
 - **Repair Equipment Drone** was missing from this review. Repairing the drone takes the
-  equipment you're carrying, so it now also needs `Equipment Unlocks` (any equipment). Without
-  item randomization that group is free. Checks built on it (Engineer: Mad Scientist; the
+  equipment you're carrying, so it now also needs the new group `Can Get Equipment` (user): an
+  unlocked equipment (always true, since the pool starts with at least 1) and a way to pick one
+  up, which is an Equipment Barrel, an Equipment Multishop Terminal, or a Lunar Pod with a lunar
+  equipment unlocked (new group `Lunar Equipment Unlocks`). The group is tagged `run`, so the
+  equipment can come from an earlier stage. Checks built on the drone (Engineer: Mad Scientist; the
   Equipment Drone in Any Drone and in the drone lists for Overwatch and Firing Line) follow.
+- Same rule elsewhere: **MUL-T: Demolition** now uses `Can Get Equipment` (so the lunar route
+  counts), and **MUL-T: Gotcha!** now also needs an Equipment Barrel or Equipment Multishop to find
+  its Preon Accumulator.
 - Not an item fix: **Defeat Geep** and **Defeat Gip** now also list every place a Gup spawns
   (Abyssal Depths, Wetland Aspect, Sundered Grove, Sky Meadow, all with Survivors of the Void).
   A Gup splits into Geeps, and each Geep splits into Gips.

@@ -254,6 +254,14 @@ requires: Unlock: Blast Shower
   OR Unlock: Trophy Hunter's Tricorn
   OR Unlock: Volcanic Egg
 
+=== Define: Lunar Equipment Unlocks ===
+# The lunar equipment (also in Equipment Unlocks). 5 items.
+requires: Unlock: Effigy of Grief
+  OR Unlock: Glowing Meteorite
+  OR Unlock: Helfire Tincture
+  OR Unlock: Spinel Tonic
+  OR Unlock: Totem of Sacrifice
+
 === Define: Healing Unlocks ===
 # Common, uncommon and legendary items the game tags Healing (first pass: the game's own tags). 17 items.
 requires: Unlock: Aegis
@@ -536,6 +544,12 @@ tags: [run]
 === Define: Halcyon Seed ===
 # Aurelionite's Halcyon Seed (the Golden Gal ally), from Gilded Coast earlier in the run.
 requires: Gilded Coast
+tags: [run]
+
+=== Define: Can Get Equipment ===
+# An unlocked equipment and somewhere to pick one up, at any point in the run (it's carried along).
+requires: Equipment Unlocks
+  AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment) OR (Open Lunar Pod AND Lunar Equipment Unlocks))
 tags: [run]
 
 === Define: Any Drone ===
@@ -1243,7 +1257,7 @@ requires: Survivor: Loader AND Bulwark's Ambry
 
 === MUL-T: Gotcha! ===
 # hand-written logic
-requires: Survivor: MUL-T AND Unlock: Preon Accumulator AND Kill: Imp Overlord
+requires: Survivor: MUL-T AND Unlock: Preon Accumulator AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND Kill: Imp Overlord
 
 === MUL-T: Pest Control ===
 # hand-written logic
@@ -1877,7 +1891,7 @@ requires: Survivor: Loader
 tags: [custom]
 
 === MUL-T: Demolition ===
-requires: Survivor: MUL-T AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment))
+requires: Survivor: MUL-T AND Can Get Equipment
 tags: [custom]
 
 === MUL-T: Freight Train ===
@@ -3759,7 +3773,7 @@ spawns: (any one of)
 
 === Repair Equipment Drone ===
 # Repairing it takes the equipment you're carrying.
-requires: Equipment Drone AND Equipment Unlocks
+requires: Equipment Drone AND Can Get Equipment
 spawns: (any one of)
   - Aphelian Sanctuary                                  # uncommon (~33% per visit)
   - Conduit Canyon                                      # uncommon (~32% per visit)

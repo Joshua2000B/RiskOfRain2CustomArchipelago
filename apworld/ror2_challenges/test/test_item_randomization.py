@@ -129,6 +129,25 @@ class TestItemRandomizationLogic(ItemRandomizationBase):
         self.assertFalse(logic.location_rule(drone)(state))
 
 
+class TestEquipmentDroneSources(ItemRandomizationBase):
+    options = {**ALL_DLC, "item_randomization": True, "interactable_shuffle": True}
+
+    def test_somewhere_to_get_an_equipment(self) -> None:
+        logic = self.world.logic
+        drone = logic.location_rule(next(l["key"] for l in CATALOG["locations"] if l["name"] == "Repair Equipment Drone"))
+        state = self.multiworld.get_all_state(False)
+        self.assertTrue(drone(state))
+        for name in ("Interactable: Equipment Barrel", "Interactable: Multishop Terminal (Equipment)"):
+            state.remove(self.world.create_item(name))
+        self.assertTrue(drone(state))  # a lunar pod with a lunar equipment unlocked
+        for item in CATALOG["items"]:
+            if item.get("pool", {}).get("category") == "lunar_equipment":
+                state.remove(self.world.create_item(item["name"]))
+        self.assertFalse(drone(state))
+        state.collect(self.world.create_item("Interactable: Equipment Barrel"), True)
+        self.assertTrue(drone(state))
+
+
 class TestGupSplits(RoR2ChallengesTestBase):
     options = dict(ALL_DLC)
 
