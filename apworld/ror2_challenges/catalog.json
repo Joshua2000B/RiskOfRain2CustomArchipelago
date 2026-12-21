@@ -1,5 +1,5 @@
 {
- "version": "m10-9",
+ "version": "m10-10",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -5735,7 +5735,8 @@
    "always": false,
    "tokens": [
     "BAZAAR_CAULDRON_NAME",
-    "BAZAAR_BETTERCAULDRON_NAME"
+    "BAZAAR_BETTERCAULDRON_NAME",
+    "PAGE_CAULDRON_NAME"
    ],
    "prefabs": [],
    "components": [],
@@ -30937,6 +30938,10 @@
       [
        "env",
        "moon2"
+      ],
+      [
+       "env",
+       "soul1"
       ]
      ]
     ],
@@ -34509,6 +34514,10 @@
      [
       "env",
       "soul1"
+     ],
+     [
+      "item",
+      "Interactable: Cauldron"
      ]
     ]
    ],
@@ -34592,6 +34601,10 @@
      [
       "env",
       "soul1"
+     ],
+     [
+      "item",
+      "Interactable: Cauldron"
      ]
     ]
    ],
@@ -34704,12 +34717,23 @@
     [
      "and",
      [
-      "env",
-      "solusweb"
+      "or",
+      [
+       "env",
+       "solusweb"
+      ],
+      [
+       "env",
+       "goldshores"
+      ]
      ],
      [
       "env",
       "soul1"
+     ],
+     [
+      "item",
+      "Interactable: Cauldron"
      ]
     ]
    ],
@@ -34741,6 +34765,10 @@
     [
      "env",
      "soul1"
+    ],
+    [
+     "item",
+     "Interactable: Cauldron"
     ]
    ],
    "voidraid": [

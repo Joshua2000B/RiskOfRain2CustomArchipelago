@@ -100,6 +100,17 @@ requires: Skill: Acrid - Neurotoxin OR Skill: Acrid - Ravenous Bite OR Skill: Ac
 # Environments (how you get in)
 ####################################################################################################
 
+# Reincarnation (Hallowed Concepts): "Winnowings AND Cauldron". Since 1.5.1 each Winnowing has a
+# Cauldron that turns 3 pages of any kind (the trial itself gives enough) into the Page of
+# Reincarnation, the only source logic counts; the Cauldron item gates it with interactable shuffle.
+# Its routes: Iron Alluvium -> Conduit Canyon, A Moment, Whole -> Commencement, Neural Sanctum or
+# Gilded Coast -> Soulbound Threshold, and Bulwark's Ambry, Helminth Hatchery, Reformed Altar, Prime
+# Meridian or Soulbound Threshold -> Terminal Lucidity. Not in logic because they add nothing: Wetland
+# Aspect or Tenebrous Quagmire -> a Winnowing (needs one already), Void Fields -> Void Locus and Void
+# Locus -> The Planetarium (already reachable from there), and the first 30 seconds of any stage -> another
+# environment of the same tier (the client only offers unlocked ones; the stage count doesn't change).
+
+
 # With environment shuffle, each also needs its own Environment item (implied, not written).
 # Stage N = some tier-N environment is reachable; start = a stage-1 environment.
 
@@ -179,8 +190,8 @@ requires: Stage 3
 === Environment: Conduit Canyon ===
 # tier 4, floating tier, fixed tier, needs Alloyed Collective
 # An Access Node's portal follows the tier of the stage it's on (1-3: Conduit Canyon, 4-5: Solutional Haunt).
-# Note - Can get to it from Iron Alluvium + Reincarnation
-requires: Use Access Node @ tier 1-3 OR Prime Meridian OR (Iron Alluvium AND Winnowings)
+# Reincarnation from Iron Alluvium (either variant) also leads here.
+requires: Use Access Node @ tier 1-3 OR Prime Meridian OR (Iron Alluvium AND Winnowings AND Cauldron)
 
 === Environment: Lurid Basilica ===
 # tier 4, needs Hallowed Concepts
@@ -224,7 +235,8 @@ requires: Sky Meadow OR Helminth Hatchery
 
 === Environment: Commencement ===
 # hidden realm / special
-requires: Stage 5 OR Terminal Lucidity OR (A Moment, Whole AND Winnowings)
+# Reincarnation from A Moment, Whole also leads here.
+requires: Stage 5 OR Terminal Lucidity OR (A Moment, Whole AND Winnowings AND Cauldron)
 
 === Environment: Computational Exchange ===
 # hidden realm / special, needs Alloyed Collective
@@ -250,11 +262,13 @@ requires: Conduit Canyon OR Use Access Node @ tier 4-5 OR Siren's Call
 
 === Environment: Soulbound Threshold ===
 # hidden realm / special, needs Hallowed Concepts
-requires: Shrine of Descent OR (Neural Sanctum AND Winnowings)
+# Reincarnation from Neural Sanctum or Gilded Coast also leads here.
+requires: Shrine of Descent OR ((Neural Sanctum OR Gilded Coast) AND Winnowings AND Cauldron)
 
 === Environment: Terminal Lucidity ===
 # hidden realm / special, needs Hallowed Concepts
-requires: (Soulbound Threshold OR Bulwark's Ambry OR Helminth Hatchery OR Reformed Altar OR Prime Meridian) AND Winnowings
+# Only by Reincarnation (any Bulwark's Ambry, Helminth Hatchery, Reformed Altar, Prime Meridian, Soulbound Threshold).
+requires: (Soulbound Threshold OR Bulwark's Ambry OR Helminth Hatchery OR Reformed Altar OR Prime Meridian) AND Winnowings AND Cauldron
 
 === Environment: The Planetarium ===
 # hidden realm / special, needs Survivors of the Void
@@ -3557,7 +3571,8 @@ requires: Ancient Sepulcher
 
 === Use Cauldron ===
 # placed by hand, not from spawn tables
-requires: Cauldron AND (Bazaar Between Time OR Commencement)
+# Since 1.5.1 each Winnowing also has one (3 pages of any kind -> Page of Reincarnation), same kind.
+requires: Cauldron AND (Bazaar Between Time OR Commencement OR Winnowings)
 
 === Use Cleansing Pool ===
 requires: Cleansing Pool

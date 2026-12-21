@@ -21,6 +21,11 @@ namespace ROR2Challenges.Stages
     /// - A teleporter exit whose destination is locked (e.g. the Primordial Teleporter to a locked
     ///   Commencement) is redirected instead, so a run can never get stuck.
     /// - Bazaar seers only show unlocked environments.
+    /// - Reincarnation's sacrifice zones (CursedBookSacrificeZone) only lead to unlocked environments:
+    ///   their own CanPickStage check also asks us, so the 30-second reroll picks among unlocked
+    ///   environments of the same tier, and a zone whose destination is locked is simply not a valid
+    ///   zone (the game then neither kills nor moves anyone). Refusing the exit afterwards would leave
+    ///   the players the ritual already killed.
     /// - Stage.BeginAdvanceStage is the final safety net.
     ///
     /// Which scenes are gated and which are unlocked is saved in the progress file, so gating also
@@ -46,6 +51,7 @@ namespace ROR2Challenges.Stages
             On.RoR2.SceneExitController.Begin += SceneExitController_Begin;
             On.RoR2.SeerStationController.SetTargetScene += SeerStationController_SetTargetScene;
             On.RoR2.Stage.BeginAdvanceStage += Stage_BeginAdvanceStage;
+            On.RoR2.CursedBookSacrificeZone.CanPickStage += CursedBookSacrificeZone_CanPickStage;
             if (TryDetermineDestinationScene == null)
                 Log.Error("SceneExitController.TryDetermineDestinationScene not found; portal gating falls back to the stage-advance safety net.");
         }
@@ -292,6 +298,12 @@ namespace ROR2Challenges.Stages
                     sceneDef = replacement;
             }
             orig(self, sceneDef);
+        }
+
+        private static bool CursedBookSacrificeZone_CanPickStage(On.RoR2.CursedBookSacrificeZone.orig_CanPickStage orig,
+            CursedBookSacrificeZone self, SceneDef sceneDef)
+        {
+            return orig(self, sceneDef) && (!sceneDef || IsAllowed(sceneDef));
         }
 
         private static void Stage_BeginAdvanceStage(On.RoR2.Stage.orig_BeginAdvanceStage orig, Stage self, SceneDef destinationStage)

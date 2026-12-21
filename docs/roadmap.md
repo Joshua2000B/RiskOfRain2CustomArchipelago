@@ -471,72 +471,50 @@ back wall of the safe room; consumed pages can pay for it, but the Shredded Page
 only way to get it. Reincarnation then becomes a concrete logic term, so travelling through it can
 be in logic, and random page drops can't skip ahead out of logic.
 
-**User notes (2026-12-19):**
+**Decided (user, 2026-12-19):** the trial itself reliably gives 3 pages, so Reincarnation is
+written as `Winnowings AND Cauldron` (no page source, no term of its own), and interactable shuffle
+counts the new cauldron as the existing Cauldron kind.
 
-- **Pages are not a logic problem.** A player can reliably get 3 pages from the Winnowing trial
-  itself, so getting Reincarnation can safely be tied to entering a Winnowing. Logic needs no
-  separate page source.
-- **No separate `Reincarnation` term.** Since the page and the Winnowing are now tied together,
-  the rules can keep using the Winnowing term. The logic already has this shape; it used
-  `Winnowings` as a stand-in for "has Reincarnation":
-  - Conduit Canyon: `Iron Alluvium AND Winnowings`
-  - Commencement: `A Moment, Whole AND Winnowings`
-  - Soulbound Threshold: `Neural Sanctum AND Winnowings`
-  - Terminal Lucidity: `(...) AND Winnowings`
+**Done (2026-12-20), logic and client:**
 
-  The change is to make those rules *correct* rather than approximate: once Reincarnation can only
-  come from the cauldron, no other way to have it is left out. Review the rest of the routes (below)
-  and add any that are missing, each as `<place> AND Winnowings` (plus the cauldron gate, next
-  point).
-- **Interactable shuffle should count the new cauldron** as the existing **Cauldron** kind, not a
-  kind of its own. Work for that:
-  - add `PAGE_CAULDRON_NAME` to the Cauldron's tokens in `data/logic_overrides.yaml`, so
-    `InteractableGate` refuses it while Cauldron is locked;
-  - `Use Cauldron`: `Cauldron AND (Bazaar Between Time OR Commencement OR Winnowings)`;
-  - the Reincarnation routes then need the Cauldron too: `<place> AND Winnowings AND Cauldron`.
-    The `Cauldron` term is always true without interactable shuffle, so this only matters with it
-    on. If the repetition gets noisy, a group such as `Reincarnation: Winnowings AND Cauldron` is
-    fine as a shorthand.
-- **Where Reincarnation leads:** the wiki page
-  [Reincarnation](https://riskofrain2.wiki.gg/wiki/Reincarnation) has a "Sacrifice Zones" table with
-  every spot, its destination and conditions, plus how the page is cast. A first read
-  (2026-12-19, the table was only partly readable through a fetch, so recheck it):
-  - **Any normal stage, in the first 30 seconds:** rerolls to a *different environment of the same
-    stage number*. The stage count doesn't change, and post-loop variants can appear before the
-    loop (and the other way round). This is an environment route the mod must handle: check that
-    `EnvironmentGate` sees this transition, or a reroll could land on a locked environment.
-  - Tenebrous Quagmire (skull on the left side): a random Winnowing.
-  - Iron Alluvium: Conduit Canyon, only if the Conduit Canyon portal hasn't been taken this run.
-  - Soulbound Threshold (paw-shaped altar) and the Anima Harvester altar: the Veil of Memory to
+- Routes (from the user's list), each `<place> AND Winnowings AND Cauldron`:
+  - Iron Alluvium (either variant) -> Conduit Canyon;
+  - A Moment, Whole -> Commencement;
+  - Neural Sanctum or **Gilded Coast** (new) -> Soulbound Threshold;
+  - any Bulwark's Ambry, Helminth Hatchery, Reformed Altar, Prime Meridian or Soulbound Threshold ->
     Terminal Lucidity.
-  - A Moment, Whole route: Commencement (the wiki says as early as stage 3).
-  - Void Locus (top of the spiral stairs): The Planetarium.
-  - Spots whose destinations didn't come through: Wetland Aspect (the cave to N'kuhana's altar),
-    Helminth Hatchery (the crystalline blade), Reformed Altar (the statue's feet), Gilded Coast
-    (the first large ring), Prime Meridian (Shrine of Rebirth area), Void Fields (centre canyon
-    crossing), and an Echo of Providence entry (only if Terminal Lucidity isn't done this run).
-  - A Shrine of Descent's soul-binding trial: the teleporter goes to the next stage (not on Conduit
-    Canyon).
-  - Casting: once per stage, recharges at the next stage. Only moves the group if a player holding
-    The N'tormat stands in the circle inside a sacrifice zone.
-- **Where pages drop in 1.5.1** (all of these would need Reincarnation filtered out or rerolled):
-  - the run's page list, `Run.availablePageTierDropList`, which drop tables read through their
-    page weight;
-  - `DLC4ProgressionController.pageDropTable`, the choice options of `CursedBookDramaticPickup`;
-  - `DLC4ProgressionController.pagePickupDropTable` (`SpawnPageReward`);
-  - N'kuhana's Endowment (`EntityStates.NkuhanaChest.OpenPageReward`);
-  - Wetland Aspect's Discarded Page.
-- **To check before building it:**
-  - The cauldron's own drop table must still give Reincarnation once it's out of the run's lists.
-    It's probably a fixed table.
-  - The wiki's route table against the game. The routes are scene objects
-    (`CursedBookSacrificeZone`), not in the game dump; extending `ap_dump` to list them would keep
-    them current after future updates.
-  - The 30-second same-tier reroll against environment locks and stage-tier shuffle (see above).
-  - The order: the page comes from a Winnowing and is used later on another stage, which plain
-    `AND` doesn't express. Probably fine, because Winnowings are reached from early stages and the
-    routes lead later in the run, but check the fuzz/tests for a case where it isn't (Halcyon Seed
-    used a `[run]` group for the same kind of problem).
+
+  Left out because they add nothing:
+  - Wetland Aspect or Tenebrous Quagmire -> a random Winnowing (you'd need one already);
+  - Void Fields -> Void Locus and Void Locus -> The Planetarium (already reachable from there);
+  - the 30-second same-tier reroll.
+
+  The explanation is at the top of the Environments section of `data/logic.txt`.
+- `Use Cauldron` also accepts `Winnowings`. The Cauldron kind gained `PAGE_CAULDRON_NAME`, so
+  interactable shuffle hides the Winnowing cauldron while Cauldron is locked. Catalog `m10-10`.
+- **Client fix: Reincarnation and environment locks.**
+  - **Reroll:** the 30-second reroll picks any scene of the current scene's `stageOrder` (it follows
+    stage-tier shuffle) straight from `SceneCatalog`. Only DLCs filtered it, not `Run.CanPickStage`,
+    so it could land on a locked environment.
+  - **Fixed routes:** a locked destination was refused by the portal lock only after the ritual had
+    killed the players, which ends the run.
+  - **Now:** `EnvironmentGate` hooks the zone's own `CursedBookSacrificeZone.CanPickStage`. The
+    reroll only offers unlocked environments of the same tier, and a zone whose destination is locked
+    isn't a valid zone, so the game neither kills nor moves anyone there.
+  - **Not tested in game:** reaching a Winnowing and its cauldron can't be done unattended.
+
+**Still to do: stop Reincarnation dropping anywhere else.** It still drops at random today, which
+is ahead of logic, not wrong. Where pages drop in 1.5.1 (each needs Reincarnation filtered out or
+rerolled):
+- the run's page list, `Run.availablePageTierDropList`, which drop tables read through their page
+  weight;
+- `DLC4ProgressionController.pageDropTable`, the choice options of `CursedBookDramaticPickup`;
+- `DLC4ProgressionController.pagePickupDropTable` (`SpawnPageReward`);
+- N'kuhana's Endowment (`EntityStates.NkuhanaChest.OpenPageReward`);
+- Wetland Aspect's Discarded Page.
+
+To check first: the cauldron's own drop table must still give Reincarnation once it's out of the
+run's lists (probably a fixed table).
 
 ## Known issues
 

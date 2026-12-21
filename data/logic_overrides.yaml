@@ -307,7 +307,8 @@ interactables:
   RitualGong: {name: Ritual Gong, verb: Use, tokens: [TRIALGONG_NAME], components: [TrialGongInteraction], expansion: DLC4}
   Fan: {name: Fan, verb: Use, tokens: [FAN_NAME]}
   TimedSecurityChest: {name: Timed Security Chest, verb: Open, tokens: [TIMEDCHEST_NAME], components: [TimedChestController]}
-  Cauldron: {name: Cauldron, verb: Use, tokens: [BAZAAR_CAULDRON_NAME, BAZAAR_BETTERCAULDRON_NAME]}
+  # PAGE_CAULDRON_NAME: the Winnowings' cauldron (since 1.5.1; 3 pages -> Page of Reincarnation).
+  Cauldron: {name: Cauldron, verb: Use, tokens: [BAZAAR_CAULDRON_NAME, BAZAAR_BETTERCAULDRON_NAME, PAGE_CAULDRON_NAME]}
   WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], components: [MealPrepController], expansion: DLC2}
   AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], components: [WakeController], spawn_cards: [iscWake, iscWakePage, iscWakeController], expansion: DLC4}  # a Hallowed Concepts stage event
 
