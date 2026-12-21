@@ -64,7 +64,20 @@ class Logic:
                 (world.random_starter or world.survivors[item["survivor"]]["unlockable"] is not None)
         if kind == "default_skill":
             return world.default_skills
+        if item.get("rando_only"):
+            return world.item_randomization
         return True
+
+    def vanilla(self, node: list[Any]) -> list[Any]:
+        """
+        An item term for an item the game unlocks with a survivor (Beads of Fealty with Mercenary):
+        without item randomization it stands for that survivor. Other nodes are returned as they are.
+        """
+        if node[0] == "item":
+            survivor = self.items[node[1]].get("vanilla_survivor")
+            if survivor and not self.item_randomized(node[1]):
+                return ["survivor", survivor]
+        return node
 
     def item_exists(self, name: str) -> bool:
         item = self.items[name]
@@ -82,6 +95,7 @@ class Logic:
     def possible(self, node: list[Any], envs: set[str] | None = None) -> bool:
         """Whether node can be met at all. envs: the environments assumed to exist (default: the seed's)."""
         envs = self.env_scenes if envs is None else envs
+        node = self.vanilla(node)
         kind = node[0]
         if kind in ("true", "stage", "loop", "prev_tier"):
             return True
@@ -111,6 +125,8 @@ class Logic:
             return bool(self.world.endings)
         if kind == "void_camp":
             return self.world.interactable_shuffle and "DLC1" in self.world.enabled_expansions
+        if kind == "option":
+            return self.option_holds(node)
         raise ValueError(f"unknown logic node {node!r}")
 
     def location_possible(self, key: str) -> bool:
@@ -147,6 +163,7 @@ class Logic:
     def rule(self, node: list[Any], scene: str | None = None) -> Rule:
         """An access rule for node. scene: the environment whose entry this is (for prev_tier)."""
         world, player = self.world, self.world.player
+        node = self.vanilla(node)
         kind = node[0]
         if kind == "true":
             return always
@@ -222,6 +239,8 @@ class Logic:
                 return never
             seed = world.interactable_item("VoidSeed")
             return lambda state: state.has(seed, player)
+        if kind == "option":
+            return always if self.option_holds(node) else never
         raise ValueError(f"unknown logic node {node!r}")
 
     def place_rule(self, node: list[Any]) -> Rule:
@@ -267,7 +286,11 @@ class Logic:
 
     def free(self, node: list[Any]) -> bool:
         """Whether node holds from the start of this seed without any items (not counting events)."""
+        node = self.vanilla(node)
         kind = node[0]
+        if kind == "survivor":
+            survivor = self.world.survivors.get(node[1])
+            return survivor is not None and survivor["unlockable"] is None and not self.world.random_starter
         if kind == "true":
             return True
         if kind == "item":
@@ -280,12 +303,19 @@ class Logic:
             return sum(self.free(child) for child in node[2:]) >= node[1]
         if kind == "run":
             return self.free(node[1])
+        if kind == "option":
+            return self.option_holds(node)
         return False
+
+    def option_holds(self, node: list[Any]) -> bool:
+        """["option", name, value]: whether the seed's option has that value (as a bool)."""
+        return bool(getattr(self.world.options, node[1]).value) == node[2]
 
     def referenced_items(self, node: list[Any], seen: set[str] | None = None) -> set[str]:
         """Every item a node can need, following location references. A choice that is already met
         for free (a default skill without the default skill lock) needs none of its other options."""
         seen = set() if seen is None else seen
+        node = self.vanilla(node)
         kind = node[0]
         if kind == "item":
             return {node[1]}
@@ -339,6 +369,7 @@ class Logic:
             return simplify(["and", export(entry["requires"]), export(spawn_node)])
 
         def export(node: list[Any], scene: str | None = None) -> list[Any]:
+            node = self.vanilla(node)
             kind = node[0]
             if kind == "true":
                 return ["true"]
@@ -395,6 +426,8 @@ class Logic:
                 return simplify(["or", *(export_ending(e) for e in self.world.accepted_endings)])
             if kind == "void_camp":
                 return export(["item", self.world.interactable_item("VoidSeed")]) if self.possible(node) else ["false"]
+            if kind == "option":
+                return ["true"] if self.option_holds(node) else ["false"]
             raise ValueError(f"unknown logic node {node!r}")
 
         def export_ending(ending_id: str) -> list[Any]:

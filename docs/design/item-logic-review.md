@@ -22,7 +22,7 @@ logic has to ask for the items.
 
 | Check | Category | Challenge | Needs | Starting pool covers it? |
 |---|---|---|---|---|
-| Order Up! | Survivor unlocks | Complete the Wok’s recipe in Reformed Altar. | Infusion (the Wok's recipe) | no: `Unlock: Infusion` is already in its logic |
+| Order Up! | Survivor unlocks | Complete the Wok’s recipe in Reformed Altar. | Cautious Slug, Bison Steak, Infusion (the Wok's recipe) | no: `Unlock: Infusion` is already in its logic |
 | Rapidfire | General | Reach +200% attack speed. | attack speed items: Soldier's Syringe, Predatory Instincts, Mocha, Warbanner, War Horn, Bolstering Lantern, ... | no |
 | MUL-T: Nail Storm | Default skills | Reach +300% attack speed. | attack speed items (+300%), as for Rapidfire | no |
 | Going Fast Recommended | General | Reach +300% movespeed (includes sprinting). | movement speed items: Paul's Goat Hoof, Energy Drink, Hunter's Harpoon, Red Whip, Mocha, Elusive Antlers, ... | no |
@@ -41,12 +41,12 @@ logic has to ask for the items.
 | False Son: Apostate | Default skills | Cleanse 5 Lunar items at a Cleansing Pool in a single run. | lunar items (5 cleansed; copies count) | yes |
 | The Basics | General | Discover 10 unique white items. | 10 different common items | yes (12 commons) |
 | Void Fiend: Corrupted | Default skills | Hold 10 void items at once. | void items (10 held) | yes (3 void pairs with Survivors of the Void) |
-| False Son: Against All Odds | Skins | As False Son, complete a run while holding 10 Hexes. | hexes (10 held) | probably: the pool starts with 1 hex; to check that 10 copies of one hex count |
-| Loader: Against All Odds | Skins | As Loader, complete a run while holding 10 Hexes. | hexes (10 held) | probably: the pool starts with 1 hex; to check that 10 copies of one hex count |
-| Mercenary: Against All Odds | Skins | As Mercenary, complete a run while holding 10 Hexes. | hexes (10 held) | probably: the pool starts with 1 hex; to check that 10 copies of one hex count |
-| Railgunner: Against All Odds | Skins | As Railgunner, complete a run while holding 10 Hexes. | hexes (10 held) | probably: the pool starts with 1 hex; to check that 10 copies of one hex count |
-| MUL-T: Against All Odds | Skins | As MUL-T, complete a run while holding 10 Hexes. | hexes (10 held) | probably: the pool starts with 1 hex; to check that 10 copies of one hex count |
-| Void Fiend: Against All Odds | Skins | As Void Fiend, complete a run while holding 10 Hexes. | hexes (10 held) | probably: the pool starts with 1 hex; to check that 10 copies of one hex count |
+| False Son: Against All Odds | Skins | As False Son, complete a run while holding 10 Hexes. | hexes (10 held) | yes: duplicates count (user), and the pool starts with 1 hex |
+| Loader: Against All Odds | Skins | As Loader, complete a run while holding 10 Hexes. | hexes (10 held) | yes: duplicates count (user), and the pool starts with 1 hex |
+| Mercenary: Against All Odds | Skins | As Mercenary, complete a run while holding 10 Hexes. | hexes (10 held) | yes: duplicates count (user), and the pool starts with 1 hex |
+| Railgunner: Against All Odds | Skins | As Railgunner, complete a run while holding 10 Hexes. | hexes (10 held) | yes: duplicates count (user), and the pool starts with 1 hex |
+| MUL-T: Against All Odds | Skins | As MUL-T, complete a run while holding 10 Hexes. | hexes (10 held) | yes: duplicates count (user), and the pool starts with 1 hex |
+| Void Fiend: Against All Odds | Skins | As Void Fiend, complete a run while holding 10 Hexes. | hexes (10 held) | yes: duplicates count (user), and the pool starts with 1 hex |
 
 Also definitely affected, outside the challenges:
 
@@ -119,28 +119,48 @@ randomization.
 - **Kill checks** (monsters, bosses, elites): not affected. The exceptions are the final bosses
   (strong build) and anything only in A Moment, Whole (Beads of Fealty).
 - **Visit checks:** not affected, except A Moment, Whole.
-- **Interactable uses:** not affected, except those listed above. An empty tier still opens: a
-  chest of a tier with nothing unlocked counts when opened, but drops nothing. Only a
-  `starting_item_pool` of 0 can leave a tier empty.
+- **Interactable uses:** not affected, except those listed above. No tier is ever empty: the
+  starting pool has at least one item of each kind.
 
-## What the logic needs (to decide)
+## Logic changes (2026-12-21)
 
-1. **A Moment, Whole:** with item randomization, `Unlock: Beads of Fealty` instead of
-   `Survivor: Mercenary`. Today, generation treats an item that isn't randomized as free. A plain
-   `Survivor: Mercenary OR Unlock: Beads of Fealty` would therefore make the place free with the
-   option off, so it needs a term that depends on the option.
-2. **Counts the pool doesn't cover:**
-   - Experimenting: 5 equipment;
-   - MUL-T: Toolbox: 4 equipment;
-   - REX: Invasive Growth: 5 lunar items.
+Decided with the user and done in `data/logic.txt` (catalog `m14-2`):
 
-   Either `N OF` a group of those items (the starting ones count), or a bigger default pool
-   (5 equipment, 5 lunar).
-3. **Kinds of items** (the definitely-affected tables): groups in `data/logic.txt`, such as
-   `Attack Speed Items`, `Movement Speed Items`, `Crit Items`, `Debuff Items`, `Shield Items` and
-   `Damage Items`. Each check would ask for one, or a few, of its group. With the option off,
-   every item in those groups is free, so nothing changes.
-4. **Likely affected:** leave them as they are, ask for one item of the kind, or ask for it at the
-   `hard` logic level only.
-5. **Hexes:** Against All Odds needs hexes to drop, and the pool starts with one. Check that 10
-   copies of the same hex count.
+1. **Item groups:** a first pass, under Groups in `data/logic.txt`, for the user to review. Each
+   group lists Archipelago items, so a void pair counts once.
+   - **Kinds** (picked by hand from what each item does): Attack Speed, Movement Speed, Crit,
+     Debuff, Shield, Barrier, Big Hit, Area Damage, Cooldown, Jump and Flight, Max Health, Burst
+     Healing, Armor, Burn and Revive Items.
+   - **Tiers:** Common, Uncommon, Legendary, Lunar and Equipment Unlocks.
+   - **Game tags:** Healing, Damage and Utility Unlocks, from the commons, uncommons and legendaries
+     the game tags that way.
+
+   Without item randomization, every new item is free, so these groups only ask for the old unlock
+   items (Unlock: Crowbar, ...) when nothing else in the group would do.
+2. **Wins:** `Can Win` also needs these unlocked, at both logic levels:
+   - 20 common, 15 uncommon and 5 legendary items;
+   - 10 healing, 10 damage and 10 utility items (game tags).
+
+   If the starting pool already has them, nothing more is needed. The base game has just enough
+   (24 commons, 13 healing items). This only applies with item randomization (the new term
+   `Without Item Randomization`); otherwise the old unlock items would start counting.
+3. **Definitely affected:** each asks for its items:
+   - Order Up!: Infusion, Cautious Slug and Bison Steak;
+   - one of the kind for Rapidfire, Nail Storm, Going Fast Recommended, Ricochet, Overcharged and
+     Annihilator; 3 debuff items for Suppression;
+   - Rose Buckler for Freight Train;
+   - counts: 5 equipment for Experimenting, 4 for Toolbox, 5 lunar items for Invasive Growth,
+     10 commons for The Basics.
+
+   The rest are always covered by the starting pool, since every kind starts with at least one.
+   Duplicates of a hex count for Against All Odds (user).
+4. **Likely affected:** the normal level asks for one item of the kind from the table above. The
+   **hard** level asks for none (`requires (hard):` keeps the old line). This needs a line in the
+   YAML template's notes (M13). Seeker: Enlightenment also takes a revive item as one more way, at
+   both levels.
+5. **A Moment, Whole:** needs `Unlock: Beads of Fealty`, plus a lunar pod or the Bazaar to find
+   it. Without item randomization, that item term means Mercenary, who unlocks Beads in the game.
+   With it, Beads is its own item, and Mercenary isn't needed.
+6. **Starting pool:** at least 1 of each kind (the option's minimum; a kind left out keeps its
+   default), so no tier is ever empty. Holding more never breaks logic, so when the pool has to
+   grow, items logic counts may move to the start too.

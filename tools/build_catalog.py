@@ -26,7 +26,7 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m14-1"
+CATALOG_VERSION = "m14-2"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -780,13 +780,15 @@ def build(dump, ov, registry):
                 or item["name"] in pool_excluded):
             continue
         pool_things[item["name"]] = {"category": category, "expansion": item["expansion"],
-                                     "display": clean(item["display_name"], fixes), "kind": "item"}
+                                     "display": clean(item["display_name"], fixes), "kind": "item",
+                                     "unlockable": item["unlockable"]}
     for equipment in dump.get("equipment", []):
         if not equipment["can_drop"] or equipment["is_elite"] or equipment["name"] in pool_excluded:
             continue
         pool_things[equipment["name"]] = {"category": "lunar_equipment" if equipment["is_lunar"] else "equipment",
                                           "expansion": equipment["expansion"],
-                                          "display": clean(equipment["display_name"], fixes), "kind": "equipment"}
+                                          "display": clean(equipment["display_name"], fixes), "kind": "equipment",
+                                          "unlockable": equipment["unlockable"]}
     if not pool_things:
         raise BuildError("The game dump has no items or equipment (dump format 5 or newer is needed).")
     pool_groups = []
@@ -829,6 +831,11 @@ def build(dump, ov, registry):
             continue
         shown = [pool_things[m]["display"] for m in group if pool_things[m]["category"] != "void"]
         key = f"pool:{base}"
+        # Unlocked with a survivor in the game (Beads of Fealty with Mercenary): without item
+        # randomization, logic asks for that survivor instead.
+        vanilla = next((survivor_by_unlockable[pool_things[m]["unlockable"]]["name"] for m in group
+                        if pool_things[m]["unlockable"] in survivor_by_unlockable), None)
+        extra = {"vanilla_survivor": vanilla} if vanilla else {}
         items.append({
             "key": key,
             "name": "Unlock: " + (shown[0] if len(shown) == 1 else ", ".join(shown[:-1]) + " & " + shown[-1]),
@@ -839,6 +846,7 @@ def build(dump, ov, registry):
             "expansions": [pool_things[base]["expansion"]] if pool_things[base]["expansion"] else [],
             "pool": pool,
             "rando_only": True,
+            **extra,
         })
     unpooled = [i["name"] for i in items if i["kind"] in ("item", "equipment") and "pool" not in i]
     if unpooled:

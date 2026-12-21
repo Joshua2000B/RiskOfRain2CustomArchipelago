@@ -82,3 +82,60 @@ class TestItemRandomizationMax(ItemRandomizationBase):
         self.assertEqual(len(starting), sum(self.world.options.starting_item_pool.value.values()))
         kinds = Counter(ITEMS_BY_NAME[name]["kind"] for name in self.pool_names())
         self.assertGreater(kinds["filler"] + kinds["trap"], 0)
+
+
+class TestItemRandomizationLogic(ItemRandomizationBase):
+    options = {**ALL_DLC, "item_randomization": True}
+
+    def test_beads_of_fealty_not_mercenary(self) -> None:
+        rule = self.world.logic.rule(self.world.logic.logic["environments"]["limbo"])
+        state = self.multiworld.get_all_state(False)
+        self.assertTrue(rule(state))
+        state.remove(self.world.create_item("Unlock: Beads of Fealty"))
+        self.assertFalse(rule(state))
+        self.assertIn("Unlock: Beads of Fealty", self.world.progression_items)
+
+    def test_win_needs_enough_items(self) -> None:
+        logic = self.world.logic
+        chest = logic.rule(["loc", "use:LegendaryChest"])  # the chest part of Can Win, which items don't touch
+        win = logic.rule(logic.logic["endings"][self.world.accepted_endings[0]])
+        state = self.multiworld.get_all_state(False)
+        self.assertTrue(win(state))
+        commons = [i["name"] for i in CATALOG["items"] if i.get("pool", {}).get("category") == "common"]
+        for name in commons[:16]:  # 35 commons: 19 left, the rule needs 20
+            state.remove(self.world.create_item(name))
+        self.assertTrue(chest(state))
+        self.assertFalse(win(state))
+
+    def test_counts_and_kinds(self) -> None:
+        logic = self.world.logic
+        state = self.multiworld.get_all_state(False)
+        rapidfire = next(l["key"] for l in CATALOG["locations"] if l["name"] == "Rapidfire")
+        self.assertTrue(logic.location_rule(rapidfire)(state))
+        for name in ("Unlock: Soldier's Syringe", "Unlock: Mocha", "Unlock: Bolstering Lantern", "Unlock: Warbanner",
+                     "Unlock: Predatory Instincts", "Unlock: War Horn", "Unlock: Berzerker's Pauldron", "Unlock: Gorag's Opus"):
+            state.remove(self.world.create_item(name))
+        self.assertFalse(logic.location_rule(rapidfire)(state))
+
+
+class TestItemRandomizationOffLogic(ItemRandomizationBase):
+    options = dict(ALL_DLC)
+
+    def test_beads_means_mercenary(self) -> None:
+        rule = self.world.logic.rule(self.world.logic.logic["environments"]["limbo"])
+        state = self.multiworld.get_all_state(False)
+        self.assertTrue(rule(state))
+        state.remove(self.world.create_item("Survivor: Mercenary"))
+        self.assertFalse(rule(state))
+        self.assertNotIn("Unlock: Soldier's Syringe", self.world.progression_items)
+
+
+class TestStartingPoolMinimum(ItemRandomizationBase):
+    options = {**ALL_DLC, "item_randomization": True,
+               "starting_item_pool": {"common": 1, "uncommon": 1, "legendary": 1}}
+
+    def test_every_kind_at_least_one(self) -> None:
+        starting = Counter(ITEMS_BY_NAME[name]["pool"]["category"] for name in self.starting_names()
+                           if name in self.pooled_names())
+        for category in STARTING_POOL_KEYS:
+            self.assertGreaterEqual(starting[category], 1, category)

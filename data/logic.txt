@@ -34,6 +34,12 @@
 #   Can Win                    a run can be won (the Can Win group: what it takes to win at all)
 #   <term> @ tier a-b          the term works on an environment whose tier in this seed is a to b
 #                              (for locations with spawn places), e.g. Use Access Node @ tier 1-3
+#   Without Item Randomization true when the seed has no item randomization (for rules that only
+#                              make sense with it, like the win rule's item counts)
+#
+# A long requires line may go on over indented lines that start with OR or AND.
+# Item terms for items only item randomization adds (Unlock: Soldier's Syringe, ...) are free without it.
+# Unlock: Beads of Fealty means Survivor: Mercenary without item randomization (the game unlocks it with him).
 #
 # Logic difficulty (the logic_difficulty option): a block may add a line for the hard level,
 #     requires (hard): <expression>
@@ -71,11 +77,460 @@
 # Groups (use the name as a term; N OF <group> counts its entries)
 ####################################################################################################
 
+# Item groups (M14 item randomization). Without item randomization nearly all of these are free:
+# only the existing unlock items (Unlock: Crowbar, ...) are items then. First pass, 2026-12-21; the user
+# reviews the lists. Each name is the Archipelago item, so a void pair counts once.
+
+=== Define: Common Unlocks ===
+# Every common item (item randomization). The win rule counts them. 35 items.
+requires: Unlock: Armor-Piercing Rounds
+  OR Unlock: Backup Magazine
+  OR Unlock: Bison Steak
+  OR Unlock: Bolstering Lantern
+  OR Unlock: Bundle of Fireworks
+  OR Unlock: Bustling Fungus
+  OR Unlock: Cautious Slug
+  OR Unlock: Chronic Expansion
+  OR Unlock: Crowbar
+  OR Unlock: Delicate Watch
+  OR Unlock: Eclipse Lite
+  OR Unlock: Elusive Antlers
+  OR Unlock: Energy Drink
+  OR Unlock: Focus Crystal
+  OR Unlock: Gasoline
+  OR Unlock: Hiker's Boots
+  OR Unlock: Lens-Maker's Glasses
+  OR Unlock: Medkit
+  OR Unlock: Mocha
+  OR Unlock: Monster Tooth
+  OR Unlock: Oddly-shaped Opal
+  OR Unlock: Paul's Goat Hoof
+  OR Unlock: Personal Shield Generator
+  OR Unlock: Power Elixir
+  OR Unlock: Repulsion Armor Plate
+  OR Unlock: Roll of Pennies
+  OR Unlock: Rusted Key
+  OR Unlock: Soldier's Syringe
+  OR Unlock: Sticky Bomb
+  OR Unlock: Stun Grenade
+  OR Unlock: Topaz Brooch
+  OR Unlock: Tougher Times
+  OR Unlock: Tri-Tip Dagger
+  OR Unlock: Warbanner
+  OR Unlock: Warped Echo
+
+=== Define: Uncommon Unlocks ===
+# Every uncommon item. 40 items.
+requires: Unlock: AtG Missile Mk. 1
+  OR Unlock: Bandolier
+  OR Unlock: Berzerker's Pauldron
+  OR Unlock: Box of Dynamite
+  OR Unlock: Breaching Fin
+  OR Unlock: Chance Doll
+  OR Unlock: Chronobauble
+  OR Unlock: Collector's Compulsion
+  OR Unlock: Death Mark
+  OR Unlock: Faraday Spur
+  OR Unlock: Fuel Cell
+  OR Unlock: Ghor's Tome
+  OR Unlock: Harvester's Scythe
+  OR Unlock: Hopoo Feather
+  OR Unlock: Hunter's Harpoon
+  OR Unlock: Ignition Tank
+  OR Unlock: Infusion
+  OR Unlock: Kinetic Dampener
+  OR Unlock: Kjaro's Band & Runald's Band
+  OR Unlock: Leeching Seed
+  OR Unlock: Lepton Daisy
+  OR Unlock: Luminous Shot
+  OR Unlock: Noxious Thorn
+  OR Unlock: Old Guillotine
+  OR Unlock: Old War Stealthkit
+  OR Unlock: Prayer Beads
+  OR Unlock: Predatory Instincts
+  OR Unlock: Razorwire
+  OR Unlock: Red Whip
+  OR Unlock: Regenerating Scrap
+  OR Unlock: Rose Buckler
+  OR Unlock: Sale Star
+  OR Unlock: Shipping Request Form
+  OR Unlock: Shuriken
+  OR Unlock: Squid Polyp
+  OR Unlock: Ukulele
+  OR Unlock: Unstable Transmitter
+  OR Unlock: War Horn
+  OR Unlock: Wax Quail
+  OR Unlock: Will-o'-the-wisp
+
+=== Define: Legendary Unlocks ===
+# Every legendary item. 34 items.
+requires: Unlock: 57 Leaf Clover
+  OR Unlock: Aegis
+  OR Unlock: Alien Head
+  OR Unlock: Ben's Raincoat
+  OR Unlock: Bottled Chaos
+  OR Unlock: Brainstalks
+  OR Unlock: Brilliant Behemoth
+  OR Unlock: Ceremonial Dagger
+  OR Unlock: Dio's Best Friend
+  OR Unlock: Electric Boomerang
+  OR Unlock: Frost Relic
+  OR Unlock: Growth Nectar
+  OR Unlock: H3AD-5T v2
+  OR Unlock: Happiest Mask
+  OR Unlock: Hardlight Afterburner
+  OR Unlock: Interstellar Desk Plant
+  OR Unlock: Laser Scope
+  OR Unlock: N'kuhana's Opinion
+  OR Unlock: Networked Suffering
+  OR Unlock: Orphaned Core
+  OR Unlock: Pocket I.C.B.M.
+  OR Unlock: Rejuvenation Rack
+  OR Unlock: Resonance Disc
+  OR Unlock: Runic Lens
+  OR Unlock: Sentient Meat Hook
+  OR Unlock: Shattering Justice
+  OR Unlock: Sonorous Whispers
+  OR Unlock: Soulbound Catalyst
+  OR Unlock: Spare Drone Parts
+  OR Unlock: Substandard Duplicator
+  OR Unlock: Symbiotic Scorpion
+  OR Unlock: Unstable Tesla Coil
+  OR Unlock: Wake of Vultures
+  OR Unlock: War Bonds
+
+=== Define: Lunar Unlocks ===
+# Every lunar item. 17 items.
+requires: Unlock: Beads of Fealty
+  OR Unlock: Brittle Crown
+  OR Unlock: Corpsebloom
+  OR Unlock: Defiant Gouge
+  OR Unlock: Egocentrism
+  OR Unlock: Eulogy Zero
+  OR Unlock: Focused Convergence
+  OR Unlock: Gesture of the Drowned
+  OR Unlock: Light Flux Pauldron
+  OR Unlock: Longstanding Solitude
+  OR Unlock: Mercurial Rachis
+  OR Unlock: Neutronium Weight
+  OR Unlock: Purity
+  OR Unlock: Shaped Glass
+  OR Unlock: Stone Flux Pauldron
+  OR Unlock: Transcendence
+  OR Unlock: Visions of Heresy, Hooks of Heresy, Essence of Heresy & Strides of Heresy
+
+=== Define: Equipment Unlocks ===
+# Every equipment, lunar equipment included. 32 items.
+requires: Unlock: Blast Shower
+  OR Unlock: Deus Ex Machina
+  OR Unlock: Disposable Missile Launcher
+  OR Unlock: Eccentric Vase
+  OR Unlock: Effigy of Grief
+  OR Unlock: Executive Card
+  OR Unlock: Foreign Fruit
+  OR Unlock: Forgive Me Please
+  OR Unlock: Glowing Meteorite
+  OR Unlock: Gnarled Woodsprite
+  OR Unlock: Goobo Jr.
+  OR Unlock: Gorag's Opus
+  OR Unlock: Helfire Tincture
+  OR Unlock: Jade Elephant
+  OR Unlock: Milky Chrysalis
+  OR Unlock: Molotov (6-Pack)
+  OR Unlock: Ocular HUD
+  OR Unlock: Preon Accumulator
+  OR Unlock: Primordial Cube
+  OR Unlock: Radar Scanner
+  OR Unlock: Recycler
+  OR Unlock: Remote Caffeinator
+  OR Unlock: Royal Capacitor
+  OR Unlock: Sawmerang
+  OR Unlock: Seed of Life
+  OR Unlock: Spinel Tonic
+  OR Unlock: Super Massive Leech
+  OR Unlock: The Back-up
+  OR Unlock: The Crowdfunder
+  OR Unlock: Totem of Sacrifice
+  OR Unlock: Trophy Hunter's Tricorn
+  OR Unlock: Volcanic Egg
+
+=== Define: Healing Unlocks ===
+# Common, uncommon and legendary items the game tags Healing (first pass: the game's own tags). 17 items.
+requires: Unlock: Aegis
+  OR Unlock: Ben's Raincoat
+  OR Unlock: Bison Steak
+  OR Unlock: Bustling Fungus
+  OR Unlock: Cautious Slug
+  OR Unlock: Eclipse Lite
+  OR Unlock: Harvester's Scythe
+  OR Unlock: Infusion
+  OR Unlock: Interstellar Desk Plant
+  OR Unlock: Kinetic Dampener
+  OR Unlock: Leeching Seed
+  OR Unlock: Lepton Daisy
+  OR Unlock: Medkit
+  OR Unlock: Monster Tooth
+  OR Unlock: Power Elixir
+  OR Unlock: Rejuvenation Rack
+  OR Unlock: Topaz Brooch
+
+=== Define: Damage Unlocks ===
+# Common, uncommon and legendary items the game tags Damage. 52 items.
+requires: Unlock: Armor-Piercing Rounds
+  OR Unlock: AtG Missile Mk. 1
+  OR Unlock: Berzerker's Pauldron
+  OR Unlock: Bolstering Lantern
+  OR Unlock: Box of Dynamite
+  OR Unlock: Breaching Fin
+  OR Unlock: Brilliant Behemoth
+  OR Unlock: Bundle of Fireworks
+  OR Unlock: Ceremonial Dagger
+  OR Unlock: Chronic Expansion
+  OR Unlock: Crowbar
+  OR Unlock: Death Mark
+  OR Unlock: Delicate Watch
+  OR Unlock: Electric Boomerang
+  OR Unlock: Faraday Spur
+  OR Unlock: Focus Crystal
+  OR Unlock: Frost Relic
+  OR Unlock: Gasoline
+  OR Unlock: H3AD-5T v2
+  OR Unlock: Happiest Mask
+  OR Unlock: Hiker's Boots
+  OR Unlock: Ignition Tank
+  OR Unlock: Kjaro's Band & Runald's Band
+  OR Unlock: Laser Scope
+  OR Unlock: Lens-Maker's Glasses
+  OR Unlock: Luminous Shot
+  OR Unlock: Mocha
+  OR Unlock: N'kuhana's Opinion
+  OR Unlock: Networked Suffering
+  OR Unlock: Noxious Thorn
+  OR Unlock: Old Guillotine
+  OR Unlock: Orphaned Core
+  OR Unlock: Pocket I.C.B.M.
+  OR Unlock: Predatory Instincts
+  OR Unlock: Razorwire
+  OR Unlock: Resonance Disc
+  OR Unlock: Runic Lens
+  OR Unlock: Sentient Meat Hook
+  OR Unlock: Shattering Justice
+  OR Unlock: Shuriken
+  OR Unlock: Soldier's Syringe
+  OR Unlock: Spare Drone Parts
+  OR Unlock: Squid Polyp
+  OR Unlock: Sticky Bomb
+  OR Unlock: Symbiotic Scorpion
+  OR Unlock: Tri-Tip Dagger
+  OR Unlock: Ukulele
+  OR Unlock: Unstable Tesla Coil
+  OR Unlock: Wake of Vultures
+  OR Unlock: War Bonds
+  OR Unlock: War Horn
+  OR Unlock: Will-o'-the-wisp
+
+=== Define: Utility Unlocks ===
+# Common, uncommon and legendary items the game tags Utility. 51 items.
+requires: Unlock: 57 Leaf Clover
+  OR Unlock: Aegis
+  OR Unlock: Alien Head
+  OR Unlock: Backup Magazine
+  OR Unlock: Bandolier
+  OR Unlock: Ben's Raincoat
+  OR Unlock: Bottled Chaos
+  OR Unlock: Brainstalks
+  OR Unlock: Breaching Fin
+  OR Unlock: Chance Doll
+  OR Unlock: Chronobauble
+  OR Unlock: Collector's Compulsion
+  OR Unlock: Dio's Best Friend
+  OR Unlock: Elusive Antlers
+  OR Unlock: Energy Drink
+  OR Unlock: Fuel Cell
+  OR Unlock: Ghor's Tome
+  OR Unlock: Growth Nectar
+  OR Unlock: H3AD-5T v2
+  OR Unlock: Happiest Mask
+  OR Unlock: Hardlight Afterburner
+  OR Unlock: Hopoo Feather
+  OR Unlock: Hunter's Harpoon
+  OR Unlock: Infusion
+  OR Unlock: Kinetic Dampener
+  OR Unlock: Luminous Shot
+  OR Unlock: Mocha
+  OR Unlock: Oddly-shaped Opal
+  OR Unlock: Old War Stealthkit
+  OR Unlock: Paul's Goat Hoof
+  OR Unlock: Personal Shield Generator
+  OR Unlock: Prayer Beads
+  OR Unlock: Red Whip
+  OR Unlock: Regenerating Scrap
+  OR Unlock: Repulsion Armor Plate
+  OR Unlock: Roll of Pennies
+  OR Unlock: Rose Buckler
+  OR Unlock: Rusted Key
+  OR Unlock: Sale Star
+  OR Unlock: Shipping Request Form
+  OR Unlock: Sonorous Whispers
+  OR Unlock: Soulbound Catalyst
+  OR Unlock: Stun Grenade
+  OR Unlock: Substandard Duplicator
+  OR Unlock: Topaz Brooch
+  OR Unlock: Tougher Times
+  OR Unlock: Unstable Transmitter
+  OR Unlock: Wake of Vultures
+  OR Unlock: Warbanner
+  OR Unlock: Warped Echo
+  OR Unlock: Wax Quail
+
+=== Define: Attack Speed Items ===
+# Raise attack speed. 8 items.
+requires: Unlock: Berzerker's Pauldron
+  OR Unlock: Bolstering Lantern
+  OR Unlock: Gorag's Opus
+  OR Unlock: Mocha
+  OR Unlock: Predatory Instincts
+  OR Unlock: Soldier's Syringe
+  OR Unlock: War Horn
+  OR Unlock: Warbanner
+
+=== Define: Movement Speed Items ===
+# Raise movement speed. 9 items.
+requires: Unlock: Elusive Antlers
+  OR Unlock: Energy Drink
+  OR Unlock: Hunter's Harpoon
+  OR Unlock: Milky Chrysalis
+  OR Unlock: Mocha
+  OR Unlock: Old War Stealthkit
+  OR Unlock: Paul's Goat Hoof
+  OR Unlock: Red Whip
+  OR Unlock: Wax Quail
+
+=== Define: Crit Items ===
+# Give critical strike chance (survivors start at 1%). 6 items.
+requires: Unlock: Harvester's Scythe
+  OR Unlock: Hiker's Boots
+  OR Unlock: Laser Scope
+  OR Unlock: Lens-Maker's Glasses
+  OR Unlock: Ocular HUD
+  OR Unlock: Predatory Instincts
+
+=== Define: Debuff Items ===
+# Put a debuff on enemies (bleed, burn, slow, armor reduction, ...). 9 items.
+requires: Unlock: Chronobauble
+  OR Unlock: Death Mark
+  OR Unlock: Gasoline
+  OR Unlock: Kjaro's Band & Runald's Band
+  OR Unlock: Molotov (6-Pack)
+  OR Unlock: Noxious Thorn
+  OR Unlock: Shattering Justice
+  OR Unlock: Symbiotic Scorpion
+  OR Unlock: Tri-Tip Dagger
+
+=== Define: Shield Items ===
+# Give shields. 3 items.
+requires: Unlock: Kinetic Dampener
+  OR Unlock: Personal Shield Generator
+  OR Unlock: Transcendence
+
+=== Define: Barrier Items ===
+# Give barrier. 3 items.
+requires: Unlock: Aegis
+  OR Unlock: Eclipse Lite
+  OR Unlock: Topaz Brooch
+
+=== Define: Big Hit Items ===
+# Make single hits bigger (fast boss kills, huge one-shot damage). 10 items.
+requires: Unlock: Armor-Piercing Rounds
+  OR Unlock: Chronic Expansion
+  OR Unlock: Crowbar
+  OR Unlock: Delicate Watch
+  OR Unlock: Focus Crystal
+  OR Unlock: Laser Scope
+  OR Unlock: Lens-Maker's Glasses
+  OR Unlock: Luminous Shot
+  OR Unlock: Runic Lens
+  OR Unlock: Shaped Glass
+
+=== Define: Area Damage Items ===
+# Damage groups of enemies (multikills). 9 items.
+requires: Unlock: Brilliant Behemoth
+  OR Unlock: Ceremonial Dagger
+  OR Unlock: Frost Relic
+  OR Unlock: Gasoline
+  OR Unlock: Kjaro's Band & Runald's Band
+  OR Unlock: Resonance Disc
+  OR Unlock: Ukulele
+  OR Unlock: Unstable Tesla Coil
+  OR Unlock: Will-o'-the-wisp
+
+=== Define: Cooldown Items ===
+# Lower cooldowns or add skill charges. 7 items.
+requires: Unlock: Alien Head
+  OR Unlock: Backup Magazine
+  OR Unlock: Bandolier
+  OR Unlock: Brainstalks
+  OR Unlock: Hardlight Afterburner
+  OR Unlock: Light Flux Pauldron
+  OR Unlock: Purity
+
+=== Define: Jump and Flight Items ===
+# Extra jumps, higher jumps or flight. Earthbound Vessel is a guess from its game name (RechargeableJump). 5 items.
+requires: Unlock: Earthbound Vessel
+  OR Unlock: Hopoo Feather
+  OR Unlock: Milky Chrysalis
+  OR Unlock: Volcanic Egg
+  OR Unlock: Wax Quail
+
+=== Define: Max Health Items ===
+# Raise maximum health. 5 items.
+requires: Unlock: Bison Steak
+  OR Unlock: Growth Nectar
+  OR Unlock: Infusion
+  OR Unlock: Prayer Beads
+  OR Unlock: Stone Flux Pauldron
+
+=== Define: Burst Healing Items ===
+# Heal a lot at once. 5 items.
+requires: Unlock: Foreign Fruit
+  OR Unlock: Gnarled Woodsprite
+  OR Unlock: Medkit
+  OR Unlock: Power Elixir
+  OR Unlock: Rejuvenation Rack
+
+=== Define: Armor Items ===
+# Armor or damage reduction. 5 items.
+requires: Unlock: Jade Elephant
+  OR Unlock: Oddly-shaped Opal
+  OR Unlock: Repulsion Armor Plate
+  OR Unlock: Rose Buckler
+  OR Unlock: Tougher Times
+
+=== Define: Burn Items ===
+# Set enemies on fire, or make burns stronger. 5 items.
+requires: Unlock: Gasoline
+  OR Unlock: Helfire Tincture
+  OR Unlock: Ignition Tank
+  OR Unlock: Kjaro's Band & Runald's Band
+  OR Unlock: Molotov (6-Pack)
+
+=== Define: Revive Items ===
+# Bring you back after dying. 2 items.
+requires: Unlock: Dio's Best Friend
+  OR Unlock: Seed of Life
+
 === Define: Can Win ===
 # What a run needs to be winnable at all (endings and final boss kills use it). Interactables are free
 # without interactable shuffle. Hard: normal chests only, which interactable shuffle never locks.
+# Item randomization (user, 2026-12-21): at least 20 common, 15 uncommon and 5 legendary items unlocked,
+# with 10 each that the game tags Healing, Damage and Utility, at every level, so logic never asks for a
+# long, sluggish run. Without item randomization this part doesn't apply (the existing item unlocks
+# would otherwise count).
 requires: (Open Large Chest OR (Use Multishop Terminal (Common) AND Use Multishop Terminal (Uncommon))) AND Open Legendary Chest AND (Use Multishop Terminal (Equipment) OR Open Equipment Barrel)
-requires (hard): -
+  AND (Without Item Randomization OR (20 OF Common Unlocks AND 15 OF Uncommon Unlocks AND 5 OF Legendary Unlocks
+  AND 10 OF Healing Unlocks AND 10 OF Damage Unlocks AND 10 OF Utility Unlocks))
+requires (hard): Without Item Randomization OR (20 OF Common Unlocks AND 15 OF Uncommon Unlocks
+  AND 5 OF Legendary Unlocks AND 10 OF Healing Unlocks AND 10 OF Damage Unlocks AND 10 OF Utility Unlocks)
 tags: [run]
 
 === Define: Halcyon Seed ===
@@ -223,7 +678,8 @@ requires: Stage 3 AND Loop
 
 === Environment: A Moment, Whole ===
 # hidden realm / special
-requires: A Moment, Fractured AND Survivor: Mercenary
+# Beads of Fealty (a lunar item: lunar pods or the Bazaar). Without item randomization the item term means Survivor: Mercenary, who unlocks it in the game.
+requires: A Moment, Fractured AND Unlock: Beads of Fealty AND (Open Lunar Pod OR Bazaar Between Time)
 
 === Environment: Bazaar Between Time ===
 # hidden realm / special
@@ -382,7 +838,7 @@ requires: Loop
 requires: -
 
 === Experimenting ===
-requires: Open Equipment Barrel OR Use Multishop Terminal (Equipment)
+requires: (Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND 5 OF Equipment Unlocks
 
 === Flawless ===
 requires: -
@@ -395,7 +851,7 @@ tags: [grind]
 requires: -
 
 === Going Fast Recommended ===
-requires: -
+requires: Movement Speed Items
 tags: [long_run]
 
 === Her Concepts ===
@@ -407,7 +863,8 @@ requires: -
 tags: [grind, dying]
 
 === Keyed Up ===
-requires: -
+requires: Big Hit Items
+requires (hard): -
 
 === King of the Hill ===
 # hand-written logic
@@ -419,7 +876,8 @@ requires: -
 tags: [grind, dying]
 
 === Macho ===
-requires: -
+requires: Big Hit Items
+requires (hard): -
 
 === Mechanic ===
 requires: -
@@ -430,7 +888,8 @@ tags: [grind]
 requires: Open Lunar Pod OR Bazaar Between Time
 
 === Multikill! ===
-requires: -
+requires: Area Damage Items
+requires (hard): -
 
 === Naturopath ===
 # hand-written logic
@@ -455,14 +914,14 @@ requires: -
 tags: [online]
 
 === Rapidfire ===
-requires: -
+requires: Attack Speed Items
 
 === Slaughter ===
 requires: -
 tags: [grind]
 
 === The Basics ===
-requires: -
+requires: 10 OF Common Unlocks
 
 === The Calm ===
 # hand-written logic
@@ -511,6 +970,8 @@ requires: Soulbound Threshold
 
 === Clean Shot ===
 # needs Survivors of the Void
+requires: Big Hit Items
+requires (hard): -
 tags: [custom]
 
 === Dragged Below ===
@@ -543,7 +1004,8 @@ tags: [custom]
 === Order Up! ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Reformed Altar AND Unlock: Infusion
+# Item randomization: the Wok's recipe takes Cautious Slug, Bison Steak and Infusion.
+requires: Reformed Altar AND Unlock: Infusion AND Unlock: Cautious Slug AND Unlock: Bison Steak
 
 === Pause. ===
 # hand-written logic
@@ -565,7 +1027,8 @@ requires: Prime Meridian
 
 === Riot Shield ===
 # needs Hallowed Concepts
-requires: -
+requires: Armor Items
+requires (hard): -
 tags: [custom]
 
 === Standard Issue ===
@@ -622,17 +1085,20 @@ requires: Survivor: Acrid AND Skill: Acrid - Poison AND Any Acrid Poison Skill
 tags: [grind]
 
 === Artificer: Chunked! ===
-requires: Survivor: Artificer
+requires: Survivor: Artificer AND Big Hit Items
+requires (hard): Survivor: Artificer
 
 === Artificer: Massacre ===
-requires: Survivor: Artificer
+requires: Survivor: Artificer AND Area Damage Items
+requires (hard): Survivor: Artificer
 
 === Artificer: One Giant Leap ===
 # hand-written logic
 requires: Survivor: Artificer AND Commencement AND (Skill: Artificer - Ion Surge OR Unlock: Eccentric Vase)
 
 === Artificer: Orbital Bombardment ===
-requires: Survivor: Artificer
+requires: Survivor: Artificer AND Jump and Flight Items
+requires (hard): Survivor: Artificer
 
 === Bandit: B&E ===
 # hand-written logic
@@ -651,7 +1117,8 @@ requires: Survivor: CHEF AND Kill: Bighorn Bison AND Skill: CHEF - Glaze AND Ski
 === CHEF: It's Getting Hot In Here! ===
 # hand-written logic
 # needs Seekers of the Storm
-requires: Survivor: CHEF AND Kill: Mithrix AND Skill: CHEF - Sear
+requires: Survivor: CHEF AND Kill: Mithrix AND Skill: CHEF - Sear AND Burn Items AND Attack Speed Items
+requires (hard): Survivor: CHEF AND Kill: Mithrix AND Skill: CHEF - Sear
 
 === CHEF: You've Always Been Crazy ===
 # needs Seekers of the Storm
@@ -719,7 +1186,8 @@ requires: Survivor: Enforcer AND Kill: Stone Titan
 requires: Survivor: Enforcer AND (Skill: Enforcer - Steel Protection OR Skill: Enforcer - Surge Protection)
 
 === Engineer: 100% Calculated ===
-requires: Survivor: Engineer
+requires: Survivor: Engineer AND Big Hit Items
+requires (hard): Survivor: Engineer
 
 === Engineer: Better With Friends ===
 requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone OR Use Triple Drone Shop)
@@ -755,7 +1223,8 @@ requires: Survivor: Huntress AND Unlock: Crowbar AND Use 3D Printer
 === Huntress: Piercing Wind ===
 # hand-written logic
 # Since 1.5.1 any third-stage environment counts (the game reads the tier, so it follows stage-tier shuffle).
-requires: Survivor: Huntress AND Stage 3
+requires: Survivor: Huntress AND Stage 3 AND (Healing Unlocks OR Shield Items OR Barrier Items)
+requires (hard): Survivor: Huntress AND Stage 3
 
 === Huntress: Tomb Raider ===
 # hand-written logic
@@ -785,7 +1254,8 @@ requires: Survivor: MUL-T AND Kill: Beetle Queen
 requires: Survivor: MUL-T AND Loop AND Void Fields
 
 === Mercenary: Demon of the Skies ===
-requires: Survivor: Mercenary
+requires: Survivor: Mercenary AND (Jump and Flight Items OR Cooldown Items)
+requires (hard): Survivor: Mercenary
 
 === Mercenary: Ethereal ===
 # hand-written logic
@@ -793,7 +1263,8 @@ requires: Survivor: Mercenary
 tags: [online]
 
 === Mercenary: Flash of Blades ===
-requires: Survivor: Mercenary AND (Skill: Mercenary - Whirlwind OR Skill: Mercenary - Rising Thunder) AND (Skill: Mercenary - Blinding Assault OR Skill: Mercenary - Focused Assault) AND (Skill: Mercenary - Eviscerate OR Skill: Mercenary - Slicing Winds)
+requires: Survivor: Mercenary AND (Skill: Mercenary - Whirlwind OR Skill: Mercenary - Rising Thunder) AND (Skill: Mercenary - Blinding Assault OR Skill: Mercenary - Focused Assault) AND (Skill: Mercenary - Eviscerate OR Skill: Mercenary - Slicing Winds) AND Cooldown Items
+requires (hard): Survivor: Mercenary AND (Skill: Mercenary - Whirlwind OR Skill: Mercenary - Rising Thunder) AND (Skill: Mercenary - Blinding Assault OR Skill: Mercenary - Focused Assault) AND (Skill: Mercenary - Eviscerate OR Skill: Mercenary - Slicing Winds)
 
 === Operator: Not So Different ===
 # hand-written logic
@@ -821,16 +1292,17 @@ requires: Survivor: REX
 requires: Survivor: REX AND Abandoned Aqueduct AND (Skill: REX - DIRECTIVE: Disperse OR Skill: REX - Bramble Volley)
 
 === REX: Full of Life ===
-requires: Survivor: REX
+requires: Survivor: REX AND Max Health Items
+requires (hard): Survivor: REX
 tags: [long_run]
 
 === REX: Invasive Growth ===
 # hand-written logic
-requires: Survivor: REX AND Any Ending AND (Bazaar Between Time OR Open Lunar Pod)
+requires: Survivor: REX AND Any Ending AND (Bazaar Between Time OR Open Lunar Pod) AND 5 OF Lunar Unlocks
 
 === Railgunner: Annihilator ===
 # needs Survivors of the Void
-requires: Survivor: Railgunner
+requires: Survivor: Railgunner AND Big Hit Items
 tags: [long_run]
 
 === Railgunner: Marksman ===
@@ -851,7 +1323,8 @@ requires: Survivor: Seeker AND Skill: Seeker - Meditate
 
 === Seeker: Scorched Earth ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker AND Skill: Seeker - Sojourn
+requires: Survivor: Seeker AND Skill: Seeker - Sojourn AND Big Hit Items
+requires (hard): Survivor: Seeker AND Skill: Seeker - Sojourn
 
 
 ####################################################################################################
@@ -1242,7 +1715,7 @@ requires: Survivor: Artificer
 tags: [custom]
 
 === Artificer: Overcharged ===
-requires: Survivor: Artificer
+requires: Survivor: Artificer AND Shield Items
 tags: [custom]
 
 === Bandit: Backstabber ===
@@ -1281,7 +1754,8 @@ requires: Survivor: Captain
 tags: [custom]
 
 === Captain: Medic! ===
-requires: Survivor: Captain
+requires: Survivor: Captain AND (Burst Healing Items OR Skill: Captain - Beacon: Healing)
+requires (hard): Survivor: Captain
 tags: [custom]
 
 === Captain: Shock Therapy ===
@@ -1301,7 +1775,8 @@ requires: Survivor: Commando
 tags: [custom]
 
 === Commando: Suppression ===
-requires: Survivor: Commando
+# Commando's own skills apply no debuffs.
+requires: Survivor: Commando AND 3 OF Debuff Items
 tags: [custom]
 
 === Drifter: Repo Man ===
@@ -1336,7 +1811,8 @@ tags: [custom]
 
 === Enforcer: Tank ===
 # needs Hallowed Concepts
-requires: Survivor: Enforcer
+requires: Survivor: Enforcer AND (Max Health Items OR Armor Items)
+requires (hard): Survivor: Enforcer
 tags: [custom]
 
 === Engineer: Fortress ===
@@ -1383,15 +1859,17 @@ requires: Survivor: Huntress
 tags: [custom]
 
 === Huntress: Ricochet ===
-requires: Survivor: Huntress
+requires: Survivor: Huntress AND Crit Items
 tags: [custom]
 
 === Loader: Boxing Match ===
-requires: Survivor: Loader AND Kill: Parent
+requires: Survivor: Loader AND Kill: Parent AND Big Hit Items
+requires (hard): Survivor: Loader AND Kill: Parent
 tags: [custom]
 
 === Loader: Iron Will ===
-requires: Survivor: Loader
+requires: Survivor: Loader AND Barrier Items
+requires (hard): Survivor: Loader
 tags: [custom]
 
 === Loader: Short Circuit ===
@@ -1403,11 +1881,11 @@ requires: Survivor: MUL-T AND (Open Equipment Barrel OR Use Multishop Terminal (
 tags: [custom]
 
 === MUL-T: Freight Train ===
-requires: Survivor: MUL-T
+requires: Survivor: MUL-T AND Unlock: Rose Buckler
 tags: [custom, luck]
 
 === MUL-T: Nail Storm ===
-requires: Survivor: MUL-T
+requires: Survivor: MUL-T AND Attack Speed Items
 tags: [custom]
 
 === MUL-T: Pinned ===
@@ -1415,7 +1893,7 @@ requires: Survivor: MUL-T AND Kill: Brass Contraption
 tags: [custom]
 
 === MUL-T: Toolbox ===
-requires: Survivor: MUL-T AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment))
+requires: Survivor: MUL-T AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND 4 OF Equipment Unlocks
 tags: [custom]
 
 === Mercenary: Dash Strike ===
@@ -1460,7 +1938,8 @@ requires: Survivor: REX AND (Repair Healing Drone OR Use Triple Drone Shop)
 tags: [custom]
 
 === REX: Photosynthesis ===
-requires: Survivor: REX
+requires: Survivor: REX AND Healing Unlocks
+requires (hard): Survivor: REX
 tags: [custom]
 
 === REX: Recurse ===
@@ -1490,7 +1969,7 @@ tags: [custom]
 === Seeker: Enlightenment ===
 # needs Seekers of the Storm
 # Since 1.5.1 Palm Blast also fills Tranquility and grants Saving Grace, like Meditate.
-requires: Survivor: Seeker AND (Use Shrine of Shaping OR Skill: Seeker - Meditate OR Skill: Seeker - Palm Blast)
+requires: Survivor: Seeker AND (Use Shrine of Shaping OR Skill: Seeker - Meditate OR Skill: Seeker - Palm Blast OR Revive Items)
 tags: [custom, luck]
 
 === Seeker: The Mission ===

@@ -20,6 +20,7 @@ logic difficulty (compile_difficulties). Nodes are JSON lists:
     ["tier", a, b, n]                n, counting only spawn places / environments of seed tier a..b
     ["place", scene, min_stage, requires, unless]   a spawn place (DLC codes)
     ["void_camp"]                    a Void Seed camp
+    ["option", name, value]          the seed's option name is value (Without Item Randomization)
     ["run", n]                       n, over the whole run (a group tagged "run"; only the in-game tracker
                                      tells it apart: it isn't looked for on the stage you're on)
 """
@@ -29,7 +30,8 @@ import re
 DIFFICULTIES = ["normal", "hard"]
 
 SPECIAL_REQUIREMENTS = {"-": ["true"], "Loop": ["loop"], "Any Ending": ["any_ending"],
-                        "Any Accepted Ending": ["accepted_ending"], "Void Seed camp": ["void_camp"]}
+                        "Any Accepted Ending": ["accepted_ending"], "Void Seed camp": ["void_camp"],
+                        "Without Item Randomization": ["option", "item_randomization", False]}
 
 
 class LogicError(Exception):
@@ -245,6 +247,7 @@ def dlc_code(display, vocabulary, context):
 def blocks(text):
     """(name, line number, requires text, [spawn entries], tags) per block."""
     current = None
+    last = None  # the requires line being read: ("requires", None) or ("requires_at", level)
     for number, raw in enumerate(text.splitlines(), 1):
         line = raw.rstrip()
         m = re.match(r"^=== (.*) ===$", line)
@@ -253,17 +256,30 @@ def blocks(text):
                 yield current
             current = {"name": m.group(1), "line": number, "requires": None, "requires_at": {}, "spawns": None,
                        "tags": None}
+            last = None
             continue
         stripped = line.strip()
         if current is None or not stripped or stripped.startswith("#"):
             continue
         level = re.match(r"^requires \((\w+)\):", stripped)
+        if re.match(r"^(OR|AND) ", stripped) and raw[:1].isspace():
+            # An indented line starting with OR / AND continues the requires line above it.
+            if last is None:
+                raise LogicError(f"line {number}: a continued line needs a requires line above it")
+            if last[0] == "requires":
+                current["requires"] += " " + stripped
+            else:
+                current["requires_at"][last[1]] += " " + stripped
+            continue
+        last = None
         if stripped.startswith("requires:"):
             current["requires"] = stripped[len("requires:"):].strip()
+            last = ("requires", None)
         elif level:
             if level.group(1) not in DIFFICULTIES[1:]:
                 raise LogicError(f"line {number}: unknown logic difficulty {level.group(1)!r} (one of {DIFFICULTIES[1:]})")
             current["requires_at"][level.group(1)] = stripped[level.end():].strip()
+            last = ("requires_at", level.group(1))
         elif stripped.startswith("spawns:"):
             current["spawns"] = []
         elif stripped.startswith("- "):

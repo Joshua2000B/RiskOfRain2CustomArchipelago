@@ -422,10 +422,10 @@ class RoR2ChallengesWorld(World):
         # items must fit in the remaining locations. Move the least important to the starting inventory.
         excluded = sum(1 for l in self.included_locations if "grind" in l["tags"])             if self.options.grind_challenges == self.options.grind_challenges.option_no_progression else 0
         capacity = location_count - excluded
-        # Too few locations: the starting item pool grows first (random items of any kind).
+        # Too few locations: the starting item pool grows first (random items of any kind; holding
+        # more never breaks logic, so items logic counts may move too).
         if self.item_randomization and len(pool) > capacity and not self.ut:
-            extra = [name for kind in ("item", "equipment") for name in optional[kind]
-                     if name not in self.progression_items]
+            extra = [name for kind in ("item", "equipment") for name in optional[kind]]
             self.random.shuffle(extra)
             extra = extra[:len(pool) - capacity]
             for name in extra:
@@ -480,8 +480,10 @@ class RoR2ChallengesWorld(World):
             return [name for name in self.ut.get("starting_items", []) if name in candidates]
         chosen = []
         void_pairs = "DLC1" in self.enabled_expansions
+        minimums = self.options.starting_item_pool
         for category in STARTING_POOL_KEYS:
-            count = self.options.starting_item_pool.value.get(category, 0)
+            # A kind left out of the option keeps its default; every kind starts with at least one.
+            count = max(1, minimums.value.get(category, minimums.default[category]))
             names = sorted(name for name in candidates if ITEMS_BY_NAME[name]["pool"]["category"] == category)
             if count <= 0 or not names:
                 continue

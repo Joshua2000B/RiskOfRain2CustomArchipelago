@@ -427,10 +427,14 @@ numbers: [item randomization](design/item-randomization.md).
 - [x] Logic review (2026-12-21): [which checks need items](design/item-logic-review.md).
       25 challenges definitely need items and 25 likely do; 85 need a strong build; 149 don't.
       A Moment, Whole needs Beads of Fealty.
-- [ ] Logic changes from the review (to decide with the user):
-      - Beads of Fealty;
-      - counts the starting pool doesn't cover (5 equipment, 4 equipment, 5 lunar);
-      - item-kind groups such as attack speed or movement speed.
+- [x] Logic changes (2026-12-21, catalog `m14-2`; details in the review):
+      - item groups by kind, tier and game tag;
+      - wins need 20/15/5 common/uncommon/legendary items and 10 healing, damage and utility items;
+      - the definitely-affected checks ask for their items, the likely-affected ones too, but only
+        at the normal level;
+      - Beads of Fealty is its own item for A Moment, Whole;
+      - the starting pool has at least 1 of each kind.
+- [ ] The user reviews the item groups in `data/logic.txt`.
 - [ ] Playtest: printers, the Bazaar, Void Fields and Eulogy Zero with a locked pool; check whether
       the hexes, which are negative, should be filler or traps.
 
@@ -438,6 +442,8 @@ numbers: [item randomization](design/item-randomization.md).
 
 - [ ] Game-info and setup docs for the apworld (`docs/en_<Game>.md`, `setup_en.md`): drafts exist,
       finish them for the release.
+- [ ] YAML template notes: with item randomization, hard logic asks for no items for the "likely
+      affected" checks ([logic review](design/item-logic-review.md)).
 - [ ] Playtest balance: defaults, presets, logic difficulty levels.
 - [ ] Thunderstore package. `.apworld` release on GitHub.
 

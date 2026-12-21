@@ -326,12 +326,13 @@ class ItemRandomization(Toggle):
 class StartingItemPool(OptionCounter):
     """
     With Item Randomization: the fewest items of each kind you start with (more if the seed has too
-    few locations). With Survivors of the Void, the commons, uncommons and legendaries each include
-    one item that comes with its void item. Hallowed, hex and page items need Hallowed Concepts.
+    few locations), at least 1 of each. With Survivors of the Void, the commons, uncommons and
+    legendaries each include one item that comes with its void item. Hallowed, hex and page items
+    need Hallowed Concepts.
     """
     display_name = "Starting Item Pool"
     valid_keys = STARTING_POOL_KEYS
-    min = 0
+    min = 1
     max = 100
     default = {"common": 12, "uncommon": 8, "legendary": 3, "lunar": 3, "hallowed": 2, "hex": 1, "page": 1,
                "equipment": 2, "lunar_equipment": 1}

@@ -62,6 +62,8 @@ Option `starting_item_pool`, the smallest count of each kind:
 | Lunar equipment | 1 |
 | **Total** | **33** (29 in the base game) |
 
+Every kind has a minimum of 1, so no tier is ever empty (user, 2026-12-21).
+
 - **Void pairs:** with Survivors of the Void, the common, uncommon and legendary picks each include
   one item that comes with its void item.
 - **Room:** if the seed has too few locations, the pool grows. Random items of any kind move to the
@@ -111,8 +113,8 @@ all DLCs would have 11.
 
 ## Open
 
-- **Logic:** reviewed in [which checks need items](item-logic-review.md) (2026-12-21). The logic
-  changes are to decide.
+- **Logic:** reviewed in [which checks need items](item-logic-review.md) (2026-12-21), and the
+  changes are in (catalog `m14-2`). The user still reviews the item groups.
 - Hex items are negative. They are useful-class items like the rest; it may be better to mark them
   filler or traps.
 - Not checked in a real playthrough yet: printers, the Bazaar, Void Fields, Eulogy Zero.
