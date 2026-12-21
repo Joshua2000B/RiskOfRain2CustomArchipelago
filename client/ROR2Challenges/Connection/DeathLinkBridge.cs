@@ -29,6 +29,9 @@ namespace ROR2Challenges.Connection
             ("The planet claimed {1}, and you with them.", "The planet claimed {1}, and {0} with them."),
             ("You felt {1}'s last breath, then your own.", "{0} felt {1}'s last breath, then their own."),
             ("{1} died, and the multiworld demanded company.", "{1} died, and the multiworld demanded {0}'s company."),
+            ("{1} is so bad at their game that you died too.", "{1} is so bad at their game that {0} died too."),
+            ("That was not {1}'s fault, it was yours.", "That was not {1}'s fault, it was {0}'s."),
+            ("{1} hates you, specifically.", "{1} hates {0}, specifically."),
         };
 
         private static readonly Random Rng = new Random();
