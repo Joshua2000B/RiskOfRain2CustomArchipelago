@@ -102,6 +102,23 @@ namespace ROR2Challenges.Stages
             return true;
         }
 
+        /// <summary>
+        /// Stages cleared on arriving at target from the stage you're on (Lunar Seer counts): leaving a
+        /// normal stage counts unless the rule above holds it; leaving a hidden realm (the Bazaar) never does.
+        /// </summary>
+        internal static int ClearsOnArrival(SceneDef target)
+        {
+            var run = Run.instance;
+            if (!run) return 0;
+            var count = run.stageClearCount;
+            var current = SceneCatalog.GetSceneDefForCurrentScene();
+            if (!current || current.preventStageAdvanceCounter) return count;
+            if (current.sceneType != SceneType.Stage && current.sceneType != SceneType.UntimedStage) return count;
+            if (current.stageOrder == 5 || !IsPathStage(target) || !ProfileGuard.IsActive) return count + 1;
+            var loopStart = NetworkServer.active ? _loopStart : run.NetworkstageClearCountAtLoopStart;
+            return count + 1 <= loopStart + StageTierGate.TierOf(target) - 1 ? count + 1 : count;
+        }
+
         private static bool IsPathStage(SceneDef scene)
         {
             if (!scene) return false;

@@ -33,6 +33,10 @@ namespace ROR2Challenges.Tracker
             public string Body;         // the survivor's body ("EngiBody"), or null
             public string Environment;  // the environment's base scene ("lakes" on Viscous Falls), or null
             public int StagesCleared;
+
+            /// <summary>No stage in particular (character select): env / place count where logic can
+            /// reach them, as in reach mode; survivor still means the one asked about.</summary>
+            public bool AnyEnvironment;
         }
 
         internal readonly Dictionary<string, Node> Locations = new Dictionary<string, Node>();
@@ -171,8 +175,9 @@ namespace ROR2Challenges.Tracker
                 case "or": return node.Children.Any(Here);
                 case "item": return _moment.Items.Contains(node.Number);
                 case "survivor": return _moment.Body == node.Text;
-                case "env": return _moment.Environment == node.Text;
-                case "place": return _moment.Environment == node.Text && _moment.StagesCleared >= node.Number;
+                case "env": return _moment.AnyEnvironment ? Reach(node) : _moment.Environment == node.Text;
+                case "place":
+                    return _moment.AnyEnvironment ? Reach(node) : _moment.Environment == node.Text && _moment.StagesCleared >= node.Number;
                 case "loc": return Cached(node.Text, _hereCache, () => Here(Block(node.Text)));
                 default: return Reach(node); // stage, loop, ending, count: over the whole run
             }

@@ -296,6 +296,25 @@ means non-host players would also need to be on profiles named `Archipelago`.
   Refreshed every second while open; the mouse wheel scrolls, and the panel keeps its place between
   openings. `ap_tracker` prints the list, and
   `ap_tracker pin` keeps the panel open (unattended tests). Seeds from before the tracker say so.
+- **Check counts for choosing what to play** (`Tracker/CheckCounts`, 2026-12-21), the tracker's
+  logic asked about a survivor or a stage instead of the moment:
+  - **Character select** (`UI/SurvivorChecksTab`): an "Archipelago" tab after Overview, Skills and
+    Loadout (a copy of the Overview tab's button and page; its text is ours) lists the checks you
+    can do this run **as that survivor**, with descriptions and progress. Those are the ones that
+    hold as that survivor but not as no survivor in particular (wins, survivor challenges, ...),
+    with environments and spawn places counted wherever logic can reach them (`Moment.AnyEnvironment`).
+    It ends with how many checks any survivor could do. Each playable survivor's icon gets a badge
+    with its count.
+  - **Lunar Seers** (`UI/SeerLabels`): above every seer's portal (the Bazaar's and the teleporter
+    seers), the number of checks on the stage it points to and that stage's name: the tracker's
+    "This stage" list there, as the survivor you're playing, with the stages cleared you'd arrive
+    with (`StageCounter.ClearsOnArrival`: leaving a normal stage counts unless the counter would
+    hold it; leaving the Bazaar never does), plus the stage's visit check if it's still open. The
+    label is a copy of the game's price hologram (`Prefabs/CostHologramContent`, the gold over a
+    chest), so it has its font and outline, a little bigger, and always shown.
+
+  Both refresh every second and recompute only when items arrive or checks are done. `ap_checks`
+  prints the per-survivor counts and each seer's list; `ap_checks <survivor>` prints the tab.
 - **Goal objectives** (`UI/GoalObjectives`, M12): each enabled goal part is a line in the HUD's
   objective panel (`ObjectivePanelController.collectObjectiveSources`, one source object per part,
   progress from `ApConnection.GoalProgress` every half second), kept below the game's own

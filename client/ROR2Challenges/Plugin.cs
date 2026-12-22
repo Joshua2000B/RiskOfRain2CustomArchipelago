@@ -81,6 +81,8 @@ namespace ROR2Challenges
             UI.ApPopups.Install();
             UI.GoalObjectives.Install();
             UI.TrackerPanel.Install();
+            UI.SurvivorChecksTab.Install();
+            UI.SeerLabels.Install();
             UI.ConnectPanel.Install();
             DeathLinkBridge.Install();
             ApConnection.AllowNonBlankProfile = () => _allowNonBlankProfile.Value;

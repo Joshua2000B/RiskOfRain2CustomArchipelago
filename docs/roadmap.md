@@ -327,6 +327,12 @@ as sub-milestones like M10.
       received). New `run` group tag (Can Win, Halcyon Seed): looked for over the run, not on the
       stage. Universal Tracker stays for "what's in logic"; it can't show requirements, since
       Archipelago locations have no description. Needs a new seed.
+- [x] **Check counts for choosing what to play** (2026-12-21, user's idea instead of explicit
+      hints): an "Archipelago" tab on the character select screen lists the checks you can do this
+      run as that survivor, and each playable survivor's icon shows its count; above every Lunar
+      Seer, how many checks wait on the stage it points to (styled like the price over a chest).
+      Same logic as the TAB tracker. Checked in game in unattended runs; clicking the tab is for
+      the user to try.
 - [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and
       mark challenges that aren't in the seed.
 - [x] **Connect panel** (2026-10-29): on the title screen (bottom right) with an Archipelago

@@ -41,6 +41,16 @@ namespace ROR2Challenges.UI
         private static float _nextRefresh;
         private static bool _shown;
 
+        /// <summary>The seed's tracker logic (null before connecting, or for seeds from before the tracker).</summary>
+        internal static TrackerLogic Logic => ApConnection.IsConnected ? _logic : null;
+
+        /// <summary>Whether this seed is too old for the tracker (connected, but no tracker logic).</summary>
+        internal static bool OldSeed => _configured && _logic == null;
+
+        /// <summary>The environment's base scene ("lakes" for Viscous Falls).</summary>
+        internal static string BaseScene(string scene) =>
+            scene != null && _environmentScenes.TryGetValue(scene, out var env) ? env : scene;
+
         /// <summary>Dev: keep the panel open without holding TAB (screenshots in unattended tests).</summary>
         internal static bool Pinned;
 
@@ -111,12 +121,10 @@ namespace ROR2Challenges.UI
             {
                 Items = ApConnection.ReceivedItemIds(),
                 Body = body,
-                Environment = scene ? (_environmentScenes.TryGetValue(scene.cachedName, out var env) ? env : scene.cachedName) : null,
+                Environment = scene ? BaseScene(scene.cachedName) : null,
                 StagesCleared = Run.instance ? Run.instance.stageClearCount : 0,
             };
-            var done = ApConnection.CheckedLocationIds();
-            var open = ApConnection.LocationIds.Where(p => !p.Key.StartsWith("visit:") && !done.Contains(p.Value)).Select(p => p.Key);
-            var achievable = _logic.Achievable(moment, open);
+            var achievable = _logic.Achievable(moment, CheckCounts.OpenKeys());
 
             var stage = achievable.Where(_logic.StageBound).ToList();
             var run = achievable.Where(key => !_logic.StageBound(key)).ToList();
@@ -126,7 +134,7 @@ namespace ROR2Challenges.UI
             return text.ToString();
         }
 
-        private static void Section(StringBuilder text, string title, string detail, List<string> keys)
+        internal static void Section(StringBuilder text, string title, string detail, List<string> keys)
         {
             text.Append($"\n<b>{title}</b>");
             if (!string.IsNullOrEmpty(detail)) text.Append($"  <color=#a0a0a0>{detail}</color>");
@@ -158,7 +166,7 @@ namespace ROR2Challenges.UI
             return 0;
         }
 
-        private static string Name(string key)
+        internal static string Name(string key)
         {
             if (!ApConnection.LocationIds.TryGetValue(key, out var id)) return key;
             if (!Names.TryGetValue(id, out var name))
@@ -170,7 +178,7 @@ namespace ROR2Challenges.UI
             return name;
         }
 
-        private static string SurvivorName(string bodyName)
+        internal static string SurvivorName(string bodyName)
         {
             var survivor = SurvivorCatalog.GetSurvivorDef(SurvivorCatalog.GetSurvivorIndexFromBodyIndex(BodyCatalog.FindBodyIndex(bodyName)));
             return survivor ? Language.GetString(survivor.displayNameToken) : bodyName;

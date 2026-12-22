@@ -249,6 +249,92 @@ namespace ROR2Challenges.Dev
                 : $"[AP] {args.GetArgString(0)} was already unlocked (or there is no seed).");
         }
 
+        [ConCommand(commandName = "ap_checks", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges: check counts per survivor (as on the character select screen) and per Lunar Seer in this stage. ap_checks <survivor> lists that survivor's.")]
+        private static void CCChecks(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (UI.TrackerPanel.Logic == null)
+            {
+                Debug.Log("[AP] No tracker logic: connect first (seeds from before the tracker have none).");
+                return;
+            }
+            if (args.Count > 0)
+            {
+                var name = string.Join(" ", Enumerable.Range(0, args.Count).Select(args.GetArgString));
+                var survivor = SurvivorCatalog.orderedSurvivorDefs.FirstOrDefault(s => s && (s.cachedName == name
+                    || string.Equals(Language.GetString(s.displayNameToken), name, System.StringComparison.OrdinalIgnoreCase)));
+                Debug.Log(survivor
+                    ? "[AP] " + System.Text.RegularExpressions.Regex.Replace(UI.SurvivorChecksTab.Render(survivor), "<[^>]+>", "")
+                    : "[AP] No survivor named " + name);
+                return;
+            }
+            Debug.Log("[AP] Checks per survivor (this run, with the items you have):\n" + string.Join("\n", UI.SurvivorChecksTab.DescribeSurvivors()));
+            var seers = UI.SeerLabels.Describe().Where(s => s.scene).ToList();
+            if (seers.Count > 0)
+                Debug.Log("[AP] Lunar Seers:\n" + string.Join("\n", seers.Select(s =>
+                    $"  {Language.GetString(s.scene.nameToken)} ({s.scene.cachedName}, {Stages.StageCounter.ClearsOnArrival(s.scene)} cleared on arrival): " +
+                    $"{s.keys?.Count ?? 0}: {string.Join(", ", (s.keys ?? new System.Collections.Generic.List<string>()).Select(UI.TrackerPanel.Name))}\n" +
+                    $"    {UI.SeerLabels.DescribeLabel(s.seer)}")));
+        }
+
+        [ConCommand(commandName = "ap_dev_seerview", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): move your survivor in front of a Lunar Seer, so the camera sees its label (screenshots in unattended tests). ap_dev_seerview [n]")]
+        private static void CCDevSeerView(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            var body = Challenges.CustomChallenges.LocalMaster ? Challenges.CustomChallenges.LocalMaster.GetBody() : null;
+            var rig = CameraRigController.readOnlyInstancesList.FirstOrDefault(r => r && r.sceneCam);
+            var seers = Object.FindObjectsOfType<SeerStationController>().Where(s => s && s.isActiveAndEnabled).ToList();
+            var n = args.Count > 0 ? args.GetArgInt(0) : 0;
+            if (!body || !rig || n >= seers.Count)
+            {
+                Debug.Log($"[AP] ap_dev_seerview: body {(bool)body}, camera {(bool)rig}, {seers.Count} seer(s).");
+                return;
+            }
+            // A spot 11 m out with a clear view of the seer's top, then the camera turned to it.
+            var seer = seers[n].transform.position;
+            var look = seer + Vector3.up * 5f;
+            var target = seer + Vector3.up * 1f;
+            for (var i = 0; i < 16; i++)
+            {
+                var direction = Quaternion.Euler(0f, i * 22.5f, 0f) * Vector3.forward;
+                var candidate = seer + direction * 11f + Vector3.up * 1.5f;
+                if (Physics.Linecast(look, candidate + Vector3.up * 1.5f, LayerIndex.world.mask)) continue;
+                if (!Physics.Raycast(candidate, Vector3.down, 4f, LayerIndex.world.mask)) continue; // needs ground
+                target = candidate;
+                break;
+            }
+            TeleportHelper.TeleportBody(body, target, false);
+            var contextField = typeof(CameraRigController).GetField("cameraModeContext",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            if (contextField != null && rig.cameraMode != null)
+            {
+                var context = (RoR2.CameraModes.CameraModeBase.CameraModeContext)contextField.GetValue(rig);
+                var state = rig.currentCameraState;
+                state.rotation = Quaternion.LookRotation(look - (target + Vector3.up * 1.5f));
+                rig.cameraMode.MatchState(in context, in state);
+            }
+            Debug.Log($"[AP] Moved to {target} in front of seer {n} of {seers.Count}.");
+        }
+
+        [ConCommand(commandName = "ap_dev_ui", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): write the character select hierarchy to BepInEx/config/ROR2Challenges/screenshots/ui.txt; ap_dev_ui tab opens the Archipelago tab.")]
+        private static void CCDevUi(ConCommandArgs args)
+        {
+            if (args.Count > 0 && args.GetArgString(0) == "tab")
+            {
+                Debug.Log($"[AP] Archipelago tab opened: {UI.SurvivorChecksTab.DevShowTab()}");
+                return;
+            }
+            var dir = System.IO.Path.Combine(BepInEx.Paths.ConfigPath, "ROR2Challenges", "screenshots");
+            System.IO.Directory.CreateDirectory(dir);
+            var path = System.IO.Path.Combine(dir, "ui.txt");
+            var lines = UI.SurvivorChecksTab.DumpHierarchy(args.Count > 0 ? args.GetArgInt(0) : 12).ToList();
+            System.IO.File.WriteAllLines(path, lines);
+            Debug.Log($"[AP] {lines.Count} lines written to {path}");
+        }
+
         [ConCommand(commandName = "ap_dev_screenshot", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): save a screenshot to BepInEx/config/ROR2Challenges/screenshots (for automated tests).")]
         private static void CCDevScreenshot(ConCommandArgs args)

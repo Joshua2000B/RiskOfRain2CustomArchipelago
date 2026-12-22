@@ -83,6 +83,10 @@ namespace ROR2Challenges.Connection
         internal static HashSet<long> ReceivedItemIds() =>
             IsConnected ? new HashSet<long>(_session.Items.AllItemsReceived.Select(item => item.ItemId)) : new HashSet<long>();
 
+        /// <summary>The visit location for arriving at a scene ("visit:...", per variant with split variants), or null.</summary>
+        internal static string VisitKey(string scene) =>
+            scene != null && _visitLocations.TryGetValue(scene, out var key) && _locationIds.ContainsKey(key) ? key : null;
+
         /// <summary>A location's name in the multiworld, or null.</summary>
         internal static string LocationName(long id) => IsConnected ? _session.Locations.GetLocationNameFromId(id, GameName) : null;
 
