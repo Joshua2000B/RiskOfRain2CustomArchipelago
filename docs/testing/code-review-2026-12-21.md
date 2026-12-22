@@ -2,8 +2,9 @@
 
 A full read-through of the apworld, the build tools and the client before using the mod in real
 playthroughs, looking for incidental bugs and logic errors. Catalog `m14-6`. After the fixes: 316
-apworld tests pass and 20 fuzz seeds generate; the client builds. The client fixes were not run in
-game.
+apworld tests pass and 20 fuzz seeds generate; the client builds. An automated run in game
+afterwards (teleporter seers seed) showed the Archipelago tab, all four seer labels and the item
+pool filter still working.
 
 ## Fixed
 
