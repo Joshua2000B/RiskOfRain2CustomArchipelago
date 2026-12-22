@@ -292,7 +292,7 @@ becomes the source of truth for logic.
       Shrine, like Reformed Altar's (`Reformed Altar OR (Stage 2 AND Halcyon Shrine)`), and Prime
       Meridian is also reached from any stage 3 with one (`Treeborn Colony OR (Stage 3 AND Halcyon
       Shrine)`).
-- [ ] Clear the remaining `verify` and `experimental` tags (user, in progress since 2026-10-27):
+- [x] Clear the remaining `verify` and `experimental` tags (user, done 2026-10-27):
       the custom challenges, the kill checks, the DLC paths.
 
 ## M12: Archipelago interactions
