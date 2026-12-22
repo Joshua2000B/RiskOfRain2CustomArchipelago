@@ -45,6 +45,9 @@ class Logic:
         self.logic = {section: {**entries, **changes.get(section, {})} for section, entries in catalog["logic"].items()}
         self.items = {item["name"]: item for item in catalog["items"]}
         self.locations = {location["key"]: location for location in catalog["locations"]}
+        # Interactable item -> its "Use" location (the item is in the pool only when that location is).
+        self.use_locations = {data["item"]: f"use:{kind}" for kind, data in catalog["interactables"].items()
+                              if data.get("item") and f"use:{kind}" in self.locations}
         self.env_scenes: set[str] = set()  # environments of this seed (set by the world)
         self._possible: dict[str, bool] = {}
         self._rules: dict[tuple[str, int | None, int | None], Rule] = {}
@@ -106,7 +109,11 @@ class Logic:
         if kind == "count":
             return sum(self.possible(child, envs) for child in node[2:]) >= node[1]
         if kind == "item":
-            return self.item_exists(node[1])
+            if not self.item_exists(node[1]):
+                return False
+            # With interactable shuffle, an Interactable item exists only if its "Use" check is in the seed.
+            use = self.use_locations.get(node[1]) if self.world.interactable_shuffle else None
+            return use is None or self.location_possible(use)
         if kind == "survivor":
             return node[1] in self.world.survivors
         if kind == "env":
@@ -133,6 +140,8 @@ class Logic:
         if key not in self._possible:
             location = self.locations[key]
             block = self.logic["locations"][key]
+            # A "Use" block needs its own Interactable item: assume possible while it is worked out.
+            self._possible[key] = True
             self._possible[key] = self.world.expansions_enabled(location["expansions"]) \
                 and self.possible(block["requires"]) \
                 and (block["spawns"] is None or any(self.possible(s) for s in block["spawns"]))

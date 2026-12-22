@@ -446,6 +446,9 @@ numbers: [item randomization](design/item-randomization.md).
 
 ## M13: Polish and release
 
+- [x] Code review before real playthroughs (2026-12-21, catalog `m14-6`): 8 fixes, among them the
+      loop-only variant visits now needing a loop; the list and what was left alone are in
+      [the review](testing/code-review-2026-12-21.md).
 - [ ] Game-info and setup docs for the apworld (`docs/en_<Game>.md`, `setup_en.md`): drafts exist,
       finish them for the release.
 - [ ] YAML template notes: with item randomization, hard logic asks for no items for the "likely

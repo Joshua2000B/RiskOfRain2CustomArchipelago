@@ -34,6 +34,7 @@ namespace ROR2Challenges.UI
         private static float _nextRefresh;
         private static float _nextSearch;
         private static string _shownFor;
+        private static bool _tabTried;
 
         internal static void Install()
         {
@@ -45,16 +46,22 @@ namespace ROR2Challenges.UI
             if (!ProfileGuard.IsActive) return;
             if (!_controller)
             {
-                if (Time.unscaledTime < _nextSearch) return;
+                // The character select screen only exists in the lobby, never during a run.
+                if (Run.instance || Time.unscaledTime < _nextSearch) return;
                 _nextSearch = Time.unscaledTime + 0.5f;
                 _controller = Object.FindObjectOfType<CharacterSelectController>();
                 if (!_controller) return;
                 _pageText = null;
+                _tabTried = false;
                 Badges.Clear();
                 _nextRefresh = 0f;
                 _shownFor = null;
             }
-            if (!_pageText) _pageText = BuildTab(_controller);
+            if (!_tabTried)
+            {
+                _tabTried = true; // a failed build is logged once, not retried every frame
+                _pageText = BuildTab(_controller);
+            }
             var survivor = CurrentSurvivor();
             var name = survivor ? survivor.cachedName : null;
             if (Time.unscaledTime < _nextRefresh && name == _shownFor) return;

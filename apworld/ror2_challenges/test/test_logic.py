@@ -814,3 +814,36 @@ class TestStageCounter(RoR2ChallengesTestBase):
                           if s[0] == "place" and s[1] == scene]
                 self.assertTrue(places)
                 self.assertTrue(all(place[2] >= 5 for place in places), places)
+
+
+class TestInteractableItemsInPool(RoR2ChallengesTestBase):
+    """With interactable shuffle, every Interactable item logic can count on is in the item pool (an item
+    is only in the pool when its "Use" check is in the seed)."""
+    options = {"interactable_shuffle": True, "dlc_survivors_of_the_void": True, "dlc_seekers_of_the_storm": True,
+               "dlc_alloyed_collective": True, "dlc_hallowed_concepts": True}
+
+    def test_needed_interactables_exist(self) -> None:
+        world, logic = self.world, self.world.logic
+        placed = {item.name for item in self.multiworld.itempool if item.player == self.player}
+        placed |= {item.name for item in self.multiworld.precollected_items[self.player]}
+        needed = set()
+        for location in world.included_locations:
+            needed |= logic.referenced_items(["loc", location["key"]])
+        for scene in world.environments:
+            needed |= logic.referenced_items(logic.logic["environments"][scene])
+        interactables = {name for name in needed if logic.items[name]["kind"] == "interactable"
+                         and logic.possible(["item", name])}
+        self.assertTrue(interactables)
+        self.assertEqual(interactables - placed, set())
+
+
+class TestLoopVariantVisits(RoR2ChallengesTestBase):
+    """The loop-only variants are only offered once a run has looped, so their visit checks need a loop."""
+
+    def test_loop_variants_need_loop(self) -> None:
+        def needs_loop(node) -> bool:
+            return node[0] == "loop" or (node[0] == "and" and any(needs_loop(child) for child in node[1:]))
+
+        for scene in ("lakesnight", "villagenight", "habitatfall", "ironalluvium2"):
+            with self.subTest(scene):
+                self.assertTrue(needs_loop(CATALOG["logic"]["locations"][f"visit:scene:{scene}"]["requires"]))

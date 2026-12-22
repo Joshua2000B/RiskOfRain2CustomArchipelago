@@ -203,7 +203,8 @@ namespace ROR2Challenges.Connection
                 return;
             }
             _lastReport = null;
-            if (!BindProfile(profile, session, slot, server) || !ReadSlotData(success.SlotData))
+            // The catalog check comes first, so a blank profile isn't bound to a seed this mod can't play.
+            if (!CatalogSupported(success.SlotData) || !BindProfile(profile, session, slot, server) || !ReadSlotData(success.SlotData))
             {
                 ConnectFinished?.Invoke(false, _lastReport ?? "Could not connect; see the log.");
                 TryClose(session);
@@ -303,16 +304,22 @@ namespace ROR2Challenges.Connection
             return true;
         }
 
+        private static string CatalogVersion(Dictionary<string, object> slotData) =>
+            slotData != null && slotData.TryGetValue("catalog_version", out var version) ? version?.ToString() : null;
+
+        private static bool CatalogSupported(Dictionary<string, object> slotData)
+        {
+            var catalog = CatalogVersion(slotData);
+            if (catalog != null && SupportedCatalogPrefixes.Any(catalog.StartsWith)) return true;
+            Report($"This seed was made with an incompatible apworld (catalog {catalog ?? "missing"}); update the mod or the apworld.");
+            return false;
+        }
+
         private static bool ReadSlotData(Dictionary<string, object> slotData)
         {
             try
             {
-                var catalog = slotData.TryGetValue("catalog_version", out var version) ? version?.ToString() : null;
-                if (catalog == null || !SupportedCatalogPrefixes.Any(catalog.StartsWith))
-                {
-                    Report($"This seed was made with an incompatible apworld (catalog {catalog ?? "missing"}); update the mod or the apworld.");
-                    return false;
-                }
+                var catalog = CatalogVersion(slotData);
                 _goalSurvivorWins = Convert.ToInt32(slotData["goal_survivor_wins"]);
                 // Goal parts and visit checks arrived in M5; older seeds have only survivor wins.
                 _goalFinalBosses = slotData.TryGetValue("goal_final_bosses", out var bosses) ? Convert.ToInt32(bosses) : 0;

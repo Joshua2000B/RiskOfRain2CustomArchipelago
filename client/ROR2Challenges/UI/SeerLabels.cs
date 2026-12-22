@@ -24,12 +24,20 @@ namespace ROR2Challenges.UI
         private const float FallbackFontSize = 7f;
 
         private static readonly Dictionary<SeerStationController, TextMeshPro> Labels = new Dictionary<SeerStationController, TextMeshPro>();
+
+        /// <summary>Every seer that has started (the Bazaar's and spawned ones), instead of searching the scene each second.</summary>
+        private static readonly List<SeerStationController> Seers = new List<SeerStationController>();
         private static float _nextRefresh;
 
         internal static void Install()
         {
             RoR2Application.onUpdate += Update;
             RoR2Application.onLateUpdate += FaceCamera;
+            On.RoR2.SeerStationController.OnStartClient += (orig, self) =>
+            {
+                orig(self);
+                if (self && !Seers.Contains(self)) Seers.Add(self);
+            };
         }
 
         private static void Update()
@@ -63,7 +71,8 @@ namespace ROR2Challenges.UI
         {
             var master = Challenges.CustomChallenges.LocalMaster;
             var body = master && master.bodyPrefab ? master.bodyPrefab.name : null;
-            foreach (var seer in Object.FindObjectsOfType<SeerStationController>())
+            Seers.RemoveAll(seer => !seer);
+            foreach (var seer in Seers.ToList())
             {
                 if (!seer || !seer.isActiveAndEnabled) continue;
                 var index = seer.ReturnTargetSceneDefIndex();

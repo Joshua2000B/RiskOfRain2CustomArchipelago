@@ -3090,16 +3090,16 @@ requires: Distant Roost
 tags: [split]
 
 === Visit Disturbed Impact ===
-# needs Seekers of the Storm
-requires: Shattered Abodes
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Shattered Abodes AND Loop
 tags: [split]
 
 === Visit Gilded Coast ===
 requires: Gilded Coast
 
 === Visit Golden Dieback ===
-# needs Seekers of the Storm
-requires: Treeborn Colony
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Treeborn Colony AND Loop
 tags: [split]
 
 === Visit Helminth Hatchery ===
@@ -3111,8 +3111,8 @@ requires: Helminth Hatchery
 requires: Iron Alluvium
 
 === Visit Iron Auroras ===
-# needs Alloyed Collective
-requires: Iron Alluvium
+# needs Alloyed Collective; a loop-only variant (the game offers it once the run has looped)
+requires: Iron Alluvium AND Loop
 tags: [split]
 
 === Visit Lurid Basilica ===
@@ -3201,8 +3201,8 @@ requires: Treeborn Colony
 requires: Verdant Falls
 
 === Visit Viscous Falls ===
-# needs Seekers of the Storm
-requires: Verdant Falls
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Verdant Falls AND Loop
 tags: [split]
 
 === Visit Void Fields ===

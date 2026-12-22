@@ -420,7 +420,8 @@ class RoR2ChallengesWorld(World):
 
         # Excluded locations (grind challenges without progression) may only hold filler, so non-filler
         # items must fit in the remaining locations. Move the least important to the starting inventory.
-        excluded = sum(1 for l in self.included_locations if "grind" in l["tags"])             if self.options.grind_challenges == self.options.grind_challenges.option_no_progression else 0
+        no_progression = self.options.grind_challenges == self.options.grind_challenges.option_no_progression
+        excluded = sum(1 for l in self.included_locations if "grind" in l["tags"]) if no_progression else 0
         capacity = location_count - excluded
         # Too few locations: the starting item pool grows first (random items of any kind; holding
         # more never breaks logic, so items logic counts may move too).

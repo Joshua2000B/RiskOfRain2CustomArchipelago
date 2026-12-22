@@ -50,6 +50,8 @@ namespace ROR2Challenges.Unlocks
             On.RoR2.PickupTransmutationManager.GetAvailableGroupFromPickupIndex += GetAvailableGroupFromPickupIndex;
             On.RoR2.Artifacts.EnigmaArtifactManager.OnRunStartGlobal += EnigmaArtifactManager_OnRunStartGlobal;
             Run.onRunStartGlobal += _ => Invalidate();
+            ProfileGuard.Activated += _ => Invalidate();
+            ProfileGuard.Deactivated += _ => Invalidate();
         }
 
         private static ProgressStore Store => ProfileGuard.IsActive ? ProgressStore.For(ProfileGuard.ActiveProfile) : null;
@@ -174,6 +176,8 @@ namespace ROR2Challenges.Unlocks
         private static void Run_BuildDropTable(On.RoR2.Run.orig_BuildDropTable orig, Run self)
         {
             var active = ProfileGuard.IsActive;
+            // Run.Start builds the drop lists before onRunStartGlobal: don't use a blocked set from before.
+            Invalidate();
             if (active && NetworkServer.active) AddUnlockedToMasks(self);
             orig(self);
             if (active) Filter(self);

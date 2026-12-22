@@ -1,5 +1,5 @@
 {
- "version": "m14-5",
+ "version": "m14-6",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -38119,8 +38119,14 @@
    },
    "visit:scene:villagenight": {
     "requires": [
-     "env",
-     "village"
+     "and",
+     [
+      "env",
+      "village"
+     ],
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
@@ -38133,8 +38139,14 @@
    },
    "visit:scene:habitatfall": {
     "requires": [
-     "env",
-     "habitat"
+     "and",
+     [
+      "env",
+      "habitat"
+     ],
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
@@ -38154,8 +38166,14 @@
    },
    "visit:scene:ironalluvium2": {
     "requires": [
-     "env",
-     "ironalluvium"
+     "and",
+     [
+      "env",
+      "ironalluvium"
+     ],
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
@@ -38322,8 +38340,14 @@
    },
    "visit:scene:lakesnight": {
     "requires": [
-     "env",
-     "lakes"
+     "and",
+     [
+      "env",
+      "lakes"
+     ],
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },

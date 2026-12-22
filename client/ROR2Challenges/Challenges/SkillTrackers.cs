@@ -575,7 +575,10 @@ namespace ROR2Challenges.Challenges
                 }
             }
             else
+            {
                 _fallTime = float.NaN;
+                _aboveHealthSeconds = 0; // dying (and a revive) starts it over
+            }
 
             var lifted = Active("event").Where(p => p.Value.Event == "lifted_by_transport").ToList();
             if (lifted.Count > 0)
