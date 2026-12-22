@@ -28,8 +28,7 @@ reachable (new survivors, new environments, new items that enable specific chall
 3. Connect in the lobby. Play. Your first teleporter clears "Advancement" (check sent!) and you
    receive "Environment: Abandoned Aqueduct" from someone else. Dying 5 times over a few runs
    clears "Learning Process". You get "Survivor: MUL-T" from a friend's Hollow Knight world.
-4. You can hint for things. (Showing each challenge's Archipelago item in the challenge menu is
-   planned for M12.)
+4. You can hint for things with `!hint` in the game's chat.
 5. Win as Commando, then MUL-T, then Bandit: goal complete.
 
 ## Architecture

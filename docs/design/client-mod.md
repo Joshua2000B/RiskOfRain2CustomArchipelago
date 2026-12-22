@@ -113,7 +113,7 @@ Hooks, active only on the bound `Archipelago` profile:
 | `On.RoR2.UserProfile.AddAchievement` | **Don't call `orig`** (so nothing goes to `achievementsList` or Steam; see the profile safety rules). Add the id to the progress file, send its location (`ach:<id>`), add a log line, and show the game's challenge popup itself (`ApPopups.ChallengeCompleted`), since the game won't. |
 | `On.RoR2.UserProfile.HasAchievement` / `CanSeeAchievement` | Read from the progress file (see below for prerequisite visibility). |
 | `On.RoR2.Achievements.BaseAchievement.OnGranted` | **Skip `orig`.** Don't call `AddUnlockToken` or `CmdReportUnlock`, since the reward is now an AP item. If `challenge_lunar_coins` is on, still award `lunarCoinReward` through `CallCmdAwardLunarCoins`. Keep the child-activity handling. One subclass overrides `OnGranted` (`DroneTechDefeatVultureBossWhileAirborneAchievement`) and must be reviewed. |
-| Chat | "Challenge complete: X". Naming the item it sent, via `LocationScouts`, is planned for M12. |
+| Chat | "Challenge complete: X". The item it sent shows in the Archipelago log, from the server's own message. |
 
 **Challenges outside this seed** (DLC off, category or tag excluded): there's no location for
 them. Two possible behaviors:
@@ -341,8 +341,8 @@ means non-host players would also need to be on profiles named `Archipelago`.
   `ap_grant`, `ap_dev_reset`, `ap_dev_complete`, `ap_dev_win`, `ap_dev_kill`, `ap_dev_elite`, `ap_dev_deathlink`,
   `ap_dev_visit`, `ap_dev_seers`, `ap_dev_block` / `ap_dev_unblock`, `ap_dev_trap`,
   `ap_dev_exitpod`, `ap_dev_popup`, `ap_dev_log`, `ap_dev_glitch`, `ap_dev_teleporter`, `ap_dev_interactable`, `ap_dev_screenshot`, `ap_dump` (see [development](../development.md) for what each does).
-- **Planned (M12):** challenge-menu labels with each challenge's item, a location tracker,
-  in-game hints.
+- **Decided against (2026-12-22):** challenge-menu labels with each challenge's item, and a hint
+  display beyond `!hint` in chat and the Archipelago log.
 
 ## Open technical checks (first spike, M1; kept for history)
 

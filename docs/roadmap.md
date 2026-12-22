@@ -297,12 +297,12 @@ becomes the source of truth for logic.
 
 ## M12: Archipelago interactions
 
-Added 2026-10-27 (replacing item randomization, now under [ideas](#ideas-not-yet-scheduled)).
+Added 2026-10-27 (replacing item randomization, now [M13](#m13-item-randomization)).
 Everything about how the game talks to the multiworld. Specifics come when we get there, probably
 as sub-milestones like M10.
 
-- [ ] **In-game hints**: ask for hints from the game, and see the hints that point at your
-      locations or items.
+- [x] **In-game hints**: closed 2026-12-22 (user), nothing more to build. `!hint` in the game's chat
+      asks for hints and the Archipelago log shows them; no better way to show them came up.
 - [x] **Better notifications** (2026-10-27): an Archipelago log panel of its own (F6 opens the
       scrollable history of 300 lines; closed, new lines show for 10 seconds), which also shows
       the server's messages (items you send and receive, hints, chat, goals; `UI.ServerMessages`).
@@ -333,8 +333,9 @@ as sub-milestones like M10.
       Seer, how many checks wait on the stage it points to (styled like the price over a chest).
       Same logic as the TAB tracker. Checked in game in unattended runs; clicking the tab is for
       the user to try.
-- [ ] **Challenge-menu labels**: show which item each challenge holds (via location scouting), and
-      mark challenges that aren't in the seed.
+- [x] **Challenge-menu labels** (which item each challenge holds, and which challenges aren't in the
+      seed): decided against, 2026-12-22 (user). Showing the rewards defeats part of the point of
+      randomizing them, and the check counts already tell you what you can do.
 - [x] **Connect panel** (2026-10-29): on the title screen (bottom right) with an Archipelago
       profile signed in: Server, Slot, optional Password; Connect, Reconnect (the profile's slot on
       its last server) and Disconnect, a status line and the last attempt's result. Logging in no
@@ -392,8 +393,7 @@ as sub-milestones like M10.
 - [x] **Chat link** (2026-12-20): what you type in the game's chat also goes to the server as your
       slot's chat (`Chat.SendToArchipelago`, on by default); the server's chat already showed in
       the Archipelago log. Lines starting with `!` are Archipelago commands (`!hint`, `!status`,
-      ...): server only, answers in the log. So hints can be asked for from the game now (the
-      in-game hints item above is still open for showing them better). Checked against a local
+      ...): server only, answers in the log. So hints can be asked for from the game. Checked against a local
       server: chat arrived, `!status` and `!hint` answered, own chat not shown twice.
 - [x] DeathLink cause is the game's own death quote (2026-12-20): the other players read the
       third-person twin of your Defeat screen's quote ("Choose a new character?" → "Tester should
