@@ -115,10 +115,9 @@ all DLCs would have 11.
 
 - **Logic:** reviewed in [which checks need items](item-logic-review.md) (2026-12-21), and the
   changes are in (catalog `m14-2`). The user still reviews the item groups.
-- Not checked in play yet: printers.
 
 Settled 2026-12-22, from the user's playtest:
 
 - **Hexes are filler** for the multiworld: they have uses, but nothing needs them. They are still
   items of the pool, so they get their places before gifts and Lunar Coins do.
-- The Bazaar, Void Fields and Eulogy Zero work with a locked pool.
+- Printers, the Bazaar, Void Fields and Eulogy Zero work with a locked pool.
