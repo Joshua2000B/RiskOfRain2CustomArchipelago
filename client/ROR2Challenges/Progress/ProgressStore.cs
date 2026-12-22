@@ -92,6 +92,12 @@ namespace ROR2Challenges.Progress
         public Dictionary<string, int> GiftTotals = new Dictionary<string, int>(StringComparer.Ordinal);
         public Dictionary<string, int> DevGiftTotals = new Dictionary<string, int>(StringComparer.Ordinal);
 
+        /// <summary>
+        /// The drones a Drone Buddy can be (broken drone spawn cards): unlocked and in reach with the items
+        /// received so far. Kept for runs without a connection; null for seeds from before this data.
+        /// </summary>
+        public HashSet<string> GiftDrones;
+
         /// <summary>Music randomization: mode (off / per_seed / every_stage), slots with their songs, and the pools.</summary>
         public string MusicMode = "off";
         public List<Music.MusicSlot> MusicSlots = new List<Music.MusicSlot>();

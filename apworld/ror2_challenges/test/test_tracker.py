@@ -157,3 +157,38 @@ class TestTrackerMoments(TrackerBase):
         data = self.tracker()
         self.assertTrue(Moment(data, ALL_ITEMS, "CommandoBody", "golemplains").achievable("win:Commando"))
         self.assertFalse(Moment(data, ALL_ITEMS, "HuntressBody", "golemplains").achievable("win:Commando"))
+
+
+GUNNER, HEALING = "iscBrokenDrone1", "iscBrokenDrone2"
+
+
+class TestTrackerDrones(TrackerBase):
+    """The Drone Buddy gift: only drones you have the item for, on a stage in reach."""
+    options = {"interactable_shuffle": True, "environment_shuffle": True}
+
+    def drones(self, *names: str) -> set[str]:
+        data = self.tracker()
+        moment = Moment(data, {ITEM_IDS[name] for name in names})
+        return {card for card, node in data["drones"].items() if moment.reach(node)}
+
+    def test_needs_item_and_stage(self) -> None:
+        plains = "Environment: Titanic Plains"
+        self.assertEqual(self.drones(plains), set())
+        self.assertEqual(self.drones("Interactable: Gunner Drone"), set())
+        self.assertEqual(self.drones(plains, "Interactable: Gunner Drone"), {GUNNER})
+        # Missile Drones don't appear on Titanic Plains.
+        self.assertEqual(self.drones(plains, "Interactable: Missile Drone"), set())
+
+    def test_other_dlcs_never(self) -> None:
+        data = self.tracker()
+        self.assertEqual(data["drones"]["iscBrokenJunkDrone"], ["false"])
+
+
+class TestTrackerDronesNoShuffle(TrackerBase):
+    options = {"interactable_shuffle": False}
+
+    def test_only_the_stage_matters(self) -> None:
+        data = self.tracker()
+        self.assertFalse(Moment(data, set()).reach(data["drones"][GUNNER]))
+        moment = Moment(data, {ITEM_IDS["Environment: Titanic Plains"]})
+        self.assertTrue(moment.reach(data["drones"][GUNNER]) and moment.reach(data["drones"][HEALING]))

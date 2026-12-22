@@ -1,4 +1,5 @@
 from collections import Counter
+from io import StringIO
 
 from BaseClasses import ItemClassification
 
@@ -221,3 +222,21 @@ class TestStartingPoolMinimum(ItemRandomizationBase):
                            if name in self.pooled_names())
         for category in STARTING_POOL_KEYS:
             self.assertGreaterEqual(starting[category], 1, category)
+
+
+class TestSpoilerItemTotals(ItemRandomizationBase):
+    options = ItemRandomizationBase.options | {"item_randomization": True, "trap_percentage": 30}
+
+    def test_totals_match_the_pool(self) -> None:
+        # Before the fill, the items are still in the pool: place them anywhere.
+        for location, item in zip(self.multiworld.get_unfilled_locations(self.player), self.multiworld.itempool, strict=True):
+            location.item = item
+        out = StringIO()
+        self.world.write_item_totals(out)
+        kinds = Counter(ITEMS_BY_NAME[item.name]["kind"] for item in self.multiworld.itempool)
+        totals = {parts[0]: int(parts[1]) for line in out.getvalue().splitlines()
+                  if len(parts := line.split()) >= 2 and line.startswith("  ") and line[2] != " "}
+        self.assertEqual(totals["Filler:"], kinds["filler"])
+        self.assertEqual(totals["Traps:"], kinds["trap"])
+        self.assertEqual(totals["Total:"], len(self.world.included_locations))
+        self.assertGreater(kinds["trap"], 0)

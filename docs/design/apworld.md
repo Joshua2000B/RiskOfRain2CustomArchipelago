@@ -28,7 +28,9 @@ Coins (5 coins) and the gifts (`gift:<id>`, defined in `data/logic_overrides.yam
   enabled DLCs. No boss items in the run gives an uncommon; Equipment has no lunar equipment.
 - **Elite Aspect**: one random aspect of the run's elite types (the 12 of the elite kills).
 - **Gold**: 3 small chests at the current price. **Experience**: two levels from your current one.
-- **Drone Buddy**: a random tier-1 drone of an enabled DLC joins you, as if bought; no turrets.
+- **Drone Buddy**: a random tier-1 drone joins you, as if bought; no turrets. Only drones you could
+  buy yourself: its Interactable item received (with interactable shuffle) and a stage it appears on
+  in reach (slot data `tracker.drones`, by broken drone spawn card). None: the gift does nothing.
 
 **Gifts are given again at the start of every run.** Runs are long, so gifts are a lasting reward,
 as in the original randomizer: the client counts every gift received from the seed so far
@@ -377,6 +379,9 @@ a YAML; `generate_early` then takes the options and those choices from
 there, since logic never looks at them. `test_universal_tracker.py` checks that a regeneration
 matches the original: tiers, starting items, locations, and what is in logic at several points
 of collection.
+
+**Spoiler log**: "Item totals" counts the seed's items for this player as placed: unlocks, filler and
+traps, with how many of each filler item and trap (`World.write_item_totals`). Skins and hexes count as unlocks.
 
 **In-game tracker** (M12, 2026-10-29): slot data `tracker` (`Logic.tracker_data`) holds the
 seed's logic for every location but visits, simplified for the seed: items it doesn't randomize are

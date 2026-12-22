@@ -526,6 +526,8 @@ namespace ROR2Challenges.Connection
                 }
             }
             Gifts.GiftGate.SetTotals(gifts);
+            if (UI.TrackerPanel.Logic != null)
+                Gifts.GiftGate.SetDrones(UI.TrackerPanel.Logic.ReachableDrones(new HashSet<long>(items.Select(item => item.ItemId))));
             ItemPoolGate.Unlock(poolUnlocks);
             if (store.ItemsApplied != items.Count)
             {

@@ -383,7 +383,7 @@ as sub-milestones like M10.
       Warm For Life (5, 20 and 3 burning deaths). Seeker: Enlightenment isn't one: it's her revive.
 - [x] **More filler** (2026-10-31): besides Lunar Coins, filler can be 5 Common Items, 2 Uncommon
       Items, a Legendary Item, a Boss Item, Gold (3 small chests at the current price), Experience
-      (two levels) or a Drone Buddy (a random common drone joins you), weighted by `filler_weights`.
+      (two levels) or a Drone Buddy (a random common drone you could buy joins you), weighted by `filler_weights`.
       Gifts arrive in a run, 2 seconds into a stage at the earliest; outside a run they wait.
       `ap_dev_gift` queues one without a server. Catalog `m10-7`.
 - [x] **Filler as a lasting reward** (2026-12-20, after real attempts: runs are long, and in a big
@@ -465,6 +465,9 @@ equipment were challenge unlocks; the rest were always available. Design and num
       [logic review](design/item-logic-review.md)). Logic Difficulty and Interactable Shuffle now
       describe the win rule as logic has it: a Large Chest or the common and uncommon Multishop
       Terminals, a Legendary Chest, and an Equipment Barrel or the equipment Multishop Terminal.
+- [x] From the user's first quick playthrough (2026-12-22): Drone Buddy only gives drones that are
+      unlocked and on a stage in reach (otherwise nothing), and the spoiler log lists "Item totals"
+      (unlocks, filler and traps, by item).
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.

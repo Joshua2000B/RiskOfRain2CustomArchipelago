@@ -120,6 +120,10 @@ namespace ROR2Challenges.Interactables
         private static bool IsLocked(string kind) =>
             kind != null && !Store.InteractableKinds[kind].Always && !Store.UnlockedInteractables.Contains(kind);
 
+        /// <summary>Whether this spawn card is of a kind the seed still locks (false when the shuffle is off).</summary>
+        internal static bool CardLocked(SpawnCard card) =>
+            card && Store != null && Store.InteractableKinds.Count > 0 && IsLocked(KindOfCard(card));
+
         private static readonly Dictionary<string, Type> ComponentTypes = new Dictionary<string, Type>(StringComparer.Ordinal);
 
         private static Type ComponentType(string name)

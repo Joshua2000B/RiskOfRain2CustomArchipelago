@@ -40,6 +40,7 @@ namespace ROR2Challenges.Tracker
         }
 
         internal readonly Dictionary<string, Node> Locations = new Dictionary<string, Node>();
+        private Dictionary<string, Node> _drones; // broken drone's spawn card -> buying it; null for older seeds
         private readonly Dictionary<string, Node> _refs = new Dictionary<string, Node>();
         private readonly Dictionary<string, Node> _endings = new Dictionary<string, Node>();
         private readonly Dictionary<string, Node> _environments = new Dictionary<string, Node>();
@@ -62,6 +63,7 @@ namespace ROR2Challenges.Tracker
             foreach (var p in ((JObject)data["environments"]).Properties()) logic._environments[p.Name] = ParseNode((JArray)p.Value);
             foreach (var p in ((JObject)data["tiers"]).Properties()) logic._tiers[p.Name] = p.Value.Value<int>();
             foreach (var scene in ((JArray)data["floating"]).Values<string>()) logic._floating.Add(scene);
+            if (data["drones"] is JObject drones) logic._drones = drones.Properties().ToDictionary(p => p.Name, p => ParseNode((JArray)p.Value));
             return logic;
         }
 
@@ -107,6 +109,17 @@ namespace ROR2Challenges.Tracker
         {
             Begin(moment);
             return keys.Where(key => Locations.TryGetValue(key, out var node) && Here(node)).ToList();
+        }
+
+        /// <summary>
+        /// The drones (by broken drone spawn card) logic can buy somewhere in a run with these items:
+        /// unlocked, and a stage it appears on in reach. Null for seeds from before this data.
+        /// </summary>
+        internal HashSet<string> ReachableDrones(HashSet<long> items)
+        {
+            if (_drones == null) return null;
+            Begin(new Moment { Items = items });
+            return new HashSet<string>(_drones.Where(p => Reach(p.Value)).Select(p => p.Key), StringComparer.Ordinal);
         }
 
         /// <summary>Whether a location depends on the stage you're on (a place or environment of its own).</summary>

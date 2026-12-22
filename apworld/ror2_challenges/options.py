@@ -353,7 +353,8 @@ class FillerWeights(OptionCounter):
     and Equipment drop one item at your feet, picked from the ones you have unlocked; Elite Aspect
     drops a random elite aspect (Ifrit's Distinction, ...). Gold is three small chests' worth at
     the current price; Experience is two levels; Drone Buddy is a random common drone that joins
-    you. Gifts drop 2 seconds after you first move in a stage (5 seconds at most), clear of drop pods
+    you, one you could buy yourself (its Interactable item received, on a stage you can reach; none:
+    nothing). Gifts drop 2 seconds after you first move in a stage (5 seconds at most), clear of drop pods
     and spawn animations.
     """
     display_name = "Filler Weights"

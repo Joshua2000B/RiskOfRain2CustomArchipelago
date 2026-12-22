@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RoR2;
+using ROR2Challenges.Interactables;
 using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
 using UnityEngine;
@@ -31,7 +32,8 @@ namespace ROR2Challenges.Gifts
     ///   elite_aspect one elite aspect of the run's DLCs (Ifrit's Distinction, ...)
     ///   gold        three small chests' worth at the current price
     ///   experience  two levels' worth from your current level (several: two levels each)
-    ///   drone       a random common (tier 1) drone of an enabled DLC joins you, as if bought; no turrets
+    ///   drone       a random common (tier 1) drone joins you, as if bought; no turrets. Only drones you
+    ///       could buy yourself: unlocked, on a stage in reach (none: nothing)
     /// Server side, on the Archipelago profile only; in single player that is us.
     /// </summary>
     internal static class GiftGate
@@ -88,6 +90,16 @@ namespace ROR2Challenges.Gifts
             if (store == null) return;
             if (store.GiftTotals.Count == totals.Count && totals.All(p => store.GiftTotals.TryGetValue(p.Key, out var n) && n == p.Value)) return;
             store.GiftTotals = new Dictionary<string, int>(totals, StringComparer.Ordinal);
+            store.Save();
+        }
+
+        /// <summary>The drones in reach with the items received so far (ApConnection; null: not known for this seed).</summary>
+        internal static void SetDrones(HashSet<string> cards)
+        {
+            var store = Store;
+            if (store == null) return;
+            if (cards == null ? store.GiftDrones == null : store.GiftDrones != null && store.GiftDrones.SetEquals(cards)) return;
+            store.GiftDrones = cards;
             store.Save();
         }
 
@@ -328,10 +340,18 @@ namespace ROR2Challenges.Gifts
                                                  && (!d.requiredExpansion || Run.instance.IsExpansionEnabled(d.requiredExpansion)))
                 .ToList();
 
+        /// <summary>The common drones you could buy: unlocked, and on a stage in reach (seeds without that data: unlocked).</summary>
+        internal static List<DroneDef> BuyableDrones()
+        {
+            var reachable = Store?.GiftDrones;
+            return CommonDrones().Where(d => d.droneBrokenSpawnCard && !InteractableGate.CardLocked(d.droneBrokenSpawnCard)
+                                             && (reachable == null || reachable.Contains(d.droneBrokenSpawnCard.name))).ToList();
+        }
+
         private static string SummonDrone(CharacterBody body)
         {
-            var drones = CommonDrones();
-            if (drones.Count == 0) return "nothing (no common drones)";
+            var drones = BuyableDrones();
+            if (drones.Count == 0) return "no drone (none unlocked on a stage you can reach)";
             var drone = drones[Rng.Next(drones.Count)];
             var master = new MasterSummon
             {

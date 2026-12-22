@@ -141,7 +141,8 @@ namespace ROR2Challenges.Dev
             var count = args.Count == 2 ? args.GetArgInt(1) : 1;
             for (var i = 0; i < count; i++) Gifts.GiftGate.DevGift(id);
             Debug.Log($"[AP] Gift {id} x{count} added; common drones here: " +
-                      (Run.instance ? string.Join(", ", Gifts.GiftGate.CommonDrones().Select(d => d.name)) : "(no run)") +
+                      (Run.instance ? string.Join(", ", Gifts.GiftGate.CommonDrones().Select(d => $"{d.name} ({(d.droneBrokenSpawnCard ? d.droneBrokenSpawnCard.name : "no card")})")) +
+                       "; buyable: " + string.Join(", ", Gifts.GiftGate.BuyableDrones().Select(d => d.name)) : "(no run)") +
                       "; elite aspects here: " +
                       (Run.instance ? Gifts.GiftGate.EliteAspects().Count.ToString() : "(no run)"));
         }

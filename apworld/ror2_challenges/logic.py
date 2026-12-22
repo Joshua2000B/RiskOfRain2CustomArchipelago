@@ -355,7 +355,7 @@ class Logic:
 
     # ------------------------------------------------------------------ in-game tracker
 
-    def tracker_data(self, keys: list[str]) -> dict[str, Any]:
+    def tracker_data(self, keys: list[str], drone_cards: dict[str, str]) -> dict[str, Any]:
         """
         This seed's logic for the client's tracker (slot data "tracker"), simplified: items the seed
         doesn't randomize are true, what can't happen is false, DLC conditions are resolved. Node shapes:
@@ -365,7 +365,8 @@ class Logic:
         "locations" holds each location's whole block (requires and one of its spawns), "refs" the same for
         the locations they refer to; "environments" each environment's way in, its Environment item
         included; "tiers" each environment's tier in this seed (none for hidden realms); "floating" the
-        ones that don't lead on to the next tier (Conduit Canyon, ...).
+        ones that don't lead on to the next tier (Conduit Canyon, ...); "drones" buying each broken drone, by
+        its spawn card.
         """
         refs: dict[str, Any] = {}
         endings: dict[str, Any] = {}
@@ -448,6 +449,8 @@ class Logic:
             return ["ending", ending_id]
 
         locations = {key: block(key) for key in keys}
+        # The Drone Buddy gift only gives drones you could buy (also without interactable shuffle).
+        drones = {card: export(["loc", key]) for card, key in drone_cards.items()}
         while pending:
             key = pending.pop()
             refs[key] = block(key)
@@ -457,7 +460,7 @@ class Logic:
             if self.world.options.environment_shuffle:
                 way_in = simplify(["and", export(["item", env["item"]]), way_in])
             environments[scene] = way_in
-        return {"locations": locations, "refs": refs, "endings": endings, "environments": environments,
+        return {"locations": locations, "refs": refs, "endings": endings, "environments": environments, "drones": drones,
                 "tiers": {scene: tier for scene, tier in sorted(self.world.tiers.items())
                           if tier and scene in self.world.environments},
                 "floating": sorted(scene for scene, env in self.world.environments.items() if env["floating"])}

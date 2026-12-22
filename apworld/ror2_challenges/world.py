@@ -1,6 +1,7 @@
 import json
 import math
 import pkgutil
+from collections import Counter
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -686,7 +687,29 @@ class RoR2ChallengesWorld(World):
                 result[scene] = location["key"]
         return result
 
+    def pool_summary(self) -> list[tuple[str, Counter[str]]]:
+        """What this player's items are, wherever they ended up: (kind, item name -> count) for the spoiler log."""
+        placed = Counter(location.item.name for location in self.multiworld.get_locations()
+                         if location.item and location.item.code is not None and location.item.player == self.player)
+        kinds: dict[str, Counter[str]] = {"unlocks": Counter(), "filler": Counter(), "traps": Counter()}
+        for name, count in placed.items():
+            kinds[{"filler": "filler", "trap": "traps"}.get(ITEMS_BY_NAME[name]["kind"], "unlocks")][name] = count
+        return list(kinds.items())
+
+    def write_item_totals(self, spoiler_handle) -> None:
+        summary = self.pool_summary()
+        total = sum(names.total() for _, names in summary)
+        spoiler_handle.write(f"\n\nItem totals ({self.player_name}):\n")
+        for label, names in summary:
+            share = f" ({names.total() / total:.1%})" if total else ""
+            spoiler_handle.write(f"  {label.capitalize() + ':':9}{names.total()}{share}\n")
+            if label != "unlocks":
+                for name, count in sorted(names.items(), key=lambda pair: (-pair[1], pair[0])):
+                    spoiler_handle.write(f"    {name}: {count}\n")
+        spoiler_handle.write(f"  {'Total:':9}{total}\n")
+
     def write_spoiler(self, spoiler_handle) -> None:
+        self.write_item_totals(spoiler_handle)
         if self.options.music_randomization == self.options.music_randomization.option_per_seed:
             titles = CATALOG["music"]["titles"]
             spoiler_handle.write(f"\n\nMusic ({self.player_name}):\n")
@@ -781,5 +804,7 @@ class RoR2ChallengesWorld(World):
                        if f"elite:{ident}" in {l["key"] for l in self.included_locations}},
             # The in-game tracker: this seed's logic, simplified (Logic.tracker_data). Visits are left
             # out: arriving is the check.
-            "tracker": self.logic.tracker_data([l["key"] for l in self.included_locations if l["kind"] != "visit"]),
+            "tracker": self.logic.tracker_data([l["key"] for l in self.included_locations if l["kind"] != "visit"],
+                                               {card: f"use:{kind}" for kind, data in INTERACTABLES.items()
+                                                for card in data["spawn_cards"] if card.startswith("iscBroken")}),
         }
