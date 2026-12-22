@@ -66,7 +66,7 @@
 #   verify        a fact not confirmed in play (to clear during this pass)
 #   experimental  Alloyed Collective / Hallowed Concepts logic guessed from game code (to clear)
 #   custom        a challenge made for this mod (automatic)
-#   split         a per-variant visit check (automatic, only with split_variants)
+#   split         a per-variant visit or Stage Complete check (automatic, only with split_variants)
 #   run           (groups) holds over the whole run: the in-game tracker doesn't look for it on the
 #                 stage you're on (Can Win: the chests that built your items needn't be on Commencement)
 # New tags are fine: informational ones need nothing; ones that should drive an option need a code change.
@@ -3233,6 +3233,129 @@ tags: [split]
 === Visit Winnowings ===
 # needs Hallowed Concepts
 requires: Winnowings
+
+
+####################################################################################################
+# Stages completed (stage_complete_checks): the teleporter charged and its boss defeated, once per environment.
+# Only environments with a teleporter. As with the boss kills, being there is all logic asks for.
+####################################################################################################
+
+=== Stage Complete: Abandoned Aqueduct ===
+requires: Abandoned Aqueduct
+
+=== Stage Complete: Abyssal Depths ===
+requires: Abyssal Depths
+
+=== Stage Complete: Aphelian Sanctuary ===
+# needs Survivors of the Void
+requires: Aphelian Sanctuary
+
+=== Stage Complete: Conduit Canyon ===
+# needs Alloyed Collective
+requires: Conduit Canyon
+
+=== Stage Complete: Damp Caverns ===
+# needs Hallowed Concepts
+requires: Damp Caverns
+
+=== Stage Complete: Distant Roost ===
+requires: Distant Roost
+
+=== Stage Complete: Distant Roost (2) ===
+requires: Distant Roost
+tags: [split]
+
+=== Stage Complete: Disturbed Impact ===
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Shattered Abodes AND Loop
+tags: [split]
+
+=== Stage Complete: Golden Dieback ===
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Treeborn Colony AND Loop
+tags: [split]
+
+=== Stage Complete: Helminth Hatchery ===
+# needs Seekers of the Storm
+requires: Helminth Hatchery
+
+=== Stage Complete: Iron Alluvium ===
+# needs Alloyed Collective
+requires: Iron Alluvium
+
+=== Stage Complete: Iron Auroras ===
+# needs Alloyed Collective; a loop-only variant (the game offers it once the run has looped)
+requires: Iron Alluvium AND Loop
+tags: [split]
+
+=== Stage Complete: Lurid Basilica ===
+# needs Hallowed Concepts
+requires: Lurid Basilica
+
+=== Stage Complete: Pretender's Precipice ===
+# needs Alloyed Collective
+requires: Pretender's Precipice
+
+=== Stage Complete: Rallypoint Delta ===
+requires: Rallypoint Delta
+
+=== Stage Complete: Reformed Altar ===
+# needs Seekers of the Storm
+requires: Reformed Altar
+
+=== Stage Complete: Repurposed Crater ===
+# needs Alloyed Collective
+requires: Repurposed Crater
+
+=== Stage Complete: Scorched Acres ===
+requires: Scorched Acres
+
+=== Stage Complete: Shattered Abodes ===
+# needs Seekers of the Storm
+requires: Shattered Abodes
+
+=== Stage Complete: Siphoned Forest ===
+# needs Survivors of the Void
+requires: Siphoned Forest
+
+=== Stage Complete: Siren's Call ===
+requires: Siren's Call
+
+=== Stage Complete: Sky Meadow ===
+requires: Sky Meadow
+
+=== Stage Complete: Sulfur Pools ===
+# needs Survivors of the Void
+requires: Sulfur Pools
+
+=== Stage Complete: Sundered Grove ===
+requires: Sundered Grove
+
+=== Stage Complete: Tenebrous Quagmire ===
+# needs Hallowed Concepts
+requires: Tenebrous Quagmire
+
+=== Stage Complete: Titanic Plains ===
+requires: Titanic Plains
+
+=== Stage Complete: Titanic Plains (2) ===
+requires: Titanic Plains
+tags: [split]
+
+=== Stage Complete: Treeborn Colony ===
+# needs Seekers of the Storm
+requires: Treeborn Colony
+
+=== Stage Complete: Verdant Falls ===
+requires: Verdant Falls
+
+=== Stage Complete: Viscous Falls ===
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Verdant Falls AND Loop
+tags: [split]
+
+=== Stage Complete: Wetland Aspect ===
+requires: Wetland Aspect
 
 
 ####################################################################################################

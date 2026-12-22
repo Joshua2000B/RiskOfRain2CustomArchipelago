@@ -124,6 +124,34 @@ namespace ROR2Challenges.Tracking
         }
     }
 
+    /// <summary>
+    /// Stages completed: the teleporter fully charged and its boss defeated (the game's charged event; a
+    /// major catastrophe's comes after its extra boss), once per scene in any run.
+    /// </summary>
+    internal static class StageCompleteTracker
+    {
+        internal static event Action<string> SceneCompletedFirstTime;
+
+        internal static void Install()
+        {
+            TeleporterInteraction.onTeleporterChargedGlobal += _ =>
+            {
+                if (!ProfileGuard.IsActive || !Run.instance || !Stage.instance || !Stage.instance.sceneDef) return;
+                Record(Stage.instance.sceneDef.cachedName);
+            };
+        }
+
+        /// <summary>Records a completed stage (also used by the ap_dev_stage_complete command).</summary>
+        internal static void Record(string scene)
+        {
+            var store = ProgressStore.For(ProfileGuard.ActiveProfile);
+            if (!store.CompletedScenes.Add(scene)) return;
+            store.Save();
+            Log.Info($"First teleporter event completed on {scene}.");
+            SceneCompletedFirstTime?.Invoke(scene);
+        }
+    }
+
     /// <summary>Names for the log: survivors by their in-game name, endings by a readable name.</summary>
     internal static class DisplayNames
     {

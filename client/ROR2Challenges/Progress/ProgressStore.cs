@@ -47,6 +47,9 @@ namespace ROR2Challenges.Progress
 
         /// <summary>Scenes visited in any run on this profile (exploration goal, visit checks).</summary>
         public HashSet<string> VisitedScenes = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>Scenes whose teleporter event was completed in any run on this profile (Stage Complete checks).</summary>
+        public HashSet<string> CompletedScenes = new HashSet<string>(StringComparer.Ordinal);
         public List<SurvivorWin> SurvivorWins = new List<SurvivorWin>();
 
         /// <summary>The seed's custom challenges (location key -> definition) and which are done.</summary>
@@ -162,7 +165,7 @@ namespace ROR2Challenges.Progress
 
         internal bool IsEmpty =>
             BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && KilledElites.Count == 0 && SurvivorWins.Count == 0
-            && VisitedScenes.Count == 0 && UsedInteractables.Count == 0;
+            && VisitedScenes.Count == 0 && CompletedScenes.Count == 0 && UsedInteractables.Count == 0;
 
         /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
         internal void Clear()
@@ -175,6 +178,7 @@ namespace ROR2Challenges.Progress
             KilledBodies.Clear();
             KilledElites.Clear();
             VisitedScenes.Clear();
+            CompletedScenes.Clear();
             InteractableKinds.Clear();
             StageTiers.Clear();
             UnlockedInteractables.Clear();

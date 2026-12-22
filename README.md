@@ -10,6 +10,7 @@ focuses on the game's **challenges** (achievements) instead of chest drops:
 
 - **Locations (checks)** are the in-game challenges ("Pause.", "Warrior", "Huntress: Finishing
   Touch", …), the first kill of each monster and elite type, winning a run with each survivor,
+  completing each stage's teleporter event,
   and optionally first visits and first interactable uses.
 - **Items** are what those challenges normally unlock (survivors, skills, skins, item and
   equipment unlocks, artifacts), plus the **environments** you're allowed to travel to, and

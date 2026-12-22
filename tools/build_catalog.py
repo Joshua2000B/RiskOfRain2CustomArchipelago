@@ -26,16 +26,16 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m14-6"
+CATALOG_VERSION = "m14-7"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
                "artifact": 2300, "environment": 2400, "filler": 2900, "interactable": 3000, "default_skill": 3200,
                "trap": 3400}
 LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000,
-                   "use": 13500, "skill": 14000, "elite": 14300}
+                   "use": 13500, "skill": 14000, "elite": 14300, "stage_complete": 14400}
 BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200, 3200: 200, 3400: 100,
-              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300, 14300: 100}
+              10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300, 14300: 100, 14400: 100}
 
 # Content classes whose Elites hold the elite kills' EliteDefs, and the DLC each belongs to.
 ELITE_CONTENT = {"RoR2Content": None, "DLC1Content": "DLC1", "DLC2Content": "DLC2", "DLC3Content": "DLC3",
@@ -652,39 +652,45 @@ def build(dump, ov, registry):
         data = ov["special_bosses"][sid]
         final_bosses.append({"id": sid, "name": data["name"], "kill": f"kill:{sid}"})
 
-    # ---------------- first visits ----------------
+    # ---------------- first visits, stages completed ----------------
+    # "Stage Complete: <environment>" (teleporter charged, boss defeated) follows the same rules as the visits,
+    # for the environments with a teleporter: the ones with a stage tier (all checked in game, 2026-12-22).
     # One "Visit <environment>" per environment (any of its scenes counts). With split variants, each
     # variant scene has its own location; the base scene keeps the environment's, except where the
     # environment's item name doesn't describe the base scene (the Winnowings).
-    for base, env in sorted(environments.items()):
-        env_name = env["item"][len("Environment: "):]
-        key = f"visit:env:{base}"
-        locations.append({
-            "key": key, "name": f"Visit {env_name}",
-            "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["visit"]),
-            "kind": "visit", "category": "visits",
-            "expansions": [env["expansion"]] if env["expansion"] else [],
-            "tags": [], "visit_base": base, "visit_scenes": env["scenes"],
-        })
-        base_display = re.sub(r"^Hidden Realm: ", "", clean(scenes[base]["display_name"], fixes))
-        seen = {base_display: 1}
-        for scene in env["scenes"]:
-            if scene == base and base not in env_names:
+    for kind, prefix, category, name_format in (("visit", "visit", "visits", "Visit {}"),
+                                                ("stage_complete", "complete", "stages", "Stage Complete: {}")):
+        for base, env in sorted(environments.items()):
+            if kind == "stage_complete" and env["tier"] is None:
                 continue
-            display = re.sub(r"^Hidden Realm: ", "", clean(scenes[scene]["display_name"], fixes))
-            if scene != base:
-                seen[display] = seen.get(display, 0) + 1
-                if seen[display] > 1:
-                    display = f"{display} ({seen[display]})"
-            key = f"visit:scene:{scene}"
-            expansion = scenes[scene]["expansion"]
+            env_name = env["item"][len("Environment: "):]
+            key = f"{prefix}:env:{base}"
             locations.append({
-                "key": key, "name": f"Visit {display}",
-                "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["visit"]),
-                "kind": "visit", "category": "visits",
-                "expansions": sorted({e for e in (env["expansion"], expansion) if e}),
-                "tags": ["split"], "visit_base": base, "visit_scenes": [scene],
+                "key": key, "name": name_format.format(env_name),
+                "id": assign_id(registry["locations"], key, LOCATION_BLOCKS[kind]),
+                "kind": kind, "category": category,
+                "expansions": [env["expansion"]] if env["expansion"] else [],
+                "tags": [], "visit_base": base, "visit_scenes": env["scenes"],
             })
+            base_display = re.sub(r"^Hidden Realm: ", "", clean(scenes[base]["display_name"], fixes))
+            seen = {base_display: 1}
+            for scene in env["scenes"]:
+                if scene == base and base not in env_names:
+                    continue
+                display = re.sub(r"^Hidden Realm: ", "", clean(scenes[scene]["display_name"], fixes))
+                if scene != base:
+                    seen[display] = seen.get(display, 0) + 1
+                    if seen[display] > 1:
+                        display = f"{display} ({seen[display]})"
+                key = f"{prefix}:scene:{scene}"
+                expansion = scenes[scene]["expansion"]
+                locations.append({
+                    "key": key, "name": name_format.format(display),
+                    "id": assign_id(registry["locations"], key, LOCATION_BLOCKS[kind]),
+                    "kind": kind, "category": category,
+                    "expansions": sorted({e for e in (env["expansion"], expansion) if e}),
+                    "tags": ["split"], "visit_base": base, "visit_scenes": [scene],
+                })
 
     # ---------------- survivor wins ----------------
     for survivor in survivors.values():

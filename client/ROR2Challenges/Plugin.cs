@@ -67,6 +67,7 @@ namespace ROR2Challenges
             Interactables.InteractableGate.Install();
             KillTracker.Install();
             VisitTracker.Install();
+            StageCompleteTracker.Install();
             RunOutcomeTracker.Install();
             EnvironmentGate.Install();
             ReincarnationGate.Install();

@@ -468,6 +468,9 @@ equipment were challenge unlocks; the rest were always available. Design and num
 - [x] From the user's first quick playthrough (2026-12-22): Drone Buddy only gives drones that are
       unlocked and on a stage in reach (otherwise nothing), and the spoiler log lists "Item totals"
       (unlocks, filler and traps, by item).
+- [x] Stage Complete checks (user idea, 2026-12-22): charging the teleporter and beating its boss is
+      a check once per environment, on by default. 25 more locations with all DLCs, for more filler
+      or, with only item randomization on, a smaller forced starting pool.
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.

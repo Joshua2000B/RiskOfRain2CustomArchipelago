@@ -11,7 +11,7 @@ ALL_DLC = {"dlc_survivors_of_the_void": True, "dlc_seekers_of_the_storm": True,
            "dlc_alloyed_collective": True, "dlc_hallowed_concepts": True}
 MAX = {"starting_survivors": "random_single", "challenge_categories": ["general", "survivor_unlocks", "skills", "skins",
                                                                        "artifacts"],
-       "excluded_challenge_tags": [], "grind_challenges": "normal", "visit_checks": True, "split_variants": True,
+       "excluded_challenge_tags": [], "grind_challenges": "normal", "visit_checks": True, "split_variants": True, "stage_complete_checks": True,
        "interactable_shuffle": True, "default_skill_lock": True, "default_skill_shuffle": True, "skins": "fill"}
 POOLED = [item for item in CATALOG["items"] if "pool" in item]
 

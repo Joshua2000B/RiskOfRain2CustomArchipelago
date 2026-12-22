@@ -74,11 +74,20 @@ class VisitChecks(Toggle):
     display_name = "Visit Checks"
 
 
+class StageCompleteChecks(DefaultOnToggle):
+    """
+    Charging the teleporter and defeating its boss is a check, once for each environment with a
+    teleporter ("Stage Complete: Titanic Plains"). These checks add no items of their own, so they
+    make room for more filler.
+    """
+    display_name = "Stage Complete Checks"
+
+
 class SplitVariants(Toggle):
     """
-    For the exploration goal and visit checks, count environment variants separately: Titanic Plains
-    and its second layout, Treeborn Colony and Golden Dieback, the four Bulwark's Ambries, the three
-    Winnowings, and so on. Each environment is still one item.
+    For the exploration goal, visit checks and Stage Complete checks, count environment variants
+    separately: Titanic Plains and its second layout, Treeborn Colony and Golden Dieback, the four
+    Bulwark's Ambries, the three Winnowings, and so on. Each environment is still one item.
     """
     display_name = "Split Environment Variants"
 
@@ -425,6 +434,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     grind_challenges: GrindChallenges
     kill_checks: KillChecks
     visit_checks: VisitChecks
+    stage_complete_checks: StageCompleteChecks
     split_variants: SplitVariants
     interactable_shuffle: InteractableShuffle
     stage_tier_shuffle: StageTierShuffle
@@ -450,7 +460,7 @@ option_groups = [
     OptionGroup("Content", [DLCSurvivorsOfTheVoid, DLCSeekersOfTheStorm, DLCAlloyedCollective, DLCHallowedConcepts]),
     OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings, GoalFinalBosses, GoalExploration]),
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
-                           SplitVariants]),
+                           StageCompleteChecks, SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ItemRandomization, StartingItemPool, ChallengeLunarCoins,
                           FillerWeights]),

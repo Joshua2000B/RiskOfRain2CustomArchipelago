@@ -3,8 +3,8 @@
 ## What does randomization do to this game?
 
 Risk of Rain 2's challenges (achievements) become the checks. Completing a challenge, killing a
-monster or an elite type for the first time, or winning a run as a survivor sends an item out to
-the multiworld. What a challenge would normally unlock (survivors, skills, items and equipment
+monster or an elite type for the first time, charging a stage's teleporter and beating its boss for
+the first time, or winning a run as a survivor sends an item out to the multiworld. What a challenge would normally unlock (survivors, skills, items and equipment
 for the drop pool, artifacts, skins) is shuffled into the multiworld instead, and you receive
 those unlocks from other players.
 

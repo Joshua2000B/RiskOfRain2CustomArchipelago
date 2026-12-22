@@ -1,5 +1,5 @@
 {
- "version": "m14-6",
+ "version": "m14-7",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -19199,6 +19199,463 @@
     "DLC4"
    ],
    "tags": []
+  },
+  {
+   "key": "complete:env:ancientloft",
+   "name": "Stage Complete: Aphelian Sanctuary",
+   "id": 14400,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": [],
+   "visit_base": "ancientloft",
+   "visit_scenes": [
+    "ancientloft"
+   ]
+  },
+  {
+   "key": "complete:env:blackbeach",
+   "name": "Stage Complete: Distant Roost",
+   "id": 14401,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "blackbeach",
+   "visit_scenes": [
+    "blackbeach",
+    "blackbeach2"
+   ]
+  },
+  {
+   "key": "complete:scene:blackbeach2",
+   "name": "Stage Complete: Distant Roost (2)",
+   "id": 14402,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "blackbeach",
+   "visit_scenes": [
+    "blackbeach2"
+   ]
+  },
+  {
+   "key": "complete:env:conduitcanyon",
+   "name": "Stage Complete: Conduit Canyon",
+   "id": 14403,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [],
+   "visit_base": "conduitcanyon",
+   "visit_scenes": [
+    "conduitcanyon"
+   ]
+  },
+  {
+   "key": "complete:env:dampcavesimple",
+   "name": "Stage Complete: Abyssal Depths",
+   "id": 14404,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "dampcavesimple",
+   "visit_scenes": [
+    "dampcavesimple"
+   ]
+  },
+  {
+   "key": "complete:env:foggyswamp",
+   "name": "Stage Complete: Wetland Aspect",
+   "id": 14405,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "foggyswamp",
+   "visit_scenes": [
+    "foggyswamp"
+   ]
+  },
+  {
+   "key": "complete:env:frozenwall",
+   "name": "Stage Complete: Rallypoint Delta",
+   "id": 14406,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "frozenwall",
+   "visit_scenes": [
+    "frozenwall"
+   ]
+  },
+  {
+   "key": "complete:env:fungal",
+   "name": "Stage Complete: Damp Caverns",
+   "id": 14407,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "fungal",
+   "visit_scenes": [
+    "fungal"
+   ]
+  },
+  {
+   "key": "complete:env:golemplains",
+   "name": "Stage Complete: Titanic Plains",
+   "id": 14408,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "golemplains",
+   "visit_scenes": [
+    "golemplains",
+    "golemplains2"
+   ]
+  },
+  {
+   "key": "complete:scene:golemplains2",
+   "name": "Stage Complete: Titanic Plains (2)",
+   "id": 14409,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "golemplains",
+   "visit_scenes": [
+    "golemplains2"
+   ]
+  },
+  {
+   "key": "complete:env:goolake",
+   "name": "Stage Complete: Abandoned Aqueduct",
+   "id": 14410,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "goolake",
+   "visit_scenes": [
+    "goolake"
+   ]
+  },
+  {
+   "key": "complete:env:habitat",
+   "name": "Stage Complete: Treeborn Colony",
+   "id": 14411,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "habitat",
+   "visit_scenes": [
+    "habitat",
+    "habitatfall"
+   ]
+  },
+  {
+   "key": "complete:scene:habitatfall",
+   "name": "Stage Complete: Golden Dieback",
+   "id": 14412,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "habitat",
+   "visit_scenes": [
+    "habitatfall"
+   ]
+  },
+  {
+   "key": "complete:env:helminthroost",
+   "name": "Stage Complete: Helminth Hatchery",
+   "id": 14413,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "helminthroost",
+   "visit_scenes": [
+    "helminthroost"
+   ]
+  },
+  {
+   "key": "complete:env:ironalluvium",
+   "name": "Stage Complete: Iron Alluvium",
+   "id": 14414,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [],
+   "visit_base": "ironalluvium",
+   "visit_scenes": [
+    "ironalluvium",
+    "ironalluvium2"
+   ]
+  },
+  {
+   "key": "complete:scene:ironalluvium2",
+   "name": "Stage Complete: Iron Auroras",
+   "id": 14415,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "ironalluvium",
+   "visit_scenes": [
+    "ironalluvium2"
+   ]
+  },
+  {
+   "key": "complete:env:lakes",
+   "name": "Stage Complete: Verdant Falls",
+   "id": 14416,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "lakes",
+   "visit_scenes": [
+    "lakes",
+    "lakesnight"
+   ]
+  },
+  {
+   "key": "complete:scene:lakesnight",
+   "name": "Stage Complete: Viscous Falls",
+   "id": 14417,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "lakes",
+   "visit_scenes": [
+    "lakesnight"
+   ]
+  },
+  {
+   "key": "complete:env:lemuriantemple",
+   "name": "Stage Complete: Reformed Altar",
+   "id": 14418,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "lemuriantemple",
+   "visit_scenes": [
+    "lemuriantemple"
+   ]
+  },
+  {
+   "key": "complete:env:mire",
+   "name": "Stage Complete: Tenebrous Quagmire",
+   "id": 14419,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "mire",
+   "visit_scenes": [
+    "mire"
+   ]
+  },
+  {
+   "key": "complete:env:nest",
+   "name": "Stage Complete: Pretender's Precipice",
+   "id": 14420,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [],
+   "visit_base": "nest",
+   "visit_scenes": [
+    "nest"
+   ]
+  },
+  {
+   "key": "complete:env:repurposedcrater",
+   "name": "Stage Complete: Repurposed Crater",
+   "id": 14421,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [],
+   "visit_base": "repurposedcrater",
+   "visit_scenes": [
+    "repurposedcrater"
+   ]
+  },
+  {
+   "key": "complete:env:rootjungle",
+   "name": "Stage Complete: Sundered Grove",
+   "id": 14422,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "rootjungle",
+   "visit_scenes": [
+    "rootjungle"
+   ]
+  },
+  {
+   "key": "complete:env:sanctum",
+   "name": "Stage Complete: Lurid Basilica",
+   "id": 14423,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "sanctum",
+   "visit_scenes": [
+    "sanctum"
+   ]
+  },
+  {
+   "key": "complete:env:shipgraveyard",
+   "name": "Stage Complete: Siren's Call",
+   "id": 14424,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "shipgraveyard",
+   "visit_scenes": [
+    "shipgraveyard"
+   ]
+  },
+  {
+   "key": "complete:env:skymeadow",
+   "name": "Stage Complete: Sky Meadow",
+   "id": 14425,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "skymeadow",
+   "visit_scenes": [
+    "skymeadow"
+   ]
+  },
+  {
+   "key": "complete:env:snowyforest",
+   "name": "Stage Complete: Siphoned Forest",
+   "id": 14426,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": [],
+   "visit_base": "snowyforest",
+   "visit_scenes": [
+    "snowyforest"
+   ]
+  },
+  {
+   "key": "complete:env:sulfurpools",
+   "name": "Stage Complete: Sulfur Pools",
+   "id": 14427,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": [],
+   "visit_base": "sulfurpools",
+   "visit_scenes": [
+    "sulfurpools"
+   ]
+  },
+  {
+   "key": "complete:env:village",
+   "name": "Stage Complete: Shattered Abodes",
+   "id": 14428,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "village",
+   "visit_scenes": [
+    "village",
+    "villagenight"
+   ]
+  },
+  {
+   "key": "complete:scene:villagenight",
+   "name": "Stage Complete: Disturbed Impact",
+   "id": 14429,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "village",
+   "visit_scenes": [
+    "villagenight"
+   ]
+  },
+  {
+   "key": "complete:env:wispgraveyard",
+   "name": "Stage Complete: Scorched Acres",
+   "id": 14430,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "wispgraveyard",
+   "visit_scenes": [
+    "wispgraveyard"
+   ]
   }
  ],
  "logic": {
@@ -38397,6 +38854,247 @@
     "requires": [
      "env",
      "soul1"
+    ],
+    "spawns": null
+   },
+   "complete:env:goolake": {
+    "requires": [
+     "env",
+     "goolake"
+    ],
+    "spawns": null
+   },
+   "complete:env:dampcavesimple": {
+    "requires": [
+     "env",
+     "dampcavesimple"
+    ],
+    "spawns": null
+   },
+   "complete:env:ancientloft": {
+    "requires": [
+     "env",
+     "ancientloft"
+    ],
+    "spawns": null
+   },
+   "complete:env:conduitcanyon": {
+    "requires": [
+     "env",
+     "conduitcanyon"
+    ],
+    "spawns": null
+   },
+   "complete:env:fungal": {
+    "requires": [
+     "env",
+     "fungal"
+    ],
+    "spawns": null
+   },
+   "complete:env:blackbeach": {
+    "requires": [
+     "env",
+     "blackbeach"
+    ],
+    "spawns": null
+   },
+   "complete:scene:blackbeach2": {
+    "requires": [
+     "env",
+     "blackbeach"
+    ],
+    "spawns": null
+   },
+   "complete:scene:villagenight": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "village"
+     ],
+     [
+      "loop"
+     ]
+    ],
+    "spawns": null
+   },
+   "complete:scene:habitatfall": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "habitat"
+     ],
+     [
+      "loop"
+     ]
+    ],
+    "spawns": null
+   },
+   "complete:env:helminthroost": {
+    "requires": [
+     "env",
+     "helminthroost"
+    ],
+    "spawns": null
+   },
+   "complete:env:ironalluvium": {
+    "requires": [
+     "env",
+     "ironalluvium"
+    ],
+    "spawns": null
+   },
+   "complete:scene:ironalluvium2": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "ironalluvium"
+     ],
+     [
+      "loop"
+     ]
+    ],
+    "spawns": null
+   },
+   "complete:env:sanctum": {
+    "requires": [
+     "env",
+     "sanctum"
+    ],
+    "spawns": null
+   },
+   "complete:env:nest": {
+    "requires": [
+     "env",
+     "nest"
+    ],
+    "spawns": null
+   },
+   "complete:env:frozenwall": {
+    "requires": [
+     "env",
+     "frozenwall"
+    ],
+    "spawns": null
+   },
+   "complete:env:lemuriantemple": {
+    "requires": [
+     "env",
+     "lemuriantemple"
+    ],
+    "spawns": null
+   },
+   "complete:env:repurposedcrater": {
+    "requires": [
+     "env",
+     "repurposedcrater"
+    ],
+    "spawns": null
+   },
+   "complete:env:wispgraveyard": {
+    "requires": [
+     "env",
+     "wispgraveyard"
+    ],
+    "spawns": null
+   },
+   "complete:env:village": {
+    "requires": [
+     "env",
+     "village"
+    ],
+    "spawns": null
+   },
+   "complete:env:snowyforest": {
+    "requires": [
+     "env",
+     "snowyforest"
+    ],
+    "spawns": null
+   },
+   "complete:env:shipgraveyard": {
+    "requires": [
+     "env",
+     "shipgraveyard"
+    ],
+    "spawns": null
+   },
+   "complete:env:skymeadow": {
+    "requires": [
+     "env",
+     "skymeadow"
+    ],
+    "spawns": null
+   },
+   "complete:env:sulfurpools": {
+    "requires": [
+     "env",
+     "sulfurpools"
+    ],
+    "spawns": null
+   },
+   "complete:env:rootjungle": {
+    "requires": [
+     "env",
+     "rootjungle"
+    ],
+    "spawns": null
+   },
+   "complete:env:mire": {
+    "requires": [
+     "env",
+     "mire"
+    ],
+    "spawns": null
+   },
+   "complete:env:golemplains": {
+    "requires": [
+     "env",
+     "golemplains"
+    ],
+    "spawns": null
+   },
+   "complete:scene:golemplains2": {
+    "requires": [
+     "env",
+     "golemplains"
+    ],
+    "spawns": null
+   },
+   "complete:env:habitat": {
+    "requires": [
+     "env",
+     "habitat"
+    ],
+    "spawns": null
+   },
+   "complete:env:lakes": {
+    "requires": [
+     "env",
+     "lakes"
+    ],
+    "spawns": null
+   },
+   "complete:scene:lakesnight": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "lakes"
+     ],
+     [
+      "loop"
+     ]
+    ],
+    "spawns": null
+   },
+   "complete:env:foggyswamp": {
+    "requires": [
+     "env",
+     "foggyswamp"
     ],
     "spawns": null
    },

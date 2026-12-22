@@ -103,6 +103,7 @@ class RoR2ChallengesWorld(World):
         "Boss Kills": {l["name"] for l in CATALOG["locations"] if l["category"] in ("normal_bosses", "special_bosses")},
         "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
         "Visits": {l["name"] for l in CATALOG["locations"] if l["kind"] == "visit"},
+        "Stages Completed": {l["name"] for l in CATALOG["locations"] if l["kind"] == "stage_complete"},
         "Interactable Uses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "use"},
         "Default Skill Challenges": {l["name"] for l in CATALOG["locations"] if l["category"] == "default_skills"},
     }
@@ -237,16 +238,17 @@ class RoR2ChallengesWorld(World):
             # Custom challenges stand in for the unlock challenges that default survivors lack, so they
             # only exist when those survivors are items.
             return False
-        elif location["kind"] == "visit":
-            if not self.options.visit_checks:
+        elif location["kind"] in ("visit", "stage_complete"):
+            if not (self.options.visit_checks if location["kind"] == "visit" else self.options.stage_complete_checks):
                 return False
-            split_location = location["key"].startswith("visit:scene:")
+            prefix = location["key"].split(":")[0]
+            split_location = location["key"].startswith(f"{prefix}:scene:")
             if not self.options.split_variants:
                 return not split_location
             # Split: every scene has its own location; an environment's base scene may use the
             # environment's location instead.
             if not split_location:
-                return f"visit:scene:{location['visit_base']}" not in LOCATIONS_BY_KEY
+                return f"{prefix}:scene:{location['visit_base']}" not in LOCATIONS_BY_KEY
         return True
 
     # ------------------------------------------------------------------ regions and locations
@@ -672,16 +674,16 @@ class RoR2ChallengesWorld(World):
             "pools": data["pools"],
         }
 
-    def visit_locations(self) -> dict[str, str]:
-        """Scene -> visit location key, for the visit checks in this seed."""
+    def scene_locations(self, kind: str) -> dict[str, str]:
+        """Scene -> location key, for the checks of that kind (visit, stage_complete) in this seed."""
         result = {}
         for location in self.included_locations:
-            if location["kind"] != "visit":
+            if location["kind"] != kind:
                 continue
             base = location["visit_base"]
             env = self.environments[base]
             scenes = [s for s in location["visit_scenes"] if self.expansions_enabled([env["scene_expansions"][s]])]
-            if self.options.split_variants and location["key"].startswith("visit:env:"):
+            if self.options.split_variants and ":env:" in location["key"]:
                 scenes = [base]
             for scene in scenes:
                 result[scene] = location["key"]
@@ -764,7 +766,8 @@ class RoR2ChallengesWorld(World):
             "final_boss_bodies": {body: key for body, key in CATALOG["kill_bodies"].items()
                                   if key in {b["kill"] for b in self.final_bosses}},
             "goal_exploration": self.exploration_targets,
-            "visit_locations": self.visit_locations(),
+            "visit_locations": self.scene_locations("visit"),
+            "complete_locations": self.scene_locations("stage_complete"),
             "interactable_shuffle": self.interactable_shuffle,
             # Stage-tier shuffle: every scene of a moved environment -> its tier (empty when off).
             "stage_tiers": {scene: self.tiers[base] for base, env in self.environments.items()

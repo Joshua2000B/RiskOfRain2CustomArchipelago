@@ -26,7 +26,7 @@ MAX = {"starting_survivors": "random_single", "environment_shuffle": True,
        "challenge_categories": ["general", "survivor_unlocks", "skills", "skins", "artifacts"],
        "excluded_challenge_tags": [], "grind_challenges": "normal",
        "kill_checks": ["normal_monsters", "normal_bosses", "special_monsters", "special_bosses", "elites"],
-       "visit_checks": True, "split_variants": True, "interactable_shuffle": True,
+       "visit_checks": True, "stage_complete_checks": True, "split_variants": True, "interactable_shuffle": True,
        "default_skill_lock": True, "default_skill_shuffle": True, "skins": "fill"}
 
 ITEMS = {"item_randomization": True}
@@ -73,7 +73,7 @@ def run(options: dict, seed: int) -> dict:
         category = location["category"]
         if location["key"].startswith("custom:"):
             category += " (custom)"
-        if location["key"].startswith("visit:scene:"):
+        if location["key"].startswith(("visit:scene:", "complete:scene:")):
             category += " (split)"
         locations[category] += 1
     pool = Counter(ITEMS_BY_NAME[item.name]["kind"] for item in mw.itempool)

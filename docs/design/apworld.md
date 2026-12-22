@@ -120,13 +120,15 @@ depending on options. To make them match exactly:
 | **Elite kills** | One per elite type | 12 | `onCharacterDeathServer` + the seed's `elites` table |
 | **Win as Survivor** | One per survivor available in this seed | 20 | `Run.BeginGameOver` with an accepted ending |
 | **Visits** | with `visit_checks` (one per environment, or per variant) | 53 | stage start |
+| **Stages completed** | with `stage_complete_checks` (one per environment with a teleporter, or per variant) | 31 | teleporter fully charged and its boss defeated |
 | **Interactable uses** | with `interactable_shuffle` | 68 | first use of each kind |
 
 Names: challenges use their in-game English name, prefixed with the survivor for survivor
 challenges (`"Pause."`, `"Huntress: Finishing Touch"`, `"Commando: Mastery"`).
 Kills: `"Defeat Beetle Queen"`, `"Defeat Mithrix"`, `"Defeat a Blazing Elite"`. Wins:
 `"Win as Commando"`. Location groups: `Challenges`, `Default Skill Challenges`, `Kills`,
-`Monster Kills`, `Boss Kills`, `Elite Kills`, `Survivor Wins`, `Visits`, `Interactable Uses`.
+`Monster Kills`, `Boss Kills`, `Elite Kills`, `Survivor Wins`, `Visits`,
+`Stages Completed`, `Interactable Uses`.
 
 A default base-game seed has 162 checks; with all four DLCs, 259 (2026-10-27).
 
@@ -193,6 +195,13 @@ with `split_variants`, one per variant scene (duplicate names are numbered: "Vis
 (2)", "Visit Bulwark's Ambry (2)"…; the Winnowings use each trial's own name). Slot data
 `visit_locations` maps scene → location key.
 
+**Stage Complete checks** (`stage_complete_checks`, default on; user idea, 2026-12-22): "Stage
+Complete: <environment>", for charging the teleporter and defeating its boss the first time on each
+environment that has one (every environment with a stage tier). They add no items, so they make room
+for filler, or with item randomization alone, for more locked items. Variants and names work as for
+the visits; logic only asks for the environment, as with the boss kills. Slot data
+`complete_locations` maps scene → location key.
+
 Survivor wins in detail:
 
 - `goal_survivor_wins` is capped against the number of survivors available in this seed.
@@ -227,7 +236,8 @@ Survivor wins in detail:
 | `goal_final_bosses` | Range 0–6, capped at the final bosses available (0 = off) | 0 |
 | `goal_exploration` | Toggle | off |
 | `visit_checks` | Toggle | off |
-| `split_variants` | Toggle (exploration goal and visit checks count variants separately) | off |
+| `stage_complete_checks` | Toggle | on |
+| `split_variants` | Toggle (exploration goal, visit and Stage Complete checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
 | `next_stage_choice` | Choice `default` / `teleporter_seers` / `bazaar_seers` | `default` |
@@ -408,7 +418,7 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler / interactables / default skills / traps | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 / 3000 / 3200 / 3400 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills / stages completed | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 / 14400 |
 
 ## Tests
 

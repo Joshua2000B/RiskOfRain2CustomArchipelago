@@ -165,7 +165,8 @@ catalog's `final_bosses` table points each at its kill check. Every environment 
 `visit:env:<scene>` location, and each variant scene a `visit:scene:<scene>` location (also the
 base scene of an environment whose item name doesn't describe it, i.e. the Winnowings). Their
 IDs are in their own block. Environments carry `scene_expansions` so a variant from a disabled
-DLC isn't required.
+DLC isn't required. `complete:env:<scene>` and
+`complete:scene:<scene>` (Stage Complete checks) follow the same rules, for environments with a tier.
 
 ### Custom challenges (M4)
 

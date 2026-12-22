@@ -84,7 +84,7 @@ namespace ROR2Challenges.Tracker
             {
                 Items = _items, Body = body, Environment = TrackerPanel.BaseScene(scene), StagesCleared = stagesCleared,
             };
-            keys = logic.Achievable(moment, _open).Where(logic.StageBound).ToList();
+            keys = logic.Achievable(moment, _open).Where(key => logic.StageBound(key) && ApConnection.OnThisVariant(key, scene)).ToList();
             var visit = ApConnection.VisitKey(scene);
             if (visit != null && !_done.Contains(ApConnection.LocationIds[visit])) keys.Add(visit);
             Stages[cacheKey] = keys;

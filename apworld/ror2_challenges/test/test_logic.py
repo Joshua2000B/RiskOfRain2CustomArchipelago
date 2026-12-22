@@ -854,6 +854,56 @@ class TestInteractableItemsInPool(RoR2ChallengesTestBase):
         self.assertEqual(interactables - placed, set())
 
 
+class TestStageComplete(RoR2ChallengesTestBase):
+    """On by default: one check per environment with a teleporter."""
+    options = {**ALL_DLC, "environment_shuffle": True}
+
+    def names(self) -> set[str]:
+        return {l["name"] for l in self.world.included_locations if l["kind"] == "stage_complete"}
+
+    def test_one_per_environment_with_a_teleporter(self) -> None:
+        tiered = {env["item"][len("Environment: "):] for env in self.world.environments.values() if env["tier"]}
+        self.assertEqual(self.names(), {f"Stage Complete: {name}" for name in tiered})
+        self.assertNotIn("Stage Complete: Commencement", self.names())
+        self.assertNotIn("Stage Complete: Solutional Haunt", self.names())
+        completes = self.world.fill_slot_data()["complete_locations"]
+        self.assertEqual(completes["golemplains2"], "complete:env:golemplains")
+        self.assertEqual(completes["lakesnight"], "complete:env:lakes")
+
+    def test_needs_the_environment(self) -> None:
+        location = "Stage Complete: Sky Meadow"
+        self.assertFalse(self.can_reach_location(location))
+        self.collect_by_name([env["item"] for env in self.world.environments.values() if env["tier"] and env["tier"] < 5])
+        self.assertFalse(self.can_reach_location(location))
+        self.collect_by_name("Environment: Sky Meadow")
+        self.assertTrue(self.can_reach_location(location))
+
+
+class TestSplitStageComplete(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "split_variants": True, "visit_checks": False}
+
+    def test_one_per_variant(self) -> None:
+        names = {l["name"] for l in self.world.included_locations}
+        for name in ("Titanic Plains", "Titanic Plains (2)", "Verdant Falls", "Viscous Falls", "Golden Dieback"):
+            self.assertIn(f"Stage Complete: {name}", names)
+        self.assertNotIn("Visit Titanic Plains", names)
+        completes = self.world.fill_slot_data()["complete_locations"]
+        self.assertEqual(completes["golemplains"], "complete:env:golemplains")
+        self.assertEqual(completes["golemplains2"], "complete:scene:golemplains2")
+
+    def test_loop_variants_need_a_loop(self) -> None:
+        for scene in ("lakesnight", "villagenight", "habitatfall", "ironalluvium2"):
+            self.assertIn("loop", str(CATALOG["logic"]["locations"][f"complete:scene:{scene}"]["requires"]))
+
+
+class TestNoStageComplete(RoR2ChallengesTestBase):
+    options = {"stage_complete_checks": False}
+
+    def test_off(self) -> None:
+        self.assertFalse([l for l in self.world.included_locations if l["kind"] == "stage_complete"])
+        self.assertEqual(self.world.fill_slot_data()["complete_locations"], {})
+
+
 class TestLoopVariantVisits(RoR2ChallengesTestBase):
     """The loop-only variants are only offered once a run has looped, so their visit checks need a loop."""
 

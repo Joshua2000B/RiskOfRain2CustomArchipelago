@@ -38,6 +38,7 @@ namespace ROR2Challenges.Connection
         private static Dictionary<string, string> _finalBossBodies = new Dictionary<string, string>();
         private static List<List<string>> _explorationTargets = new List<List<string>>();
         private static Dictionary<string, string> _visitLocations = new Dictionary<string, string>();
+        private static Dictionary<string, string> _completeLocations = new Dictionary<string, string>();
         private static HashSet<string> _acceptedEndings = new HashSet<string>();
         private static Dictionary<string, string> _killBodies = new Dictionary<string, string>();
         private static bool _goalSent;
@@ -83,6 +84,14 @@ namespace ROR2Challenges.Connection
         internal static HashSet<long> ReceivedItemIds() =>
             IsConnected ? new HashSet<long>(_session.Items.AllItemsReceived.Select(item => item.ItemId)) : new HashSet<long>();
 
+        /// <summary>
+        /// Whether a check can be done on this scene rather than on another variant of its environment:
+        /// only Stage Complete checks tell variants apart (with split variants). The rest of a check's
+        /// logic only knows the environment.
+        /// </summary>
+        internal static bool OnThisVariant(string key, string scene) =>
+            !key.StartsWith("complete:") || (scene != null && _completeLocations.TryGetValue(scene, out var here) && here == key);
+
         /// <summary>The visit location for arriving at a scene ("visit:...", per variant with split variants), or null.</summary>
         internal static string VisitKey(string scene) =>
             scene != null && _visitLocations.TryGetValue(scene, out var key) && _locationIds.ContainsKey(key) ? key : null;
@@ -127,6 +136,12 @@ namespace ROR2Challenges.Connection
                 }
                 if (_explorationTargets.Any(t => t.Contains(scene))) ReportGoalProgress();
                 EvaluateGoal();
+            };
+            StageCompleteTracker.SceneCompletedFirstTime += scene =>
+            {
+                if (!IsConnected || !_completeLocations.TryGetValue(scene, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
+                if (_session.Locations.AllLocationsChecked.Contains(id)) return; // another variant of the environment
+                SendLocations(key);
             };
             KillTracker.BodyKilledFirstTime += body =>
             {
@@ -346,6 +361,10 @@ namespace ROR2Challenges.Connection
                 _visitLocations = slotData.TryGetValue("visit_locations", out var visits)
                     ? ((JObject)visits).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
                     : new Dictionary<string, string>();
+                // Stage Complete checks (M14); empty or missing when off.
+                _completeLocations = slotData.TryGetValue("complete_locations", out var completes)
+                    ? ((JObject)completes).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
+                    : new Dictionary<string, string>();
                 _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
                 _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
                 // Elite kills; missing in older seeds.
@@ -417,6 +436,7 @@ namespace ROR2Challenges.Connection
                 .Concat(store.KilledBodies.Where(_killBodies.ContainsKey).Select(body => _killBodies[body]))
                 .Concat(store.KilledElites.Select(elite => "elite:" + elite))
                 .Concat(store.VisitedScenes.Where(_visitLocations.ContainsKey).Select(scene => _visitLocations[scene]))
+                .Concat(store.CompletedScenes.Where(_completeLocations.ContainsKey).Select(scene => _completeLocations[scene]))
                 .Concat(store.UsedInteractables.Select(kind => "use:" + kind))
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))
                 .Distinct()

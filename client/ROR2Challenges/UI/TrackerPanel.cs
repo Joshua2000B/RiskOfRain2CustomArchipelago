@@ -126,7 +126,7 @@ namespace ROR2Challenges.UI
             };
             var achievable = _logic.Achievable(moment, CheckCounts.OpenKeys());
 
-            var stage = achievable.Where(_logic.StageBound).ToList();
+            var stage = achievable.Where(key => _logic.StageBound(key) && ApConnection.OnThisVariant(key, scene ? scene.cachedName : null)).ToList();
             var run = achievable.Where(key => !_logic.StageBound(key)).ToList();
             var sceneName = scene ? Language.GetString(scene.nameToken) : "?";
             Section(text, "This stage", sceneName, stage);

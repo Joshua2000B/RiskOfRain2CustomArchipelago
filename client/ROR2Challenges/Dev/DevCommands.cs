@@ -56,10 +56,11 @@ namespace ROR2Challenges.Dev
             Debug.Log($"[AP] Stage {(scene ? scene.cachedName : "?")} (tier {Stages.StageTierGate.TierOf(scene)}): {run.stageClearCount} stage(s) cleared, " +
                       $"{Stages.StageCounter.Held} held back (difficulty counts them), loop {run.loopClearCount}; " +
                       $"difficulty coefficient {run.difficultyCoefficient:0.00}; next stage {(run.nextStageScene ? run.nextStageScene.cachedName : "none")}; " +
-                      $"drop pod {(Stage.instance && Stage.instance.usePod ? "yes" : "no")}.");
+                      $"drop pod {(Stage.instance && Stage.instance.usePod ? "yes" : "no")}; " +
+                      $"teleporter {(TeleporterInteraction.instance ? $"{TeleporterInteraction.instance.name} ({TeleporterInteraction.instance.activationState})" : "none")}.");
         }
 
-        [ConCommand(commandName = "ap_survivors",flags = ConVarFlags.None, helpText = "Archipelago Challenges: list which survivors are unlocked.")]
+        [ConCommand(commandName = "ap_survivors", flags = ConVarFlags.None, helpText = "Archipelago Challenges: list which survivors are unlocked.")]
         private static void CCSurvivors(ConCommandArgs args)
         {
             if (!RequireActive()) return;
@@ -529,6 +530,15 @@ namespace ROR2Challenges.Dev
             if (!RequireActive()) return;
             for (var i = 0; i < args.Count; i++)
                 Tracking.VisitTracker.Record(args.GetArgString(i));
+        }
+
+        [ConCommand(commandName = "ap_dev_stage_complete", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): record completed teleporter events by scene without playing, e.g. ap_dev_stage_complete golemplains")]
+        private static void CCStageComplete(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            for (var i = 0; i < args.Count; i++)
+                Tracking.StageCompleteTracker.Record(args.GetArgString(i));
         }
 
         [ConCommand(commandName = "ap_dev_seers", flags = ConVarFlags.None,
