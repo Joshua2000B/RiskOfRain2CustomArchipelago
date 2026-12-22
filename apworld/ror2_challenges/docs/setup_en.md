@@ -36,7 +36,7 @@ Turn on only the DLCs you own.
    a blank profile of its own; the game lets several profiles share the name.
 2. On the title screen, the connect panel at the bottom right takes the server (`host:port`),
    your slot name and the password, if there is one. You can also open the console
-   (Ctrl+Alt+`) and type `ap_connect <host:port> <slot name> [password]`.
+   (`Ctrl+Alt+`) and type `ap_connect <host:port> <slot name> [password]`.
 3. The first connection binds the profile to that seed and slot. After that, **Reconnect** (or
    `ap_reconnect`) connects to the same server again.
 
