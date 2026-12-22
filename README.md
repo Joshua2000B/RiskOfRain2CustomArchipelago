@@ -27,13 +27,16 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Milestones M1–M10 are done and playtested: the full catalog generated from the game, environment
+Milestones M1–M13 are done and playtested: the full catalog generated from the game, environment
 gating, all four DLCs, random starting survivors, three goal parts with visit checks,
 interactable shuffle, stage-tier shuffle, next-stage choice, default skill lock and shuffle, music
-randomization, traps and difficulty options. M11, the logic check, is nearly done: all logic now
-comes from the hand-reviewed [`data/logic.txt`](data/logic.txt), with elite kill checks and a
-`logic_difficulty` option added along the way. Next: M12, Archipelago interactions. The
-[roadmap](docs/roadmap.md) has the details.
+randomization, traps and difficulty options. All logic comes from the hand-reviewed
+[`data/logic.txt`](data/logic.txt) (M11). M12 added the Archipelago side (notifications, an
+in-game tracker and check counts, a connect panel, DeathLink, chat) and M13 item randomization.
+Next: M14, polish and release. The [roadmap](docs/roadmap.md) has the details.
+
+To play, see the [setup guide](apworld/ror2_challenges/docs/setup_en.md) and the
+[game page](<apworld/ror2_challenges/docs/en_Risk of Rain 2 Challenges.md>).
 
 ## Documentation
 

@@ -14,7 +14,9 @@ pool filter still working.
    Disturbed Impact, Golden Dieback and Iron Auroras only asked for their environment. The game only
    offers these variants once a run has looped, so with `split_variants` and `visit_checks` they
    could be expected (and hold progression) long before they can happen. They now also need
-   `Loop`. Test: `TestLoopVariantVisits`.
+   `Loop`. Test: `TestLoopVariantVisits`. Checked in play by the user (2026-12-22) on a seed
+   starting with Verdant Falls only: finishing the stage looped back to Verdant Falls, never
+   Viscous Falls, and the Celestial Portal only appeared once the run could really loop.
 2. **Interactable items outside their own check.** Ten Interactable items are also used elsewhere in
    logic, mostly as ways into environments: the Halcyon Shrine for Reformed Altar, the Cauldron,
    the Newt Altar for the Bazaar, and so on. Such an item is only in the pool when its "Use" check

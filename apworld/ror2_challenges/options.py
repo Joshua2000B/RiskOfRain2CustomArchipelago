@@ -175,8 +175,8 @@ class InteractableShuffle(Toggle):
     """
     Interactables other than the normal Chest (shrines, drones, printers, multishops, large and
     legendary chests, barrels, Newt Altars, ...) are items: they don't spawn until you receive them,
-    and using each kind for the first time is a check. Winning a run needs Large and Legendary
-    Chests, the three Multishop Terminals and Equipment Barrels.
+    and using each kind for the first time is a check. At the normal Logic Difficulty, a win needs
+    some of the bigger chests first (see Logic Difficulty).
     """
     display_name = "Interactable Shuffle"
 
@@ -270,9 +270,15 @@ class ForcedDifficulty(Choice):
 class LogicDifficulty(Choice):
     """
     How much logic expects of your runs before it counts a win (or a final boss kill) as possible.
-    normal: a skill in every slot, and with interactable shuffle the Large and Legendary Chests, the
-    three Multishop Terminals and the Equipment Barrel.
+    normal: a skill in every slot, and with interactable shuffle a Large Chest (or the common and
+    uncommon Multishop Terminals), a Legendary Chest, and an Equipment Barrel (or the equipment
+    Multishop Terminal).
     hard: only the survivor's starting skills, and with interactable shuffle only normal chests.
+    With Item Randomization, at both levels a win also needs 20 common, 15 uncommon and 5 legendary
+    items unlocked, among them 10 healing, 10 damage and 10 utility items, and challenges that can't
+    be done without certain items ask for them (Order Up!, 5 equipment for Experimenting, ...).
+    normal also asks for one fitting item for challenges that usually need one (a damage item for
+    Macho, a cooldown item for Mercenary: Flash of Blades, ...); hard asks for none of those.
     """
     display_name = "Logic Difficulty"
     option_normal = 0
@@ -318,7 +324,7 @@ class ItemRandomization(Toggle):
     and Runald's Band, the four Heresy items). Not locked: boss, planet and meal items, scrap,
     elite aspects, Reincarnation and the Shredded Page.
     With too few locations for all of them, the starting pool grows until they fit, so filler
-    becomes rare.
+    becomes rare. Logic Difficulty says how many items logic expects before a win.
     """
     display_name = "Item Randomization"
 

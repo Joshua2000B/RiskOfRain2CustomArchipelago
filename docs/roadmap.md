@@ -450,12 +450,19 @@ equipment were challenge unlocks; the rest were always available. Design and num
 - [x] Code review before real playthroughs (2026-12-21, catalog `m14-6`): 8 fixes, among them the
       loop-only variant visits now needing a loop; the list and what was left alone are in
       [the review](testing/code-review-2026-12-21.md).
-- [ ] Game-info and setup docs for the apworld (`docs/en_<Game>.md`, `setup_en.md`): drafts exist,
-      finish them for the release.
-- [ ] YAML template notes: with item randomization, hard logic asks for no items for the "likely
-      affected" checks ([logic review](design/item-logic-review.md)).
-- [ ] Playtest balance: defaults, presets, logic difficulty levels.
-- [ ] Thunderstore package. `.apworld` release on GitHub.
+- [x] Game-info and setup docs for the apworld (2026-12-22, in `apworld/ror2_challenges/docs/`):
+      the game page now covers the next-stage choice, filler as gifts, and where to find your next
+      checks (TAB panel, character select, Lunar Seers). The setup guide covers installing the
+      world and the mod without Thunderstore, the options file, the connect panel, the console
+      commands and profile backups.
+- [x] YAML template notes (2026-12-22): Logic Difficulty lists what item randomization adds at each
+      level (hard asks for no items for the "likely affected" checks;
+      [logic review](design/item-logic-review.md)). Logic Difficulty and Interactable Shuffle now
+      describe the win rule as logic has it: a Large Chest or the common and uncommon Multishop
+      Terminals, a Legendary Chest, and an Equipment Barrel or the equipment Multishop Terminal.
+- [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
+- [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
+      user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.
 
 ## Game update 1.5.1 (2026-12-19)
 

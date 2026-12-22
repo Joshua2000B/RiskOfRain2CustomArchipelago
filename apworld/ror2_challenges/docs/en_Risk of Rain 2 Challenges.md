@@ -8,10 +8,18 @@ the multiworld. What a challenge would normally unlock (survivors, skills, items
 for the drop pool, artifacts, skins) is shuffled into the multiworld instead, and you receive
 those unlocks from other players.
 
-The environments you can travel to are items too (environment shuffle, on by default). Optional
-extras: interactables (chests, shrines, drones, ...) as items, shuffled stage tiers, choosing your
-next stage with Lunar Seers, locked or shuffled default skills, music randomization, traps, and
-difficulty settings.
+The environments you can travel to are items too (environment shuffle, on by default). You start
+with one stage-1 environment; when the next stage has nothing unlocked, the run loops back to a
+stage-1 environment you have. Optional extras:
+
+- interactables (shrines, drones, printers, big chests, ...) as items, with their first use as a
+  check;
+- shuffled stage tiers;
+- choosing your next stage with free Lunar Seers, after the teleporter or in the Bazaar Between
+  Time;
+- locked or shuffled default skills;
+- a check for the first visit to each environment;
+- music randomization, traps, and difficulty settings.
 
 Survivors that normally start unlocked (Commando, Huntress and one per DLC) each get a custom
 challenge of their own, doable with any survivor. With `starting_survivors: random_single` you
@@ -31,19 +39,36 @@ Up to three parts, each optional, and all enabled parts must be done:
 - kill a number of different final bosses (Mithrix, the Twisted Scavenger, and one per DLC);
 - visit every environment, across any number of runs.
 
-Visiting each environment for the first time can also be a check.
+## What do the other items do?
+
+Filler items are gifts that make your runs stronger as the seed goes on: one of the items you
+have unlocked, an elite aspect, gold, experience or a drone that joins you. Each gift arrives in
+your current run and again at the start of every run after that. Lunar Coins come once. Traps
+(a Shrine of the Mountain stack, a swarm of Blind Pests, a Heresy item for the stage, ...) take
+the place of some of the filler.
+
+## How do I know what to do next?
+
+- Hold **TAB** in a run: with the scoreboard, a panel at the left edge lists the checks you can do
+  right now, on this stage and in this run, each with its description and progress.
+- On the character select screen, each survivor's icon shows how many checks are open for it,
+  and the **Archipelago** tab lists them.
+- Each Lunar Seer shows how many checks wait on the stage it leads to.
+- [Universal Tracker](https://github.com/FarisTheAncient/Archipelago/releases) works without a
+  YAML and shows everything in logic.
+
+## How strict is the logic?
+
+`logic_difficulty: normal` (default) only expects a win once you can fill every skill slot and,
+with interactable shuffle, use a Large Chest, a Legendary Chest and an Equipment Barrel (or the
+Multishop Terminals). `hard` expects wins with your starting skills and normal chests only. With
+item randomization, a win at either level needs a decent number of items unlocked first.
 
 ## Is there DeathLink?
 
 Yes (`death_link`). A run that ends on a Defeat screen kills everyone else with DeathLink; a
 revive, a win or offering yourself to N'kuhana doesn't. When someone else dies, so do you, at
 once (a revive still saves you).
-
-## How strict is the logic?
-
-`logic_difficulty: normal` (default) only expects a win once you can fill every skill slot and,
-with interactable shuffle, reach a Legendary Chest and the other big chests. `hard` expects wins
-with your starting skills and normal chests only.
 
 ## Which profile is used?
 
