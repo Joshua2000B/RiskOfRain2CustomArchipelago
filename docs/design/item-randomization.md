@@ -76,15 +76,15 @@ the item-randomization items given at the start.
 
 | Option set | Without item randomization: filler + traps | With it: filler + traps | Start pool |
 |---|---:|---:|---:|
-| Default, base game | 33 | 9 | 36 |
-| Default, all DLCs | 73 | 10 | 82 |
+| Default, base game | 33 | 15 | 42 |
+| Default, all DLCs | 73 | 15 | 87 |
 | Max, base game | 66 | 35 | 29 |
 | Max, all DLCs | 140 | **28** | 33 |
 | Max, all DLCs, skins at the start | 202 | **90** | 33 |
 
-The default seeds can't hold every item, so their pool grows: from 29 to 36 in the base game, and
-from 33 to 82 with all DLCs. The filler they keep is only in the grind challenges, which take
-nothing but filler (`grind_challenges: no_progression`).
+The default seeds can't hold every item, so their pool grows: from 29 to 42 in the base game, and
+from 33 to 87 with all DLCs. It grows until there is room for one of every filler kind and the
+traps' share (15 slots by default).
 
 The max seeds keep the minimum pool and still have filler. Every option on with all DLCs gives
 28 filler slots, or 90 with skins given at the start. The groups save 17 slots; without them, max
@@ -115,6 +115,10 @@ all DLCs would have 11.
 
 - **Logic:** reviewed in [which checks need items](item-logic-review.md) (2026-12-21), and the
   changes are in (catalog `m14-2`). The user still reviews the item groups.
-- Hex items are negative. They are useful-class items like the rest; it may be better to mark them
-  filler or traps.
-- Not checked in a real playthrough yet: printers, the Bazaar, Void Fields, Eulogy Zero.
+- Not checked in play yet: printers.
+
+Settled 2026-12-22, from the user's playtest:
+
+- **Hexes are filler** for the multiworld: they have uses, but nothing needs them. They are still
+  items of the pool, so they get their places before gifts and Lunar Coins do.
+- The Bazaar, Void Fields and Eulogy Zero work with a locked pool.

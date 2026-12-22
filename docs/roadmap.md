@@ -444,8 +444,11 @@ equipment were challenge unlocks; the rest were always available. Design and num
       - Beads of Fealty is its own item for A Moment, Whole;
       - the starting pool has at least 1 of each kind.
 - [ ] The user reviews the item groups in `data/logic.txt`.
-- [ ] Playtest: printers, the Bazaar, Void Fields and Eulogy Zero with a locked pool; check whether
-      the hexes, which are negative, should be filler or traps.
+- [x] Playtest (user, 2026-12-22): the Bazaar, Void Fields and Eulogy Zero work with a locked pool.
+      From it: hexes are filler, though placed before other filler; every filler kind comes at least
+      once; survivor control settings are open from the start; the Archipelago tab on character
+      select takes the survivor's color. The last two checked in unattended runs.
+- [ ] Playtest: printers with a locked pool.
 
 ## M14: Polish and release
 

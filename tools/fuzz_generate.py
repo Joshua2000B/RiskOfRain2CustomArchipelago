@@ -1,7 +1,7 @@
 """
 Generates seeds with random options to catch generation failures (fill errors, crashes).
 
-    <Archipelago venv python> tools/fuzz_generate.py [count] [--work <folder>] [--archipelago <checkout>]
+    <Archipelago venv python> tools/fuzz_generate.py [count] [--jobs N] [--work <folder>] [--archipelago <checkout>]
 
 Seed i always uses the same options and generator seed, so a failure can be rerun. An OptionError
 (an impossible option combination, such as no goal part) counts as expected; anything else is a
@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATEGORIES = ["general", "survivor_unlocks", "skills", "skins", "artifacts"]
@@ -49,14 +50,16 @@ def random_options(r: random.Random) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("count", type=int, nargs="?", default=30)
+    parser.add_argument("--jobs", type=int, default=4, help="seeds generated at the same time")
     parser.add_argument("--work", type=pathlib.Path, default=None)
     parser.add_argument("--archipelago", type=pathlib.Path, default=ROOT.parent / "Archipelago")
     args = parser.parse_args()
     python = args.archipelago / ".venv" / "Scripts" / "python.exe"
     work = args.work or pathlib.Path(tempfile.mkdtemp(prefix="ror2c_fuzz_"))
     print(f"Working in {work}")
-    failures = 0
-    for i in range(args.count):
+
+    def run(i: int) -> tuple[str, bool]:
+        """Generates seed i; returns its report and whether it failed unexpectedly."""
         options = random_options(random.Random(i))
         players, out = work / f"p{i}", work / f"o{i}"
         shutil.rmtree(players, ignore_errors=True)
@@ -70,13 +73,18 @@ def main() -> int:
                                  "--seed", str(1000 + i)], cwd=args.archipelago, capture_output=True, text=True,
                                 timeout=900, stdin=subprocess.DEVNULL)
         if result.returncode == 0 and any(out.iterdir()):
-            print(f"seed {i}: ok")
-            continue
+            return f"seed {i}: ok", False
         text = result.stdout + result.stderr
         expected = "OptionError" in text and "FillError" not in text
         errors = [line for line in text.strip().splitlines() if "Error" in line][-3:]
-        print(f"seed {i}: {'expected option error' if expected else 'FAIL'}: {options}\n   " + "\n   ".join(errors))
-        failures += not expected
+        return (f"seed {i}: {'expected option error' if expected else 'FAIL'}: {options}\n   " + "\n   ".join(errors),
+                not expected)
+
+    failures = 0
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        for report, failed in pool.map(run, range(args.count)):
+            print(report, flush=True)
+            failures += failed
     print("unexpected failures:", failures)
     return 1 if failures else 0
 

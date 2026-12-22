@@ -322,7 +322,7 @@ class ItemRandomization(Toggle):
     and Runald's Band, the four Heresy items). Not locked: boss, planet and meal items, scrap,
     elite aspects, Reincarnation and the Shredded Page.
     With too few locations for all of them, the starting pool grows until they fit, so filler
-    becomes rare. Logic Difficulty says how many items logic expects before a win.
+    becomes rare. Hexes count as filler for other players, but still get their places before gifts. Logic Difficulty says how many items logic expects before a win.
     """
     display_name = "Item Randomization"
 
@@ -344,7 +344,9 @@ class StartingItemPool(OptionCounter):
 
 class FillerWeights(OptionCounter):
     """
-    How likely each filler item is (0 switches it off), for the item slots nothing else fills.
+    How likely each filler item is (0 switches it off), for the item slots nothing else fills. Every
+    kind that is on comes at least once if there is room (skins and, with Item Randomization, some
+    items start unlocked to make it); the weights pick the rest.
     Lunar Coins: 5 lunar coins, once. Every other filler is a gift: it arrives as soon as you
     receive it in a run, and again at the start of every run after that, so your runs grow
     stronger as the seed goes on. Common Item, Uncommon Item, Legendary Item, Boss Item, Lunar Item
@@ -365,7 +367,8 @@ class FillerWeights(OptionCounter):
 
 class TrapPercentage(Range):
     """
-    How much of the filler (the items that fill otherwise empty item slots) is traps instead.
+    How much of the filler (the items that fill otherwise empty item slots) is traps instead. Below
+    100, one of every filler kind comes first, so a seed with little filler has fewer traps.
     A trap fires a few seconds after you receive it, or early in your next stage if you aren't in a
     run (and never in the Bazaar Between Time or the Computational Exchange).
     """

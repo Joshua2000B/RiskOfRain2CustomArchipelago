@@ -296,6 +296,9 @@ means non-host players would also need to be on profiles named `Archipelago`.
   Refreshed every second while open; the mouse wheel scrolls, and the panel keeps its place between
   openings. `ap_tracker` prints the list, and
   `ap_tracker pin` keeps the panel open (unattended tests). Seeds from before the tracker say so.
+- **Survivor control settings** (`UI/SurvivorSettings`, 2026-12-22): the settings menu hides a
+  survivor's control settings until it is unlocked (`HideIfUnlockableNotOwned`). On the Archipelago
+  profile they are open from the start; the DLC check stays, and nothing is granted.
 - **Check counts for choosing what to play** (`Tracker/CheckCounts`, 2026-12-21), the tracker's
   logic asked about a survivor or a stage instead of the moment:
   - **Character select** (`UI/SurvivorChecksTab`): an "Archipelago" tab after Overview, Skills and
@@ -303,7 +306,8 @@ means non-host players would also need to be on profiles named `Archipelago`.
     can do this run **as that survivor**, with descriptions and progress. Those are the ones that
     hold as that survivor but not as no survivor in particular (wins, survivor challenges, ...),
     with environments and spawn places counted wherever logic can reach them (`Moment.AnyEnvironment`).
-    It ends with how many checks any survivor could do. Each playable survivor's icon gets a badge
+    It ends with how many checks any survivor could do. The copy's colored parts join the game's
+    `primaryColorImages` / `primaryColorTexts`, so the tab changes color with the survivor. Each playable survivor's icon gets a badge
     with its count.
   - **Lunar Seers** (`UI/SeerLabels`): above every seer's portal (the Bazaar's and the teleporter
     seers), the number of checks on the stage it points to and that stage's name: the tracker's

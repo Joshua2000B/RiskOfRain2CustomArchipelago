@@ -621,7 +621,24 @@ class TestFiller(RoR2ChallengesTestBase):
     def test_filler_is_mixed(self) -> None:
         from ..options import FILLER_NAMES
         filler = {name for name in pool_items(self) if name in FILLER_NAMES}
-        self.assertGreater(len(filler), 3)
+        self.assertEqual(filler, set(FILLER_NAMES))
+
+    def test_too_little_room_takes_the_likeliest(self) -> None:
+        weights = self.world.active_filler_weights()
+        names = self.world.filler_names(3)
+        self.assertEqual(len(set(names)), 3)
+        self.assertGreaterEqual(min(weights[n] for n in names), max(w for n, w in weights.items() if n not in names))
+
+
+class TestFillerKindsWithSkins(RoR2ChallengesTestBase):
+    """Skins fill the empty slots, but leave room for one of every filler kind, traps included."""
+    options = {"skins": "fill", "challenge_categories": ["general", "survivor_unlocks", "skills", "skins", "artifacts"]}
+
+    def test_every_filler_kind(self) -> None:
+        from ..options import FILLER_NAMES
+        pool = pool_items(self)
+        self.assertLessEqual(set(FILLER_NAMES), set(pool))
+        self.assertTrue([name for name in pool if name in self.world.item_name_groups["Traps"]])
 
 
 class TestFillerWeights(RoR2ChallengesTestBase):

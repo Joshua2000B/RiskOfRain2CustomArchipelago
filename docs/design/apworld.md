@@ -11,7 +11,7 @@ over that data.
 | **Survivors** | `Characters.*` challenge rewards, plus the default survivors with `random_single` | 20 | progression |
 | **Environments** | Stage and hidden-realm `SceneDef`s (variants share one item) | 41 | progression |
 | **Item / equipment unlocks** | `Items.*` / `Equipment.*` rewards | 44 | useful, or **progression** if `data/logic.txt` references it |
-| **Item pool** | with `item_randomization`, every other randomized item and equipment (see [item randomization](item-randomization.md)) | +145 | useful, or progression if referenced |
+| **Item pool** | with `item_randomization`, every other randomized item and equipment (see [item randomization](item-randomization.md)) | +145 | useful, or progression if referenced; the 14 hexes are filler |
 | **Skills** | `Skills.*` rewards | 65 | useful, or progression if referenced |
 | **Default skills** | the free skills, with `default_skill_lock` / `default_skill_shuffle` | 87 | useful, or progression if referenced |
 | **Interactables** | with `interactable_shuffle` | 67 | progression |
@@ -39,6 +39,12 @@ starting gifts. Lunar Coins (a profile unlock) and traps are given once.
 **Drops wait until you're ready**, clear of drop pods and spawn animations: 2 seconds after you first
 move a metre, or 5 seconds after you're out of the drop pod, whichever comes first. The starting
 gifts' items drop in one fan of droplets. Filler items count as normal pickups for challenges.
+
+**One of every kind** (2026-12-22): each filler kind with a weight above 0 comes at least once; the
+weights pick the rest. To make room, skins (`skins: fill`) and, with item randomization, some items
+start unlocked instead (`filler_reserve`), and one of each kind comes before traps unless
+`trap_percentage` is 100. Without item randomization nothing else moves, so a seed that is still too
+small takes the likeliest kinds.
 
 Default weights: Lunar Coins and Common Item 20, Uncommon Item and Gold 15, Experience 12, Drone
 Buddy 8, Boss Item 6, Equipment 6, Legendary Item and Lunar Item 4, Elite Aspect 2 (112 in all).

@@ -319,13 +319,32 @@ namespace ROR2Challenges.Dev
         }
 
         [ConCommand(commandName = "ap_dev_ui", flags = ConVarFlags.None,
-            helpText = "Archipelago Challenges (dev): write the character select hierarchy to BepInEx/config/ROR2Challenges/screenshots/ui.txt; ap_dev_ui tab opens the Archipelago tab.")]
+            helpText = "Archipelago Challenges (dev): write the character select hierarchy to BepInEx/config/ROR2Challenges/screenshots/ui.txt; ap_dev_ui tab opens the Archipelago tab; pick <survivor> selects a survivor; colors lists the survivor-colored parts; settings opens the settings menu (title screen) and locks lists its locked settings.")]
         private static void CCDevUi(ConCommandArgs args)
         {
             if (args.Count > 0 && args.GetArgString(0) == "tab")
             {
                 Debug.Log($"[AP] Archipelago tab opened: {UI.SurvivorChecksTab.DevShowTab()}");
                 return;
+            }
+            switch (args.Count > 0 ? args.GetArgString(0) : "")
+            {
+                case "pick":
+                    Debug.Log($"[AP] {UI.SurvivorChecksTab.DevPick(args.GetArgString(1))}");
+                    return;
+                case "colors":
+                    Debug.Log($"[AP] {UI.SurvivorChecksTab.DescribeColors()}");
+                    return;
+                case "settings":
+                    var menu = RoR2.UI.MainMenu.MainMenuController.instance;
+                    if (menu) menu.SetDesiredMenuScreen(menu.settingsMenuScreen);
+                    if (menu && args.Count > 1)
+                        menu.settingsMenuScreen.GetComponentInChildren<RoR2.UI.HGHeaderNavigationController>(true)?.ChooseHeader(args.GetArgString(1));
+                    Debug.Log($"[AP] Settings menu: {(menu ? string.Join(", ", menu.settingsMenuScreen.GetComponentsInChildren<RoR2.UI.HGHeaderNavigationController>(true).SelectMany(n => n.headers).Select(h => h.headerName)) : "not on the title screen")}");
+                    return;
+                case "locks":
+                    Debug.Log("[AP] Settings that ask for an unlock:\n" + string.Join("\n", UI.SurvivorSettings.Describe()));
+                    return;
             }
             var dir = System.IO.Path.Combine(BepInEx.Paths.ConfigPath, "ROR2Challenges", "screenshots");
             System.IO.Directory.CreateDirectory(dir);

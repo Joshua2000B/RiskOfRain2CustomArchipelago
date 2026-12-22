@@ -153,6 +153,7 @@ namespace ROR2Challenges.UI
                 if (!overview.headerButton) continue;
 
                 var root = Object.Instantiate(overview.headerRoot, overview.headerRoot.transform.parent, false);
+                FollowSurvivorColor(controller, navigation, overview.headerRoot, root);
                 root.name = "ArchipelagoChecksPanel";
                 root.SetActive(false);
                 var path = PathFrom(overview.headerRoot.transform, description.transform);
@@ -167,6 +168,7 @@ namespace ROR2Challenges.UI
                 page.richText = true;
 
                 var button = Object.Instantiate(overview.headerButton.gameObject, overview.headerButton.transform.parent, false);
+                FollowSurvivorColor(controller, navigation, overview.headerButton.gameObject, button);
                 button.name = "ArchipelagoChecksButton";
                 // The selected tab's highlight frame sits on its button; don't copy it along.
                 if (navigation.headerHighlightObject)
@@ -193,6 +195,50 @@ namespace ROR2Challenges.UI
             }
             Log.Warning("Character select: found no tab with the survivor description; no Archipelago tab.");
             return null;
+        }
+
+        /// <summary>
+        /// The game recolors a fixed list of images and texts when the survivor changes. Adds the copies of
+        /// the ones in original, so the tab changes along. Call right after copying: the parts then match
+        /// one to one.
+        /// </summary>
+        private static void FollowSurvivorColor(CharacterSelectController controller, HGHeaderNavigationController navigation,
+            GameObject original, GameObject copy)
+        {
+            controller.primaryColorImages = WithCopies(controller.primaryColorImages, navigation, original, copy);
+            controller.primaryColorTexts = WithCopies(controller.primaryColorTexts, navigation, original, copy);
+        }
+
+        private static T[] WithCopies<T>(T[] colored, HGHeaderNavigationController navigation, GameObject original, GameObject copy)
+            where T : Component
+        {
+            var from = original.GetComponentsInChildren<T>(true);
+            var to = copy.GetComponentsInChildren<T>(true);
+            if (colored == null || from.Length != to.Length) return colored;
+            var highlight = navigation.headerHighlightObject ? navigation.headerHighlightObject.transform : null;
+            var result = new List<T>(colored);
+            for (var i = 0; i < from.Length; i++)
+                // The copied highlight frame is removed below; the game keeps using the original.
+                if (colored.Contains(from[i]) && !(highlight && from[i].transform.IsChildOf(highlight))) result.Add(to[i]);
+            return result.ToArray();
+        }
+
+        /// <summary>Dev: pick a survivor in the lobby, and report the tab's colors next to the game's.</summary>
+        internal static string DevPick(string bodyOrName)
+        {
+            var survivor = SurvivorCatalog.FindSurvivorDef(bodyOrName);
+            var user = LocalUserManager.GetFirstLocalUser();
+            if (!survivor || user == null || !_controller) return "no such survivor, or not in the lobby";
+            user.userProfile.SetSurvivorPreference(survivor);
+            return $"picked {survivor.cachedName}";
+        }
+
+        internal static string DescribeColors()
+        {
+            if (!_controller) return "not in the lobby";
+            string List<T>(IEnumerable<T> parts) where T : Graphic =>
+                string.Join("; ", parts.Select(p => $"{PathFrom(_controller.transform, p.transform).Split('/').Reverse().Take(3).Aggregate((a, b) => b + "/" + a)} #{ColorUtility.ToHtmlStringRGB(p.color)}"));
+            return $"{CurrentSurvivor()?.cachedName}: images {List(_controller.primaryColorImages)} | texts {List(_controller.primaryColorTexts)}";
         }
 
         /// <summary>Dev: open the Archipelago tab (screenshots in unattended tests).</summary>

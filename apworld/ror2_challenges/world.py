@@ -1,4 +1,5 @@
 import json
+import math
 import pkgutil
 from collections.abc import Callable, Mapping
 from typing import Any
@@ -350,6 +351,8 @@ class RoR2ChallengesWorld(World):
         progression = getattr(self, "progression_items", None)
         if item["kind"] in ("survivor", "environment", "interactable") or (progression is not None and name in progression):
             classification = ItemClassification.progression
+        elif item.get("pool", {}).get("category") == "hex":
+            classification = ItemClassification.filler  # negative items; still in the pool ahead of the gifts
         elif item["kind"] in ("skill", "item", "equipment", "artifact", "default_skill"):
             classification = ItemClassification.useful
         elif item["kind"] == "trap":
@@ -359,7 +362,8 @@ class RoR2ChallengesWorld(World):
         return RoR2ChallengesItem(name, classification, item["id"], self.player)
 
     def get_filler_item_name(self) -> str:
-        return self.filler_names(1)[0]
+        weights = self.active_filler_weights()
+        return self.random.choices(list(weights), weights=list(weights.values()))[0]
 
     def available_items(self, kind: str) -> list[str]:
         result = []
@@ -425,10 +429,13 @@ class RoR2ChallengesWorld(World):
         capacity = location_count - excluded
         # Too few locations: the starting item pool grows first (random items of any kind; holding
         # more never breaks logic, so items logic counts may move too).
-        if self.item_randomization and len(pool) > capacity and not self.ut:
+        # This also leaves room for one of every filler kind.
+        reserve = self.filler_reserve()
+        item_room = min(capacity, location_count - reserve)
+        if self.item_randomization and len(pool) > item_room and not self.ut:
             extra = [name for kind in ("item", "equipment") for name in optional[kind]]
             self.random.shuffle(extra)
-            extra = extra[:len(pool) - capacity]
+            extra = extra[:len(pool) - item_room]
             for name in extra:
                 pool.remove(name)
             self.starting_items += extra
@@ -458,14 +465,14 @@ class RoR2ChallengesWorld(World):
         skins = self.available_items("skin")
         self.random.shuffle(skins)
         if self.options.skins == self.options.skins.option_fill:
-            room = location_count - len(pool)
+            room = max(0, location_count - len(pool) - reserve)
             pool += skins[:room]
             precollect += skins[room:]
         else:
             precollect += skins
 
         filler = location_count - len(pool)
-        traps = self.trap_names(round(filler * self.options.trap_percentage.value / 100))
+        traps = self.trap_names(self.trap_count(filler))
         pool += traps + self.filler_names(filler - len(traps))
         self.multiworld.itempool += [self.create_item(name) for name in pool]
         for name in precollect:
@@ -557,14 +564,39 @@ class RoR2ChallengesWorld(World):
                 for survivor, groups in CATALOG["default_skills"].items() if survivor in self.survivors
                 for group in groups for variant in group["variants"] if "key" in variant}
 
-    def filler_names(self, count: int) -> list[str]:
-        """count filler items picked by the filler weights (Lunar Coins if every weight is 0)."""
+    def active_filler_weights(self) -> dict[str, int]:
+        """The filler kinds this seed can have, with their weights (Lunar Coins if every weight is 0)."""
         weights = {item["name"]: self.options.filler_weights.value.get(item["name"], 0) for item in CATALOG["items"]
                    if item["kind"] == "filler"}
-        weights = {name: weight for name, weight in weights.items() if weight > 0} or {FILLER_ITEM: 1}
+        return {name: weights[name] for name in sorted(weights) if weights[name] > 0} or {FILLER_ITEM: 1}
+
+    def trap_count(self, slots: int) -> int:
+        """Traps among this many filler slots. Below 100%, one of every filler kind comes first."""
+        percentage = self.options.trap_percentage.value
+        traps = round(slots * percentage / 100)
+        return traps if percentage == 100 else min(traps, max(0, slots - len(self.active_filler_weights())))
+
+    def filler_reserve(self) -> int:
+        """
+        Slots kept free of items that can start unlocked instead (skins, the growing starting item pool):
+        one per filler kind plus the traps' share, at most as many traps as filler. 0 if all of it is traps.
+        """
+        percentage = self.options.trap_percentage.value
+        kinds = len(self.active_filler_weights())
+        if percentage == 100:
+            return 0
+        return min(2 * kinds, math.ceil(kinds * 100 / (100 - percentage)))
+
+    def filler_names(self, count: int) -> list[str]:
+        """
+        count filler items: one of every kind first (the likeliest win if there is no room for all), the
+        rest picked by the filler weights.
+        """
+        weights = self.active_filler_weights()
         if count <= 0:
             return []
-        return self.random.choices(sorted(weights), weights=[weights[name] for name in sorted(weights)], k=count)
+        names = sorted(weights, key=lambda name: -weights[name])[:count]
+        return names + self.random.choices(list(weights), weights=list(weights.values()), k=count - len(names))
 
     def trap_names(self, count: int) -> list[str]:
         """count traps picked by the trap weights, from the traps this seed's DLCs allow."""

@@ -1,7 +1,9 @@
 from collections import Counter
 
+from BaseClasses import ItemClassification
+
 from .bases import RoR2ChallengesTestBase
-from ..options import STARTING_POOL_KEYS
+from ..options import FILLER_NAMES, STARTING_POOL_KEYS
 from ..world import CATALOG, ITEMS_BY_NAME
 
 ALL_DLC = {"dlc_survivors_of_the_void": True, "dlc_seekers_of_the_storm": True,
@@ -43,6 +45,15 @@ class TestItemRandomizationAllDLC(ItemRandomizationBase):
         self.assertEqual(set(placed), self.pooled_names())
         self.assertEqual(set(placed.values()), {1})
 
+    def test_one_of_every_filler_kind(self) -> None:
+        self.assertLessEqual(set(FILLER_NAMES), set(self.pool_names()))
+
+    def test_hexes_are_filler(self) -> None:
+        hexes = [item["name"] for item in POOLED if item["pool"]["category"] == "hex"]
+        self.assertEqual(len(hexes), 14)
+        for name in hexes:
+            self.assertEqual(self.world.create_item(name).classification, ItemClassification.filler, name)
+
     def test_starting_pool_minimums(self) -> None:
         starting = [ITEMS_BY_NAME[name] for name in self.starting_names() if name in self.pooled_names()]
         counts = Counter(item["pool"]["category"] for item in starting)
@@ -82,6 +93,7 @@ class TestItemRandomizationMax(ItemRandomizationBase):
         self.assertEqual(len(starting), sum(self.world.options.starting_item_pool.value.values()))
         kinds = Counter(ITEMS_BY_NAME[name]["kind"] for name in self.pool_names())
         self.assertGreater(kinds["filler"] + kinds["trap"], 0)
+        self.assertLessEqual(set(FILLER_NAMES), set(self.pool_names()))
 
 
 class TestItemRandomizationLogic(ItemRandomizationBase):
