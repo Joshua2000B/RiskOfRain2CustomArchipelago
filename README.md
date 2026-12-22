@@ -27,7 +27,7 @@ own apworld and its own BepInEx client mod.
 
 ## Status
 
-Milestones M1–M13 are built; M13 is still being playtested: the full catalog generated from the game, environment
+Milestones M1–M13 are done and playtested: the full catalog generated from the game, environment
 gating, all four DLCs, random starting survivors, three goal parts with visit checks,
 interactable shuffle, stage-tier shuffle, next-stage choice, default skill lock and shuffle, music
 randomization, traps and difficulty options. All logic comes from the hand-reviewed

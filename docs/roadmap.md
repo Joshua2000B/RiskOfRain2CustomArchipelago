@@ -443,7 +443,7 @@ equipment were challenge unlocks; the rest were always available. Design and num
         at the normal level;
       - Beads of Fealty is its own item for A Moment, Whole;
       - the starting pool has at least 1 of each kind.
-- [ ] The user reviews the item groups in `data/logic.txt`.
+- [x] The user reviewed the item groups in `data/logic.txt` (2026-12-22): all correct.
 - [x] Playtest (user, 2026-12-22): printers, the Bazaar, Void Fields and Eulogy Zero work with a
       locked pool.
       From it: hexes are filler, though placed before other filler; every filler kind comes at least

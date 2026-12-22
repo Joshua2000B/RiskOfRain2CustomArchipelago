@@ -114,7 +114,7 @@ all DLCs would have 11.
 ## Open
 
 - **Logic:** reviewed in [which checks need items](item-logic-review.md) (2026-12-21), and the
-  changes are in (catalog `m14-2`). The user still reviews the item groups.
+  changes are in (catalog `m14-2`). The user reviewed the item groups on 2026-12-22.
 
 Settled 2026-12-22, from the user's playtest:
 
