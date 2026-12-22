@@ -31,13 +31,20 @@ if (-not (Test-Path $Python)) { throw "Archipelago source checkout with .venv no
 if (-not (Test-Path (Join-Path $ArchipelagoDir "worlds\ror2_challenges"))) {
     throw "worlds\ror2_challenges is missing in $ArchipelagoDir; see docs/development.md for the junction command"
 }
+# Resolve -Seed here, while a relative path still means the folder it was typed in.
+if ($Seed) {
+    $zip = Get-Item (Resolve-Path $Seed)
+    if (-not $PSBoundParameters.ContainsKey("Slot")) {
+        # A seed this script made has its player YAML in players\ beside output\; use its slot name.
+        $players = @(Get-ChildItem (Join-Path (Split-Path -Parent $zip.DirectoryName) "players\*.yaml") -ErrorAction SilentlyContinue)
+        $nameLine = if ($players.Count -eq 1) { Get-Content $players[0].FullName | Where-Object { $_ -match "^name:\s*(\S.*)$" } | Select-Object -First 1 }
+        $Slot = if ($nameLine -match "^name:\s*(\S.*)$") { $Matches[1].Trim() } else { "<slot name>" }
+    }
+}
 
 Push-Location $ArchipelagoDir
 try {
-    if ($Seed) {
-        $zip = Get-Item (Resolve-Path $Seed)
-    }
-    else {
+    if (-not $Seed) {
         $work = Join-Path $Repo ("tools\.seeds\" + (Get-Date -Format "yyyyMMdd-HHmmss"))
         New-Item -ItemType Directory -Force (Join-Path $work "players"), (Join-Path $work "output") | Out-Null
         # -Goal sets goal_survivor_wins; an entry in -Options with the same name (or any repeated
