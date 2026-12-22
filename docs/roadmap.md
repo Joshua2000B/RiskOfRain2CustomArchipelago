@@ -84,7 +84,9 @@ Prove each mechanism with hard-coded IDs and no Archipelago connection:
       Portal: third stage of every loop after the first. Access Node: Conduit Canyon on the third
       stage of a loop, Solutional Haunt otherwise, the Computational Exchange once the Solus Wing
       is beaten. Neural Sanctum: the Solus Wing's core handed to the Exchange vendor. Soulbound
-      Threshold: Shrine of Catastrophe after collecting Pages. **Not playtested** (`verify` tags).
+      Threshold: Shrine of Catastrophe after collecting Pages. Alloyed Collective and
+      Hallowed Concepts checked by the user with Debug Toolkit (noted 2026-12-22), not yet in a
+      real run.
 - [x] DLC check: the seed lists its expansions; at run start the mod warns when the run's
       expansions differ or one isn't owned. (Ownership isn't known reliably at sign-in, so it isn't
       checked on connect.)

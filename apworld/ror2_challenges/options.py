@@ -29,16 +29,14 @@ class DLCSeekersOfTheStorm(Toggle):
 
 class DLCAlloyedCollective(Toggle):
     """
-    Include Alloyed Collective content. Its hidden path (Access Nodes, Solutional Haunt, the
-    Computational Exchange, the Solus Heart) follows the game code but is not playtested yet.
+    Include Alloyed Collective content (survivors, environments, challenges, the Solus Heart ending).
     """
     display_name = "DLC: Alloyed Collective"
 
 
 class DLCHallowedConcepts(Toggle):
     """
-    Include Hallowed Concepts content. Soulbound Threshold and N'kuhana's ending follow the game code
-    but are not playtested yet.
+    Include Hallowed Concepts content (survivors, environments, challenges, N'kuhana's ending).
     """
     display_name = "DLC: Hallowed Concepts"
 
