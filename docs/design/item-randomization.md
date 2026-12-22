@@ -1,4 +1,4 @@
-# Item randomization (M14)
+# Item randomization (M13)
 
 Option `item_randomization` (off by default). Items and equipment are locked until you receive
 them. Every run starts with a small random **starting pool**, and every other item is an

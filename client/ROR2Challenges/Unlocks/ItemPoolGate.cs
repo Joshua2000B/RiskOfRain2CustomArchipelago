@@ -11,7 +11,7 @@ using UnityEngine.Networking;
 namespace ROR2Challenges.Unlocks
 {
     /// <summary>
-    /// Which items and equipment a run can drop at random (M14 item randomization, and Reincarnation).
+    /// Which items and equipment a run can drop at random (M13 item randomization, and Reincarnation).
     ///
     /// Locked items: with item randomization the seed names the game items it locks (slot data
     /// "item_pool"); each stays locked until one of its Archipelago items is received. A locked item

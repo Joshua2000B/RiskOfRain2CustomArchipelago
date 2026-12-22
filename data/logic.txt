@@ -77,7 +77,7 @@
 # Groups (use the name as a term; N OF <group> counts its entries)
 ####################################################################################################
 
-# Item groups (M14 item randomization). Without item randomization nearly all of these are free:
+# Item groups (M13 item randomization). Without item randomization nearly all of these are free:
 # only the existing unlock items (Unlock: Crowbar, ...) are items then. First pass, 2026-12-21; the user
 # reviews the lists. Each name is the Archipelago item, so a void pair counts once.
 

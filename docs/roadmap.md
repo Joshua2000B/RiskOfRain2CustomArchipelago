@@ -402,11 +402,12 @@ as sub-milestones like M10.
 - [x] TrapLink (trading traps with other games): decided against, 2026-12-20. It's a community
       convention (a `TrapLink` Bounce with `trap_name`), not core Archipelago, and too niche for us.
 
-## M14: Item randomization
+## M13: Item randomization
 
-Moved ahead of M13 on 2026-12-21. Noted 2026-12-20: the game has 232 items and 46 equipment, but
-only 30 items and 14 equipment were challenge unlocks; the rest were always available. Design and
-numbers: [item randomization](design/item-randomization.md).
+Numbered M14 until 2026-12-22 (it went ahead of polish and release), so its catalog versions are
+`m14-*`. Noted 2026-12-20: the game has 232 items and 46 equipment, but only 30 items and 14
+equipment were challenge unlocks; the rest were always available. Design and numbers:
+[item randomization](design/item-randomization.md).
 
 - [x] Mode (user, 2026-12-21): a **small starting pool**. Each run starts with random items, at
       least `starting_item_pool` of each kind (12 common, 8 uncommon, 3 legendary, 3 lunar,
@@ -444,7 +445,7 @@ numbers: [item randomization](design/item-randomization.md).
 - [ ] Playtest: printers, the Bazaar, Void Fields and Eulogy Zero with a locked pool; check whether
       the hexes, which are negative, should be filler or traps.
 
-## M13: Polish and release
+## M14: Polish and release
 
 - [x] Code review before real playthroughs (2026-12-21, catalog `m14-6`): 8 fixes, among them the
       loop-only variant visits now needing a loop; the list and what was left alone are in
@@ -489,7 +490,7 @@ The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
 
 | Idea | Notes |
 |---|---|
-| Item randomization | Now [M14](#m14-item-randomization). |
+| Item randomization | Now [M13](#m13-item-randomization). |
 | More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |
 | Co-op | Best-effort only. |

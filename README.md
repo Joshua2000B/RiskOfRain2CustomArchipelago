@@ -50,7 +50,7 @@ comes from the hand-reviewed [`data/logic.txt`](data/logic.txt), with elite kill
 | [Design: interactable shuffle](docs/design/interactables.md) | M6: which interactables become items, how spawns are blocked, logic |
 | [Design: music](docs/design/music-randomizer.md), [traps](docs/design/traps.md), [difficulty](docs/design/difficulty.md) | M10a–c |
 | [Design: locations vs items](docs/design/pool-counts.md) | Location and item counts per option, and the room left for filler |
-| [Design: item randomization](docs/design/item-randomization.md) | Locked items, the starting pool, and its room for filler (M14) |
+| [Design: item randomization](docs/design/item-randomization.md) | Locked items, the starting pool, and its room for filler (M13) |
 | [Design: which checks need items](docs/design/item-logic-review.md) | Logic review for item randomization: every challenge sorted by the items it needs |
 | [Logic](data/logic.txt) | Every location's, environment's and ending's requirements (source of truth since M11) |
 | [Roadmap](docs/roadmap.md) | Milestones, unscheduled ideas, known issues, risks, decisions log |

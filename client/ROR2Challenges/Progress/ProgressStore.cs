@@ -101,7 +101,7 @@ namespace ROR2Challenges.Progress
         public HashSet<string> GatedScenes = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> UnlockedScenes = new HashSet<string>(StringComparer.Ordinal);
 
-        // Item randomization (M14): game items/equipment the seed locks (slot data "item_pool"), and the
+        // Item randomization (M13): game items/equipment the seed locks (slot data "item_pool"), and the
         // ones unlocked so far.
         public HashSet<string> GatedItems = new HashSet<string>(StringComparer.Ordinal);
         public HashSet<string> UnlockedItems = new HashSet<string>(StringComparer.Ordinal);

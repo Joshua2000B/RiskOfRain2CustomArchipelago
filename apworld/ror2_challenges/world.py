@@ -740,7 +740,7 @@ class RoR2ChallengesWorld(World):
             "gated_scenes": gated_scenes,
             "locations": {l["key"]: l["id"] for l in self.included_locations},
             "items": {str(i["id"]): i["payload"] for i in CATALOG["items"]},
-            # Item randomization (M14): Archipelago item id -> the game items/equipment it unlocks; every
+            # Item randomization (M13): Archipelago item id -> the game items/equipment it unlocks; every
             # game item named here is locked until one of its items is received. Empty when off.
             "item_pool": self.item_pool_data(),
             "kill_bodies": {body: key for body, key in CATALOG["kill_bodies"].items() if key in included_kills},

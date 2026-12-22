@@ -1,6 +1,6 @@
 # Item randomization: which checks need items
 
-Logic review for [item randomization](item-randomization.md) (M14), 2026-12-21. Every check that
+Logic review for [item randomization](item-randomization.md) (M13), 2026-12-21. Every check that
 could need an item is sorted into one of three groups, with the items or kinds of items it needs:
 
 - **Definitely affected:** a check that can't be done without an item, either named or clearly
@@ -156,7 +156,7 @@ Decided with the user and done in `data/logic.txt` (catalog `m14-2`):
    Duplicates of a hex count for Against All Odds (user).
 4. **Likely affected:** the normal level asks for one item of the kind from the table above. The
    **hard** level asks for none (`requires (hard):` keeps the old line). This needs a line in the
-   YAML template's notes (M13). Seeker: Enlightenment also takes a revive item as one more way, at
+   YAML template's notes (M14). Seeker: Enlightenment also takes a revive item as one more way, at
    both levels.
 5. **A Moment, Whole:** needs `Unlock: Beads of Fealty`, plus a lunar pod or the Bazaar to find
    it. Without item randomization, that item term means Mercenary, who unlocks Beads in the game.

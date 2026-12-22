@@ -478,7 +478,7 @@ music:
 # Filler gifts (payload gift:<id>), handed out in a run by the client (Gifts/GiftGate), and again at
 # the start of every run; Lunar Coins is the other filler. Weights: option filler_weights.
 # common_items / uncommon_items were 5 and 2 items until 2026-12-20 (one each now; ids kept).
-# M14 item randomization: which items and equipment the option turns into Archipelago items.
+# M13 item randomization: which items and equipment the option turns into Archipelago items.
 # Randomized: every item of these tiers that the run's drop lists can hold (not hidden, not scrap,
 # not WorldUnique), and every equipment that can drop and isn't an elite aspect. Not randomized: boss,
 # planet (WorldUnique) and meal items, scrap, elite aspects, and the items listed in "excluded".

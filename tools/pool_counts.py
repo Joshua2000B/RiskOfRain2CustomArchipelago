@@ -38,7 +38,7 @@ CONFIGS = {
     "max, all DLCs": {**DLC, **MAX},
     "max, all DLCs, skins start_with_all": {**DLC, **MAX, "skins": "start_with_all"},
     "max, all DLCs, skill shuffle without lock": {**DLC, **MAX, "default_skill_lock": False},
-    # Item randomization (M14), on top of the sets above.
+    # Item randomization (M13), on top of the sets above.
     "items: default, base game": ITEMS,
     "items: default, all DLCs": {**DLC, **ITEMS},
     "items: max, base game": {**MAX, **ITEMS},

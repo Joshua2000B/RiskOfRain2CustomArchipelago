@@ -767,7 +767,7 @@ def build(dump, ov, registry):
     music = {"slots": music_slots, "soundtrack": soundtrack,
              "titles": {name: track_title(name) for name in tracks}}
 
-    # ---------------- item randomization (M14) ----------------
+    # ---------------- item randomization (M13) ----------------
     # Every randomized item or equipment belongs to one Archipelago item ("pool"): the unlock item
     # that already covers it, or a new one (key pool:<first member>) that only item_randomization adds.
     pool_ov = ov.get("item_randomization") or {}

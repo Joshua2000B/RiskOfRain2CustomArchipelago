@@ -83,11 +83,10 @@ reachable (new survivors, new environments, new items that enable specific chall
 **In scope (v1):** base game plus all four DLCs (each behind a toggle), challenges as locations,
 kill and elite checks, survivor wins, environment gating, the three goal parts, interactable
 shuffle, stage-tier shuffle, next-stage choice, default skill lock and shuffle, music
-randomization, traps, difficulty options, logic difficulty, single player (M1–M11).
+randomization, traps, difficulty options, logic difficulty, single player (M1–M11),
+Archipelago interactions (M12) and item randomization (M13).
 
-**Next:** M12, Archipelago interactions (in-game hints, better notifications, a location tracker,
-DeathLink, ...), then M13 polish and release. Co-op is best-effort only. Item randomization is on
-hold (see the [roadmap](../roadmap.md#ideas-not-yet-scheduled)).
+**Next:** M14, polish and release. Co-op is best-effort only.
 
 **Out of scope:** randomizing in-run item drops (that's what Classic/Explore already do), and
 modded survivors (possible later, since the data pipeline would pick up their achievements, but
@@ -101,5 +100,5 @@ not a goal).
 - Feature designs: [interactables](interactables.md), [default skills](skill-challenges.md),
   [music](music-randomizer.md), [traps](traps.md), [difficulty](difficulty.md)
 - [locations vs items](pool-counts.md): how much room each option leaves in the item pool
-- [item randomization](item-randomization.md): locked items and the starting pool (M14)
+- [item randomization](item-randomization.md): locked items and the starting pool (M13)
 - [roadmap](../roadmap.md): milestones, unscheduled ideas, risks, decisions
