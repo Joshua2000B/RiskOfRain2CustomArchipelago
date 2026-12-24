@@ -133,9 +133,7 @@ namespace ROR2Challenges.Challenges
         {
             get
             {
-                var master = LocalMaster;
-                if (!master || !master.bodyPrefab) return null;
-                var survivor = SurvivorCatalog.GetSurvivorDef(SurvivorCatalog.GetSurvivorIndexFromBodyIndex(BodyCatalog.FindBodyIndex(master.bodyPrefab)));
+                var survivor = Tracking.LocalSurvivor.Def;
                 return survivor ? survivor.cachedName : null;
             }
         }

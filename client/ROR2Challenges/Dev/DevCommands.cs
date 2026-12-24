@@ -109,7 +109,7 @@ namespace ROR2Challenges.Dev
         }
 
         [ConCommand(commandName = "ap_dev_trap", flags = ConVarFlags.None,
-            helpText = "Archipelago Challenges (dev): queue a trap without a server. ap_dev_trap <mountain|combat|pest_control|artifact|order|time_warp|heresy|hex|invalidation>")]
+            helpText = "Archipelago Challenges (dev): queue a trap without a server. ap_dev_trap <mountain|combat|pest_control|artifact|order|time_warp|heresy|hex|invalidation|umbra|evolution|lemurian>")]
         private static void CCDevTrap(ConCommandArgs args)
         {
             if (!RequireActive()) return;

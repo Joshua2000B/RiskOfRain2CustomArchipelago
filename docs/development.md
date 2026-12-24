@@ -90,7 +90,7 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_traps` | Traps waiting to spring |
 | `ap_dev_teleporter` | Dev: start the teleporter event as if you had activated it (unattended tests) |
 | `ap_dev_interactable <kind>` | Dev: unlock an interactable kind without a server (interactable shuffle; e.g. `AccessNode`) |
-| `ap_dev_trap <id>` | Dev: queue a trap without a server (`mountain`, `combat`, `pest_control`, `artifact`, `order`, `time_warp`, `heresy`, `hex`, `invalidation`) |
+| `ap_dev_trap <id>` | Dev: queue a trap without a server (`mountain`, `combat`, `pest_control`, `artifact`, `order`, `time_warp`, `heresy`, `hex`, `invalidation`, `umbra`, `evolution`, `lemurian`) |
 | `ap_dev_gift <id> [count]` | Dev: a filler gift without a server (`common_items`, `uncommon_items`, `legendary_item`, `boss_item`, `lunar_item`, `equipment`, `elite_aspect`, `gold`, `experience`, `drone`): arrives now in a run, and is in every run's starting gifts from then on. `ap_dev_gift clear` drops the dev ones. Also lists the common drones and counts the elite aspects of this run |
 | `ap_dev_chat "<text>"` | Dev: send a line as if typed in the chat box (`"!hint ..."` for an Archipelago command; plain text also goes to the game's chat in a lobby or run) |
 | `ap_dev_pages [sample\|cauldron\|buy\|ground]` | Dev: check that Reincarnation only comes from the Winnowings' cauldron. `sample` draws from the page tables and the Command/Recycler groups and lists every loaded table that still gives it; in a Winnowing (`next_stage sad1`), `buy` gives 3 pages and uses the cauldron, `ground` lists the pickups |

@@ -115,8 +115,7 @@ namespace ROR2Challenges.UI
             if (_logic == null) return text.ToString();
 
             var scene = SceneCatalog.mostRecentSceneDef;
-            var master = Challenges.CustomChallenges.LocalMaster;
-            var body = master && master.bodyPrefab ? master.bodyPrefab.name : null;
+            var body = Tracking.LocalSurvivor.BodyName;
             var moment = new TrackerLogic.Moment
             {
                 Items = ApConnection.ReceivedItemIds(),

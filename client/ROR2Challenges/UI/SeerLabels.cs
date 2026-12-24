@@ -69,8 +69,7 @@ namespace ROR2Challenges.UI
         /// <summary>Each seer in the scene, the scene it offers and its checks (keys null without tracker logic).</summary>
         internal static IEnumerable<(SeerStationController seer, SceneDef scene, List<string> keys)> Describe()
         {
-            var master = Challenges.CustomChallenges.LocalMaster;
-            var body = master && master.bodyPrefab ? master.bodyPrefab.name : null;
+            var body = Tracking.LocalSurvivor.BodyName;
             Seers.RemoveAll(seer => !seer);
             foreach (var seer in Seers.ToList())
             {

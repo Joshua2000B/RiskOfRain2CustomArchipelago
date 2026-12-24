@@ -273,7 +273,7 @@ Survivor wins in detail:
 | `starting_item_pool` | Counter: with `item_randomization`, the fewest of each kind to start with (`common`, `uncommon`, `legendary`, `lunar`, `hallowed`, `hex`, `page`, `equipment`, `lunar_equipment`); grows when the seed has too few locations; at least 1 each | 12, 8, 3, 3, 2, 1, 1, 2, 1 |
 | `filler_weights` | Counter: weight per filler item (0 = off; all 0 gives Lunar Coins) | Lunar Coins, Common Item 20; Uncommon Item, Gold 15; Experience 12; Drone Buddy 8; Boss Item, Equipment 6; Legendary Item, Lunar Item 4; Elite Aspect 2 |
 | `trap_percentage` | Range 0–100: share of the filler that is traps (see [traps](traps.md)) | 25 |
-| `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10; Hex, Invalidation 8; Order 3 |
+| `trap_weights` | Counter: weight per trap (0 = off); DLC traps only with their DLC | Combat, Time Warp, Pest Control 15; Heresy 12; Mountain, Artifact 10; Hex, Invalidation, Lemurian 8; Umbra 6; Evolution 4; Order 3 |
 | `challenge_lunar_coins` | DefaultOnToggle | on |
 | Standard: `start_inventory`, `exclude_locations`, `priority_locations`, `local_items`, … | | |
 

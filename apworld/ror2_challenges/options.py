@@ -14,7 +14,7 @@ STARTING_POOL_KEYS = ["common", "uncommon", "legendary", "lunar", "hallowed", "h
 
 # Trap item names (data/logic_overrides.yaml "traps"; a test checks they match the catalog).
 TRAP_NAMES = ["Mountain Trap", "Combat Trap", "Pest Control", "Artifact Trap", "Order Trap", "Time Warp",
-              "Heresy Trap", "Hex Trap", "Invalidation Trap"]
+              "Heresy Trap", "Hex Trap", "Invalidation Trap", "Umbra Trap", "Evolution Trap", "Lemurian Trap"]
 
 
 class DLCSurvivorsOfTheVoid(Toggle):
@@ -414,14 +414,18 @@ class TrapWeights(OptionCounter):
     random artifact for this stage. Order Trap: your items are sequenced as by a Shrine of Order.
     Time Warp: the difficulty timer jumps 3 minutes. Heresy Trap: a random Heresy item for this
     stage. Hex Trap: three random hexes. Invalidation Trap: your items are disabled for 10 seconds.
+    Umbra Trap: a dark copy of you attacks, as from the Artifact of Vengeance. Evolution Trap: every
+    monster gets a random item for the rest of the run. Lemurian Trap: you are a Lemurian for 22 seconds.
     """
     display_name = "Trap Weights"
     valid_keys = TRAP_NAMES
     min = 0
     max = 100
-    # Combat, Time Warp and Pest Control most common, Order Trap the rarest (decided 2026-10-23).
+    # Combat, Time Warp and Pest Control most common, Order Trap the rarest (decided 2026-10-23). Evolution
+    # low too, because it lasts for the run.
     default = {"Mountain Trap": 10, "Combat Trap": 15, "Pest Control": 15, "Artifact Trap": 10, "Order Trap": 3,
-               "Time Warp": 15, "Heresy Trap": 12, "Hex Trap": 8, "Invalidation Trap": 8}
+               "Time Warp": 15, "Heresy Trap": 12, "Hex Trap": 8, "Invalidation Trap": 8, "Umbra Trap": 6,
+               "Evolution Trap": 4, "Lemurian Trap": 8}
 
 
 class ChallengeLunarCoins(DefaultOnToggle):

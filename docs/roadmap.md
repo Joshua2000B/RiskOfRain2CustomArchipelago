@@ -503,7 +503,7 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
       Scanner check or item; Use Wandering CHEF counts when something is crafted.
 - [x] Small checks (catalog `m15-2`): one per accepted ending; Stage Complete for the Void Fields, the Void
       Locus and each Winnowing; three Winnowing visits; the option `newt_altar_checks: per_environment`.
-- [ ] Traps: Umbra, Evolution, Lemurian.
+- [x] Traps (catalog `m15-3`): Umbra, Evolution, Lemurian ([traps.md](design/traps.md)).
 - [ ] Artifact codes on the stage tablets.
 - [ ] Boss and monster shuffle.
 - [ ] Newt Shop.

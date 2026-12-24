@@ -1,5 +1,5 @@
 {
- "version": "m15-2",
+ "version": "m15-3",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -13726,6 +13726,35 @@
    "survivor": null,
    "expansions": [
     "DLC3"
+   ]
+  },
+  {
+   "key": "trap:umbra",
+   "name": "Umbra Trap",
+   "id": 3409,
+   "kind": "trap",
+   "payload": "trap:umbra",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:evolution",
+   "name": "Evolution Trap",
+   "id": 3410,
+   "kind": "trap",
+   "payload": "trap:evolution",
+   "survivor": null,
+   "expansions": []
+  },
+  {
+   "key": "trap:lemurian",
+   "name": "Lemurian Trap",
+   "id": 3411,
+   "kind": "trap",
+   "payload": "trap:lemurian",
+   "survivor": null,
+   "expansions": [
+    "DLC4"
    ]
   }
  ],

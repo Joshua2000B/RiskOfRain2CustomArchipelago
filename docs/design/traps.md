@@ -32,6 +32,9 @@ at the end.
 | **Heresy Trap** | One random Heresy item (Visions, Hooks, Strides or Essence of Heresy) replaces that skill for this stage. With the default skill lock it only picks slots you can use (at the start, only the primary), since a disabled slot would stay disabled. | |
 | **Hex Trap** | You get three random hexes (Hallowed Concepts' curse items), as from the Hallowed Cauldron. | Hallowed Concepts |
 | **Invalidation Trap** | Your items are disabled for 10 seconds, as by a Solus Invalidator's blast. | Alloyed Collective |
+| **Umbra Trap** | One invasion of the Artifact of Vengeance: a dark copy of you with your items hunts you. It drops an item when it dies. | |
+| **Evolution Trap** | Every monster gets one random item for the rest of the run, also the ones already there. Several traps add up. | |
+| **Lemurian Trap** | You are a Lemurian for 22 seconds, as in the Shrine of Compulsion's quest. | Hallowed Concepts |
 
 ## As built
 
@@ -46,6 +49,19 @@ at the end.
 - Checked in game (automated, all DLCs): all nine traps fired one after another, each 3 seconds
   after being armed, with no errors (Combat Trap sent Stone Golems, the Artifact Trap picked Soul,
   the Hex Trap gave Leaping and two Loss).
+
+## Added in M15 (2026-12-24)
+
+- Umbra (weight 6), Evolution (4, because it lasts for the run) and Lemurian (8). Catalog `m15-3`.
+- **Umbra:** `DoppelgangerInvasionManager.PerformInvasion`. If the game finds no free spot, the trap waits for the
+  next stage.
+- **Evolution:** an inventory of the kind the Artifact of Evolution uses, so the enemy items list next to the
+  scoreboard shows it. It uses the artifact's drop tables in the artifact's mix (two common, two uncommon, one
+  legendary), but never the artifact's own list, whose counter would skip an item.
+- **Lemurian:** the quest's body and body handling. Dying as a Lemurian is a normal death (Death Link too), and a
+  revive brings back your survivor. Leaving the stage ends it early. `Tracking/LocalSurvivor.cs` keeps the tracker,
+  survivor challenges and "Win as" on the survivor you were before, also during the quest itself.
+- Traps now wait until you've left the drop pod.
 
 ## Review (2026-10-23)
 

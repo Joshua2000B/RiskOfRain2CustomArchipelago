@@ -236,12 +236,8 @@ namespace ROR2Challenges.Tracking
         /// <summary>The survivor the local player is playing right now (after any Metamorphosis swaps).</summary>
         private static string CurrentSurvivorName()
         {
-            var master = LocalUserManager.GetFirstLocalUser()?.cachedMaster;
-            var body = master ? master.GetBody() : null;
-            var bodyIndex = body ? body.bodyIndex : (master && master.bodyPrefab ? BodyCatalog.FindBodyIndex(master.bodyPrefab) : BodyIndex.None);
-            var survivorIndex = SurvivorCatalog.GetSurvivorIndexFromBodyIndex(bodyIndex);
-            var survivor = SurvivorCatalog.GetSurvivorDef(survivorIndex);
-            return survivor ? survivor.cachedName : BodyCatalog.GetBodyName(bodyIndex);
+            var survivor = LocalSurvivor.Def;
+            return survivor ? survivor.cachedName : LocalSurvivor.BodyName;
         }
     }
 }

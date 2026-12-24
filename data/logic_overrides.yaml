@@ -563,3 +563,6 @@ traps:
   heresy: {name: Heresy Trap}
   hex: {name: Hex Trap, expansion: DLC4}
   invalidation: {name: Invalidation Trap, expansion: DLC3}
+  umbra: {name: Umbra Trap}
+  evolution: {name: Evolution Trap}
+  lemurian: {name: Lemurian Trap, expansion: DLC4}
