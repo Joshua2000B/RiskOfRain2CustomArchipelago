@@ -528,6 +528,15 @@ requires: Unlock: Gasoline
   OR Unlock: Kjaro's Band & Runald's Band
   OR Unlock: Molotov (6-Pack)
 
+=== Define: Damage Over Time Items ===
+# Kill with bleed or burn over time, on any survivor. Not Ignition Tank (it only makes burns stronger)
+# nor the bands (not known to count). 5 items.
+requires: Unlock: Tri-Tip Dagger
+  OR Unlock: Gasoline
+  OR (Unlock: Helfire Tincture AND Can Get Lunar Items)
+  OR (Unlock: Molotov (6-Pack) AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment)))
+  OR (Unlock: Sawmerang AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment)))
+
 === Define: Revive Items ===
 # Bring you back after dying. 2 items.
 requires: Unlock: Dio's Best Friend
@@ -556,6 +565,12 @@ tags: [run]
 # An unlocked equipment and somewhere to pick one up, at any point in the run (it's carried along).
 # (Lunar equipment from a Lunar Pod or the Bazaar: the lunar members of the groups ask for that.)
 requires: Lunar Equipment Unlocks OR ((Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND Equipment Unlocks)
+tags: [run]
+
+=== Define: Can Get Pages ===
+# A page of the N'tormat, at any point in the run: a finished Winnowing, the Wake at an Ancient
+# Sepulcher, a Shrine of Compulsion, or the Discarded Pages on the five environments that have them.
+requires: Winnowings OR Use Ancient Sepulcher OR Use Shrine of Compulsion OR Wetland Aspect OR Tenebrous Quagmire OR Void Fields OR Prime Meridian OR Solutional Haunt
 tags: [run]
 
 === Define: Any Drone ===
@@ -739,7 +754,8 @@ requires: Conduit Canyon OR Use Access Node @ tier 4-5 OR Siren's Call
 === Environment: Soulbound Threshold ===
 # hidden realm / special, needs Hallowed Concepts
 # Reincarnation from Neural Sanctum or Gilded Coast also leads here.
-requires: Shrine of Descent OR ((Neural Sanctum OR Gilded Coast) AND Winnowings AND Cauldron)
+# The Shrine of Descent only appears once you hold a page.
+requires: (Shrine of Descent AND Can Get Pages) OR ((Neural Sanctum OR Gilded Coast) AND Winnowings AND Cauldron)
 
 === Environment: Terminal Lucidity ===
 # hidden realm / special, needs Hallowed Concepts
@@ -950,7 +966,11 @@ tags: [monsoon]
 
 === The Demons And The Crabs ===
 # hand-written logic
-requires: Tenebrous Quagmire OR (Titanic Plains AND Loop)
+# Hermit Crabs that walk off the map; not on Abyssal Depths.
+requires: -
+spawns: (any one of)
+  - Titanic Plains (after 1 stage)
+  - Tenebrous Quagmire
 
 === The Lone Survivor ===
 # hand-written logic
@@ -1077,11 +1097,13 @@ requires: Kill: Mithrix
 
 === Acolyte: Bloodbath ===
 # needs Hallowed Concepts
-requires: Survivor: Acolyte
+# Only Sacrifice gives the Convictions to transform.
+requires: Survivor: Acolyte AND Skill: Acolyte - Sacrifice
 
 === Acolyte: Hit List ===
 # needs Hallowed Concepts
-requires: Survivor: Acolyte AND Stage 3
+# The kills count only with her special.
+requires: Survivor: Acolyte AND Skill: Acolyte - Sacrifice AND Stage 3
 
 === Acolyte: Not Even Close ===
 # hand-written logic
@@ -1322,7 +1344,7 @@ requires: Survivor: REX AND Any Ending AND 5 OF Lunar Unlocks
 
 === Railgunner: Annihilator ===
 # needs Survivors of the Void
-requires: Survivor: Railgunner AND Big Hit Items
+requires: Survivor: Railgunner AND (Skill: Railgunner - M99 Sniper OR Skill: Railgunner - HH44 Marksman) AND Big Hit Items
 tags: [long_run]
 
 === Railgunner: Marksman ===
@@ -1711,7 +1733,7 @@ requires: Survivor: Acrid AND Skill: Acrid - Blight
 tags: [custom]
 
 === Acrid: Patient Zero ===
-requires: Survivor: Acrid
+requires: Survivor: Acrid AND (((Skill: Acrid - Poison OR Skill: Acrid - Blight) AND Any Acrid Poison Skill) OR Damage Over Time Items)
 tags: [custom]
 
 === Acrid: Plague Bearer ===
@@ -1727,7 +1749,7 @@ requires: Survivor: Artificer
 tags: [custom]
 
 === Artificer: Firestorm ===
-requires: Survivor: Artificer
+requires: Survivor: Artificer AND (Skill: Artificer - Flame Bolt OR Skill: Artificer - Flamethrower OR Unlock: Gasoline OR (Unlock: Molotov (6-Pack) AND (Open Equipment Barrel OR Use Multishop Terminal (Equipment))))
 tags: [custom]
 
 === Artificer: Kindling ===
@@ -1747,7 +1769,7 @@ requires: Survivor: Bandit AND (Abandoned Aqueduct OR Rallypoint Delta)
 tags: [custom]
 
 === Bandit: Hemorrhage ===
-requires: Survivor: Bandit
+requires: Survivor: Bandit AND (Skill: Bandit - Serrated Dagger OR Skill: Bandit - Serrated Shiv OR Damage Over Time Items)
 tags: [custom]
 
 === Bandit: High Roller ===
@@ -2140,6 +2162,7 @@ spawns: (any one of)
   - Lurid Basilica (with Survivors of the Void)         # common (~33% of basic monsters)
   - Sky Meadow (with Survivors of the Void)             # common (~25% of basic monsters)
   - Sulfur Pools                                        # common (~33% of basic monsters)
+  - Kill: Xi Construct                                # summoned by the Xi Construct
 
 === Defeat Beetle ===
 requires: -
@@ -2168,6 +2191,7 @@ spawns: (any one of)
   - Iron Alluvium                                       # common (~33% of minibosses)
   - Sulfur Pools                                        # common (~33% of minibosses)
   - Scorched Acres                                      # common (~33% of minibosses)
+  - Kill: Beetle Queen                                # summoned by the Beetle Queen
 
 === Defeat Bighorn Bison ===
 requires: -
@@ -2433,6 +2457,7 @@ spawns: (any one of)
   - Tenebrous Quagmire                                  # common (~20% of basic monsters)
   - Lurid Basilica (after 1 stage)                      # common (~17% of basic monsters)
   - Scorched Acres (after 1 stage, with Hallowed Concepts)# common (~33% of basic monsters)
+  - Kill: Lynx Totem                                  # summoned by the Lynx Totem
 
 === Defeat Lynx Berserker ===
 requires: -
@@ -2443,6 +2468,7 @@ spawns: (any one of)
   - Tenebrous Quagmire                                  # common (~25% of minibosses)
   - Lurid Basilica                                      # common (~20% of minibosses)
   - Scorched Acres (with Hallowed Concepts)             # common (~33% of minibosses)
+  - Kill: Lynx Totem                                  # summoned by the Lynx Totem
 
 === Defeat Lynx Deadeye ===
 requires: -
@@ -2454,6 +2480,7 @@ spawns: (any one of)
   - Treeborn Colony (after 1 stage, with Hallowed Concepts)# common (~33% of basic monsters)
   - Tenebrous Quagmire                                  # common (~20% of basic monsters)
   - Lurid Basilica                                      # common (~17% of basic monsters)
+  - Kill: Lynx Totem                                  # summoned by the Lynx Totem
 
 === Defeat Mini Mushrum ===
 requires: -
@@ -2861,6 +2888,10 @@ requires: Loop
 # needs Hallowed Concepts
 requires: Open Concept Reliquary OR Winnowings
 
+=== Defeat Beetle Ward ===
+# The little flying beetles the Beetle Queen summons.
+requires: Kill: Beetle Queen
+
 === Defeat Mushling ===
 # needs Hallowed Concepts
 requires: -
@@ -2921,6 +2952,7 @@ spawns: (any one of)
   - Void Fields
   - Void Locus
   - Void Seed camp                                      # with the Void Seed (interactable shuffle)
+  - Open Void Cradle                                  # the cradle can release them
 
 
 ####################################################################################################
@@ -3017,11 +3049,14 @@ requires: Commencement
 
 === Defeat a Voidtouched Elite ===
 # needs Survivors of the Void
-requires: Void Seed
+# A Void Cradle can release Void Infestors, which turn monsters Voidtouched.
+requires: Void Seed OR Open Void Cradle
 
 === Defeat a Stygian Elite ===
 # needs Hallowed Concepts
-requires: Winnowings
+# Holding a page brings lesser catastrophes to the teleporter, one of which makes Stygian Elites; the
+# Shrine of Descent brings a Stygian boss; the Soulbound Threshold's boss rush can have them.
+requires: Can Get Pages OR Use Shrine of Descent OR Soulbound Threshold
 
 
 ####################################################################################################
@@ -4615,7 +4650,8 @@ spawns: (any one of)
 === Use Shrine of Descent ===
 # placed by hand, not from spawn tables
 # needs Hallowed Concepts
-requires: Shrine of Descent AND (Winnowings OR Ancient Sepulcher OR Shrine of Compulsion)
+# It only appears once you hold a page.
+requires: Shrine of Descent AND Can Get Pages
 
 === Use Shrine of Order ===
 requires: Shrine of Order

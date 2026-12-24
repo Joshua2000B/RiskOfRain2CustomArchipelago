@@ -865,6 +865,7 @@
   "kill:BeetleBody": 12001,
   "kill:BeetleGuardBody": 12002,
   "kill:BeetleQueenBody": 12003,
+  "kill:BeetleWard": 12086,
   "kill:BellBody": 12004,
   "kill:BigMush": 12005,
   "kill:BisonBody": 12006,

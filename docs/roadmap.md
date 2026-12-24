@@ -471,6 +471,17 @@ equipment were challenge unlocks; the rest were always available. Design and num
 - [x] Stage Complete checks (user idea, 2026-12-22): charging the teleporter and beating its boss is
       a check once per environment, on by default. 25 more locations with all DLCs, for more filler
       or, with only item randomization on, a smaller forced starting pool.
+- [x] From the user's 3.5-hour playthrough (2026-12-23, catalog `m14-8`):
+      - *Logic, challenges:* Bandit's Hemorrhage, Acrid's Patient Zero and Artificer's Firestorm need
+        a skill or item that does it; Annihilator needs one of Railgunner's rifles; Bloodbath and Hit
+        List need Sacrifice; The Demons And The Crabs works on Titanic Plains after one stage.
+      - *Logic, kills:* summoned monsters count where their summoner is (Beetle Guards, the three
+        Lynxes, Alpha Constructs); Void Cradles give Void Infestors and Voidtouched elites; Stygian
+        elites come from any page, the Shrine of Descent or the Soulbound Threshold. The Shrine of
+        Descent needs any page source, the Discarded Pages' environments included.
+      - *New check:* Defeat Beetle Ward, the flying beetles the Beetle Queen summons.
+      - *Client:* F6 works while other keys are held; the Potential after a Winnowing, N'kuhana's
+        Endowment and other hand-made tables no longer give locked items ([details](design/item-randomization.md#in-the-game-client-unlocksitempoolgatecs)).
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.

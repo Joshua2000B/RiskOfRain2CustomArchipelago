@@ -116,7 +116,7 @@ depending on options. To make them match exactly:
 | Group | Source | Count (all DLC) | Detection (client) |
 |---|---|---|---|
 | **Challenges** | Every `AchievementDef` in enabled DLCs and categories, plus custom challenges | 284 | Achievement grant hook; custom trackers |
-| **First kills** | Every monster and boss: generated from the stage spawn pools, plus curated special monsters and bosses | 86 | `onCharacterDeathServer` + the seed's `kill_bodies` table |
+| **First kills** | Every monster and boss: generated from the stage spawn pools, plus curated special monsters and bosses | 87 | `onCharacterDeathServer` + the seed's `kill_bodies` table |
 | **Elite kills** | One per elite type | 12 | `onCharacterDeathServer` + the seed's `elites` table |
 | **Win as Survivor** | One per survivor available in this seed | 20 | `Run.BeginGameOver` with an accepted ending |
 | **Visits** | with `visit_checks` (one per environment, or per variant) | 53 | stage start |

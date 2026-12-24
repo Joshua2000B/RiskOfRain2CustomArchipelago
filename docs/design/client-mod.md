@@ -261,7 +261,7 @@ means non-host players would also need to be on profiles named `Archipelago`.
   still work.
 - **Archipelago log** (`UI/ApLog`, M12): a panel of its own at the right edge, in the menus and
   in runs (a `ScreenSpaceOverlay` canvas built in code, with the game's font). Closed, it shows
-  each new line for 10 seconds, like the chat; opened with F6 (config `UI.LogKey`) or `ap_log`,
+  each new line for 10 seconds, like the chat; opened with F6 (config `UI.LogKey`; works while moving) or `ap_log`,
   it shows the last 300 lines and scrolls with the mouse wheel or Page Up/Down, keeping your place
   as lines arrive. It holds the mod's own messages (goal progress, traps, warnings, DeathLink,
   completed challenges; `UI.AlsoInChat` copies them to the game's chat too) and the server's

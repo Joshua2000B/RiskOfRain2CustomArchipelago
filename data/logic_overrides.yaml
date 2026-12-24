@@ -118,6 +118,8 @@ extra_kill_bodies:
 
 # Event-spawned monsters (not in the stage spawn pools).
 special_monsters:
+  # The flying beetles the Beetle Queen summons (the game names them "???"; the name here is ours).
+  BeetleWard: {name: Beetle Ward, bodies: [BeetleWard]}
   HealingCore: {name: Healing Core, bodies: [AffixEarthHealerBody], expansions: [DLC1]}
   MalachiteUrchin: {name: Malachite Urchin, bodies: [UrchinTurretBody]}
   Mimic: {name: Mimic, bodies: [MimicBody]}

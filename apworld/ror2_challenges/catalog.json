@@ -1,5 +1,5 @@
 {
- "version": "m14-7",
+ "version": "m14-8",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -939,6 +939,7 @@
   "BeetleBody": "kill:BeetleBody",
   "BeetleGuardBody": "kill:BeetleGuardBody",
   "BeetleQueen2Body": "kill:BeetleQueenBody",
+  "BeetleWard": "kill:BeetleWard",
   "BellBody": "kill:BellBody",
   "BigMushBody": "kill:BigMush",
   "BisonBody": "kill:BisonBody",
@@ -16688,6 +16689,15 @@
    "tags": []
   },
   {
+   "key": "kill:BeetleWard",
+   "name": "Defeat Beetle Ward",
+   "id": 12086,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [],
+   "tags": []
+  },
+  {
    "key": "custom:CommandoStandardIssue",
    "name": "Standard Issue",
    "id": 12500,
@@ -20932,23 +20942,24 @@
    },
    "ach:SuicideHermitCrabs": {
     "requires": [
-     "or",
+     "true"
+    ],
+    "spawns": [
      [
-      "env",
-      "mire"
+      "place",
+      "golemplains",
+      1,
+      [],
+      []
      ],
      [
-      "and",
-      [
-       "env",
-       "golemplains"
-      ],
-      [
-       "loop"
-      ]
+      "place",
+      "mire",
+      0,
+      [],
+      []
      ]
-    ],
-    "spawns": null
+    ]
    },
    "ach:StayAlive1": {
     "requires": [
@@ -21329,8 +21340,15 @@
    },
    "ach:AcolyteReaperMultiKill": {
     "requires": [
-     "survivor",
-     "Acolyte"
+     "and",
+     [
+      "survivor",
+      "Acolyte"
+     ],
+     [
+      "item",
+      "Skill: Acolyte - Sacrifice"
+     ]
     ],
     "spawns": null
    },
@@ -21340,6 +21358,10 @@
      [
       "survivor",
       "Acolyte"
+     ],
+     [
+      "item",
+      "Skill: Acolyte - Sacrifice"
      ],
      [
       "stage",
@@ -23446,6 +23468,17 @@
       "or",
       [
        "item",
+       "Skill: Railgunner - M99 Sniper"
+      ],
+      [
+       "item",
+       "Skill: Railgunner - HH44 Marksman"
+      ]
+     ],
+     [
+      "or",
+      [
+       "item",
        "Unlock: Armor-Piercing Rounds"
       ],
       [
@@ -24755,8 +24788,119 @@
    },
    "skillch:Croco:Epidemic": {
     "requires": [
-     "survivor",
-     "Croco"
+     "and",
+     [
+      "survivor",
+      "Croco"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "or",
+        [
+         "item",
+         "Skill: Acrid - Poison"
+        ],
+        [
+         "item",
+         "Skill: Acrid - Blight"
+        ]
+       ],
+       [
+        "or",
+        [
+         "item",
+         "Skill: Acrid - Neurotoxin"
+        ],
+        [
+         "item",
+         "Skill: Acrid - Ravenous Bite"
+        ],
+        [
+         "item",
+         "Skill: Acrid - Caustic Leap"
+        ],
+        [
+         "item",
+         "Skill: Acrid - Epidemic"
+        ],
+        [
+         "item",
+         "Skill: Acrid - Cloying Breath"
+        ]
+       ]
+      ],
+      [
+       "or",
+       [
+        "item",
+        "Unlock: Tri-Tip Dagger"
+       ],
+       [
+        "item",
+        "Unlock: Gasoline"
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Helfire Tincture"
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:LunarPod"
+          ],
+          [
+           "env",
+           "bazaar"
+          ]
+         ]
+        ]
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Molotov (6-Pack)"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ]
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Sawmerang"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ]
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
@@ -24819,8 +24963,44 @@
    },
    "skillch:Mage:Flamethrower": {
     "requires": [
-     "survivor",
-     "Mage"
+     "and",
+     [
+      "survivor",
+      "Mage"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Artificer - Flame Bolt"
+      ],
+      [
+       "item",
+       "Skill: Artificer - Flamethrower"
+      ],
+      [
+       "item",
+       "Unlock: Gasoline"
+      ],
+      [
+       "and",
+       [
+        "item",
+        "Unlock: Molotov (6-Pack)"
+       ],
+       [
+        "or",
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ],
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ]
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
@@ -24903,8 +25083,90 @@
    },
    "skillch:Bandit2:Serrated Dagger": {
     "requires": [
-     "survivor",
-     "Bandit2"
+     "and",
+     [
+      "survivor",
+      "Bandit2"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Bandit - Serrated Dagger"
+      ],
+      [
+       "item",
+       "Skill: Bandit - Serrated Shiv"
+      ],
+      [
+       "or",
+       [
+        "item",
+        "Unlock: Tri-Tip Dagger"
+       ],
+       [
+        "item",
+        "Unlock: Gasoline"
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Helfire Tincture"
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:LunarPod"
+          ],
+          [
+           "env",
+           "bazaar"
+          ]
+         ]
+        ]
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Molotov (6-Pack)"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ]
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Sawmerang"
+        ],
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ]
+       ]
+      ]
+     ]
     ],
     "spawns": null
    },
@@ -28188,6 +28450,10 @@
       0,
       [],
       []
+     ],
+     [
+      "loc",
+      "kill:MegaConstructBody"
      ]
     ]
    },
@@ -28356,6 +28622,10 @@
       0,
       [],
       []
+     ],
+     [
+      "loc",
+      "kill:BeetleQueenBody"
      ]
     ]
    },
@@ -29847,6 +30117,10 @@
        "DLC4"
       ],
       []
+     ],
+     [
+      "loc",
+      "kill:TotemBody"
      ]
     ]
    },
@@ -29900,6 +30174,10 @@
        "DLC4"
       ],
       []
+     ],
+     [
+      "loc",
+      "kill:TotemBody"
      ]
     ]
    },
@@ -29962,6 +30240,10 @@
       0,
       [],
       []
+     ],
+     [
+      "loc",
+      "kill:TotemBody"
      ]
     ]
    },
@@ -32065,6 +32347,13 @@
     ],
     "spawns": null
    },
+   "kill:BeetleWard": {
+    "requires": [
+     "loc",
+     "kill:BeetleQueenBody"
+    ],
+    "spawns": null
+   },
    "kill:Mushling": {
     "requires": [
      "true"
@@ -32310,6 +32599,10 @@
      ],
      [
       "void_camp"
+     ],
+     [
+      "loc",
+      "use:VoidCradle"
      ]
     ]
    },
@@ -38450,15 +38743,67 @@
    },
    "elite:Void": {
     "requires": [
-     "item",
-     "Interactable: Void Seed"
+     "or",
+     [
+      "item",
+      "Interactable: Void Seed"
+     ],
+     [
+      "loc",
+      "use:VoidCradle"
+     ]
     ],
     "spawns": null
    },
    "elite:Death": {
     "requires": [
-     "env",
-     "soul1"
+     "or",
+     [
+      "run",
+      [
+       "or",
+       [
+        "env",
+        "soul1"
+       ],
+       [
+        "loc",
+        "use:AncientSepulcher"
+       ],
+       [
+        "loc",
+        "use:ShrineCompulsion"
+       ],
+       [
+        "env",
+        "foggyswamp"
+       ],
+       [
+        "env",
+        "mire"
+       ],
+       [
+        "env",
+        "arena"
+       ],
+       [
+        "env",
+        "meridian"
+       ],
+       [
+        "env",
+        "solutionalhaunt"
+       ]
+      ]
+     ],
+     [
+      "loc",
+      "use:ShrineDescent"
+     ],
+     [
+      "env",
+      "champrush"
+     ]
     ],
     "spawns": null
    },
@@ -47360,18 +47705,41 @@
       "Interactable: Shrine of Descent"
      ],
      [
-      "or",
+      "run",
       [
-       "env",
-       "soul1"
-      ],
-      [
-       "item",
-       "Interactable: Ancient Sepulcher"
-      ],
-      [
-       "item",
-       "Interactable: Shrine of Compulsion"
+       "or",
+       [
+        "env",
+        "soul1"
+       ],
+       [
+        "loc",
+        "use:AncientSepulcher"
+       ],
+       [
+        "loc",
+        "use:ShrineCompulsion"
+       ],
+       [
+        "env",
+        "foggyswamp"
+       ],
+       [
+        "env",
+        "mire"
+       ],
+       [
+        "env",
+        "arena"
+       ],
+       [
+        "env",
+        "meridian"
+       ],
+       [
+        "env",
+        "solutionalhaunt"
+       ]
       ]
      ]
     ],
@@ -48557,8 +48925,49 @@
    "champrush": [
     "or",
     [
-     "item",
-     "Interactable: Shrine of Descent"
+     "and",
+     [
+      "item",
+      "Interactable: Shrine of Descent"
+     ],
+     [
+      "run",
+      [
+       "or",
+       [
+        "env",
+        "soul1"
+       ],
+       [
+        "loc",
+        "use:AncientSepulcher"
+       ],
+       [
+        "loc",
+        "use:ShrineCompulsion"
+       ],
+       [
+        "env",
+        "foggyswamp"
+       ],
+       [
+        "env",
+        "mire"
+       ],
+       [
+        "env",
+        "arena"
+       ],
+       [
+        "env",
+        "meridian"
+       ],
+       [
+        "env",
+        "solutionalhaunt"
+       ]
+      ]
+     ]
     ],
     [
      "and",

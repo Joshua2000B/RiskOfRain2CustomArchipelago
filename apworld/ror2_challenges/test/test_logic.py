@@ -717,20 +717,114 @@ class TestEliteKills(RoR2ChallengesTestBase):
 
 
 class TestEliteKillsAllDLC(RoR2ChallengesTestBase):
-    options = {**ALL_DLC, "interactable_shuffle": True}
+    options = {**ALL_DLC, "interactable_shuffle": True, "visit_checks": True}
 
     def test_every_elite(self) -> None:
         self.assertEqual(len(self.world.fill_slot_data()["elites"]), 12)
 
-    def test_voidtouched_needs_the_void_seed(self) -> None:
-        self.assertAccessDependency(["Defeat a Voidtouched Elite"], [["Interactable: Void Seed"]], only_check_listed=True)
+    def test_voidtouched_needs_void_seeds_or_cradles(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains"])
+        self.assertFalse(self.can_reach_location("Defeat a Voidtouched Elite"))
+        self.assertFalse(self.can_reach_location("Defeat Void Infestor"))
+        self.collect_by_name(["Interactable: Void Cradle"])  # its infestors
+        self.assertTrue(self.can_reach_location("Defeat a Voidtouched Elite"))
+        self.assertTrue(self.can_reach_location("Defeat Void Infestor"))
 
-    def test_stygian_needs_the_winnowings(self) -> None:
+    def test_voidtouched_from_the_void_seed(self) -> None:
+        self.collect_by_name(["Interactable: Void Seed"])
+        self.assertTrue(self.can_reach_location("Defeat a Voidtouched Elite"))
+
+    def test_stygian_from_a_winnowing(self) -> None:
         # (assertAccessDependency collects the "Reached:" events too, so it can't test environments.)
-        self.collect_by_name(["Environment: Titanic Plains", "Environment: Wetland Aspect", "Interactable: Ritual Gong"])
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Scorched Acres",
+                              "Environment: Winnowings"])
         self.assertFalse(self.can_reach_location("Defeat a Stygian Elite"))
-        self.collect_by_name(["Environment: Winnowings"])
+        self.collect_by_name(["Interactable: Ritual Gong"])
         self.assertTrue(self.can_reach_location("Defeat a Stygian Elite"))
+
+    def test_stygian_from_a_page_on_a_stage(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct"])
+        self.assertFalse(self.can_reach_location("Defeat a Stygian Elite"))
+        self.collect_by_name(["Environment: Wetland Aspect"])
+        self.assertTrue(self.can_reach_location("Defeat a Stygian Elite"))
+
+    def test_stygian_from_page_interactables(self) -> None:
+        for name in ("Interactable: Ancient Sepulcher", "Interactable: Shrine of Compulsion"):
+            with self.subTest(name):
+                self.setUp()
+                self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct"])
+                self.assertFalse(self.can_reach_location("Defeat a Stygian Elite"))
+                self.collect_by_name([name])
+                self.assertTrue(self.can_reach_location("Defeat a Stygian Elite"))
+
+    def test_shrine_of_descent_needs_a_page(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Interactable: Shrine of Descent",
+                              "Environment: Soulbound Threshold"])
+        self.assertFalse(self.can_reach_location("Use Shrine of Descent"))
+        self.assertFalse(self.can_reach_location("Visit Soulbound Threshold"))
+        self.collect_by_name(["Environment: Wetland Aspect"])  # Discarded Pages
+        self.assertTrue(self.can_reach_location("Use Shrine of Descent"))
+        self.assertTrue(self.can_reach_location("Visit Soulbound Threshold"))
+
+
+class TestPlaytestThree(RoR2ChallengesTestBase):
+    """Notes from the 2026-12-23 playtest: summoned monsters, and skills and items challenges need."""
+    options = {**ALL_DLC, "interactable_shuffle": True, "default_skill_lock": True, "item_randomization": True}
+
+    def test_summoned_monsters(self) -> None:
+        self.collect_by_name(["Environment: Distant Roost"])  # Beetle Queen, but no Beetle Guards of its own
+        for name in ("Defeat Beetle Queen", "Defeat Beetle Guard", "Defeat Beetle Ward"):
+            self.assertTrue(self.can_reach_location(name), name)
+
+    def test_summons_are_in_the_spawn_lists(self) -> None:
+        blocks = CATALOG["logic"]["locations"]
+        keys = {location["name"]: location["key"] for location in CATALOG["locations"]}
+        for name, source in (("Defeat Lynx Berserker", "Defeat Lynx Totem"), ("Defeat Lynx Deadeye", "Defeat Lynx Totem"),
+                             ("Defeat Lynx Assassin", "Defeat Lynx Totem"), ("Defeat Alpha Construct", "Defeat Xi Construct"),
+                             ("Defeat Beetle Guard", "Defeat Beetle Queen"), ("Defeat Void Infestor", "Open Void Cradle")):
+            self.assertIn(["loc", keys[source]], blocks[keys[name]]["spawns"], name)
+
+    def needs(self, location: str, before: list[str], *ways: list[str]) -> None:
+        for way in ways:
+            with self.subTest(location, way=way):
+                self.setUp()
+                for item in self.multiworld.precollected_items[self.player]:  # the random starting items and skills
+                    if item.name.startswith(("Unlock: ", "Skill: ")):
+                        self.multiworld.state.remove(item)
+                self.collect([self.world.create_item(name) for name in before])
+                self.assertFalse(self.can_reach_location(location))
+                self.collect([self.world.create_item(name) for name in way])
+                self.assertTrue(self.can_reach_location(location))
+
+    def test_hemorrhage_needs_damage_over_time(self) -> None:
+        self.needs("Bandit: Hemorrhage", ["Survivor: Bandit", "Skill: Bandit - Burst"],
+                   ["Skill: Bandit - Serrated Dagger"], ["Skill: Bandit - Serrated Shiv"], ["Unlock: Tri-Tip Dagger"],
+                   ["Unlock: Gasoline"])
+
+    def test_patient_zero_needs_damage_over_time(self) -> None:
+        self.needs("Acrid: Patient Zero", ["Survivor: Acrid", "Skill: Acrid - Vicious Wounds"],
+                   ["Skill: Acrid - Poison", "Skill: Acrid - Neurotoxin"], ["Unlock: Tri-Tip Dagger"])
+
+    def test_firestorm_needs_fire(self) -> None:
+        self.needs("Artificer: Firestorm", ["Survivor: Artificer", "Skill: Artificer - Snapfreeze"],
+                   ["Skill: Artificer - Flame Bolt"], ["Skill: Artificer - Flamethrower"], ["Unlock: Gasoline"])
+
+    def test_annihilator_needs_a_rifle(self) -> None:
+        self.needs("Railgunner: Annihilator", ["Survivor: Railgunner", "Unlock: Crowbar"],
+                   ["Skill: Railgunner - M99 Sniper"], ["Skill: Railgunner - HH44 Marksman"])
+
+    def test_acolyte_needs_sacrifice(self) -> None:
+        stages = ["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta"]
+        for name in ("Acolyte: Bloodbath", "Acolyte: Hit List"):
+            self.needs(name, ["Survivor: Acolyte", *stages], ["Skill: Acolyte - Sacrifice"])
+
+
+class TestCrabsWithoutLooping(RoR2ChallengesTestBase):
+    def test_titanic_plains_after_one_stage(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains"])
+        self.assertFalse(self.can_reach_location("The Demons And The Crabs"))
+        self.collect_by_name(["Environment: Abandoned Aqueduct"])
+        self.assertTrue(self.can_reach_location("The Demons And The Crabs"))
 
 
 class TestNoEliteKills(RoR2ChallengesTestBase):

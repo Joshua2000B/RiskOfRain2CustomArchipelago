@@ -171,9 +171,23 @@ namespace ROR2Challenges.UI
             return text;
         }
 
+        /// <summary>
+        /// The log's key was pressed, with its modifiers held. Not KeyboardShortcut.IsDown: that one
+        /// fails while any other key is held, so it did nothing while walking.
+        /// </summary>
+        private static bool TogglePressed()
+        {
+            if (_toggleKey == null) return false;
+            var shortcut = _toggleKey.Value;
+            if (shortcut.MainKey == KeyCode.None || !Input.GetKeyDown(shortcut.MainKey)) return false;
+            foreach (var modifier in shortcut.Modifiers)
+                if (!Input.GetKey(modifier)) return false;
+            return true;
+        }
+
         private static void Update()
         {
-            if (_toggleKey != null && _toggleKey.Value.IsDown()) Toggle();
+            if (TogglePressed()) Toggle();
             if (_root == null)
             {
                 if (Early.Count > 0) Build();

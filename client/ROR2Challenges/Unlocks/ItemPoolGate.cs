@@ -18,9 +18,11 @@ namespace ROR2Challenges.Unlocks
     /// is taken out of the run's drop lists (Run.BuildDropTable), which every drop table, printer,
     /// shrine, gift and monster inventory draws from, and out of the transmutation groups (Artifact of
     /// Command choices, the Recycler) and the Artifact of Enigma's equipment. It stays in the run's
-    /// availability mask, so a source that names it (an ExplicitPickupDropTable, a Wandering CHEF
-    /// recipe) can still give it. The Page of Reincarnation is always kept out the same way (see
-    /// <see cref="Stages.ReincarnationGate"/>).
+    /// availability mask, so a source that names it (a boss's item, a Wandering CHEF recipe) can still
+    /// give it. Hand-made tables with several items (ExplicitPickupDropTable: N'kuhana's Endowment,
+    /// Mithrix's gifts, ...) only read that mask, so they are filtered on their own, and so is the Potential
+    /// a Winnowing gives for its loans. The Page of
+    /// Reincarnation is always kept out the same way (see <see cref="Stages.ReincarnationGate"/>).
     ///
     /// Mid-run: the drop lists are fixed when a run starts, and items that need an unlockable are only
     /// in the run's mask if they were unlocked in the lobby. So each build also adds the items the
@@ -38,6 +40,12 @@ namespace ROR2Challenges.Unlocks
         private static readonly FieldInfo EnigmaEquipment =
             typeof(RoR2.Artifacts.EnigmaArtifactManager).GetField("validEquipment", BindingFlags.NonPublic | BindingFlags.Static);
 
+        // Not in the game version the mod is built against; without it every table asks the run.
+        private static readonly FieldInfo AvailabilityRule = typeof(ExplicitPickupDropTable).GetField("pickupAvailabilityRule");
+
+        /// <summary>How many options a Potential shows: a filtered table keeps at least this many.</summary>
+        private const int PotentialOptions = 3;
+
         private static readonly Dictionary<PickupIndex[], PickupIndex[]> FilteredGroups = new Dictionary<PickupIndex[], PickupIndex[]>();
         private static HashSet<PickupIndex> _blocked;
         private static bool _refreshPosted;
@@ -47,6 +55,8 @@ namespace ROR2Challenges.Unlocks
             if (RegenerateAllDropTables == null || RebuildAvailableGroups == null || EnigmaEquipment == null)
                 Log.Warning("Item pool: a game method moved; items unlocked mid-run may only drop from the next run.");
             On.RoR2.Run.BuildDropTable += Run_BuildDropTable;
+            On.RoR2.ExplicitPickupDropTable.GenerateWeightedSelection += ExplicitPickupDropTable_GenerateWeightedSelection;
+            On.RoR2.CreateItemPotentialFromPickedUpItems.PreparePickupSpawns += CreateItemPotentialFromPickedUpItems_PreparePickupSpawns;
             On.RoR2.PickupTransmutationManager.GetAvailableGroupFromPickupIndex += GetAvailableGroupFromPickupIndex;
             On.RoR2.Artifacts.EnigmaArtifactManager.OnRunStartGlobal += EnigmaArtifactManager_OnRunStartGlobal;
             Run.onRunStartGlobal += _ => Invalidate();
@@ -262,6 +272,98 @@ namespace ROR2Challenges.Unlocks
         private static void AddScrapIfEmpty(List<PickupIndex> list, ItemDef scrap)
         {
             if (list.Count == 0 && scrap) list.Add(PickupCatalog.FindPickupIndex(scrap.itemIndex));
+        }
+
+        /// <summary>
+        /// Whether a hand-made table gives its items even while they are locked: one that names a single
+        /// item (a boss's, the bands' altar), and the Winnowings' loans for a trial, which the game too
+        /// hands out before you unlock them.
+        /// </summary>
+        internal static bool KeepsLockedItems(ExplicitPickupDropTable table)
+        {
+            if (AvailabilityRule != null && Convert.ToInt32(AvailabilityRule.GetValue(table)) != 0) return true;
+#pragma warning disable CS0618 // the old name-based entries still count
+            return table.pickupEntries.Length + table.entries.Length < 2;
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Takes the locked items out of a hand-made table. If that leaves too few for a Potential,
+        /// unlocked items of the same tiers share the locked ones' weight.
+        /// </summary>
+        private static void ExplicitPickupDropTable_GenerateWeightedSelection(On.RoR2.ExplicitPickupDropTable.orig_GenerateWeightedSelection orig,
+            ExplicitPickupDropTable self)
+        {
+            orig(self);
+            var run = Run.instance;
+            if (!ProfileGuard.IsActive || !run || KeepsLockedItems(self)) return;
+            var selection = self.weightedSelection;
+            var blocked = Blocked;
+            var listed = selection.Count;
+            var locked = new List<PickupIndex>();
+            var weight = 0f;
+            for (var i = selection.Count - 1; i >= 0; i--)
+            {
+                var choice = selection.GetChoice(i);
+                var pickup = choice.value.pickupIndex;
+                if (!blocked.Contains(pickup) || pickup == Stages.ReincarnationGate.Reincarnation) continue;
+                locked.Add(pickup);
+                weight += choice.weight;
+                selection.RemoveChoice(i);
+            }
+            if (locked.Count == 0 || selection.Count >= Math.Min(PotentialOptions, listed)) return;
+
+            var present = new HashSet<PickupIndex>(Enumerable.Range(0, selection.Count).Select(i => selection.GetChoice(i).value.pickupIndex));
+            var standIns = locked.SelectMany(p => SameTier(run, p)).Distinct().Where(p => !present.Contains(p) && !blocked.Contains(p)).ToList();
+            foreach (var pickup in standIns) selection.AddChoice(new UniquePickup(pickup), weight / standIns.Count);
+            if (selection.Count == 0) orig(self); // nothing of those tiers is unlocked: better the game's list than no reward
+        }
+
+        /// <summary>
+        /// A Winnowing lends you items whether or not they're unlocked, and its reward is a Potential to
+        /// keep one of them. A locked one is offered as an unlocked item of the same tier instead.
+        /// </summary>
+        private static bool CreateItemPotentialFromPickedUpItems_PreparePickupSpawns(
+            On.RoR2.CreateItemPotentialFromPickedUpItems.orig_PreparePickupSpawns orig, CreateItemPotentialFromPickedUpItems self)
+        {
+            var run = Run.instance;
+            if (NetworkServer.active && ProfileGuard.IsActive && run) ReplaceLocked(run, self._pickedUpItems);
+            return orig(self);
+        }
+
+        private static void ReplaceLocked(Run run, HashSet<PickupIndex> pickups)
+        {
+            var blocked = Blocked;
+            var locked = pickups.Where(blocked.Contains).ToList();
+            if (locked.Count == 0) return;
+            var offered = new HashSet<PickupIndex>(pickups.Where(p => !blocked.Contains(p)));
+            foreach (var pickup in locked)
+            {
+                var choices = SameTier(run, pickup).Where(p => !blocked.Contains(p) && !offered.Contains(p)).Distinct().ToList();
+                if (choices.Count > 0) offered.Add(run.treasureRng.NextElementUniform(choices));
+            }
+            if (offered.Count == 0) return; // nothing of those tiers is unlocked: better the loans than no reward
+            pickups.Clear();
+            pickups.UnionWith(offered);
+            Log.Info($"Item pool: {locked.Count} locked item(s) replaced in a Winnowing's reward.");
+        }
+
+        /// <summary>Dev: a Winnowing's reward for these loans, as it would be offered now.</summary>
+        internal static HashSet<PickupIndex> DevLoanReward(IEnumerable<PickupIndex> loans)
+        {
+            var pickups = new HashSet<PickupIndex>(loans);
+            ReplaceLocked(Run.instance, pickups);
+            return pickups;
+        }
+
+        /// <summary>The run's drop list a pickup belongs to.</summary>
+        private static IEnumerable<PickupIndex> SameTier(Run run, PickupIndex pickup)
+        {
+            var def = PickupCatalog.GetPickupDef(pickup);
+            if (def == null) return Enumerable.Empty<PickupIndex>();
+            if (def.equipmentIndex != EquipmentIndex.None)
+                return def.isLunar ? run.availableLunarEquipmentDropList : run.availableEquipmentDropList;
+            return run.allAvailableTierDroplists.TryGetValue(def.itemTier, out var list) ? list : Enumerable.Empty<PickupIndex>();
         }
 
         /// <summary>

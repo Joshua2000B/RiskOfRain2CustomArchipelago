@@ -76,34 +76,45 @@ the item-randomization items given at the start.
 
 | Option set | Without item randomization: filler + traps | With it: filler + traps | Start pool |
 |---|---:|---:|---:|
-| Default, base game | 44 | 15 | 31 |
-| Default, all DLCs | 98 | 15 | 62 |
-| Max, base game | 79 | 48 | 29 |
-| Max, all DLCs | 171 | **59** | 33 |
-| Max, all DLCs, skins at the start | 233 | **121** | 33 |
+| Default, base game | 45 | 15 | 30 |
+| Default, all DLCs | 99 | 15 | 61 |
+| Max, base game | 80 | 49 | 29 |
+| Max, all DLCs | 172 | **60** | 33 |
+| Max, all DLCs, skins at the start | 234 | **122** | 33 |
 
-The default seeds can't hold every item, so their pool grows: from 29 to 31 in the base game, and
-from 33 to 62 with all DLCs (42 and 87 before the Stage Complete checks). It grows until there is room for one of every filler kind and the
+The default seeds can't hold every item, so their pool grows: from 29 to 30 in the base game, and
+from 33 to 61 with all DLCs (42 and 87 before the Stage Complete checks). It grows until there is room for one of every filler kind and the
 traps' share (15 slots by default).
 
 The max seeds keep the minimum pool and still have filler. Every option on with all DLCs gives
-59 filler slots, or 121 with skins given at the start. The groups save 17 slots.
+60 filler slots, or 122 with skins given at the start. The groups save 17 slots.
 
 ## In the game (client, `Unlocks/ItemPoolGate.cs`)
 
 - **Locked items** are taken out of the run's drop lists. Chests, shrines, printers, bosses, gifts
   and monster inventories all draw from those lists. Locked items are also left out of:
   - the Artifact of Command choices and the Recycler;
-  - the Artifact of Enigma's equipment.
+  - the Artifact of Enigma's equipment;
+  - the Potential a Winnowing gives at the end, to keep one of the items it lent you: a locked one is
+    swapped for an unlocked item of the same tier;
+  - the game's hand-made tables with several items (`ExplicitPickupDropTable`): N'kuhana's Endowment,
+    the Winnowings' chests, Mithrix's lunar gifts and the Echo of Providence's rewards. If fewer than
+    3 of a table's items are unlocked, unlocked items of the same tiers fill in.
 
-  A source that names its item can still give a locked one (a Wandering CHEF recipe, an explicit
-  drop table). The Hex and Heresy traps still give any hex or Heresy item.
+  The last two ignore the run's drop lists, so they gave locked items until 2026-12-23.
+
+  A source that names its item can still give a locked one (a Wandering CHEF recipe, a table of a
+  single item). A Winnowing still lends you locked items during its trial, as the game itself does.
+  The Hex and Heresy traps still give any hex or Heresy item.
 - **Mid-run unlocks:** receiving an item during a run rebuilds the drop lists and every drop table
   at once, without waiting for the next stage. Chests and printers that already rolled keep their
   item. Anything that rolls later (shrines, the teleporter boss, the next stage) can give the new one.
   - Items that need an unlockable are only in the run if they were unlocked in the lobby. The
     client now adds them when they're unlocked mid-run, so this also applies to the existing 30
     item unlocks with the option off.
+- Checked 2026-12-23, unattended, with all DLCs and 169 items locked: 23,100 draws from 77 drop
+  tables, the hand-made ones included, gave no locked item, and in the Winnowing of Mortality the
+  reward for 8 loans (5 locked) offered 8 unlocked items.
 - Checked 2026-12-21, unattended, with all DLCs:
   - 206 items gated, 118 locked at the start;
   - 20,100 draws from all 67 loaded drop tables gave no locked item;
