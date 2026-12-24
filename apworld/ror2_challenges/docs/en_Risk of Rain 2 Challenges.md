@@ -20,6 +20,7 @@ stage-1 environment you have. Optional extras:
   Time;
 - locked or shuffled default skills;
 - a check for the first visit to each environment, and for a Newt Altar in each one;
+- codes of the seed on the artifact tablets, to enter at the Compound Generator;
 - music randomization, traps, and difficulty settings.
 
 Survivors that normally start unlocked (Commando, Huntress and one per DLC) each get a custom

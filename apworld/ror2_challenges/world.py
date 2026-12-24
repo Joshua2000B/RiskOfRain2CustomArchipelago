@@ -106,6 +106,7 @@ class RoR2ChallengesWorld(World):
         "Stages Completed": {l["name"] for l in CATALOG["locations"] if l["kind"] == "stage_complete"},
         "Endings": {l["name"] for l in CATALOG["locations"] if l["kind"] == "ending"},
         "Newt Altars": {l["name"] for l in CATALOG["locations"] if l["kind"] == "newt_altar"},
+        "Artifact Codes": {l["name"] for l in CATALOG["locations"] if l["kind"] == "artifact_code"},
         "Interactable Uses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "use"},
         "Default Skill Challenges": {l["name"] for l in CATALOG["locations"] if l["category"] == "default_skills"},
     }
@@ -129,6 +130,7 @@ class RoR2ChallengesWorld(World):
     newt_altars_per_environment: bool
     default_skills: bool  # default skill lock or shuffle
     skill_starts: dict[str, int]  # skill family -> starting variant (filled in create_items)
+    artifact_codes: dict[str, str]  # artifact code check -> its code, nine of C, T, D, S row by row (empty when off)
     logic: Logic  # the compiled data/logic.txt
     starting_survivor: str | None  # random_single's starter (filled in create_items)
     ut: dict[str, Any] | None  # Universal Tracker: the original generation's choices, when regenerating
@@ -198,6 +200,8 @@ class RoR2ChallengesWorld(World):
 
         self.included_locations = [l for l in CATALOG["locations"] if self.location_included(l)]
 
+        self.artifact_codes = self.ut.get("artifact_codes", {}) if self.ut else self.make_artifact_codes()
+
         # Progression: what logic can need (locations, ways into environments, endings).
         self.progression_items = {i["name"] for i in CATALOG["items"] if i["kind"] in ("survivor", "environment", "interactable")}
         logic = self.logic.logic
@@ -212,6 +216,16 @@ class RoR2ChallengesWorld(World):
         if self.options.environment_shuffle:
             starts = sorted(env["item"] for scene, env in self.environments.items() if self.tiers[scene] == 1)
             self.starting_environment = self.ut["starting_environment"] if self.ut else self.random.choice(starts)
+
+    def make_artifact_codes(self) -> dict[str, str]:
+        """A code per artifact code check, all different, and none that opens a portal in the game."""
+        codes: dict[str, str] = {}
+        for location in self.included_locations:
+            while location["kind"] == "artifact_code" and location["key"] not in codes:
+                code = "".join(self.random.choices("CTDS", k=9))
+                if code not in CATALOG["artifact_codes"]["originals"].values() and code not in codes.values():
+                    codes[location["key"]] = code
+        return codes
 
     def expansions_enabled(self, expansions: list[str | None]) -> bool:
         return all(e is None or e in self.enabled_expansions for e in expansions)
@@ -240,6 +254,9 @@ class RoR2ChallengesWorld(World):
             if not self.interactable_shuffle:
                 return False
             if location["key"] == NEWT_ALTAR_USE and self.newt_altars_per_environment:
+                return False
+        elif location["kind"] == "artifact_code":
+            if not self.options.artifact_code_checks:
                 return False
         elif location["kind"] == "ending":
             if location["ending"] not in self.accepted_endings:
@@ -724,6 +741,13 @@ class RoR2ChallengesWorld(World):
             for slot in self.music_data()["slots"]:
                 spoiler_handle.write(f"  {slot['kind'].capitalize()} - {self.music_slot_name(slot['id'])}: "
                                      f"{titles[slot['track']]} -> {titles[slot['assigned']]}\n")
+        if self.artifact_codes:
+            symbols = {"C": "Circle", "T": "Triangle", "D": "Diamond", "S": "Square"}
+            spoiler_handle.write(f"\n\nArtifact codes ({self.player_name}), row by row:\n")
+            names = {location["key"]: location["name"] for location in self.included_locations}
+            for key, code in self.artifact_codes.items():
+                rows = [" ".join(symbols[symbol] for symbol in code[row:row + 3]) for row in (0, 3, 6)]
+                spoiler_handle.write(f"  {names[key]}: {' / '.join(rows)}\n")
         if not self.options.stage_tier_shuffle:
             return
         spoiler_handle.write(f"\n\nStage tiers ({self.player_name}):\n")
@@ -766,6 +790,7 @@ class RoR2ChallengesWorld(World):
                 "starting_survivor": self.starting_survivor,
                 "skill_starts": self.skill_starts,
                 "starting_items": self.starting_items,
+                "artifact_codes": self.artifact_codes,
             },
             "goal_survivor_wins": self.goal,
             "goal_final_bosses": self.boss_goal,
@@ -776,6 +801,10 @@ class RoR2ChallengesWorld(World):
             "complete_locations": self.scene_locations("stage_complete"),
             # Per-environment Newt Altar checks (the altars are free then); empty when off.
             "newt_altar_locations": self.scene_locations("newt_altar"),
+            # Artifact code checks: the seed's code of each, and the scenes with its tablet; empty when off.
+            "artifact_codes": {key: {"code": code, **CATALOG["artifact_codes"]["tablets"][key]}
+                               for key, code in self.artifact_codes.items()},
+            "code_generators": CATALOG["artifact_codes"]["generators"],
             "interactable_shuffle": self.interactable_shuffle,
             # Stage-tier shuffle: every scene of a moved environment -> its tier (empty when off).
             "stage_tiers": {scene: self.tiers[base] for base, env in self.environments.items()

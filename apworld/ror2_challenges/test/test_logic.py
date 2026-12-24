@@ -1215,6 +1215,75 @@ class TestNewtAltarSingle(RoR2ChallengesTestBase):
         self.assertEqual(self.world.fill_slot_data()["newt_altar_locations"], {})
 
 
+GENERATOR_ROUTE = ["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta",
+                   "Environment: Abyssal Depths", "Environment: Sky Meadow"]
+
+
+class TestArtifactCodes(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "artifact_code_checks": True, "starting_survivors": "vanilla"}
+
+    def test_a_new_code_for_every_tablet(self) -> None:
+        keys = {l["key"] for l in self.world.included_locations if l["kind"] == "artifact_code"}
+        data = self.world.fill_slot_data()["artifact_codes"]
+        self.assertEqual(len(keys), 15)
+        self.assertEqual(set(data), keys)
+        codes = [entry["code"] for entry in data.values()]
+        self.assertEqual(len(set(codes)), 15)
+        for code in codes:
+            self.assertRegex(code, "^[CTDS]{9}$")
+        self.assertFalse(set(codes) & set(CATALOG["artifact_codes"]["originals"].values()))
+        self.assertEqual(data["code:golemplains"]["scenes"], ["golemplains2"])
+        self.assertTrue(data["code:shipgraveyard_arena"]["halves"])
+
+    def test_needs_the_tablet_and_a_generator(self) -> None:
+        self.collect_by_name(GENERATOR_ROUTE[:3])
+        self.assertFalse(self.can_reach_location("Artifact Code: Titanic Plains"))
+        self.collect_by_name(GENERATOR_ROUTE[3:])
+        for name in ("Titanic Plains", "Wetland Aspect", "Rallypoint Delta", "Abyssal Depths", "Sky Meadow", "Bazaar Between Time"):
+            if name == "Bazaar Between Time":
+                self.collect_by_name(["Environment: Bazaar Between Time"])
+            with self.subTest(name):
+                self.assertTrue(self.can_reach_location(f"Artifact Code: {name}"))
+        self.assertFalse(self.can_reach_location("Artifact Code: Distant Roost"))
+
+    def test_the_broken_tablet_needs_both_halves(self) -> None:
+        name = "Artifact Code: Siren's Call and Void Fields"
+        self.collect_by_name([*GENERATOR_ROUTE, "Environment: Siren's Call"])
+        self.assertFalse(self.can_reach_location(name))
+        self.collect_by_name(["Environment: Bazaar Between Time", "Environment: Void Fields"])
+        self.assertTrue(self.can_reach_location(name))
+
+    def test_the_aqueduct_needs_the_gate(self) -> None:
+        self.collect_by_name([*GENERATOR_ROUTE, "Environment: Abandoned Aqueduct"])
+        self.assertEqual(self.can_reach_location("Artifact Code: Abandoned Aqueduct"), self.can_reach_location("Death Do Us Part"))
+        self.collect_by_name(["Survivor: Engineer", "Survivor: Captain", "Survivor: REX"])
+        self.assertTrue(self.can_reach_location("Artifact Code: Abandoned Aqueduct"))
+
+
+class TestArtifactCodesBaseGame(RoR2ChallengesTestBase):
+    options = {"artifact_code_checks": True}
+
+    def test_thirteen(self) -> None:
+        self.assertEqual(sum(l["kind"] == "artifact_code" for l in self.world.included_locations), 13)
+
+
+class TestArtifactCodesOff(RoR2ChallengesTestBase):
+    def test_none(self) -> None:
+        self.assertFalse(any(l["kind"] == "artifact_code" for l in self.world.included_locations))
+        self.assertEqual(self.world.fill_slot_data()["artifact_codes"], {})
+
+
+class TestArtifactCodeLogic(RoR2ChallengesTestBase):
+    """The code's own part is the same as Death Do Us Part's, whichever way that changes."""
+
+    def test_same_logic_as_the_gate(self) -> None:
+        logic = CATALOG["logic"]["locations"]
+        name = next(l["key"] for l in CATALOG["locations"] if l["name"] == "Death Do Us Part")
+        gate = logic[name]["requires"]
+        code = logic["code:goolake"]["requires"]
+        self.assertEqual(code[1:-1], gate[1:])
+
+
 class TestLoopVariantVisits(RoR2ChallengesTestBase):
     """The loop-only variants are only offered once a run has looped, so their visit checks need a loop."""
 

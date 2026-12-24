@@ -108,7 +108,22 @@ namespace ROR2Challenges.Tracker
         internal List<string> Achievable(Moment moment, IEnumerable<string> keys)
         {
             Begin(moment);
-            return keys.Where(key => Locations.TryGetValue(key, out var node) && Here(node)).ToList();
+            return keys.Where(key => Locations.TryGetValue(key, out var node) && (key.StartsWith("code:") ? Code(key, node) : Here(node))).ToList();
+        }
+
+        /// <summary>
+        /// An artifact code check goes on over several stages (tablet, generator), so every environment counts where
+        /// logic can reach it; <see cref="Connection.ApConnection.OnThisVariant"/> knows the stages it's listed on. A known code
+        /// no longer needs the survivor who could get to its tablet.
+        /// </summary>
+        private bool Code(string key, Node node)
+        {
+            if (Challenges.ArtifactCodes.Known(key)) return Reach(node);
+            var anywhere = _moment.AnyEnvironment;
+            _moment.AnyEnvironment = true;
+            var doable = Here(node);
+            _moment.AnyEnvironment = anywhere;
+            return doable;
         }
 
         /// <summary>

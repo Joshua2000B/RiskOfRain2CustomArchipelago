@@ -92,6 +92,7 @@ namespace ROR2Challenges.Connection
         /// </summary>
         internal static bool OnThisVariant(string key, string scene)
         {
+            if (key.StartsWith("code:")) return ArtifactCodes.OnScene(key, scene);
             var places = key.StartsWith("complete:") ? _completeLocations : key.StartsWith("newt:") ? _newtLocations : null;
             return places == null || (scene != null && places.TryGetValue(scene, out var here) && here == key);
         }
@@ -113,6 +114,7 @@ namespace ROR2Challenges.Connection
         {
             ChallengeInterceptor.ChallengeCompleted += id => SendLocations("ach:" + id);
             CustomChallenges.Completed += key => SendLocations(key);
+            ArtifactCodes.Entered += key => SendLocations(key);
             Interactables.InteractableGate.FirstUse += kind =>
             {
                 if (!IsConnected || !_locationIds.TryGetValue("use:" + kind, out var id) || _session.Locations.AllLocationsChecked.Contains(id)) return;
@@ -380,6 +382,16 @@ namespace ROR2Challenges.Connection
                     ? ((JObject)altars).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
                     : new Dictionary<string, string>();
                 Interactables.NewtAltars.Configure(_newtLocations.Count > 0);
+                // Artifact code checks (M15); empty or missing when off.
+                ArtifactCodes.Configure(slotData.TryGetValue("artifact_codes", out var codes)
+                        ? ((JObject)codes).Properties().ToDictionary(p => p.Name, p => new ArtifactCodeSpec
+                        {
+                            Code = p.Value["code"].Value<string>(),
+                            Scenes = ((JArray)p.Value["scenes"]).Values<string>().ToList(),
+                            Halves = p.Value["halves"].Value<bool>(),
+                        })
+                        : new Dictionary<string, ArtifactCodeSpec>(),
+                    slotData.TryGetValue("code_generators", out var generators) ? ((JArray)generators).Values<string>().ToList() : new List<string>());
                 _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
                 _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
                 // Elite kills; missing in older seeds.
@@ -454,6 +466,7 @@ namespace ROR2Challenges.Connection
                 .Concat(store.CompletedScenes.Where(_completeLocations.ContainsKey).Select(scene => _completeLocations[scene]))
                 .Concat(store.UsedInteractables.Select(kind => "use:" + kind))
                 .Concat(store.UsedNewtAltars.Where(_newtLocations.ContainsKey).Select(scene => _newtLocations[scene]))
+                .Concat(store.EnteredCodes)
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending))
                     .SelectMany(win => new[] { "win:" + win.Survivor, "ending:" + win.Ending }))
                 .Distinct()

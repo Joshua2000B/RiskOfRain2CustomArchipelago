@@ -100,6 +100,16 @@ class NewtAltarChecks(Choice):
     default = 0
 
 
+class ArtifactCodeChecks(Toggle):
+    """
+    The code tablets found on some stages show new codes, random for the seed. Entering one at the Compound
+    Generator (Sky Meadow, Helminth Hatchery) is a check: 13 in the base game, 15 with every DLC. Such a code
+    opens no portal. The artifacts' own codes still work, and a tablet shows its original code again once its
+    check is done.
+    """
+    display_name = "Artifact Code Checks"
+
+
 class SplitVariants(Toggle):
     """
     For the exploration goal, visit checks, Stage Complete checks and Newt Altar checks, count environment
@@ -458,6 +468,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     visit_checks: VisitChecks
     stage_complete_checks: StageCompleteChecks
     newt_altar_checks: NewtAltarChecks
+    artifact_code_checks: ArtifactCodeChecks
     split_variants: SplitVariants
     interactable_shuffle: InteractableShuffle
     stage_tier_shuffle: StageTierShuffle
@@ -483,7 +494,7 @@ option_groups = [
     OptionGroup("Content", [DLCSurvivorsOfTheVoid, DLCSeekersOfTheStorm, DLCAlloyedCollective, DLCHallowedConcepts]),
     OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings, GoalFinalBosses, GoalExploration]),
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
-                           StageCompleteChecks, NewtAltarChecks, SplitVariants]),
+                           StageCompleteChecks, NewtAltarChecks, ArtifactCodeChecks, SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ItemRandomization, StartingItemPool, ChallengeLunarCoins,
                           FillerWeights]),

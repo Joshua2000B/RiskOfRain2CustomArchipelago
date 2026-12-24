@@ -1,5 +1,5 @@
 {
- "version": "m15-3",
+ "version": "m15-4",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -5959,6 +5959,130 @@
    "spawn_cards": [],
    "expansion": null
   }
+ },
+ "artifact_codes": {
+  "tablets": {
+   "code:blackbeach": {
+    "scenes": [
+     "blackbeach"
+    ],
+    "halves": false
+   },
+   "code:golemplains": {
+    "scenes": [
+     "golemplains2"
+    ],
+    "halves": false
+   },
+   "code:foggyswamp": {
+    "scenes": [
+     "foggyswamp"
+    ],
+    "halves": false
+   },
+   "code:goolake": {
+    "scenes": [
+     "goolake"
+    ],
+    "halves": false
+   },
+   "code:frozenwall": {
+    "scenes": [
+     "frozenwall"
+    ],
+    "halves": false
+   },
+   "code:dampcavesimple": {
+    "scenes": [
+     "dampcavesimple"
+    ],
+    "halves": false
+   },
+   "code:shipgraveyard_arena": {
+    "scenes": [
+     "shipgraveyard",
+     "arena"
+    ],
+    "halves": true
+   },
+   "code:skymeadow": {
+    "scenes": [
+     "skymeadow"
+    ],
+    "halves": false
+   },
+   "code:bazaar": {
+    "scenes": [
+     "bazaar"
+    ],
+    "halves": false
+   },
+   "code:mysteryspace": {
+    "scenes": [
+     "mysteryspace"
+    ],
+    "halves": false
+   },
+   "code:goldshores": {
+    "scenes": [
+     "goldshores"
+    ],
+    "halves": false
+   },
+   "code:artifactworld": {
+    "scenes": [
+     "artifactworld",
+     "artifactworld01",
+     "artifactworld02",
+     "artifactworld03"
+    ],
+    "halves": false
+   },
+   "code:lakes": {
+    "scenes": [
+     "lakes"
+    ],
+    "halves": false
+   },
+   "code:ironalluvium": {
+    "scenes": [
+     "ironalluvium",
+     "ironalluvium2"
+    ],
+    "halves": false
+   },
+   "code:helminthroost": {
+    "scenes": [
+     "helminthroost"
+    ],
+    "halves": false
+   }
+  },
+  "originals": {
+   "WispOnDeath": "CSCCDCSDS",
+   "MonsterTeamGainsItems": "DDDSSSCCC",
+   "Devotion": "TDTSDSDTD",
+   "EliteOnly": "SSSSTSSSS",
+   "ShadowClone": "DSSDCSDSS",
+   "TeamDeath": "CCCSTSCTC",
+   "Bomb": "TCTCCCTCT",
+   "WeakAssKnees": "CCCTCTTTT",
+   "Glass": "DDDDDDDDD",
+   "RandomSurvivorOnRespawn": "DSCDSCDSC",
+   "Enigma": "DSSTSTCDD",
+   "Swarms": "CCTTDTTCC",
+   "Command": "SSSSSSTTT",
+   "Sacrifice": "TTTTTTTDT",
+   "Prestige": "TCCSCTCCS",
+   "MixEnemy": "CSSSSSSSC",
+   "FriendlyFire": "CTCCTCCTC",
+   "Delusion": "SCSCCCSTS",
+   "SingleMonsterType": "CTTDCTDDC"
+  },
+  "generators": [
+   "skymeadow",
+   "helminthroost"
+  ]
  },
  "items": [
   {
@@ -20562,6 +20686,145 @@
    "visit_scenes": [
     "wispgraveyard"
    ]
+  },
+  {
+   "key": "code:blackbeach",
+   "name": "Artifact Code: Distant Roost",
+   "id": 14700,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:golemplains",
+   "name": "Artifact Code: Titanic Plains",
+   "id": 14701,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:foggyswamp",
+   "name": "Artifact Code: Wetland Aspect",
+   "id": 14702,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:goolake",
+   "name": "Artifact Code: Abandoned Aqueduct",
+   "id": 14703,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:frozenwall",
+   "name": "Artifact Code: Rallypoint Delta",
+   "id": 14704,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:dampcavesimple",
+   "name": "Artifact Code: Abyssal Depths",
+   "id": 14705,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:shipgraveyard_arena",
+   "name": "Artifact Code: Siren's Call and Void Fields",
+   "id": 14706,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:skymeadow",
+   "name": "Artifact Code: Sky Meadow",
+   "id": 14707,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:bazaar",
+   "name": "Artifact Code: Bazaar Between Time",
+   "id": 14708,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:mysteryspace",
+   "name": "Artifact Code: A Moment, Fractured",
+   "id": 14709,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:goldshores",
+   "name": "Artifact Code: Gilded Coast",
+   "id": 14710,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:artifactworld",
+   "name": "Artifact Code: Bulwark's Ambry",
+   "id": 14711,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:lakes",
+   "name": "Artifact Code: Verdant Falls",
+   "id": 14712,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "code:ironalluvium",
+   "name": "Artifact Code: Iron Alluvium",
+   "id": 14713,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": []
+  },
+  {
+   "key": "code:helminthroost",
+   "name": "Artifact Code: Helminth Hatchery",
+   "id": 14714,
+   "kind": "artifact_code",
+   "category": "artifact_codes",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": []
   }
  ],
  "logic": {
@@ -40855,6 +41118,361 @@
      [
       "item",
       "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "code:mysteryspace": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "mysteryspace"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:goolake": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "goolake"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "survivor",
+        "Engi"
+       ],
+       [
+        "item",
+        "Skill: Engineer - TR12 Gauss Auto-Turret"
+       ]
+      ],
+      [
+       "and",
+       [
+        "survivor",
+        "Treebot"
+       ],
+       [
+        "item",
+        "Skill: REX - Proliferation"
+       ]
+      ],
+      [
+       "and",
+       [
+        "survivor",
+        "Captain"
+       ],
+       [
+        "item",
+        "Skill: Captain - Beacon: Resupply"
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:dampcavesimple": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "dampcavesimple"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:bazaar": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "bazaar"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:artifactworld": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "artifactworld"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:blackbeach": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "blackbeach"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:goldshores": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "goldshores"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:helminthroost": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "helminthroost"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:ironalluvium": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "ironalluvium"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:frozenwall": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "frozenwall"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:shipgraveyard_arena": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "shipgraveyard"
+     ],
+     [
+      "env",
+      "arena"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:skymeadow": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "skymeadow"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:golemplains": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "golemplains"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:lakes": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "lakes"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "code:foggyswamp": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "foggyswamp"
+     ],
+     [
+      "or",
+      [
+       "env",
+       "skymeadow"
+      ],
+      [
+       "env",
+       "helminthroost"
+      ]
      ]
     ],
     "spawns": null

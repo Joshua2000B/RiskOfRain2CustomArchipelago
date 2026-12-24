@@ -66,6 +66,7 @@ namespace ROR2Challenges
             SkillTrackers.Install();
             Interactables.InteractableGate.Install();
             Interactables.NewtAltars.Install();
+            Challenges.ArtifactCodes.Install();
             LocalSurvivor.Install();
             KillTracker.Install();
             VisitTracker.Install();

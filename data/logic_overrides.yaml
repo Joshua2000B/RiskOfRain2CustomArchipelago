@@ -94,6 +94,55 @@ environment_checks:
   always_split: [soul1]
 
 # ---------------------------------------------------------------------------------------------
+# Artifact codes (artifact_code_checks): each code tablet shows a code of the seed instead of an artifact's, to
+# enter at the Compound Generator (user, 2026-12-24). Tablets found in the game's scenes, 1.5.1. Left out: the
+# menu, logbook and Scavenger tablets, and Scorched Acres, whose code is built from objects.
+#   scenes: the scenes with that tablet. halves: a broken tablet, a half in each scene.
+# ---------------------------------------------------------------------------------------------
+artifact_codes:
+  blackbeach: {scenes: [blackbeach]}        # not in the second layout
+  golemplains: {scenes: [golemplains2]}     # only in the second layout
+  foggyswamp: {scenes: [foggyswamp]}
+  goolake: {scenes: [goolake]}              # both halves behind the gate
+  frozenwall: {scenes: [frozenwall]}
+  dampcavesimple: {scenes: [dampcavesimple]}
+  shipgraveyard_arena: {scenes: [shipgraveyard, arena], halves: true}
+  skymeadow: {scenes: [skymeadow]}
+  bazaar: {scenes: [bazaar]}
+  mysteryspace: {scenes: [mysteryspace]}
+  goldshores: {scenes: [goldshores]}
+  artifactworld: {scenes: [artifactworld, artifactworld01, artifactworld02, artifactworld03]}
+  lakes: {scenes: [lakes]}                  # not on Viscous Falls
+  ironalluvium: {scenes: [ironalluvium, ironalluvium2]}
+  helminthroost: {scenes: [helminthroost]}
+
+# The scenes with a Compound Generator (the group of that name in data/logic.txt).
+code_generators: [skymeadow, helminthroost]
+
+# The game's own codes, which a seed's code must never be: the tablets' rows, top to bottom; Circle, Triangle,
+# Diamond, Square. Decoded from the generator's hashes, 1.5.1.
+artifact_original_codes:
+  WispOnDeath: CSC CDC SDS
+  MonsterTeamGainsItems: DDD SSS CCC
+  Devotion: TDT SDS DTD
+  EliteOnly: SSS STS SSS
+  ShadowClone: DSS DCS DSS
+  TeamDeath: CCC STS CTC
+  Bomb: TCT CCC TCT
+  WeakAssKnees: CCC TCT TTT
+  Glass: DDD DDD DDD
+  RandomSurvivorOnRespawn: DSC DSC DSC
+  Enigma: DSS TST CDD
+  Swarms: CCT TDT TCC
+  Command: SSS SSS TTT
+  Sacrifice: TTT TTT TDT
+  Prestige: TCC SCT CCS
+  MixEnemy: CSS SSS SSC
+  FriendlyFire: CTC CTC CTC
+  Delusion: SCS CCC STS
+  SingleMonsterType: CTT DCT DDC
+
+# ---------------------------------------------------------------------------------------------
 # First-kill checks ("Defeat <monster>"). Four categories, each an option:
 #   normal_monsters / normal_bosses: generated from the game's stage spawn pools ("Standard"
 #     category). Their spawn lists in data/logic.txt started from these pools.

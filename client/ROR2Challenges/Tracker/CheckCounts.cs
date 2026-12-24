@@ -43,7 +43,7 @@ namespace ROR2Challenges.Tracker
             if (logic == null) return null;
             var items = ApConnection.ReceivedItemIds();
             var done = ApConnection.CheckedLocationIds();
-            var stamp = $"{items.Count}/{done.Count}/{logic.GetHashCode()}";
+            var stamp = $"{items.Count}/{done.Count}/{logic.GetHashCode()}/{Challenges.ArtifactCodes.Version}";
             if (stamp == _stamp) return logic;
             _stamp = stamp;
             _items = items;

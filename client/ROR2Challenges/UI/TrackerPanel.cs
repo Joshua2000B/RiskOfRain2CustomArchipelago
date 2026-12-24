@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using RoR2;
 using RoR2.UI;
+using ROR2Challenges.Challenges;
 using ROR2Challenges.Connection;
 using ROR2Challenges.Safety;
 using ROR2Challenges.Tracker;
@@ -129,8 +130,22 @@ namespace ROR2Challenges.UI
             var run = achievable.Where(key => !_logic.StageBound(key)).ToList();
             var sceneName = scene ? Language.GetString(scene.nameToken) : "?";
             Section(text, "This stage", sceneName, stage);
+            Codes(text);
             Section(text, "This run", body != null ? "as " + SurvivorName(body) : null, run);
             return text.ToString();
+        }
+
+        /// <summary>The artifact codes seen so far and not entered yet, as the tablets show them.</summary>
+        private static void Codes(StringBuilder text)
+        {
+            var noted = ArtifactCodes.Noted();
+            if (noted.Count == 0) return;
+            text.Append($"\n<b>Artifact codes seen</b>  <color=#707070>({noted.Count})</color>\n");
+            foreach (var key in noted.OrderBy(Name))
+            {
+                text.Append("  •<indent=1.1em>").Append(Name(key).Replace("Artifact Code: ", "")).Append("</indent>\n");
+                foreach (var row in ArtifactCodes.Rows(key)) text.Append($"<indent=2em><color=#c27eff>{row}</color></indent>\n");
+            }
         }
 
         internal static void Section(StringBuilder text, string title, string detail, List<string> keys)
@@ -156,11 +171,12 @@ namespace ROR2Challenges.UI
             }
         }
 
-        /// <summary>Challenges and wins first, then kills, elites and interactables.</summary>
+        /// <summary>Challenges, wins and codes to enter here first, then kills, elites and interactables.</summary>
         private static int Rank(string key)
         {
             if (key.StartsWith("kill:")) return 1;
             if (key.StartsWith("elite:")) return 2;
+            if (key.StartsWith("code:")) return ArtifactCodes.Known(key) ? 0 : 3;
             if (key.StartsWith("use:") || key.StartsWith("newt:")) return 3;
             return 0;
         }

@@ -26,7 +26,7 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m15-3"
+CATALOG_VERSION = "m15-4"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -34,10 +34,10 @@ ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equ
                "trap": 3400}
 LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000,
                    "use": 13500, "skill": 14000, "elite": 14300, "stage_complete": 14400,
-                   "ending": 14500, "newt_altar": 14600}
+                   "ending": 14500, "newt_altar": 14600, "artifact_code": 14700}
 BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200, 3200: 200, 3400: 100,
               10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300, 14300: 100, 14400: 100,
-              14500: 100, 14600: 100}
+              14500: 100, 14600: 100, 14700: 100}
 
 # Content classes whose Elites hold the elite kills' EliteDefs, and the DLC each belongs to.
 ELITE_CONTENT = {"RoR2Content": None, "DLC1Content": "DLC1", "DLC2Content": "DLC2", "DLC3Content": "DLC3",
@@ -714,6 +714,29 @@ def build(dump, ov, registry):
                     "tags": [] if base in always_split else ["split"], "visit_base": base, "visit_scenes": [scene],
                 })
 
+    # ---------------- artifact codes ----------------
+    # One check per code tablet; a broken one's halves are one check, named after both environments.
+    scene_base = {scene: base for base, env in environments.items() for scene in env["scenes"]}
+    artifact_codes = {}
+    for ident, data in ov["artifact_codes"].items():
+        code_scenes = data["scenes"]
+        if any(s not in scene_base for s in code_scenes):
+            raise BuildError(f"artifact_codes: {ident} names an unknown scene")
+        bases = list(dict.fromkeys(scene_base[s] for s in code_scenes))
+        key = f"code:{ident}"
+        locations.append({
+            "key": key,
+            "name": "Artifact Code: " + " and ".join(environments[b]["item"][len("Environment: "):] for b in bases),
+            "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["artifact_code"]),
+            "kind": "artifact_code", "category": "artifact_codes",
+            "expansions": sorted({environments[b]["expansion"] for b in bases if environments[b]["expansion"]}),
+            "tags": [],
+        })
+        artifact_codes[key] = {"scenes": code_scenes, "halves": bool(data.get("halves"))}
+    original_codes = {name: code.replace(" ", "") for name, code in ov["artifact_original_codes"].items()}
+    if any(not re.fullmatch("[CTDS]{9}", code) for code in original_codes.values()):
+        raise BuildError("artifact_original_codes: nine of C, T, D, S each")
+
     # ---------------- survivor wins ----------------
     for survivor in survivors.values():
         key = f"win:{survivor['name']}"
@@ -902,6 +925,8 @@ def build(dump, ov, registry):
         "music": music,
         "final_bosses": final_bosses,
         "interactables": interactables,
+        "artifact_codes": {"tablets": artifact_codes, "originals": original_codes,
+                           "generators": [require_scene(s, "code_generators") for s in ov["code_generators"]]},
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }

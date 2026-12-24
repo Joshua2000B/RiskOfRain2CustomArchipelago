@@ -123,6 +123,7 @@ depending on options. To make them match exactly:
 | **Visits** | with `visit_checks` (one per environment, or per variant) | 52 | stage start |
 | **Stages completed** | with `stage_complete_checks` (one per environment with a teleporter, or per variant; also the Void Fields, the Void Locus and each Winnowing) | 36 | teleporter fully charged and its boss defeated |
 | **Newt Altars** | with `newt_altar_checks: per_environment` (one per environment with altars, or per variant) | 30 | `PortalStatueBehavior.GrantPortalEntry` |
+| **Artifact codes** | with `artifact_code_checks` (one per environment with a code tablet) | 15 | `PortalDialerController.PerformActionServer` |
 | **Interactable uses** | with `interactable_shuffle` | 80 | first use of each kind |
 
 Names: challenges use their in-game English name, prefixed with the survivor for survivor
@@ -130,7 +131,7 @@ challenges (`"Pause."`, `"Huntress: Finishing Touch"`, `"Commando: Mastery"`).
 Kills: `"Defeat Beetle Queen"`, `"Defeat Mithrix"`, `"Defeat a Blazing Elite"`. Wins:
 `"Win as Commando"`. Location groups: `Challenges`, `Default Skill Challenges`, `Kills`,
 `Monster Kills`, `Boss Kills`, `Elite Kills`, `Survivor Wins`, `Visits`,
-`Stages Completed`, `Endings`, `Newt Altars`, `Interactable Uses`.
+`Stages Completed`, `Endings`, `Newt Altars`, `Artifact Codes`, `Interactable Uses`.
 
 A default base-game seed has 162 checks; with all four DLCs, 259 (2026-10-27).
 
@@ -211,6 +212,20 @@ trial).
 "Newt Altar: <environment>" for every environment with altars (all with a stage tier but Conduit Canyon), also
 without interactable shuffle; the altars cost nothing then. Slot data `newt_altar_locations`, empty when off.
 
+**Artifact codes** (`artifact_code_checks`; user, 2026-12-24): "Artifact Code: <environment>". The tablets that show
+the artifacts' codes show codes of the seed instead; entering one at the Compound Generator is the check, opens no
+portal and gives the tablet its original code back.
+
+- 15 tablets (`artifact_codes` in `data/logic_overrides.yaml`): 13 in the base game, Iron Alluvium (AC) and Helminth
+  Hatchery (SotS). Siren's Call and the Void Fields each hold a piece of the same tablet, so they are one check.
+  Scorched Acres (made of objects), the menu, the logbook and the Scavenger's tablet stay as they are.
+- A code is nine of `C`, `T`, `D`, `S` (Circle, Triangle, Diamond, Square), row by row, never one of the game's 19
+  (`artifact_original_codes`, read from the game files), and different for each check. Slot data `artifact_codes`
+  (location → code, scenes, `halves`) and `code_generators`.
+- Logic: one block per code in `data/logic.txt`, with `Compound Generator` = Sky Meadow or Helminth Hatchery.
+- The client remembers the codes you've seen and lists them in the TAB tracker. A tablet counts as seen when all of
+  its symbols are on screen, big enough to read and with nothing in the way; broken tablets count per piece.
+
 **Endings** (user, 2026-12-24): "Ending: Escape", "Ending: Obliteration"…, one per ending in `accepted_endings`.
 Their logic is the ending's own block in `data/logic.txt`.
 
@@ -250,6 +265,7 @@ Survivor wins in detail:
 | `visit_checks` | Toggle | off |
 | `stage_complete_checks` | Toggle | on |
 | `newt_altar_checks` | Choice `single` / `per_environment` | `single` |
+| `artifact_code_checks` | Toggle | off |
 | `split_variants` | Toggle (exploration goal, visit, Stage Complete and Newt Altar checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
@@ -431,7 +447,7 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler / interactables / default skills / traps | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 / 3000 / 3200 / 3400 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills / stages completed / endings / Newt Altars | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 / 14400 / 14500 / 14600 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills / stages completed / endings / Newt Altars / artifact codes | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 / 14400 / 14500 / 14600 / 14700 |
 
 ## Tests
 

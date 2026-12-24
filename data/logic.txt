@@ -78,6 +78,10 @@
 # Groups (use the name as a term; N OF <group> counts its entries)
 ####################################################################################################
 
+=== Define: Compound Generator ===
+# Where artifact codes are entered (both have one).
+requires: Sky Meadow OR Helminth Hatchery
+
 # Item groups (M13 item randomization). Without item randomization nearly all of these are free:
 # only the existing unlock items (Unlock: Crowbar, ...) are items then. First pass, 2026-12-21; the user
 # reviews the lists. Each name is the Archipelago item, so a void pair counts once.
@@ -3550,6 +3554,65 @@ tags: [split]
 
 === Newt Altar: Wetland Aspect ===
 requires: Wetland Aspect AND Newt Altar
+
+
+####################################################################################################
+# Artifact codes (artifact_code_checks): find the tablet, enter its code at the Compound Generator
+####################################################################################################
+# The obvious requirements only (user, 2026-12-24); what it takes to get to each tablet goes in here.
+
+=== Artifact Code: A Moment, Fractured ===
+requires: A Moment, Fractured AND Compound Generator
+
+=== Artifact Code: Abandoned Aqueduct ===
+# behind the gate of Death Do Us Part (user, 2026-12-24)
+requires: Abandoned Aqueduct AND ((Survivor: Engineer AND Skill: Engineer - TR12 Gauss Auto-Turret) OR (Survivor: REX AND Skill: REX - Proliferation) OR (Survivor: Captain AND Skill: Captain - Beacon: Resupply)) AND Compound Generator
+
+=== Artifact Code: Abyssal Depths ===
+requires: Abyssal Depths AND Compound Generator
+
+=== Artifact Code: Bazaar Between Time ===
+requires: Bazaar Between Time AND Compound Generator
+
+=== Artifact Code: Bulwark's Ambry ===
+# every layout has the tablet
+requires: Bulwark's Ambry AND Compound Generator
+
+=== Artifact Code: Distant Roost ===
+# only in the first layout
+requires: Distant Roost AND Compound Generator
+
+=== Artifact Code: Gilded Coast ===
+requires: Gilded Coast AND Compound Generator
+
+=== Artifact Code: Helminth Hatchery ===
+# needs Seekers of the Storm
+requires: Helminth Hatchery AND Compound Generator
+
+=== Artifact Code: Iron Alluvium ===
+# needs Alloyed Collective
+requires: Iron Alluvium AND Compound Generator
+
+=== Artifact Code: Rallypoint Delta ===
+requires: Rallypoint Delta AND Compound Generator
+
+=== Artifact Code: Siren's Call and Void Fields ===
+# a broken tablet, half in each
+requires: Siren's Call AND Void Fields AND Compound Generator
+
+=== Artifact Code: Sky Meadow ===
+requires: Sky Meadow AND Compound Generator
+
+=== Artifact Code: Titanic Plains ===
+# only in the second layout
+requires: Titanic Plains AND Compound Generator
+
+=== Artifact Code: Verdant Falls ===
+# not on Viscous Falls
+requires: Verdant Falls AND Compound Generator
+
+=== Artifact Code: Wetland Aspect ===
+requires: Wetland Aspect AND Compound Generator
 
 
 ####################################################################################################

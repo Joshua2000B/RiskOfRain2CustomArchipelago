@@ -30,6 +30,7 @@ namespace ROR2Challenges.Tracker
                 var def = AchievementManager.GetAchievementDef(key.Substring(4));
                 return def != null ? Language.GetString(def.descriptionToken) : null;
             }
+            if (key.StartsWith("code:")) return ArtifactCodes.Description(key);
             if (key == "complete:env:arena") return "Finish all nine Cell Vents.";
             if (key == "complete:env:voidstage") return "Finish all four Deep Void Signals.";
             if (Winnowings.Contains(key)) return "Finish a trial here.";

@@ -1,5 +1,6 @@
 using System.Linq;
 using RoR2;
+using ROR2Challenges.Challenges;
 using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
 using ROR2Challenges.Unlocks;
@@ -548,6 +549,26 @@ namespace ROR2Challenges.Dev
                 body.GetComponent<Interactor>().AttemptInteraction(statue.gameObject);
                 return;
             }
+        }
+
+        [ConCommand(commandName = "ap_dev_code", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): the seed's artifact codes and this stage's tablets; ap_dev_code see <key> notes a code, ap_dev_code enter <key> enters it (at this stage's generator, if there is one).")]
+        private static void CCDevCode(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count == 2 && args.GetArgString(0) == "see")
+            {
+                ArtifactCodes.DevSee(args.GetArgString(1));
+            }
+            else if (args.Count == 2 && args.GetArgString(0) == "enter"
+                     && ProgressStore.For(ProfileGuard.ActiveProfile).ArtifactCodes.TryGetValue(args.GetArgString(1), out var spec))
+            {
+                var dialer = Object.FindObjectOfType<PortalDialerController>();
+                Debug.Log(dialer
+                    ? $"[AP] The generator answers {dialer.PerformActionServer(ArtifactCodes.Sequence(spec.Code))} (false: no portal)."
+                    : $"[AP] No generator here; recorded: {ArtifactCodes.Enter(args.GetArgString(1))}.");
+            }
+            Debug.Log("[AP] Artifact codes:\n" + string.Join("\n", ArtifactCodes.Describe()));
         }
 
         [ConCommand(commandName = "ap_dev_stage_complete", flags = ConVarFlags.None,

@@ -52,7 +52,7 @@ Each step is its own commit, with its own tests.
 1. **Corrections:** Stone Golem, Scavenger, Radio Scanner, Wandering CHEF. *Done.*
 2. **Small checks:** endings, the new Stage Completes, Winnowing visits, Newt Altars. *Done.*
 3. **Traps:** Umbra, Evolution, Lemurian. *Done.*
-4. **Artifact codes.**
+4. **Artifact codes.** *Done.*
 5. **Boss and monster shuffle.**
 6. **Newt Shop**, last, as you asked.
 

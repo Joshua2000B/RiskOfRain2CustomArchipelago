@@ -504,7 +504,8 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
 - [x] Small checks (catalog `m15-2`): one per accepted ending; Stage Complete for the Void Fields, the Void
       Locus and each Winnowing; three Winnowing visits; the option `newt_altar_checks: per_environment`.
 - [x] Traps (catalog `m15-3`): Umbra, Evolution, Lemurian ([traps.md](design/traps.md)).
-- [ ] Artifact codes on the stage tablets.
+- [x] Artifact codes (catalog `m15-4`): the option `artifact_code_checks`, 15 checks; the tracker remembers the codes
+      you've seen.
 - [ ] Boss and monster shuffle.
 - [ ] Newt Shop.
 
