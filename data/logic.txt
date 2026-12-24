@@ -1518,7 +1518,7 @@ requires: Survivor: Engineer AND Kill: Solus Heart
 
 === False Son: Against All Odds ===
 # needs Seekers of the Storm, Hallowed Concepts
-requires: Survivor: False Son AND Any Ending AND (Open Concept Reliquary OR Winnowings)
+requires: Survivor: False Son AND Any Ending AND Can Get Hexes
 
 === False Son: Mastery ===
 # needs Seekers of the Storm
@@ -1547,7 +1547,7 @@ requires: Survivor: Loader AND Ending: solus_heart
 
 === Loader: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: Loader AND Any Ending AND (Open Concept Reliquary OR Winnowings)
+requires: Survivor: Loader AND Any Ending AND Can Get Hexes
 
 === Loader: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1559,7 +1559,7 @@ tags: [monsoon]
 
 === MUL-T: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: MUL-T AND Any Ending AND (Open Concept Reliquary OR Winnowings)
+requires: Survivor: MUL-T AND Any Ending AND Can Get Hexes
 
 === MUL-T: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1575,7 +1575,7 @@ requires: Survivor: MUL-T AND Kill: Solus Heart
 
 === Mercenary: Against All Odds ===
 # needs Hallowed Concepts
-requires: Survivor: Mercenary AND Any Ending AND (Open Concept Reliquary OR Winnowings)
+requires: Survivor: Mercenary AND Any Ending AND Can Get Hexes
 
 === Mercenary: Cleared Prime Meridian ===
 # needs Seekers of the Storm
@@ -1612,7 +1612,7 @@ requires: Survivor: REX AND Kill: Echo of Providence
 
 === Railgunner: Against All Odds ===
 # needs Survivors of the Void, Hallowed Concepts
-requires: Survivor: Railgunner AND Any Ending AND (Open Concept Reliquary OR Winnowings)
+requires: Survivor: Railgunner AND Any Ending AND Can Get Hexes
 
 === Railgunner: Cleared Prime Meridian ===
 # needs Survivors of the Void, Seekers of the Storm
@@ -1634,7 +1634,7 @@ tags: [monsoon]
 
 === Void Fiend: Against All Odds ===
 # needs Survivors of the Void, Hallowed Concepts
-requires: Survivor: Void Fiend AND Any Ending AND (Open Concept Reliquary OR Winnowings)
+requires: Survivor: Void Fiend AND Any Ending AND Can Get Hexes
 
 === Void Fiend: Cleared Prime Meridian ===
 # needs Survivors of the Void, Seekers of the Storm
@@ -4343,9 +4343,9 @@ spawns: (any one of)
   - Scorched Acres (with Seekers of the Storm)          # uncommon (~54% per visit)
 
 === Use Hallowed Shrine ===
-# placed by hand, not from spawn tables
 # needs Hallowed Concepts
-requires: Hallowed Shrine AND (Concept Reliquary OR Winnowings OR Soulbound Threshold OR Terminal Lucidity)
+# Appears once a teleporter is charged, if you have had a hex or hold any page this run.
+requires: Hallowed Shrine AND (Open Concept Reliquary OR Can Get Pages)
 
 === Use Mili-Tech Printer ===
 requires: Mili-Tech Printer

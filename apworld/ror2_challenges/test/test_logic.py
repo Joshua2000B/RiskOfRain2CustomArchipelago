@@ -796,17 +796,34 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
                 self.without_starting_items()
                 self.collect_by_name(["Interactable: Concept Reliquary"])
                 self.assertFalse(self.can_reach_location(location))
-                self.collect_by_name([hex_item])
+                self.collect(self.world.create_item(hex_item))  # may be a starting item, so not in the pool
                 self.assertTrue(self.can_reach_location(location))
 
     def test_hexes_from_the_hallowed_shrine(self) -> None:
         self.without_starting_items()
-        self.collect_by_name(["Environment: Wetland Aspect", "Interactable: Ritual Gong", "Environment: Winnowings",
-                              "Unlock: Hex of Haunting"])
+        self.collect_by_name(["Environment: Wetland Aspect", "Interactable: Ritual Gong", "Environment: Winnowings"])
+        self.collect(self.world.create_item("Unlock: Hex of Haunting"))
         self.assertTrue(self.can_reach_location("Defeat Mimic"))  # in the trial, without its hex
         self.assertFalse(self.can_reach_location("Defeat Poltergeist"))  # not there
         self.collect_by_name(["Interactable: Hallowed Shrine"])
         self.assertTrue(self.can_reach_location("Defeat Poltergeist"))
+
+    def test_hallowed_shrine_from_any_page(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Interactable: Hallowed Shrine"])
+        self.assertFalse(self.can_reach_location("Use Hallowed Shrine"))
+        self.collect_by_name(["Environment: Wetland Aspect"])  # Discarded Pages
+        self.assertTrue(self.can_reach_location("Use Hallowed Shrine"))
+
+    def test_against_all_odds_uses_the_hex_sources(self) -> None:
+        rules = CATALOG["logic"]["locations"]
+        keys = {location["name"]: location["key"] for location in CATALOG["locations"]}
+        names = [name for name in keys if name.endswith(": Against All Odds")]
+        self.assertEqual(len(names), 6)
+        for name in names:
+            node = rules[keys[name]]["requires"]
+            self.assertIn(["loc", "use:ConceptReliquary"], node[-1][1][1:], name)
+            self.assertIn(["loc", "use:HallowedShrine"], node[-1][1][1:], name)
+            self.assertNotIn("soul1", str(node), name)
 
     def test_summons_are_in_the_spawn_lists(self) -> None:
         blocks = CATALOG["logic"]["locations"]

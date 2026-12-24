@@ -487,6 +487,8 @@ equipment were challenge unlocks; the rest were always available. Design and num
 - [x] Monster checks (user, 2026-12-24, catalog `m14-11`): Mimics need their hex and a way to get it
       (Concept Reliquary or Hallowed Shrine), or the Winnowings; Poltergeists need theirs, the
       Winnowings no longer count. New check: Defeat Wisp Disciple, the Grovetender's homing wisps.
+      Catalog `m14-12`: Against All Odds uses the same two hex sources, and the Hallowed Shrine counts
+      every page source.
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.

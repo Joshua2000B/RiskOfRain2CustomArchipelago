@@ -1,5 +1,5 @@
 {
- "version": "m14-11",
+ "version": "m14-12",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -24423,14 +24423,17 @@
       "any_ending"
      ],
      [
-      "or",
+      "run",
       [
-       "loc",
-       "use:ConceptReliquary"
-      ],
-      [
-       "env",
-       "soul1"
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
       ]
      ]
     ],
@@ -24529,14 +24532,17 @@
       "any_ending"
      ],
      [
-      "or",
+      "run",
       [
-       "loc",
-       "use:ConceptReliquary"
-      ],
-      [
-       "env",
-       "soul1"
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
       ]
      ]
     ],
@@ -24580,14 +24586,17 @@
       "any_ending"
      ],
      [
-      "or",
+      "run",
       [
-       "loc",
-       "use:ConceptReliquary"
-      ],
-      [
-       "env",
-       "soul1"
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
       ]
      ]
     ],
@@ -24645,14 +24654,17 @@
       "any_ending"
      ],
      [
-      "or",
+      "run",
       [
-       "loc",
-       "use:ConceptReliquary"
-      ],
-      [
-       "env",
-       "soul1"
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
       ]
      ]
     ],
@@ -24778,14 +24790,17 @@
       "any_ending"
      ],
      [
-      "or",
+      "run",
       [
-       "loc",
-       "use:ConceptReliquary"
-      ],
-      [
-       "env",
-       "soul1"
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
       ]
      ]
     ],
@@ -24856,14 +24871,17 @@
       "any_ending"
      ],
      [
-      "or",
+      "run",
       [
-       "loc",
-       "use:ConceptReliquary"
-      ],
-      [
-       "env",
-       "soul1"
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
       ]
      ]
     ],
@@ -45998,20 +46016,46 @@
      [
       "or",
       [
-       "item",
-       "Interactable: Concept Reliquary"
+       "loc",
+       "use:ConceptReliquary"
       ],
       [
-       "env",
-       "soul1"
-      ],
-      [
-       "env",
-       "champrush"
-      ],
-      [
-       "env",
-       "ultima"
+       "run",
+       [
+        "or",
+        [
+         "env",
+         "soul1"
+        ],
+        [
+         "loc",
+         "use:AncientSepulcher"
+        ],
+        [
+         "loc",
+         "use:ShrineCompulsion"
+        ],
+        [
+         "env",
+         "foggyswamp"
+        ],
+        [
+         "env",
+         "mire"
+        ],
+        [
+         "env",
+         "arena"
+        ],
+        [
+         "env",
+         "meridian"
+        ],
+        [
+         "env",
+         "solutionalhaunt"
+        ]
+       ]
       ]
      ]
     ],
