@@ -484,6 +484,9 @@ equipment were challenge unlocks; the rest were always available. Design and num
         Endowment and other hand-made tables no longer give locked items ([details](design/item-randomization.md#in-the-game-client-unlocksitempoolgatecs)).
 - [x] Special interactables (user, 2026-12-23): 13 checks that are never locked, such as Pet the Glass
       Frog, lockboxes, Lunar Buds and Halcyon Beacons ([list](design/interactables.md)).
+- [x] Monster checks (user, 2026-12-24, catalog `m14-11`): Mimics need their hex and a way to get it
+      (Concept Reliquary or Hallowed Shrine), or the Winnowings; Poltergeists need theirs, the
+      Winnowings no longer count. New check: Defeat Wisp Disciple, the Grovetender's homing wisps.
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.

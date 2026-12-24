@@ -332,7 +332,7 @@ class ItemRandomization(Toggle):
     and Runald's Band, the four Heresy items). Not locked: boss, planet and meal items, scrap,
     elite aspects, Reincarnation and the Shredded Page.
     With too few locations for all of them, the starting pool grows until they fit, so filler
-    becomes rare. Hexes count as filler for other players, but still get their places before gifts. Logic Difficulty says how many items logic expects before a win.
+    becomes rare. Most hexes count as filler for other players, but still get their places before gifts. Logic Difficulty says how many items logic expects before a win.
     """
     display_name = "Item Randomization"
 

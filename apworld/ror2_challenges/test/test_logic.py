@@ -776,6 +776,38 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
         for name in ("Defeat Beetle Queen", "Defeat Beetle Guard", "Defeat Flying Beetle"):
             self.assertTrue(self.can_reach_location(name), name)
 
+    def test_wisp_disciple_where_the_grovetender_is(self) -> None:
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct"])
+        self.assertFalse(self.can_reach_location("Defeat Wisp Disciple"))
+        self.collect_by_name(["Environment: Scorched Acres"])
+        self.assertTrue(self.can_reach_location("Defeat Grovetender"))
+        self.assertTrue(self.can_reach_location("Defeat Wisp Disciple"))
+
+    def without_starting_items(self) -> None:
+        for item in self.multiworld.precollected_items[self.player]:
+            if item.name.startswith("Unlock: "):
+                self.multiworld.state.remove(item)
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct"])
+
+    def test_hex_monsters_need_their_hex(self) -> None:
+        for location, hex_item in (("Defeat Mimic", "Unlock: Hex of Mimicry"), ("Defeat Poltergeist", "Unlock: Hex of Haunting")):
+            with self.subTest(location):
+                self.setUp()
+                self.without_starting_items()
+                self.collect_by_name(["Interactable: Concept Reliquary"])
+                self.assertFalse(self.can_reach_location(location))
+                self.collect_by_name([hex_item])
+                self.assertTrue(self.can_reach_location(location))
+
+    def test_hexes_from_the_hallowed_shrine(self) -> None:
+        self.without_starting_items()
+        self.collect_by_name(["Environment: Wetland Aspect", "Interactable: Ritual Gong", "Environment: Winnowings",
+                              "Unlock: Hex of Haunting"])
+        self.assertTrue(self.can_reach_location("Defeat Mimic"))  # in the trial, without its hex
+        self.assertFalse(self.can_reach_location("Defeat Poltergeist"))  # not there
+        self.collect_by_name(["Interactable: Hallowed Shrine"])
+        self.assertTrue(self.can_reach_location("Defeat Poltergeist"))
+
     def test_summons_are_in_the_spawn_lists(self) -> None:
         blocks = CATALOG["logic"]["locations"]
         keys = {location["name"]: location["key"] for location in CATALOG["locations"]}

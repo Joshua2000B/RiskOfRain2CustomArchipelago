@@ -1,5 +1,5 @@
 {
- "version": "m14-10",
+ "version": "m14-11",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -961,6 +961,7 @@
   "GolemBody": "kill:GolemBody",
   "GrandParentBody": "kill:GrandparentBody",
   "GravekeeperBody": "kill:GravekeeperBody",
+  "GravekeeperTrackingFireball": "kill:WispDisciple",
   "GreaterWispBody": "kill:GreaterWispBody",
   "GupBody": "kill:GupBody",
   "HalcyoniteBody": "kill:HalcyoniteBody",
@@ -16883,6 +16884,15 @@
    "tags": []
   },
   {
+   "key": "kill:WispDisciple",
+   "name": "Defeat Wisp Disciple",
+   "id": 12087,
+   "kind": "kill",
+   "category": "special_monsters",
+   "expansions": [],
+   "tags": []
+  },
+  {
    "key": "custom:CommandoStandardIssue",
    "name": "Standard Issue",
    "id": 12500,
@@ -32647,8 +32657,25 @@
     "requires": [
      "or",
      [
-      "loc",
-      "use:ConceptReliquary"
+      "and",
+      [
+       "item",
+       "Unlock: Hex of Mimicry"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:ConceptReliquary"
+        ],
+        [
+         "loc",
+         "use:HallowedShrine"
+        ]
+       ]
+      ]
      ],
      [
       "env",
@@ -32661,6 +32688,13 @@
     "requires": [
      "loc",
      "kill:BeetleQueenBody"
+    ],
+    "spawns": null
+   },
+   "kill:WispDisciple": {
+    "requires": [
+     "loc",
+     "kill:GravekeeperBody"
     ],
     "spawns": null
    },
@@ -32721,14 +32755,24 @@
    },
    "kill:Poltergeist": {
     "requires": [
-     "or",
+     "and",
      [
-      "loc",
-      "use:ConceptReliquary"
+      "item",
+      "Unlock: Hex of Haunting"
      ],
      [
-      "env",
-      "soul1"
+      "run",
+      [
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
+      ]
      ]
     ],
     "spawns": null

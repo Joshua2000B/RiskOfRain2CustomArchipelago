@@ -1,7 +1,7 @@
 # Locations vs items
 
 How many locations and items each option adds, to see how much room the item pool has for new
-ideas. Counted 2026-12-23 with catalog `m14-10` (game 1.5.1). To recount after a catalog or option
+ideas. Counted 2026-12-24 with catalog `m14-11` (game 1.5.1). To recount after a catalog or option
 change:
 
 ```
@@ -20,12 +20,12 @@ has its own table (`pool_counts.py` prints both).
 
 | Option set | Locations | Items to place | Skins | Filler + traps |
 |---|---:|---:|---:|---:|
-| Default, base game | 171 | 126 | 0 | **45** |
-| Default, all DLCs | 282 | 183 | 0 | **99** |
-| Max, base game | 299 | 200 | 11 | **88** |
-| Max, all DLCs | 567 | 320 | 62 | **185** |
-| Max, all DLCs, `skins: start_with_all` | 567 | 320 | 0 | **247** |
-| Max, all DLCs, Default Skill Shuffle without the Lock | 567 | 256 | 62 | **249** |
+| Default, base game | 172 | 126 | 0 | **46** |
+| Default, all DLCs | 283 | 183 | 0 | **100** |
+| Max, base game | 300 | 200 | 11 | **89** |
+| Max, all DLCs | 568 | 320 | 62 | **186** |
+| Max, all DLCs, `skins: start_with_all` | 568 | 320 | 0 | **248** |
+| Max, all DLCs, Default Skill Shuffle without the Lock | 568 | 256 | 62 | **250** |
 
 "Max" means every option that adds locations or items is at its largest:
 - Starting Survivors `random_single`, Environment Shuffle, Interactable Shuffle;
@@ -33,7 +33,7 @@ has its own table (`pool_counts.py` prints both).
 - all five kill checks, Visit Checks and Stage Complete Checks with Split Variants;
 - Default Skill Lock and Shuffle, Skins `fill`.
 
-At the default 25% traps, the max all-DLC seed has 46 traps and 139 filler.
+At the default 25% traps, the max all-DLC seed has 46 traps and 140 filler.
 
 Options that change no counts:
 - Goal, stage-tier shuffle, next stage choice, difficulty, logic difficulty, music, DeathLink and
@@ -54,7 +54,7 @@ Options that change no counts:
 | Default-skill challenges | Default Skill Lock or Default Skill Shuffle | off | 41 | 73 |
 | Defeat normal monsters | Kill Checks: `normal_monsters` | on | 21 | 43 |
 | Defeat teleporter bosses | Kill Checks: `normal_bosses` | on | 11 | 16 |
-| Defeat special monsters | Kill Checks: `special_monsters` | on | 2 | 15 |
+| Defeat special monsters | Kill Checks: `special_monsters` | on | 3 | 16 |
 | Defeat special bosses | Kill Checks: `special_bosses` | on | 5 | 13 |
 | Defeat an elite of each type | Kill Checks: `elites` | on | 6 | 12 |
 | Use each interactable kind | Interactable Shuffle | off | 47 | 81 |
@@ -62,8 +62,8 @@ Options that change no counts:
 | Extra visits for variants | Split Variants (with Visit Checks) | off | +2 | +11 |
 | Complete each stage with a teleporter | Stage Complete Checks | on | 11 | 25 |
 | Extra stages for variants | Split Variants (with Stage Complete Checks) | off | +2 | +6 |
-| **Total with everything on** | | | **299** | **567** |
-| **Total with the defaults** | | | **171** | **282** |
+| **Total with everything on** | | | **300** | **568** |
+| **Total with the defaults** | | | **172** | **283** |
 
 With all DLCs, Split Variants gives 52 visit checks: the 40 environments other than the Winnowings,
 plus 12 variant visits (the three Winnowings among them). Without it there are 41, with one visit
@@ -80,7 +80,7 @@ for all three Winnowings.
 | `luck` | Excluded Challenge Tags | kept | 7 | 4 general, 3 default skill |
 | `grind` | Grind Challenges: `remove` | kept, filler only (`no_progression`) | 13 | 8 general, 4 skills, 1 survivor unlock |
 
-The default's 282 locations are the all-DLC rows minus the 5 `online` and `dying` challenges.
+The default's 283 locations are the all-DLC rows minus the 5 `online` and `dying` challenges.
 
 ## Items
 
@@ -126,7 +126,7 @@ How each option changes the free slots, from the tables above:
 | Starting Survivors: `random_single` | +6 | +5 | **+1** |
 | Skin challenges, Skins: `fill` | +62 | +62 | **0** |
 | Skin challenges, Skins: `start_with_all` | +62 | 0 | **+62** |
-| All five kill checks | +99 | 0 | **+99** |
+| All five kill checks | +100 | 0 | **+100** |
 | No excluded tags (adds `online` and `dying`) | +5 | 0 | **+5** |
 
 **Takeaways for new ideas:**
@@ -134,6 +134,6 @@ How each option changes the free slots, from the tables above:
   (with skins given at the start) are where the room comes from.
 - **Options that pay for themselves:** Interactable Shuffle, random_single and the Default Skill
   Lock add about as many items as locations.
-- **Largest room:** with every option on there are 185 free slots (247 with skins at the start).
-  A default all-DLC seed has 99.
+- **Largest room:** with every option on there are 186 free slots (248 with skins at the start).
+  A default all-DLC seed has 100.
 - **Base game only:** about half the room in every setup.

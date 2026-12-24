@@ -76,18 +76,18 @@ the item-randomization items given at the start.
 
 | Option set | Without item randomization: filler + traps | With it: filler + traps | Start pool |
 |---|---:|---:|---:|
-| Default, base game | 45 | 15 | 30 |
-| Default, all DLCs | 99 | 15 | 61 |
-| Max, base game | 88 | 57 | 29 |
-| Max, all DLCs | 185 | **73** | 33 |
-| Max, all DLCs, skins at the start | 247 | **135** | 33 |
+| Default, base game | 46 | 15 | 29 |
+| Default, all DLCs | 100 | 15 | 60 |
+| Max, base game | 89 | 58 | 29 |
+| Max, all DLCs | 186 | **74** | 33 |
+| Max, all DLCs, skins at the start | 248 | **136** | 33 |
 
-The default seeds can't hold every item, so their pool grows: from 29 to 30 in the base game, and
-from 33 to 61 with all DLCs (42 and 87 before the Stage Complete checks). It grows until there is room for one of every filler kind and the
-traps' share (15 slots by default).
+The default all-DLC seed can't hold every item, so its start pool grows from 33 to 60 (87 before the
+Stage Complete checks). It grows until there is room for one of every filler kind and the traps' share
+(15 slots by default). The default base game seed just fits, at its minimum of 29.
 
 The max seeds keep the minimum pool and still have filler. Every option on with all DLCs gives
-73 filler slots, or 135 with skins given at the start. The groups save 17 slots.
+74 filler slots, or 136 with skins given at the start. The groups save 17 slots.
 
 ## In the game (client, `Unlocks/ItemPoolGate.cs`)
 
@@ -134,5 +134,7 @@ The max seeds keep the minimum pool and still have filler. Every option on with 
 Settled 2026-12-22, from the user's playtest:
 
 - **Hexes are filler** for the multiworld: they have uses, but nothing needs them. They are still
-  items of the pool, so they get their places before gifts and Lunar Coins do.
+  items of the pool, so they get their places before gifts and Lunar Coins do. Since 2026-12-24 two are
+  progression: the Hex of Mimicry and the Hex of Haunting summon Mimics and Poltergeists, whose kill
+  checks need them.
 - Printers, the Bazaar, Void Fields and Eulogy Zero work with a locked pool.

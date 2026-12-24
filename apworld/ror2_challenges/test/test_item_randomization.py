@@ -50,10 +50,14 @@ class TestItemRandomizationAllDLC(ItemRandomizationBase):
         self.assertLessEqual(set(FILLER_NAMES), set(self.pool_names()))
 
     def test_hexes_are_filler(self) -> None:
+        # Two are progression: they summon Mimics and Poltergeists, which are kill checks.
         hexes = [item["name"] for item in POOLED if item["pool"]["category"] == "hex"]
         self.assertEqual(len(hexes), 14)
+        summoners = {"Unlock: Hex of Mimicry", "Unlock: Hex of Haunting"}
+        self.assertLessEqual(summoners, set(hexes))
         for name in hexes:
-            self.assertEqual(self.world.create_item(name).classification, ItemClassification.filler, name)
+            expected = ItemClassification.progression if name in summoners else ItemClassification.filler
+            self.assertEqual(self.world.create_item(name).classification, expected, name)
 
     def test_starting_pool_minimums(self) -> None:
         starting = [ITEMS_BY_NAME[name] for name in self.starting_names() if name in self.pooled_names()]

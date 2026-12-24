@@ -577,6 +577,11 @@ tags: [run]
 requires: Open Void Cradle OR Defeat a Void Seed
 tags: [run]
 
+=== Define: Can Get Hexes ===
+# Somewhere to find hexes, at any point in the run: a Concept Reliquary, or the Hallowed Shrine's Hand of Death.
+requires: Open Concept Reliquary OR Use Hallowed Shrine
+tags: [run]
+
 === Define: Can Get Pages ===
 # A page of the N'tormat, at any point in the run: a finished Winnowing, the Wake at an Ancient
 # Sepulcher, a Shrine of Compulsion, or the Discarded Pages on the five environments that have them.
@@ -2896,11 +2901,16 @@ requires: Loop
 
 === Defeat Mimic ===
 # needs Hallowed Concepts
-requires: Open Concept Reliquary OR Winnowings
+# Summoned while you hold a Hex of Mimicry; one of the Winnowings also has them.
+requires: (Unlock: Hex of Mimicry AND Can Get Hexes) OR Winnowings
 
 === Defeat Flying Beetle ===
 # The little flying beetles the Beetle Queen summons.
 requires: Kill: Beetle Queen
+
+=== Defeat Wisp Disciple ===
+# The little homing wisps of the Grovetender's Disciple Swarm.
+requires: Kill: Grovetender
 
 === Defeat Mushling ===
 # needs Hallowed Concepts
@@ -2915,7 +2925,8 @@ spawns: (any one of)
 
 === Defeat Poltergeist ===
 # needs Hallowed Concepts
-requires: Open Concept Reliquary OR Winnowings
+# Summoned while you hold a Hex of Haunting.
+requires: Unlock: Hex of Haunting AND Can Get Hexes
 
 === Defeat Severed Breaker ===
 # needs Alloyed Collective

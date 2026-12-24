@@ -11,7 +11,7 @@ over that data.
 | **Survivors** | `Characters.*` challenge rewards, plus the default survivors with `random_single` | 20 | progression |
 | **Environments** | Stage and hidden-realm `SceneDef`s (variants share one item) | 41 | progression |
 | **Item / equipment unlocks** | `Items.*` / `Equipment.*` rewards | 44 | useful, or **progression** if `data/logic.txt` references it |
-| **Item pool** | with `item_randomization`, every other randomized item and equipment (see [item randomization](item-randomization.md)) | +145 | useful, or progression if referenced; the 14 hexes are filler |
+| **Item pool** | with `item_randomization`, every other randomized item and equipment (see [item randomization](item-randomization.md)) | +145 | useful, or progression if referenced; the 14 hexes are filler, except Mimicry and Haunting (progression) |
 | **Skills** | `Skills.*` rewards | 65 | useful, or progression if referenced |
 | **Default skills** | the free skills, with `default_skill_lock` / `default_skill_shuffle` | 87 | useful, or progression if referenced |
 | **Interactables** | with `interactable_shuffle` | 67 | progression |
@@ -116,7 +116,7 @@ depending on options. To make them match exactly:
 | Group | Source | Count (all DLC) | Detection (client) |
 |---|---|---|---|
 | **Challenges** | Every `AchievementDef` in enabled DLCs and categories, plus custom challenges | 284 | Achievement grant hook; custom trackers |
-| **First kills** | Every monster and boss: generated from the stage spawn pools, plus curated special monsters and bosses | 87 | `onCharacterDeathServer` + the seed's `kill_bodies` table |
+| **First kills** | Every monster and boss: generated from the stage spawn pools, plus curated special monsters and bosses | 88 | `onCharacterDeathServer` + the seed's `kill_bodies` table |
 | **Elite kills** | One per elite type | 12 | `onCharacterDeathServer` + the seed's `elites` table |
 | **Win as Survivor** | One per survivor available in this seed | 20 | `Run.BeginGameOver` with an accepted ending |
 | **Visits** | with `visit_checks` (one per environment, or per variant) | 53 | stage start |
