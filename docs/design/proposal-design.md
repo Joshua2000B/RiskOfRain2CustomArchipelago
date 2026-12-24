@@ -209,7 +209,8 @@ I put a quick version of the shuffle into a copy of the generator and ran 60 see
 bosses and monsters both shuffled:
 
 - 46 seeds generated without errors.
-- The other 14 had random options without any goal, which the generator always refuses.
+- The other 14 had random options that the generator always refuses: 11 without any goal, 3 without a usable
+  ending. The shuffle had nothing to do with it.
 - In all 60, exactly as many monsters could be found as before.
 
 That covers the logic only. The quick version didn't have the two price rules yet, and swapping the lists in
