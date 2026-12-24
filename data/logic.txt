@@ -3575,6 +3575,46 @@ requires: Verdant Falls AND Compound Generator
 === Artifact Code: Wetland Aspect ===
 requires: Wetland Aspect AND Compound Generator
 
+####################################################################################################
+# Newt Shop (newt_shop): one check per stand
+####################################################################################################
+
+=== Newt Shop: Bazaar Between Time 1 ===
+# 5 Lunar Coins
+requires: Bazaar Between Time
+
+=== Newt Shop: Bazaar Between Time 2 ===
+# 5 Lunar Coins
+requires: Bazaar Between Time
+
+=== Newt Shop: Bazaar Between Time 3 ===
+# 5 Lunar Coins
+requires: Bazaar Between Time
+
+=== Newt Shop: Computational Exchange 1 ===
+# needs Alloyed Collective; a key item, found on the way as for the Neural Sanctum
+requires: Computational Exchange
+
+=== Newt Shop: Computational Exchange 2 ===
+# needs Alloyed Collective; a key item, found on the way as for the Neural Sanctum
+requires: Computational Exchange
+
+=== Newt Shop: Computational Exchange 3 ===
+# needs Alloyed Collective; a key item, found on the way as for the Neural Sanctum
+requires: Computational Exchange
+
+=== Newt Shop: Winnowing of Mortality ===
+# needs Hallowed Concepts; 2 hexes, on the final platform
+requires: Winnowings AND Can Get Hexes
+
+=== Newt Shop: Winnowing of Predation ===
+# needs Hallowed Concepts; 2 hexes, on the final platform
+requires: Winnowings AND Can Get Hexes
+
+=== Newt Shop: Winnowing of Survival ===
+# needs Hallowed Concepts; 2 hexes, on the final platform
+requires: Winnowings AND Can Get Hexes
+
 
 ####################################################################################################
 # Interactable uses

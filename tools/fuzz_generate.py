@@ -31,7 +31,7 @@ def random_options(r: random.Random) -> dict:
         "goal_survivor_wins": r.choice([0, r.randint(1, 21)]), "goal_final_bosses": r.choice([0, r.randint(1, 6)]),
         "goal_exploration": r.random() < .4, "visit_checks": r.random() < .5, "stage_complete_checks": r.random() < .7,
         "newt_altar_checks": r.choice(["single", "per_environment"]),
-        "artifact_code_checks": r.random() < .5, "split_variants": r.random() < .5,
+        "artifact_code_checks": r.random() < .5, "newt_shop": r.random() < .5, "split_variants": r.random() < .5,
         "interactable_shuffle": r.random() < .6,
         "default_skill_lock": r.random() < .5, "default_skill_shuffle": r.random() < .5,
         "music_randomization": r.choice(["off", "per_seed", "every_stage"]),

@@ -119,6 +119,22 @@ artifact_codes:
 # The scenes with a Compound Generator (the group of that name in data/logic.txt).
 code_generators: [skymeadow, helminthroost]
 
+# ---------------------------------------------------------------------------------------------
+# Newt Shop checks (newt_shop; user, 2026-12-24): stands that sell a check each, one per visit until bought.
+#   price: lunar_coins, hexes, or key_item (one of key_items; the first one you have is taken).
+# Where the stands are is in the client (Interactables/NewtShop.cs).
+# ---------------------------------------------------------------------------------------------
+newt_shop:
+  bazaar: {stands: 3, price: lunar_coins, cost: 5}
+  computationalexchange: {stands: 3, price: key_item, cost: 1}
+  # The final platform of each Winnowing (2 hexes: three stands would take 9 otherwise).
+  soul1: {stands: 1, price: hexes, cost: 2}
+  sad1: {stands: 1, price: hexes, cost: 2}
+  surv2: {stands: 1, price: hexes, cost: 2}
+# What Wandering CHEF takes for the Exposed Cerebellum, most common first: Rusted Key, Encrusted Key, Sentry Key,
+# Prison Matrix, Orphaned Core, Empathy Cores.
+key_items: [TreasureCache, TreasureCacheVoid, PowerPyramid, PowerCube, PhysicsProjectile, RoboBallBuddy]
+
 # The game's own codes, which a seed's code must never be: the tablets' rows, top to bottom; Circle, Triangle,
 # Diamond, Square. Decoded from the generator's hashes, 1.5.1.
 artifact_original_codes:

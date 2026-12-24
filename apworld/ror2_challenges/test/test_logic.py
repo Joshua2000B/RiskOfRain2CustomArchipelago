@@ -1288,6 +1288,39 @@ class TestArtifactCodeLogic(RoR2ChallengesTestBase):
         self.assertEqual(code[1:-1], gate[1:])
 
 
+class TestNewtShop(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "newt_shop": True, "item_randomization": True, "interactable_shuffle": True}
+
+    def test_nine_stands_and_their_prices(self) -> None:
+        stands = self.world.fill_slot_data()["newt_shop"]
+        self.assertEqual(len(stands), 9)
+        prices = {(s["scene"], s["price"], s["cost"]) for s in stands.values()}
+        self.assertEqual(prices, {("bazaar", "lunar_coins", 5), ("computationalexchange", "key_item", 1),
+                                  ("soul1", "hexes", 2), ("sad1", "hexes", 2), ("surv2", "hexes", 2)})
+
+    def test_the_winnowing_stands_need_hexes(self) -> None:
+        state = self.multiworld.get_all_state(False)
+        name = "Newt Shop: Winnowing of Mortality"
+        self.assertTrue(state.can_reach_location(name, self.player))
+        for item in ("Interactable: Concept Reliquary", "Interactable: Hallowed Shrine"):
+            state.remove(self.world.create_item(item))
+        self.assertFalse(state.can_reach_location(name, self.player))
+        self.assertTrue(state.can_reach_location("Newt Shop: Bazaar Between Time 3", self.player))
+
+
+class TestNewtShopBaseGame(RoR2ChallengesTestBase):
+    options = {"newt_shop": True}
+
+    def test_only_the_bazaar(self) -> None:
+        names = {l["name"] for l in self.world.included_locations if l["kind"] == "newt_shop"}
+        self.assertEqual(names, {f"Newt Shop: Bazaar Between Time {n}" for n in (1, 2, 3)})
+
+
+class TestNewtShopOff(RoR2ChallengesTestBase):
+    def test_none(self) -> None:
+        self.assertEqual(self.world.fill_slot_data()["newt_shop"], {})
+
+
 class TestMonsterShuffle(RoR2ChallengesTestBase):
     options = {**ALL_DLC, "monster_shuffle": "all"}
 

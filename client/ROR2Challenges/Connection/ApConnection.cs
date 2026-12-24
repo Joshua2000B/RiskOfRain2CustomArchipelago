@@ -79,6 +79,11 @@ namespace ROR2Challenges.Connection
         /// <summary>The seed's locations: key ("ach:KillEliteMonster") -> id.</summary>
         internal static IReadOnlyDictionary<string, long> LocationIds => _locationIds;
 
+        internal static bool IsChecked(long id) => IsConnected && _session.Locations.AllLocationsChecked.Contains(id);
+
+        /// <summary>What an item of the seed is ("unlock:...", "pool:...", ...), or null.</summary>
+        internal static string Payload(long itemId) => _itemPayloads.TryGetValue(itemId, out var payload) ? payload : null;
+
         internal static HashSet<long> CheckedLocationIds() =>
             IsConnected ? new HashSet<long>(_session.Locations.AllLocationsChecked) : new HashSet<long>();
 
@@ -87,12 +92,13 @@ namespace ROR2Challenges.Connection
 
         /// <summary>
         /// Whether a check can be done on this scene rather than on another variant of its environment:
-        /// only Stage Complete and Newt Altar checks tell variants apart (with split variants, and the
-        /// Winnowings always). The rest of a check's logic only knows the environment.
+        /// only Stage Complete, Newt Altar and Newt Shop checks tell variants apart (with split variants, and
+        /// the Winnowings always). The rest of a check's logic only knows the environment.
         /// </summary>
         internal static bool OnThisVariant(string key, string scene)
         {
             if (key.StartsWith("code:")) return ArtifactCodes.OnScene(key, scene);
+            if (key.StartsWith("shop:")) return Interactables.NewtShop.OnScene(key, scene);
             var places = key.StartsWith("complete:") ? _completeLocations : key.StartsWith("newt:") ? _newtLocations : null;
             return places == null || (scene != null && places.TryGetValue(scene, out var here) && here == key);
         }
@@ -115,6 +121,7 @@ namespace ROR2Challenges.Connection
             ChallengeInterceptor.ChallengeCompleted += id => SendLocations("ach:" + id);
             CustomChallenges.Completed += key => SendLocations(key);
             ArtifactCodes.Entered += key => SendLocations(key);
+            Interactables.NewtShop.Bought += key => SendLocations(key);
             Interactables.InteractableGate.FirstUse += kind =>
             {
                 if (!IsConnected || !_locationIds.TryGetValue("use:" + kind, out var id) || _session.Locations.AllLocationsChecked.Contains(id)) return;
@@ -252,6 +259,31 @@ namespace ROR2Challenges.Connection
             ApplyReceivedItems();
             ResendAllChecks(profile);
             EvaluateGoal();
+            AskWhatShopSells(session);
+        }
+
+        /// <summary>Asks the server what the Newt Shop's stands sell, and for whom (no hints are made).</summary>
+        private static void AskWhatShopSells(ArchipelagoSession session)
+        {
+            var stands = _locationIds.Where(p => p.Key.StartsWith("shop:")).ToDictionary(p => p.Value, p => p.Key);
+            if (stands.Count == 0) return;
+            session.Locations.ScoutLocationsAsync(HintCreationPolicy.None, stands.Keys.ToArray()).ContinueWith(task => MainThread.Post(() =>
+            {
+                if (!ReferenceEquals(session, _session)) return;
+                if (task.IsFaulted || task.IsCanceled)
+                {
+                    Log.Warning($"Newt Shop: the server didn't say what the stands sell: {task.Exception?.GetBaseException().Message ?? "canceled"}");
+                    return;
+                }
+                var me = session.ConnectionInfo.Slot;
+                Interactables.NewtShop.SetWares(task.Result.Where(p => stands.ContainsKey(p.Key)).ToDictionary(p => stands[p.Key], p => new Interactables.ShopWare
+                {
+                    Item = p.Value.ItemDisplayName,
+                    Receiver = p.Value.Player.Slot == me ? null : p.Value.Player.Alias ?? p.Value.Player.Name,
+                    ItemId = p.Value.ItemId,
+                    Progression = p.Value.Flags.HasFlag(ItemFlags.Advancement),
+                }));
+            }));
         }
 
         /// <summary>A connect problem: to the log, and remembered for <see cref="ConnectFinished"/>.</summary>
@@ -395,6 +427,10 @@ namespace ROR2Challenges.Connection
                         })
                         : new Dictionary<string, ArtifactCodeSpec>(),
                     slotData.TryGetValue("code_generators", out var generators) ? ((JArray)generators).Values<string>().ToList() : new List<string>());
+                // Newt Shop checks (M15); empty or missing when off.
+                Interactables.NewtShop.Configure(slotData.TryGetValue("newt_shop", out var shop) && shop is JObject shopData
+                        ? shopData.ToObject<Dictionary<string, Interactables.ShopStand>>() : new Dictionary<string, Interactables.ShopStand>(),
+                    slotData.TryGetValue("key_items", out var keyItems) ? ((JArray)keyItems).Values<string>().ToList() : new List<string>());
                 _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
                 _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
                 // Elite kills; missing in older seeds.
@@ -470,6 +506,7 @@ namespace ROR2Challenges.Connection
                 .Concat(store.UsedInteractables.Select(kind => "use:" + kind))
                 .Concat(store.UsedNewtAltars.Where(_newtLocations.ContainsKey).Select(scene => _newtLocations[scene]))
                 .Concat(store.EnteredCodes)
+                .Concat(store.BoughtStands)
                 .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending))
                     .SelectMany(win => new[] { "win:" + win.Survivor, "ending:" + win.Ending }))
                 .Distinct()

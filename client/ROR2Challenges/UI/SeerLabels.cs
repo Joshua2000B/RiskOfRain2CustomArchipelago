@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using RoR2;
-using RoR2.UI;
 using ROR2Challenges.Safety;
 using ROR2Challenges.Tracker;
 using TMPro;
@@ -21,7 +20,6 @@ namespace ROR2Challenges.UI
         private const float RefreshEvery = 1f;
         private const float Above = 0.7f;   // metres above the portal
         private const float SizeFactor = 1.4f; // a little bigger than a price: it's read from further away
-        private const float FallbackFontSize = 7f;
 
         private static readonly Dictionary<SeerStationController, TextMeshPro> Labels = new Dictionary<SeerStationController, TextMeshPro>();
 
@@ -89,50 +87,13 @@ namespace ROR2Challenges.UI
             return $"{number}\n<size=60%><color=#d8d8d8>{Language.GetString(scene.nameToken)}</color></size>";
         }
 
-        /// <summary>
-        /// A copy of the game's price hologram (the cost text over chests and shrines), so the label has
-        /// its font and look; its CostHologramContent is removed so the text stays ours.
-        /// </summary>
         private static TextMeshPro LabelFor(SeerStationController seer)
         {
             if (Labels.TryGetValue(seer, out var label) && label) return label;
-            var prefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/CostHologramContent");
-            GameObject go = null;
-            if (prefab)
-            {
-                go = Object.Instantiate(prefab);
-                var content = go.GetComponent<CostHologramContent>();
-                label = content ? content.targetTextMesh : go.GetComponentInChildren<TextMeshPro>();
-                if (content) Object.Destroy(content);
-                if (!label)
-                {
-                    Object.Destroy(go);
-                    go = null;
-                }
-            }
-            if (!go)
-            {
-                if (!HGTextMeshProUGUI.defaultLanguageFont) return null;
-                go = new GameObject("ArchipelagoSeerLabel");
-                label = go.AddComponent<TextMeshPro>();
-                label.font = HGTextMeshProUGUI.defaultLanguageFont;
-                label.fontSize = FallbackFontSize;
-                label.rectTransform.sizeDelta = new Vector2(12f, 3f);
-            }
-            go.name = "ArchipelagoSeerLabel";
             // The scale a price hologram gets from its projector's pivot (the prefab itself is at 0).
             var pivot = Pivot(seer);
-            var size = pivot ? pivot.lossyScale.x : 1f;
-            go.transform.SetParent(seer.transform, false); // goes with the seer's scene
-            var lossy = seer.transform.lossyScale.x;
-            go.transform.localScale = Vector3.one * SizeFactor * (lossy > 0.0001f ? size / lossy : size);
-            label.alignment = TextAlignmentOptions.Bottom;
-            label.enableWordWrapping = false;
-            label.overflowMode = TextOverflowModes.Overflow;
-            label.richText = true;
-            label.color = Color.white;
-            Labels[seer] = label;
-            Log.Info($"Seer label: {(prefab ? "price hologram" : "fallback")} style, font {label.font?.name}, size {label.fontSize}, scale {go.transform.lossyScale.x:0.###}.");
+            label = WorldLabel.Create("ArchipelagoSeerLabel", seer.transform, SizeFactor * (pivot ? pivot.lossyScale.x : 1f));
+            if (label) Labels[seer] = label;
             return label;
         }
 
@@ -179,14 +140,10 @@ namespace ROR2Challenges.UI
         private static void FaceCamera()
         {
             if (Labels.Count == 0) return;
-            var rig = CameraRigController.readOnlyInstancesList.FirstOrDefault(r => r && r.sceneCam);
-            if (!rig) return;
-            var camera = rig.sceneCam.transform;
+            var camera = WorldLabel.Camera();
+            if (!camera) return;
             foreach (var label in Labels.Values)
-            {
-                if (!label || !label.gameObject.activeSelf) continue;
-                label.transform.rotation = Quaternion.LookRotation(label.transform.position - camera.position, camera.up);
-            }
+                if (label && label.gameObject.activeSelf) WorldLabel.Face(label.transform, camera);
         }
     }
 }

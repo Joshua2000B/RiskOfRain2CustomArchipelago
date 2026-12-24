@@ -26,7 +26,7 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m15-5"
+CATALOG_VERSION = "m15-6"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -34,10 +34,10 @@ ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equ
                "trap": 3400}
 LOCATION_BLOCKS = {"challenge": 10000, "boss": 11000, "win": 11200, "kill": 12000, "custom": 12500, "visit": 13000,
                    "use": 13500, "skill": 14000, "elite": 14300, "stage_complete": 14400,
-                   "ending": 14500, "newt_altar": 14600, "artifact_code": 14700}
+                   "ending": 14500, "newt_altar": 14600, "artifact_code": 14700, "newt_shop": 14800}
 BLOCK_SIZE = {1000: 100, 1100: 400, 1500: 500, 2000: 300, 2300: 100, 2400: 500, 2900: 100, 3000: 200, 3200: 200, 3400: 100,
               10000: 1000, 11000: 200, 11200: 800, 12000: 500, 12500: 500, 13000: 500, 13500: 500, 14000: 300, 14300: 100, 14400: 100,
-              14500: 100, 14600: 100, 14700: 100}
+              14500: 100, 14600: 100, 14700: 100, 14800: 100}
 
 # Content classes whose Elites hold the elite kills' EliteDefs, and the DLC each belongs to.
 ELITE_CONTENT = {"RoR2Content": None, "DLC1Content": "DLC1", "DLC2Content": "DLC2", "DLC3Content": "DLC3",
@@ -770,6 +770,28 @@ def build(dump, ov, registry):
     if any(not re.fullmatch("[CTDS]{9}", code) for code in original_codes.values()):
         raise BuildError("artifact_original_codes: nine of C, T, D, S each")
 
+    # ---------------- Newt Shop ----------------
+    newt_shop = {}
+    for scene, data in ov["newt_shop"].items():
+        if scene not in scene_base or data["price"] not in ("lunar_coins", "hexes", "key_item"):
+            raise BuildError(f"newt_shop: {scene}: unknown scene or price")
+        env = environments[scene_base[scene]]
+        place = re.sub(r"^Hidden Realm: ", "", clean(scenes[scene]["display_name"], fixes))
+        for stand in range(1, data["stands"] + 1):
+            key = f"shop:{scene}:{stand}"
+            locations.append({
+                "key": key,
+                "name": f"Newt Shop: {place}" + (f" {stand}" if data["stands"] > 1 else ""),
+                "id": assign_id(registry["locations"], key, LOCATION_BLOCKS["newt_shop"]),
+                "kind": "newt_shop", "category": "newt_shop",
+                "expansions": sorted({e for e in (env["expansion"], scenes[scene]["expansion"]) if e}),
+                "tags": [],
+            })
+            newt_shop[key] = {"scene": scene, "stand": stand, "price": data["price"], "cost": data["cost"]}
+    known_items = {i["name"] for i in dump["items"]}
+    if set(ov["key_items"]) - known_items:
+        raise BuildError(f"key_items: unknown {set(ov['key_items']) - known_items}")
+
     # ---------------- survivor wins ----------------
     for survivor in survivors.values():
         key = f"win:{survivor['name']}"
@@ -962,6 +984,7 @@ def build(dump, ov, registry):
         "monster_challenges": spawn_cfg["monster_challenges"],
         "artifact_codes": {"tablets": artifact_codes, "originals": original_codes,
                            "generators": [require_scene(s, "code_generators") for s in ov["code_generators"]]},
+        "newt_shop": {"stands": newt_shop, "key_items": ov["key_items"]},
         "items": sorted(items, key=lambda i: i["id"]),
         "locations": sorted(locations, key=lambda l: l["id"]),
     }

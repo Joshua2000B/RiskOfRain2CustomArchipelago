@@ -1,5 +1,5 @@
 {
- "version": "m15-5",
+ "version": "m15-6",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -6712,6 +6712,72 @@
   "generators": [
    "skymeadow",
    "helminthroost"
+  ]
+ },
+ "newt_shop": {
+  "stands": {
+   "shop:bazaar:1": {
+    "scene": "bazaar",
+    "stand": 1,
+    "price": "lunar_coins",
+    "cost": 5
+   },
+   "shop:bazaar:2": {
+    "scene": "bazaar",
+    "stand": 2,
+    "price": "lunar_coins",
+    "cost": 5
+   },
+   "shop:bazaar:3": {
+    "scene": "bazaar",
+    "stand": 3,
+    "price": "lunar_coins",
+    "cost": 5
+   },
+   "shop:computationalexchange:1": {
+    "scene": "computationalexchange",
+    "stand": 1,
+    "price": "key_item",
+    "cost": 1
+   },
+   "shop:computationalexchange:2": {
+    "scene": "computationalexchange",
+    "stand": 2,
+    "price": "key_item",
+    "cost": 1
+   },
+   "shop:computationalexchange:3": {
+    "scene": "computationalexchange",
+    "stand": 3,
+    "price": "key_item",
+    "cost": 1
+   },
+   "shop:soul1:1": {
+    "scene": "soul1",
+    "stand": 1,
+    "price": "hexes",
+    "cost": 2
+   },
+   "shop:sad1:1": {
+    "scene": "sad1",
+    "stand": 1,
+    "price": "hexes",
+    "cost": 2
+   },
+   "shop:surv2:1": {
+    "scene": "surv2",
+    "stand": 1,
+    "price": "hexes",
+    "cost": 2
+   }
+  },
+  "key_items": [
+   "TreasureCache",
+   "TreasureCacheVoid",
+   "PowerPyramid",
+   "PowerCube",
+   "PhysicsProjectile",
+   "RoboBallBuddy"
   ]
  },
  "items": [
@@ -21453,6 +21519,99 @@
    "category": "artifact_codes",
    "expansions": [
     "DLC2"
+   ],
+   "tags": []
+  },
+  {
+   "key": "shop:bazaar:1",
+   "name": "Newt Shop: Bazaar Between Time 1",
+   "id": 14800,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "shop:bazaar:2",
+   "name": "Newt Shop: Bazaar Between Time 2",
+   "id": 14801,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "shop:bazaar:3",
+   "name": "Newt Shop: Bazaar Between Time 3",
+   "id": 14802,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "shop:computationalexchange:1",
+   "name": "Newt Shop: Computational Exchange 1",
+   "id": 14803,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": []
+  },
+  {
+   "key": "shop:computationalexchange:2",
+   "name": "Newt Shop: Computational Exchange 2",
+   "id": 14804,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": []
+  },
+  {
+   "key": "shop:computationalexchange:3",
+   "name": "Newt Shop: Computational Exchange 3",
+   "id": 14805,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": []
+  },
+  {
+   "key": "shop:soul1:1",
+   "name": "Newt Shop: Winnowing of Mortality",
+   "id": 14806,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": []
+  },
+  {
+   "key": "shop:sad1:1",
+   "name": "Newt Shop: Winnowing of Predation",
+   "id": 14807,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": []
+  },
+  {
+   "key": "shop:surv2:1",
+   "name": "Newt Shop: Winnowing of Survival",
+   "id": 14808,
+   "kind": "newt_shop",
+   "category": "newt_shop",
+   "expansions": [
+    "DLC4"
    ],
    "tags": []
   }
@@ -41784,6 +41943,120 @@
       [
        "env",
        "helminthroost"
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "shop:bazaar:1": {
+    "requires": [
+     "env",
+     "bazaar"
+    ],
+    "spawns": null
+   },
+   "shop:bazaar:2": {
+    "requires": [
+     "env",
+     "bazaar"
+    ],
+    "spawns": null
+   },
+   "shop:bazaar:3": {
+    "requires": [
+     "env",
+     "bazaar"
+    ],
+    "spawns": null
+   },
+   "shop:computationalexchange:1": {
+    "requires": [
+     "env",
+     "computationalexchange"
+    ],
+    "spawns": null
+   },
+   "shop:computationalexchange:2": {
+    "requires": [
+     "env",
+     "computationalexchange"
+    ],
+    "spawns": null
+   },
+   "shop:computationalexchange:3": {
+    "requires": [
+     "env",
+     "computationalexchange"
+    ],
+    "spawns": null
+   },
+   "shop:soul1:1": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "soul1"
+     ],
+     [
+      "run",
+      [
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "shop:sad1:1": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "soul1"
+     ],
+     [
+      "run",
+      [
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
+      ]
+     ]
+    ],
+    "spawns": null
+   },
+   "shop:surv2:1": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "soul1"
+     ],
+     [
+      "run",
+      [
+       "or",
+       [
+        "loc",
+        "use:ConceptReliquary"
+       ],
+       [
+        "loc",
+        "use:HallowedShrine"
+       ]
       ]
      ]
     ],

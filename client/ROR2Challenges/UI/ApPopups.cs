@@ -193,6 +193,15 @@ namespace ROR2Challenges.UI
             return sprite;
         }
 
+        /// <summary>The icon itself, loaded if need be: the payload's, else the game's logo.</summary>
+        internal static Sprite Load(string payload)
+        {
+            var (reference, icon) = payload != null ? For(payload) : (null, null);
+            if (icon) return icon;
+            var loaded = reference != null && reference.RuntimeKeyIsValid() ? Addressables.LoadAssetAsync<Sprite>(reference).WaitForCompletion() : null;
+            return loaded ? loaded : Fallback;
+        }
+
         internal static (AssetReferenceT<Sprite> Reference, Sprite Icon) For(string payload)
         {
             try

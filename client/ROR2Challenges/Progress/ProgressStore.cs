@@ -68,6 +68,12 @@ namespace ROR2Challenges.Progress
         public Dictionary<string, int> SeenCodeSlots = new Dictionary<string, int>(StringComparer.Ordinal);
         public HashSet<string> EnteredCodes = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>Newt Shop checks: the seed's stands by location key (empty when off), the key items they take, what they sell, and the ones bought.</summary>
+        public Dictionary<string, Interactables.ShopStand> ShopStands = new Dictionary<string, Interactables.ShopStand>(StringComparer.Ordinal);
+        public List<string> KeyItems = new List<string>();
+        public Dictionary<string, Interactables.ShopWare> ShopWares = new Dictionary<string, Interactables.ShopWare>(StringComparer.Ordinal);
+        public HashSet<string> BoughtStands = new HashSet<string>(StringComparer.Ordinal);
+
         /// <summary>The seed's custom challenges (location key -> definition) and which are done.</summary>
         public Dictionary<string, Challenges.CustomChallengeSpec> CustomChallenges = new Dictionary<string, Challenges.CustomChallengeSpec>(StringComparer.Ordinal);
         public HashSet<string> CompletedCustom = new HashSet<string>(StringComparer.Ordinal);
@@ -182,7 +188,7 @@ namespace ROR2Challenges.Progress
         internal bool IsEmpty =>
             BoundSeed == null && CompletedChallenges.Count == 0 && CompletedCustom.Count == 0 && KilledBodies.Count == 0 && KilledElites.Count == 0 && SurvivorWins.Count == 0
             && VisitedScenes.Count == 0 && CompletedScenes.Count == 0 && UsedInteractables.Count == 0 && UsedNewtAltars.Count == 0
-            && SeenCodeSlots.Count == 0 && EnteredCodes.Count == 0;
+            && SeenCodeSlots.Count == 0 && EnteredCodes.Count == 0 && BoughtStands.Count == 0;
 
         /// <summary>Forget all Archipelago progress and the seed binding (dev reset).</summary>
         internal void Clear()
@@ -202,6 +208,10 @@ namespace ROR2Challenges.Progress
             CodeGenerators.Clear();
             SeenCodeSlots.Clear();
             EnteredCodes.Clear();
+            ShopStands.Clear();
+            KeyItems.Clear();
+            ShopWares.Clear();
+            BoughtStands.Clear();
             InteractableKinds.Clear();
             StageTiers.Clear();
             MonsterShuffle = new Stages.MonsterShuffleSpec();

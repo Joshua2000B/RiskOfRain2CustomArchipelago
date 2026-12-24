@@ -571,6 +571,16 @@ namespace ROR2Challenges.Dev
             Debug.Log("[AP] Artifact codes:\n" + string.Join("\n", ArtifactCodes.Describe()));
         }
 
+        [ConCommand(commandName = "ap_dev_shop", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): the Newt Shop's stands, what they sell and which are on this stage; ap_dev_shop buy <n> buys from the nth stand here (you pay its price).")]
+        private static void CCDevShop(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            if (args.Count == 2 && args.GetArgString(0) == "buy")
+                Debug.Log($"[AP] Buying: {Interactables.NewtShop.DevBuy(args.GetArgInt(1))}.");
+            Debug.Log("[AP] Newt Shop:\n" + string.Join("\n", Interactables.NewtShop.Status()));
+        }
+
         [ConCommand(commandName = "ap_dev_monsters", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): the bosses and monsters that can spawn on this stage, and whose they are with the monster shuffle.")]
         private static void CCDevMonsters(ConCommandArgs args)

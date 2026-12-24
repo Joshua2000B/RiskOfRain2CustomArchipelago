@@ -124,6 +124,7 @@ depending on options. To make them match exactly:
 | **Stages completed** | with `stage_complete_checks` (one per environment with a teleporter, or per variant; also the Void Fields, the Void Locus and each Winnowing) | 36 | teleporter fully charged and its boss defeated |
 | **Newt Altars** | with `newt_altar_checks: per_environment` (one per environment with altars, or per variant) | 30 | `PortalStatueBehavior.GrantPortalEntry` |
 | **Artifact codes** | with `artifact_code_checks` (one per environment with a code tablet) | 15 | `PortalDialerController.PerformActionServer` |
+| **Newt Shop** | with `newt_shop` (one per stand) | 9 | `PurchaseInteraction.onDetailedPurchaseServer` |
 | **Interactable uses** | with `interactable_shuffle` | 80 | first use of each kind |
 
 Names: challenges use their in-game English name, prefixed with the survivor for survivor
@@ -245,6 +246,21 @@ portal and gives the tablet its original code back.
 - The client remembers the codes you've seen and lists them in the TAB tracker. A tablet counts as seen when all of
   its symbols are on screen, big enough to read and with nothing in the way; broken tablets count per piece.
 
+**Newt Shop** (`newt_shop`; user, 2026-12-24): stands that sell a check each, one time ever.
+
+| Where | Stands | Price | Logic |
+|---|---:|---|---|
+| Bazaar Between Time | 3 | 5 Lunar Coins | the Bazaar |
+| Computational Exchange (AC) | 3 | one key item: Rusted Key, Encrusted Key, Sentry Key, Prison Matrix, Orphaned Core or Empathy Cores | the Exchange; a key is found on the way, as for the Neural Sanctum |
+| the final platform of each Winnowing (HC) | 1 | 2 Hexes | the Winnowings and `Can Get Hexes` |
+
+- Stands, prices and key items are `newt_shop` and `key_items` in `data/logic_overrides.yaml`; slot data has them under
+  the same names. The positions (the Bazaar's lunar shop, Wandering CHEF's platform, beside the hand in the middle of the
+  last Winnowing platform) are in the client (`Interactables/NewtShop.cs`).
+- The stand is the game's own unfinished one (`BlueprintStation`). The client asks the server what the stands sell
+  (`ScoutLocationsAsync`, without making hints) and shows it above each one, with the item's icon if it's yours.
+- The key price is a cost type of the mod's own; it takes the first of the six you have, in the order above.
+
 **Endings** (user, 2026-12-24): "Ending: Escape", "Ending: Obliteration"…, one per ending in `accepted_endings`.
 Their logic is the ending's own block in `data/logic.txt`.
 
@@ -285,6 +301,7 @@ Survivor wins in detail:
 | `stage_complete_checks` | Toggle | on |
 | `newt_altar_checks` | Choice `single` / `per_environment` | `single` |
 | `artifact_code_checks` | Toggle | off |
+| `newt_shop` | Toggle | off |
 | `split_variants` | Toggle (exploration goal, visit, Stage Complete and Newt Altar checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
@@ -467,7 +484,7 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler / interactables / default skills / traps | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 / 3000 / 3200 / 3400 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills / stages completed / endings / Newt Altars / artifact codes | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 / 14400 / 14500 / 14600 / 14700 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills / stages completed / endings / Newt Altars / artifact codes / Newt Shop | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 / 14400 / 14500 / 14600 / 14700 / 14800 |
 
 ## Tests
 

@@ -25,7 +25,7 @@ you are marked **Assumed**; tell me if one is wrong.
 | Artifact codes: only if the tablets can really be randomized | **Yes.** Each tablet is nine separate symbols that the game fills in when the stage loads, so the mod can show any code. Broken tablets work too. |
 | Monster shuffle: every monster can still be found | **Yes.** Environments swap lists one to one, so no list is lost. I tested the logic on 60 random seeds: no monster became unfindable. |
 | Monster shuffle: minions are covered | **Yes.** They follow the monster that brings them. |
-| Newt Shop: needs testing first | The game still ships the unfinished stand, and there is room for it in all three places. How it looks can only be tested in game. |
+| Newt Shop: needs testing first | **It works.** The unfinished stand the game still ships looks right at 60% of its size, and buying was tested in game with all three prices. |
 
 ## New checks at a glance
 
@@ -54,7 +54,7 @@ Each step is its own commit, with its own tests.
 3. **Traps:** Umbra, Evolution, Lemurian. *Done.*
 4. **Artifact codes.** *Done.*
 5. **Boss and monster shuffle.** *Done.*
-6. **Newt Shop**, last, as you asked.
+6. **Newt Shop**, last, as you asked. *Done.*
 
 ---
 
@@ -276,9 +276,10 @@ That covers the logic only; swapping the lists in game comes with the real versi
 **In the Winnowings,** the final platform is identical in all three, with the Cauldron in the same spot. One
 position on the other side of it works everywhere.
 
-**To test first:**
-- whether the leftover stand looks right and can be used. If not, a normal Bazaar terminal can replace it;
-- the exact positions in the Bazaar and the Exchange. I'd ask you to look at those in game.
+**Where they are** (easy to move, in `Interactables/NewtShop.cs`):
+- Bazaar: a row on the left as you come in, before the lunar shop;
+- Exchange: a row along the edge of Wandering CHEF's platform;
+- Winnowings: beside the hand in the middle of the final platform.
 
 ---
 

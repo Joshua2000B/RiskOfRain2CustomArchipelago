@@ -507,7 +507,8 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
 - [x] Artifact codes (catalog `m15-4`): the option `artifact_code_checks`, 15 checks; the tracker remembers the codes
       you've seen.
 - [x] Boss and monster shuffle (catalog `m15-5`): the option `monster_shuffle`; minions follow their parent in logic.
-- [ ] Newt Shop.
+- [x] Newt Shop (catalog `m15-6`): the option `newt_shop`, 9 stands that sell a check each; the first checks that say what
+      they hold (`ScoutLocationsAsync`).
 
 ## Game update 1.5.1 (2026-12-19)
 

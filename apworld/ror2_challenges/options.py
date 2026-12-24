@@ -110,6 +110,15 @@ class ArtifactCodeChecks(Toggle):
     display_name = "Artifact Code Checks"
 
 
+class NewtShop(Toggle):
+    """
+    The Newt sells checks, one per stand: three stands in the Bazaar Between Time (5 Lunar Coins each), three in the
+    Computational Exchange (a key item each, such as a Rusted Key or a Sentry Key; Alloyed Collective) and one at the
+    end of each Winnowing (2 hexes each; Hallowed Concepts). A stand tells you what it sells, and for whom.
+    """
+    display_name = "Newt Shop"
+
+
 class SplitVariants(Toggle):
     """
     For the exploration goal, visit checks, Stage Complete checks and Newt Altar checks, count environment
@@ -486,6 +495,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     stage_complete_checks: StageCompleteChecks
     newt_altar_checks: NewtAltarChecks
     artifact_code_checks: ArtifactCodeChecks
+    newt_shop: NewtShop
     split_variants: SplitVariants
     interactable_shuffle: InteractableShuffle
     stage_tier_shuffle: StageTierShuffle
@@ -512,7 +522,7 @@ option_groups = [
     OptionGroup("Content", [DLCSurvivorsOfTheVoid, DLCSeekersOfTheStorm, DLCAlloyedCollective, DLCHallowedConcepts]),
     OptionGroup("Goal", [GoalSurvivorWins, AcceptedEndings, GoalFinalBosses, GoalExploration]),
     OptionGroup("Checks", [ChallengeCategories, ExcludedChallengeTags, GrindChallenges, KillChecks, VisitChecks,
-                           StageCompleteChecks, NewtAltarChecks, ArtifactCodeChecks, SplitVariants]),
+                           StageCompleteChecks, NewtAltarChecks, ArtifactCodeChecks, NewtShop, SplitVariants]),
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ItemRandomization, StartingItemPool, ChallengeLunarCoins,
                           FillerWeights]),

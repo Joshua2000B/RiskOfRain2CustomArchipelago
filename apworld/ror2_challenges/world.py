@@ -107,6 +107,7 @@ class RoR2ChallengesWorld(World):
         "Endings": {l["name"] for l in CATALOG["locations"] if l["kind"] == "ending"},
         "Newt Altars": {l["name"] for l in CATALOG["locations"] if l["kind"] == "newt_altar"},
         "Artifact Codes": {l["name"] for l in CATALOG["locations"] if l["kind"] == "artifact_code"},
+        "Newt Shop": {l["name"] for l in CATALOG["locations"] if l["kind"] == "newt_shop"},
         "Interactable Uses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "use"},
         "Default Skill Challenges": {l["name"] for l in CATALOG["locations"] if l["category"] == "default_skills"},
     }
@@ -270,6 +271,9 @@ class RoR2ChallengesWorld(World):
                 return False
         elif location["kind"] == "artifact_code":
             if not self.options.artifact_code_checks:
+                return False
+        elif location["kind"] == "newt_shop":
+            if not self.options.newt_shop:
                 return False
         elif location["kind"] == "ending":
             if location["ending"] not in self.accepted_endings:
@@ -825,6 +829,10 @@ class RoR2ChallengesWorld(World):
             "artifact_codes": {key: {"code": code, **CATALOG["artifact_codes"]["tablets"][key]}
                                for key, code in self.artifact_codes.items()},
             "code_generators": CATALOG["artifact_codes"]["generators"],
+            # Newt Shop checks: each stand's scene, number there and price; empty when off.
+            "newt_shop": {l["key"]: CATALOG["newt_shop"]["stands"][l["key"]] for l in self.included_locations
+                          if l["kind"] == "newt_shop"},
+            "key_items": CATALOG["newt_shop"]["key_items"],
             # Monster shuffle: "bosses" (and "monsters") -> environment -> the one whose list it has; "pools" the
             # game's monster lists of each, normal and after looping (or null). Empty when off.
             "monster_shuffle": {**self.monster_sources, "pools": {
