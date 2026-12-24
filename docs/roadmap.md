@@ -479,7 +479,7 @@ equipment were challenge unlocks; the rest were always available. Design and num
         Lynxes, Alpha Constructs); Void Cradles give Void Infestors and Voidtouched elites; Stygian
         elites come from any page, the Shrine of Descent or the Soulbound Threshold. The Shrine of
         Descent needs any page source, the Discarded Pages' environments included.
-      - *New check:* Defeat Beetle Ward, the flying beetles the Beetle Queen summons.
+      - *New check:* Defeat Flying Beetle, the beetles the Beetle Queen summons.
       - *Client:* F6 works while other keys are held; the Potential after a Winnowing, N'kuhana's
         Endowment and other hand-made tables no longer give locked items ([details](design/item-randomization.md#in-the-game-client-unlocksitempoolgatecs)).
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).

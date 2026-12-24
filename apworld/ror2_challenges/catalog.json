@@ -1,5 +1,5 @@
 {
- "version": "m14-8",
+ "version": "m14-9",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -16690,7 +16690,7 @@
   },
   {
    "key": "kill:BeetleWard",
-   "name": "Defeat Beetle Ward",
+   "name": "Defeat Flying Beetle",
    "id": 12086,
    "kind": "kill",
    "category": "special_monsters",

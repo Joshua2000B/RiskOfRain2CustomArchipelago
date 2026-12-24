@@ -16,8 +16,8 @@ namespace ROR2Challenges.Unlocks
     /// Locked items: with item randomization the seed names the game items it locks (slot data
     /// "item_pool"); each stays locked until one of its Archipelago items is received. A locked item
     /// is taken out of the run's drop lists (Run.BuildDropTable), which every drop table, printer,
-    /// shrine, gift and monster inventory draws from, and out of the transmutation groups (Artifact of
-    /// Command choices, the Recycler) and the Artifact of Enigma's equipment. It stays in the run's
+    /// shrine, gift and monster inventory draws from, and out of the Recycler's groups, the Artifact of
+    /// Command's choices and the Artifact of Enigma's equipment. It stays in the run's
     /// availability mask, so a source that names it (a boss's item, a Wandering CHEF recipe) can still
     /// give it. Hand-made tables with several items (ExplicitPickupDropTable: N'kuhana's Endowment,
     /// Mithrix's gifts, ...) only read that mask, so they are filtered on their own, and so is the Potential
@@ -57,6 +57,7 @@ namespace ROR2Challenges.Unlocks
             On.RoR2.Run.BuildDropTable += Run_BuildDropTable;
             On.RoR2.ExplicitPickupDropTable.GenerateWeightedSelection += ExplicitPickupDropTable_GenerateWeightedSelection;
             On.RoR2.CreateItemPotentialFromPickedUpItems.PreparePickupSpawns += CreateItemPotentialFromPickedUpItems_PreparePickupSpawns;
+            On.RoR2.PickupPickerController.GetOptionsFromPickupState += PickupPickerController_GetOptionsFromPickupState;
             On.RoR2.PickupTransmutationManager.GetAvailableGroupFromPickupIndex += GetAvailableGroupFromPickupIndex;
             On.RoR2.Artifacts.EnigmaArtifactManager.OnRunStartGlobal += EnigmaArtifactManager_OnRunStartGlobal;
             Run.onRunStartGlobal += _ => Invalidate();
@@ -367,9 +368,25 @@ namespace ROR2Challenges.Unlocks
         }
 
         /// <summary>
-        /// Artifact of Command choices and the Recycler: locked items are left out of the group, except
-        /// the pickup being changed (a Command cube for the cauldron's Reincarnation still offers it).
+        /// Artifact of Command: a cube lists its whole tier and only greys out what isn't in the run's
+        /// mask, where locked items stay. Grey those out too, except the pickup the cube stands for (a
+        /// cube for the cauldron's Reincarnation still offers it).
         /// </summary>
+        private static PickupPickerController.Option[] PickupPickerController_GetOptionsFromPickupState(
+            On.RoR2.PickupPickerController.orig_GetOptionsFromPickupState orig, UniquePickup pickupState)
+        {
+            var options = orig(pickupState);
+            if (options == null || !ProfileGuard.IsActive) return options;
+            var blocked = Blocked;
+            for (var i = 0; i < options.Length; i++)
+            {
+                var pickup = options[i].pickup.pickupIndex;
+                if (pickup != pickupState.pickupIndex && blocked.Contains(pickup)) options[i].available = false;
+            }
+            return options;
+        }
+
+        /// <summary>The Recycler: locked items are left out of the group, except the pickup being changed.</summary>
         private static PickupIndex[] GetAvailableGroupFromPickupIndex(On.RoR2.PickupTransmutationManager.orig_GetAvailableGroupFromPickupIndex orig,
             PickupIndex pickupIndex)
         {

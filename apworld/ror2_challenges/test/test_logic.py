@@ -773,7 +773,7 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
 
     def test_summoned_monsters(self) -> None:
         self.collect_by_name(["Environment: Distant Roost"])  # Beetle Queen, but no Beetle Guards of its own
-        for name in ("Defeat Beetle Queen", "Defeat Beetle Guard", "Defeat Beetle Ward"):
+        for name in ("Defeat Beetle Queen", "Defeat Beetle Guard", "Defeat Flying Beetle"):
             self.assertTrue(self.can_reach_location(name), name)
 
     def test_summons_are_in_the_spawn_lists(self) -> None:

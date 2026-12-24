@@ -93,7 +93,8 @@ The max seeds keep the minimum pool and still have filler. Every option on with 
 
 - **Locked items** are taken out of the run's drop lists. Chests, shrines, printers, bosses, gifts
   and monster inventories all draw from those lists. Locked items are also left out of:
-  - the Artifact of Command choices and the Recycler;
+  - the Recycler's results, and the Artifact of Command's choices (greyed out, as the game does with
+    items you haven't unlocked);
   - the Artifact of Enigma's equipment;
   - the Potential a Winnowing gives at the end, to keep one of the items it lent you: a locked one is
     swapped for an unlocked item of the same tier;
@@ -101,7 +102,7 @@ The max seeds keep the minimum pool and still have filler. Every option on with 
     the Winnowings' chests, Mithrix's lunar gifts and the Echo of Providence's rewards. If fewer than
     3 of a table's items are unlocked, unlocked items of the same tiers fill in.
 
-  The last two ignore the run's drop lists, so they gave locked items until 2026-12-23.
+  Command and the last two ignore the run's drop lists, so they gave locked items until 2026-12-23.
 
   A source that names its item can still give a locked one (a Wandering CHEF recipe, a table of a
   single item). A Winnowing still lends you locked items during its trial, as the game itself does.
@@ -112,6 +113,10 @@ The max seeds keep the minimum pool and still have filler. Every option on with 
   - Items that need an unlockable are only in the run if they were unlocked in the lobby. The
     client now adds them when they're unlocked mid-run, so this also applies to the existing 30
     item unlocks with the option off.
+- Every source of Potentials checked 2026-12-23, unattended, with a playtest seed's locks and Eulogy
+  Zero: 17,600 options from Void Seeds, Encrusted Lockboxes, Void Potentials, Void Fields cells,
+  geodes, Halcyon Shrines, the hallowed cauldron, the final bosses and the Page books held no locked
+  item. Void Cradles gave only unlocked ones. With Command on, every cube greyed out the locked items.
 - Checked 2026-12-23, unattended, with all DLCs and 169 items locked: 23,100 draws from 77 drop
   tables, the hand-made ones included, gave no locked item, and in the Winnowing of Mortality the
   reward for 8 loans (5 locked) offered 8 unlocked items.

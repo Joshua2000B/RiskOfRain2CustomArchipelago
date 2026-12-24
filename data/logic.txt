@@ -2888,7 +2888,7 @@ requires: Loop
 # needs Hallowed Concepts
 requires: Open Concept Reliquary OR Winnowings
 
-=== Defeat Beetle Ward ===
+=== Defeat Flying Beetle ===
 # The little flying beetles the Beetle Queen summons.
 requires: Kill: Beetle Queen
 
