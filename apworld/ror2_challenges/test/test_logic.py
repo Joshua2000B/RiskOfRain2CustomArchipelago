@@ -1,5 +1,9 @@
+import unittest
+
+from test.general import setup_multiworld
+
 from .bases import RoR2ChallengesTestBase
-from ..world import CATALOG
+from ..world import CATALOG, RoR2ChallengesWorld
 
 
 class TestDefaults(RoR2ChallengesTestBase):
@@ -1244,7 +1248,7 @@ class TestArtifactCodes(RoR2ChallengesTestBase):
                 self.collect_by_name(["Environment: Bazaar Between Time"])
             with self.subTest(name):
                 self.assertTrue(self.can_reach_location(f"Artifact Code: {name}"))
-        self.assertFalse(self.can_reach_location("Artifact Code: Distant Roost"))
+        self.assertFalse(self.can_reach_location("Artifact Code: Iron Alluvium"))  # never the starting environment
 
     def test_the_broken_tablet_needs_both_halves(self) -> None:
         name = "Artifact Code: Siren's Call and Void Fields"
@@ -1282,6 +1286,100 @@ class TestArtifactCodeLogic(RoR2ChallengesTestBase):
         gate = logic[name]["requires"]
         code = logic["code:goolake"]["requires"]
         self.assertEqual(code[1:-1], gate[1:])
+
+
+class TestMonsterShuffle(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "monster_shuffle": "all"}
+
+    def spawns(self, key: str, logic=None) -> list:
+        return (logic or self.world.logic.logic)["locations"][key]["spawns"] or []
+
+    def test_lists_move_one_to_one(self) -> None:
+        self.assertEqual(set(self.world.monster_sources), {"bosses", "monsters"})
+        for kind, sources in self.world.monster_sources.items():
+            with self.subTest(kind):
+                self.assertEqual(sorted(sources), sorted(CATALOG["monster_lists"]))
+                self.assertEqual(sorted(sources.values()), sorted(sources))
+
+    def test_a_monster_goes_where_its_list_goes(self) -> None:
+        lists, sources = CATALOG["monster_lists"], self.world.monster_sources
+        for kind in ("bosses", "monsters"):
+            for scene, source in sources[kind].items():
+                for key in lists[source][kind]:
+                    with self.subTest(key, scene=scene):
+                        before = [s[2:] for s in self.spawns(key, CATALOG["logic"]) if s[0] == "place" and s[1] == source]
+                        self.assertTrue(before)
+                        after = [s[2:] for s in self.spawns(key) if s[0] == "place" and s[1] == scene]
+                        for conditions in before:
+                            self.assertIn(conditions, after)
+
+    def test_nothing_else_moves(self) -> None:
+        lists = CATALOG["monster_lists"]
+        for key, block in CATALOG["logic"]["locations"].items():
+            if not key.startswith("kill:"):
+                continue
+            fixed = [s for s in block["spawns"] or [] if s[0] != "place" or s[1] not in lists]
+            for spawn in fixed:
+                self.assertIn(spawn, self.spawns(key))
+            self.assertEqual(len(block["spawns"] or []), len(self.spawns(key)))
+
+    def test_minions_follow_their_parent(self) -> None:
+        parents = {"kill:GeepBody": "kill:GupBody", "kill:GipBody": "kill:GeepBody", "kill:LynxiteSpire": "kill:TotemBody",
+                   "kill:Mushling": "kill:BigMush", "kill:SolusMine": "kill:MinePodBody",
+                   "kill:SeveredProbe": "kill:SolusAmalgamatorBody"}
+        for minion, parent in parents.items():
+            with self.subTest(minion):
+                block = CATALOG["logic"]["locations"][minion]
+                self.assertIn(["loc", parent], [block["requires"], *(block["spawns"] or [])])
+
+    def test_challenges_that_need_a_monster_on_a_map(self) -> None:
+        for key, needs in CATALOG["monster_challenges"].items():
+            with self.subTest(key):
+                places = [s for s in self.spawns(needs["monster"]) if s[0] == "place" and s[1] in needs["environments"]]
+                self.assertEqual(self.spawns(key), places)
+                included = any(l["key"] == key for l in self.world.included_locations)
+                self.assertEqual(included, bool(places) and self.world.logic.location_possible(key))
+
+    def test_slot_data(self) -> None:
+        data = self.world.fill_slot_data()["monster_shuffle"]
+        self.assertEqual(set(data), {"bosses", "monsters", "pools"})
+        self.assertEqual(len(data["pools"]), 25)
+        self.assertTrue(data["pools"]["lakes"][1].endswith("dpLakesnightMonsters.asset"))
+        self.assertIsNone(data["pools"]["skymeadow"][1])
+        place = next(s for s in self.spawns("kill:BeetleQueenBody") if s[0] == "place")
+        self.assertIn(place[1], str(self.world.fill_slot_data()["tracker"]["locations"]["kill:BeetleQueenBody"]))
+
+
+class TestMonsterShuffleBosses(RoR2ChallengesTestBase):
+    options = {"monster_shuffle": "bosses"}
+
+    def test_only_bosses_of_this_seeds_environments(self) -> None:
+        self.assertEqual(set(self.world.monster_sources), {"bosses"})
+        sources = self.world.monster_sources["bosses"]
+        self.assertEqual(set(sources), set(self.world.environments) & set(CATALOG["monster_lists"]))
+        self.assertEqual(sorted(sources.values()), sorted(sources))
+        logic = self.world.logic.logic["locations"]
+        self.assertEqual(logic["kill:LemurianBody"], CATALOG["logic"]["locations"]["kill:LemurianBody"])
+        self.assertEqual(logic["ach:SuicideHermitCrabs"], CATALOG["logic"]["locations"]["ach:SuicideHermitCrabs"])
+
+
+class TestMonsterShuffleOff(RoR2ChallengesTestBase):
+    def test_none(self) -> None:
+        self.assertEqual(self.world.monster_sources, {})
+        self.assertEqual(self.world.fill_slot_data()["monster_shuffle"], {})
+
+
+class TestMonsterShuffleKeepsEveryMonster(unittest.TestCase):
+    def test_every_monster_can_still_be_found(self) -> None:
+        for dlcs in ({}, ALL_DLC, {"dlc_hallowed_concepts": True}):
+            for shuffle in ("bosses", "all"):
+                kills = []
+                for option in ("off", shuffle):
+                    multiworld = setup_multiworld(RoR2ChallengesWorld, steps=("generate_early",), seed=7,
+                                                  options={**dlcs, "monster_shuffle": option})
+                    kills.append({l["key"] for l in multiworld.worlds[1].included_locations if l["kind"] == "kill"})
+                with self.subTest(dlcs=dlcs, shuffle=shuffle):
+                    self.assertEqual(*kills)
 
 
 class TestLoopVariantVisits(RoR2ChallengesTestBase):

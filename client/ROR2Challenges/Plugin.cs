@@ -76,6 +76,7 @@ namespace ROR2Challenges
             ReincarnationGate.Install();
             ItemPoolGate.Install();
             StageTierGate.Install();
+            MonsterShuffle.Install();
             StageCounter.Install();
             NextStageChoice.Install();
             ExpansionCheck.Install();

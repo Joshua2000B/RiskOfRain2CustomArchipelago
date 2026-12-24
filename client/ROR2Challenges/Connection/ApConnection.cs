@@ -366,6 +366,9 @@ namespace ROR2Challenges.Connection
                     slotData.TryGetValue("environment_scenes", out var envScenes)
                         ? ((JObject)envScenes).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
                         : new Dictionary<string, string>());
+                // Monster shuffle (M15); empty or missing when off.
+                Stages.MonsterShuffle.Configure(slotData.TryGetValue("monster_shuffle", out var monsters) && monsters is JObject monsterData
+                    ? monsterData.ToObject<Stages.MonsterShuffleSpec>() : new Stages.MonsterShuffleSpec());
                 // Interactable shuffle (M6); empty or missing when off.
                 Interactables.InteractableGate.Configure(slotData.TryGetValue("interactables", out var kinds)
                     ? ((JObject)kinds).Properties().ToDictionary(p => p.Name, p => p.Value.ToObject<Interactables.InteractableKind>())

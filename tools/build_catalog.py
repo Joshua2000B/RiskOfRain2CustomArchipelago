@@ -26,7 +26,7 @@ REGISTRY = ROOT / "data" / "id_registry.json"
 CATALOG = ROOT / "apworld" / "ror2_challenges" / "catalog.json"
 LOGIC = ROOT / "data" / "logic.txt"
 
-CATALOG_VERSION = "m15-4"
+CATALOG_VERSION = "m15-5"
 
 # Readability blocks for new IDs. Existing IDs never change.
 ITEM_BLOCKS = {"survivor": 1000, "skill": 1100, "skin": 1500, "item": 2000, "equipment": 2000,
@@ -558,6 +558,39 @@ def build(dump, ov, registry):
         })
         custom_challenges[key] = {"name": data["name"], "description": data["description"], "theme": theme["name"], **tracker}
 
+    # ---------------- monster shuffle (M15) ----------------
+    # Per environment with a stage tier: its pools (the environment's, its loop-only variant's or None), and
+    # which kills their cards are, bosses ("Champions") and other monsters apart.
+    monster_lists = {}
+    for pool in dump["spawn_pools"]:
+        mapped = pool_scene(pool) if "Monsters" in pool["name"] else None
+        if mapped is None or environments[mapped[0]]["tier"] is None:
+            continue
+        entry = monster_lists.setdefault(mapped[0], {"pool": None, "loop_pool": None, "loop_expansion": None,
+                                                     "bosses": set(), "monsters": set()})
+        if pool["name"] not in spawn_cfg["unused_monster_pools"]:
+            slot = "loop_pool" if pool["name"] in spawn_cfg["loop_monster_pools"] else "pool"
+            if entry[slot]:
+                raise BuildError(f"Monster shuffle: {mapped[0]} has two pools, {entry[slot]} and {pool['key']}")
+            entry[slot] = pool["key"]
+            if slot == "loop_pool":
+                entry["loop_expansion"] = mapped[1]
+        for category in pool["categories"]:
+            if category["name"] not in spawn_cfg.get("pool_categories", ["Standard", ""]):
+                continue
+            for table in category["always"] + category["if_conditions_met"] + category["if_no_conditions_met"]:
+                for card_category in tables[table["table"]]["categories"]:
+                    kind = "bosses" if card_category["name"] == "Champions" else "monsters"
+                    entry[kind] |= {kill_bodies[card["body"]] for card in card_category["cards"] if card["body"] in kill_bodies}
+    for base, env in environments.items():
+        if env["tier"] is not None and not monster_lists.get(base, {}).get("pool"):
+            raise BuildError(f"Monster shuffle: {base} has no monster pool")
+        both = monster_lists.get(base, {"bosses": set(), "monsters": set()})
+        if both["bosses"] & both["monsters"]:
+            raise BuildError(f"Monster shuffle: {both['bosses'] & both['monsters']} is a boss and a monster on {base}")
+    monster_lists = {base: {**entry, "bosses": sorted(entry["bosses"]), "monsters": sorted(entry["monsters"])}
+                     for base, entry in sorted(monster_lists.items())}
+
     # ---------------- interactables (M6) ----------------
     # Where each director spawn card can appear, from the interactable pools (like monster spawns).
     spawns_by_card = {}
@@ -925,6 +958,8 @@ def build(dump, ov, registry):
         "music": music,
         "final_bosses": final_bosses,
         "interactables": interactables,
+        "monster_lists": monster_lists,
+        "monster_challenges": spawn_cfg["monster_challenges"],
         "artifact_codes": {"tablets": artifact_codes, "originals": original_codes,
                            "generators": [require_scene(s, "code_generators") for s in ov["code_generators"]]},
         "items": sorted(items, key=lambda i: i["id"]),
@@ -936,6 +971,17 @@ def build(dump, ov, registry):
         raise BuildError("data/logic.txt has problems:\n  " + "\n  ".join(problems))
     catalog["logic"] = logic
     catalog["logic_difficulty"] = by_difficulty
+    for blocks in (logic, *by_difficulty.values()):
+        for key, block in blocks.get("locations", {}).items():
+            for spawn in (block["spawns"] or []) if key.startswith("kill:") else []:
+                lists = monster_lists.get(spawn[1]) if spawn[0] == "place" else None
+                if lists and key not in lists["bosses"] + lists["monsters"]:
+                    raise BuildError(f"data/logic.txt: {key} isn't one of {spawn[1]}'s own spawns, so the monster shuffle can't "
+                                     'move it. Name the monster that brings it ("Kill: ...") or mark the line (fixed).')
+    for key, needs in spawn_cfg["monster_challenges"].items():
+        unknown = {key, needs["monster"]} - set(logic["locations"]) | set(needs["environments"]) - set(monster_lists)
+        if unknown:
+            raise BuildError(f"monster_challenges: unknown {unknown}")
     automatic = {"custom", "split"}
     for location in catalog["locations"]:
         location["tags"] = sorted(set(file_tags["locations"][location["key"]]) | (set(location["tags"]) & automatic))

@@ -130,6 +130,7 @@ class RoR2ChallengesWorld(World):
     newt_altars_per_environment: bool
     default_skills: bool  # default skill lock or shuffle
     skill_starts: dict[str, int]  # skill family -> starting variant (filled in create_items)
+    monster_sources: dict[str, dict[str, str]]  # "bosses" / "monsters" -> environment -> whose it has (empty when off)
     artifact_codes: dict[str, str]  # artifact code check -> its code, nine of C, T, D, S row by row (empty when off)
     logic: Logic  # the compiled data/logic.txt
     starting_survivor: str | None  # random_single's starter (filled in create_items)
@@ -178,6 +179,11 @@ class RoR2ChallengesWorld(World):
             for scene, tier in zip(movable, slots):
                 self.tiers[scene] = tier
 
+        # Monster shuffle: environment -> the one whose bosses / other monsters it has.
+        self.monster_sources = self.ut.get("monster_sources", {}) if self.ut else self.make_monster_sources()
+        if self.monster_sources:
+            self.logic.move_monsters(self.monster_sources)
+
         self.endings = {e["id"]: e for e in CATALOG["endings"]
                         if e["scene"] in self.environments and self.logic.possible(self.logic.logic["endings"][e["id"]])}
         self.accepted_endings = [e for e in self.options.accepted_endings.value if e in self.endings]
@@ -216,6 +222,13 @@ class RoR2ChallengesWorld(World):
         if self.options.environment_shuffle:
             starts = sorted(env["item"] for scene, env in self.environments.items() if self.tiers[scene] == 1)
             self.starting_environment = self.ut["starting_environment"] if self.ut else self.random.choice(starts)
+
+    def make_monster_sources(self) -> dict[str, dict[str, str]]:
+        """Deals the lists of the seed's normal-path environments out again, bosses and other monsters apart."""
+        kinds = {self.options.monster_shuffle.option_off: [], self.options.monster_shuffle.option_bosses: ["bosses"],
+                 self.options.monster_shuffle.option_all: ["bosses", "monsters"]}[self.options.monster_shuffle.value]
+        scenes = sorted(scene for scene in self.environments if scene in CATALOG["monster_lists"])
+        return {kind: dict(zip(scenes, self.random.sample(scenes, len(scenes)))) for kind in kinds}
 
     def make_artifact_codes(self) -> dict[str, str]:
         """A code per artifact code check, all different, and none that opens a portal in the game."""
@@ -748,6 +761,12 @@ class RoR2ChallengesWorld(World):
             for key, code in self.artifact_codes.items():
                 rows = [" ".join(symbols[symbol] for symbol in code[row:row + 3]) for row in (0, 3, 6)]
                 spoiler_handle.write(f"  {names[key]}: {' / '.join(rows)}\n")
+        if self.monster_sources:
+            spoiler_handle.write(f"\n\nMonster shuffle ({self.player_name}):\n")
+            for scene in self.monster_sources["bosses"]:
+                parts = [f"{kind} of {env_region_name(self.environments[sources[scene]])}"
+                         for kind, sources in self.monster_sources.items()]
+                spoiler_handle.write(f"  {env_region_name(self.environments[scene])}: {', '.join(parts)}\n")
         if not self.options.stage_tier_shuffle:
             return
         spoiler_handle.write(f"\n\nStage tiers ({self.player_name}):\n")
@@ -791,6 +810,7 @@ class RoR2ChallengesWorld(World):
                 "skill_starts": self.skill_starts,
                 "starting_items": self.starting_items,
                 "artifact_codes": self.artifact_codes,
+                "monster_sources": self.monster_sources,
             },
             "goal_survivor_wins": self.goal,
             "goal_final_bosses": self.boss_goal,
@@ -805,6 +825,12 @@ class RoR2ChallengesWorld(World):
             "artifact_codes": {key: {"code": code, **CATALOG["artifact_codes"]["tablets"][key]}
                                for key, code in self.artifact_codes.items()},
             "code_generators": CATALOG["artifact_codes"]["generators"],
+            # Monster shuffle: "bosses" (and "monsters") -> environment -> the one whose list it has; "pools" the
+            # game's monster lists of each, normal and after looping (or null). Empty when off.
+            "monster_shuffle": {**self.monster_sources, "pools": {
+                scene: [entry["pool"], entry["loop_pool"] if self.expansions_enabled([entry["loop_expansion"]]) else None]
+                for scene, entry in CATALOG["monster_lists"].items() if scene in self.environments}}
+            if self.monster_sources else {},
             "interactable_shuffle": self.interactable_shuffle,
             # Stage-tier shuffle: every scene of a moved environment -> its tier (empty when off).
             "stage_tiers": {scene: self.tiers[base] for base, env in self.environments.items()

@@ -16,6 +16,7 @@ stage-1 environment you have. Optional extras:
 - interactables (shrines, drones, printers, big chests, ...) as items, with their first use as a
   check;
 - shuffled stage tiers;
+- shuffled bosses, or bosses and monsters: each environment gets another one's;
 - choosing your next stage with free Lunar Seers, after the teleporter or in the Bazaar Between
   Time;
 - locked or shuffled default skills;

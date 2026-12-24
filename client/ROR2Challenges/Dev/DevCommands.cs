@@ -571,6 +571,14 @@ namespace ROR2Challenges.Dev
             Debug.Log("[AP] Artifact codes:\n" + string.Join("\n", ArtifactCodes.Describe()));
         }
 
+        [ConCommand(commandName = "ap_dev_monsters", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): the bosses and monsters that can spawn on this stage, and whose they are with the monster shuffle.")]
+        private static void CCDevMonsters(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            Debug.Log("[AP] Monsters:\n" + string.Join("\n", Stages.MonsterShuffle.Describe()));
+        }
+
         [ConCommand(commandName = "ap_dev_stage_complete", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): record completed teleporter events by scene without playing, e.g. ap_dev_stage_complete golemplains")]
         private static void CCStageComplete(ConCommandArgs args)

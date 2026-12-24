@@ -506,7 +506,7 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
 - [x] Traps (catalog `m15-3`): Umbra, Evolution, Lemurian ([traps.md](design/traps.md)).
 - [x] Artifact codes (catalog `m15-4`): the option `artifact_code_checks`, 15 checks; the tracker remembers the codes
       you've seen.
-- [ ] Boss and monster shuffle.
+- [x] Boss and monster shuffle (catalog `m15-5`): the option `monster_shuffle`; minions follow their parent in logic.
 - [ ] Newt Shop.
 
 ## Game update 1.5.1 (2026-12-19)

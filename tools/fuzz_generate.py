@@ -39,7 +39,7 @@ def random_options(r: random.Random) -> dict:
         "next_stage_choice": r.choice(["default", "teleporter_seers", "bazaar_seers"]),
         "default_difficulty": r.choice(["drizzle", "rainstorm", "monsoon"]), "eclipse_difficulties": r.random() < .5,
         "forced_difficulty": r.choice(["off", "off", "drizzle", "monsoon", "eclipse_8"]),
-        "stage_tier_shuffle": r.random() < .6, "starting_survivors": r.choice(["vanilla", "random_single"]),
+        "stage_tier_shuffle": r.random() < .6, "monster_shuffle": r.choice(["off", "bosses", "all"]), "starting_survivors": r.choice(["vanilla", "random_single"]),
         "environment_shuffle": r.random() < .8, "skins": r.choice(["fill", "start_with_all"]),
         "grind_challenges": r.choice(["normal", "no_progression", "remove"]),
         "challenge_categories": r.sample(CATEGORIES, r.randint(1, 5)), "kill_checks": r.sample(KILLS, r.randint(0, 5)),

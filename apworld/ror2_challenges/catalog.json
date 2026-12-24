@@ -1,5 +1,5 @@
 {
- "version": "m15-4",
+ "version": "m15-5",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -5958,6 +5958,636 @@
    "components": [],
    "spawn_cards": [],
    "expansion": null
+  }
+ },
+ "monster_lists": {
+  "ancientloft": {
+   "pool": "RoR2/DLC1/ancientloft/dpAncientLoftMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:ClayBossBody",
+    "kill:TotemBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:ClayBruiserBody",
+    "kill:ClayGrenadierBody",
+    "kill:FlyingVerminBody",
+    "kill:LemurianBody",
+    "kill:LynxAmbusherBody",
+    "kill:LynxArcherBody",
+    "kill:Scav",
+    "kill:VerminBody"
+   ]
+  },
+  "blackbeach": {
+   "pool": "RoR2/Base/blackbeach/dpBlackBeachMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:HalcyoniteBody",
+    "kill:TitanBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:JellyfishBody",
+    "kill:LemurianBody",
+    "kill:Scav",
+    "kill:WispBody"
+   ]
+  },
+  "conduitcanyon": {
+   "pool": "RoR2/DLC3/conduitcanyon/dpConduitcanyonMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:ElectricWormBody",
+    "kill:ImpBossBody",
+    "kill:SolusAmalgamatorBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:ClayBruiserBody",
+    "kill:DefectiveUnitBody",
+    "kill:ExtractorUnitBody",
+    "kill:IronHaulerBody",
+    "kill:Parent",
+    "kill:Scav",
+    "kill:TankerBody",
+    "kill:VultureBody",
+    "kill:WorkerUnitBody"
+   ]
+  },
+  "dampcavesimple": {
+   "pool": "RoR2/Base/dampcave/dpDampCaveMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BigMush",
+    "kill:ElectricWormBody",
+    "kill:HalcyoniteBody",
+    "kill:ImpBossBody",
+    "kill:MagmaWormBody",
+    "kill:TitanBody"
+   ],
+   "monsters": [
+    "kill:BellBody",
+    "kill:ExtractorUnitBody",
+    "kill:GreaterWispBody",
+    "kill:GupBody",
+    "kill:HermitCrabBody",
+    "kill:ImpBody",
+    "kill:LemurianBody",
+    "kill:LemurianBruiserBody",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:TankerBody"
+   ]
+  },
+  "foggyswamp": {
+   "pool": "RoR2/Base/foggyswamp/dpFoggySwampMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:HalcyoniteBody",
+    "kill:TitanBody",
+    "kill:TotemBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:BellBody",
+    "kill:GolemBody",
+    "kill:GupBody",
+    "kill:IronHaulerBody",
+    "kill:JellyfishBody",
+    "kill:LemurianBody",
+    "kill:Lynx2Body",
+    "kill:LynxArcherBody",
+    "kill:Scav",
+    "kill:WispBody"
+   ]
+  },
+  "frozenwall": {
+   "pool": "RoR2/Base/frozenwall/dpFrozenWallMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:ClayBossBody",
+    "kill:ElectricWormBody",
+    "kill:ImpBossBody",
+    "kill:MagmaWormBody"
+   ],
+   "monsters": [
+    "kill:BisonBody",
+    "kill:ExtractorUnitBody",
+    "kill:FlyingVerminBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:ImpBody",
+    "kill:IronHaulerBody",
+    "kill:LemurianBody",
+    "kill:Nullifier",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:VerminBody",
+    "kill:WispBody"
+   ]
+  },
+  "fungal": {
+   "pool": "RoR2/DLC4/fungal/dpFungalMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BigMush",
+    "kill:ElectricWormBody",
+    "kill:MagmaWormBody",
+    "kill:TotemBody"
+   ],
+   "monsters": [
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:LemurianBody",
+    "kill:Lynx2Body",
+    "kill:LynxAmbusherBody",
+    "kill:LynxArcherBody",
+    "kill:MiniMushroom",
+    "kill:Scav",
+    "kill:WispBody"
+   ]
+  },
+  "golemplains": {
+   "pool": "RoR2/Base/golemplains/dpGolemplainsMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:HalcyoniteBody",
+    "kill:MegaConstructBody",
+    "kill:TitanBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:DefectiveUnitBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:HermitCrabBody",
+    "kill:JellyfishBody",
+    "kill:LemurianBody",
+    "kill:MinorConstructBody",
+    "kill:Scav",
+    "kill:WispBody"
+   ]
+  },
+  "goolake": {
+   "pool": "RoR2/Base/goolake/dpGooLakeMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:ClayBossBody",
+    "kill:HalcyoniteBody",
+    "kill:TitanBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:BeetleGuardBody",
+    "kill:ClayBruiserBody",
+    "kill:ClayGrenadierBody",
+    "kill:DefectiveUnitBody",
+    "kill:GreaterWispBody",
+    "kill:LemurianBody",
+    "kill:MinePodBody",
+    "kill:Scav",
+    "kill:WispBody"
+   ]
+  },
+  "habitat": {
+   "pool": "RoR2/DLC2/habitat/dpHabitatMonsters.asset",
+   "loop_pool": "RoR2/DLC2/habitatfall/dpHabitatfallMonsters.asset",
+   "loop_expansion": "DLC2",
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:ClayBossBody",
+    "kill:GravekeeperBody",
+    "kill:HalcyoniteBody",
+    "kill:ImpBossBody",
+    "kill:MegaConstructBody",
+    "kill:RoboBallBossBody",
+    "kill:TotemBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:BeetleGuardBody",
+    "kill:BellBody",
+    "kill:ClayBruiserBody",
+    "kill:ClayGrenadierBody",
+    "kill:GreaterWispBody",
+    "kill:ImpBody",
+    "kill:JellyfishBody",
+    "kill:LynxArcherBody",
+    "kill:MinorConstructBody",
+    "kill:Scav",
+    "kill:VultureBody"
+   ]
+  },
+  "helminthroost": {
+   "pool": "RoR2/DLC2/helminthroost/dpHelminthRoostMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BigMush",
+    "kill:ElectricWormBody",
+    "kill:ImpBossBody",
+    "kill:MagmaWormBody",
+    "kill:RoboBallBossBody"
+   ],
+   "monsters": [
+    "kill:ChildBody",
+    "kill:DefectiveUnitBody",
+    "kill:GreaterWispBody",
+    "kill:JellyfishBody",
+    "kill:LemurianBruiserBody",
+    "kill:MiniMushroom",
+    "kill:Parent",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:TankerBody",
+    "kill:WispBody"
+   ]
+  },
+  "ironalluvium": {
+   "pool": "RoR2/DLC3/ironalluvium/dpIronalluviumMonsters.asset",
+   "loop_pool": "RoR2/DLC3/ironalluvium2/dpIronalluvium2Monsters.asset",
+   "loop_expansion": "DLC3",
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:ElectricWormBody",
+    "kill:GrandparentBody",
+    "kill:MagmaWormBody",
+    "kill:RoboBallBossBody",
+    "kill:SolusAmalgamatorBody"
+   ],
+   "monsters": [
+    "kill:AcidLarva",
+    "kill:BeetleGuardBody",
+    "kill:ClayBruiserBody",
+    "kill:ClayGrenadierBody",
+    "kill:ExtractorUnitBody",
+    "kill:IronHaulerBody",
+    "kill:MinePodBody",
+    "kill:Parent",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:TankerBody",
+    "kill:VultureBody",
+    "kill:WorkerUnitBody"
+   ]
+  },
+  "lakes": {
+   "pool": "RoR2/DLC2/lakes/dpLakesMonsters.asset",
+   "loop_pool": "RoR2/DLC2/lakesnight/dpLakesnightMonsters.asset",
+   "loop_expansion": "DLC2",
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:GrandparentBody",
+    "kill:GravekeeperBody",
+    "kill:HalcyoniteBody",
+    "kill:ImpBossBody",
+    "kill:TitanBody",
+    "kill:TotemBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:ChildBody",
+    "kill:GeepBody",
+    "kill:GipBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:GupBody",
+    "kill:ImpBody",
+    "kill:LemurianBody",
+    "kill:LemurianBruiserBody",
+    "kill:LynxAmbusherBody",
+    "kill:Nullifier",
+    "kill:Parent",
+    "kill:Scav",
+    "kill:TankerBody",
+    "kill:WispBody"
+   ]
+  },
+  "lemuriantemple": {
+   "pool": "RoR2/DLC2/lemuriantemple/dpLemurianTempleMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:HalcyoniteBody",
+    "kill:TitanBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:FlyingVerminBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:LemurianBody",
+    "kill:LemurianBruiserBody",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:VerminBody",
+    "kill:WispBody"
+   ]
+  },
+  "mire": {
+   "pool": "RoR2/DLC4/mire/dpMireMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BigMush",
+    "kill:GravekeeperBody",
+    "kill:TotemBody"
+   ],
+   "monsters": [
+    "kill:BellBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:HermitCrabBody",
+    "kill:JellyfishBody",
+    "kill:Lynx2Body",
+    "kill:LynxAmbusherBody",
+    "kill:LynxArcherBody",
+    "kill:Scav",
+    "kill:VultureBody"
+   ]
+  },
+  "nest": {
+   "pool": "RoR2/DLC3/nest/dpNestMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:TitanBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BisonBody",
+    "kill:ChildBody",
+    "kill:DefectiveUnitBody",
+    "kill:GolemBody",
+    "kill:LemurianBody",
+    "kill:Scav",
+    "kill:TankerBody",
+    "kill:VultureBody",
+    "kill:WispBody"
+   ]
+  },
+  "repurposedcrater": {
+   "pool": "RoR2/DLC3/repurposedcrater/dpRepurposedcraterMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:ImpBossBody",
+    "kill:MagmaWormBody",
+    "kill:MegaConstructBody",
+    "kill:RoboBallBossBody",
+    "kill:SolusAmalgamatorBody"
+   ],
+   "monsters": [
+    "kill:BellBody",
+    "kill:ExtractorUnitBody",
+    "kill:ImpBody",
+    "kill:IronHaulerBody",
+    "kill:LemurianBruiserBody",
+    "kill:Scav",
+    "kill:VultureBody",
+    "kill:WorkerUnitBody"
+   ]
+  },
+  "rootjungle": {
+   "pool": "RoR2/Base/rootjungle/dpRootJungleMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BigMush",
+    "kill:ClayBossBody",
+    "kill:HalcyoniteBody",
+    "kill:TitanBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:AcidLarva",
+    "kill:ExtractorUnitBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:GupBody",
+    "kill:JellyfishBody",
+    "kill:LemurianBody",
+    "kill:LemurianBruiserBody",
+    "kill:MiniMushroom",
+    "kill:Scav"
+   ]
+  },
+  "sanctum": {
+   "pool": "RoR2/DLC4/sanctum/dpSanctumMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BigMush",
+    "kill:ClayBossBody",
+    "kill:MegaConstructBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BellBody",
+    "kill:ClayBruiserBody",
+    "kill:ExtractorUnitBody",
+    "kill:IronHaulerBody",
+    "kill:JellyfishBody",
+    "kill:Lynx2Body",
+    "kill:LynxAmbusherBody",
+    "kill:LynxArcherBody",
+    "kill:MiniMushroom",
+    "kill:MinorConstructBody",
+    "kill:Nullifier",
+    "kill:Parent",
+    "kill:Scav"
+   ]
+  },
+  "shipgraveyard": {
+   "pool": "RoR2/Base/shipgraveyard/dpShipgraveyardMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:MagmaWormBody",
+    "kill:RoboBallBossBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:AcidLarva",
+    "kill:BeetleBody",
+    "kill:BellBody",
+    "kill:DefectiveUnitBody",
+    "kill:ExtractorUnitBody",
+    "kill:GreaterWispBody",
+    "kill:JellyfishBody",
+    "kill:LemurianBruiserBody",
+    "kill:Nullifier",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:VultureBody"
+   ]
+  },
+  "skymeadow": {
+   "pool": "RoR2/Base/skymeadow/dpSkyMeadowMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:ElectricWormBody",
+    "kill:GrandparentBody",
+    "kill:MagmaWormBody",
+    "kill:MegaConstructBody",
+    "kill:RoboBallBossBody"
+   ],
+   "monsters": [
+    "kill:BellBody",
+    "kill:ChildBody",
+    "kill:DefectiveUnitBody",
+    "kill:GreaterWispBody",
+    "kill:GupBody",
+    "kill:LemurianBruiserBody",
+    "kill:MiniMushroom",
+    "kill:MinorConstructBody",
+    "kill:Nullifier",
+    "kill:Parent",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:WispBody"
+   ]
+  },
+  "snowyforest": {
+   "pool": "RoR2/DLC1/snowyforest/dpSnowyForestMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:HalcyoniteBody",
+    "kill:TitanBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:FlyingVerminBody",
+    "kill:GolemBody",
+    "kill:GreaterWispBody",
+    "kill:LemurianBody",
+    "kill:Nullifier",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:VerminBody",
+    "kill:WispBody"
+   ]
+  },
+  "sulfurpools": {
+   "pool": "RoR2/DLC1/sulfurpools/dpSulfurPoolsMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:ClayBossBody",
+    "kill:MegaConstructBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:BeetleGuardBody",
+    "kill:ClayBruiserBody",
+    "kill:FlyingVerminBody",
+    "kill:GreaterWispBody",
+    "kill:MinePodBody",
+    "kill:MinorConstructBody",
+    "kill:Scav",
+    "kill:WorkerUnitBody"
+   ]
+  },
+  "village": {
+   "pool": "RoR2/DLC2/village/dpVillageMonsters.asset",
+   "loop_pool": "RoR2/DLC2/villagenight/dpVillageNightMonsters.asset",
+   "loop_expansion": "DLC2",
+   "bosses": [
+    "kill:BeetleQueenBody",
+    "kill:GrandparentBody",
+    "kill:GravekeeperBody",
+    "kill:TitanBody",
+    "kill:VagrantBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:BisonBody",
+    "kill:ChildBody",
+    "kill:GolemBody",
+    "kill:JellyfishBody",
+    "kill:LemurianBody",
+    "kill:LemurianBruiserBody",
+    "kill:Parent",
+    "kill:Scav",
+    "kill:WispBody",
+    "kill:WorkerUnitBody"
+   ]
+  },
+  "wispgraveyard": {
+   "pool": "RoR2/Base/wispgraveyard/dpWispGraveyardMonsters.asset",
+   "loop_pool": null,
+   "loop_expansion": null,
+   "bosses": [
+    "kill:ClayBossBody",
+    "kill:GravekeeperBody",
+    "kill:ImpBossBody",
+    "kill:TotemBody"
+   ],
+   "monsters": [
+    "kill:BeetleBody",
+    "kill:BeetleGuardBody",
+    "kill:ClayBruiserBody",
+    "kill:GreaterWispBody",
+    "kill:ImpBody",
+    "kill:Lynx2Body",
+    "kill:LynxAmbusherBody",
+    "kill:Scav",
+    "kill:ScorchlingBody",
+    "kill:VultureBody",
+    "kill:WispBody"
+   ]
+  }
+ },
+ "monster_challenges": {
+  "ach:TreebotDunkClayBoss": {
+   "monster": "kill:ClayBossBody",
+   "environments": [
+    "goolake"
+   ]
+  },
+  "ach:SuicideHermitCrabs": {
+   "monster": "kill:HermitCrabBody",
+   "environments": [
+    "golemplains",
+    "mire",
+    "blackbeach",
+    "ancientloft",
+    "rootjungle",
+    "shipgraveyard",
+    "skymeadow",
+    "wispgraveyard"
+   ]
   }
  },
  "artifact_codes": {
@@ -30265,50 +30895,8 @@
       []
      ],
      [
-      "place",
-      "lakes",
-      0,
-      [
-       "DLC1",
-       "DLC2"
-      ],
-      []
-     ],
-     [
-      "place",
-      "dampcavesimple",
-      0,
-      [
-       "DLC1"
-      ],
-      []
-     ],
-     [
-      "place",
-      "foggyswamp",
-      0,
-      [
-       "DLC1"
-      ],
-      []
-     ],
-     [
-      "place",
-      "rootjungle",
-      0,
-      [
-       "DLC1"
-      ],
-      []
-     ],
-     [
-      "place",
-      "skymeadow",
-      0,
-      [
-       "DLC1"
-      ],
-      []
+      "loc",
+      "kill:GupBody"
      ]
     ]
    },
@@ -30327,40 +30915,8 @@
       []
      ],
      [
-      "place",
-      "dampcavesimple",
-      0,
-      [
-       "DLC1"
-      ],
-      []
-     ],
-     [
-      "place",
-      "foggyswamp",
-      0,
-      [
-       "DLC1"
-      ],
-      []
-     ],
-     [
-      "place",
-      "rootjungle",
-      0,
-      [
-       "DLC1"
-      ],
-      []
-     ],
-     [
-      "place",
-      "skymeadow",
-      0,
-      [
-       "DLC1"
-      ],
-      []
+      "loc",
+      "kill:GeepBody"
      ]
     ]
    },
@@ -33438,79 +33994,10 @@
    },
    "kill:LynxiteSpire": {
     "requires": [
-     "true"
+     "loc",
+     "kill:TotemBody"
     ],
-    "spawns": [
-     [
-      "place",
-      "ancientloft",
-      1,
-      [
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "foggyswamp",
-      0,
-      [
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "fungal",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "habitat",
-      1,
-      [
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "lakes",
-      1,
-      [
-       "DLC2",
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "lakes",
-      1,
-      [
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "mire",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "wispgraveyard",
-      1,
-      [
-       "DLC4"
-      ],
-      []
-     ]
-    ]
+    "spawns": null
    },
    "kill:MalachiteUrchin": {
     "requires": [
@@ -33565,58 +34052,10 @@
    },
    "kill:Mushling": {
     "requires": [
-     "true"
+     "loc",
+     "kill:BigMush"
     ],
-    "spawns": [
-     [
-      "place",
-      "dampcavesimple",
-      0,
-      [
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "fungal",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "helminthroost",
-      0,
-      [
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "mire",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "rootjungle",
-      0,
-      [
-       "DLC4"
-      ],
-      []
-     ],
-     [
-      "place",
-      "sanctum",
-      0,
-      [],
-      []
-     ]
-    ]
+    "spawns": null
    },
    "kill:Poltergeist": {
     "requires": [
@@ -33644,158 +34083,31 @@
    },
    "kill:SeveredBreaker": {
     "requires": [
-     "true"
+     "loc",
+     "kill:SolusAmalgamatorBody"
     ],
-    "spawns": [
-     [
-      "place",
-      "arena",
-      0,
-      [
-       "DLC3"
-      ],
-      []
-     ],
-     [
-      "place",
-      "conduitcanyon",
-      5,
-      [],
-      []
-     ],
-     [
-      "place",
-      "ironalluvium",
-      5,
-      [],
-      []
-     ],
-     [
-      "place",
-      "repurposedcrater",
-      5,
-      [],
-      []
-     ],
-     [
-      "loc",
-      "use:AccessNode"
-     ]
-    ]
+    "spawns": null
    },
    "kill:SeveredProbe": {
     "requires": [
-     "true"
+     "loc",
+     "kill:SolusAmalgamatorBody"
     ],
-    "spawns": [
-     [
-      "place",
-      "arena",
-      0,
-      [
-       "DLC3"
-      ],
-      []
-     ],
-     [
-      "place",
-      "conduitcanyon",
-      5,
-      [],
-      []
-     ],
-     [
-      "place",
-      "ironalluvium",
-      5,
-      [],
-      []
-     ],
-     [
-      "place",
-      "repurposedcrater",
-      5,
-      [],
-      []
-     ],
-     [
-      "loc",
-      "use:AccessNode"
-     ]
-    ]
+    "spawns": null
    },
    "kill:SeveredScorcher": {
     "requires": [
-     "true"
+     "loc",
+     "kill:SolusAmalgamatorBody"
     ],
-    "spawns": [
-     [
-      "place",
-      "arena",
-      0,
-      [
-       "DLC3"
-      ],
-      []
-     ],
-     [
-      "place",
-      "conduitcanyon",
-      5,
-      [],
-      []
-     ],
-     [
-      "place",
-      "ironalluvium",
-      5,
-      [],
-      []
-     ],
-     [
-      "place",
-      "repurposedcrater",
-      5,
-      [],
-      []
-     ],
-     [
-      "loc",
-      "use:AccessNode"
-     ]
-    ]
+    "spawns": null
    },
    "kill:SolusMine": {
     "requires": [
-     "true"
+     "loc",
+     "kill:MinePodBody"
     ],
-    "spawns": [
-     [
-      "place",
-      "goolake",
-      0,
-      [
-       "DLC3"
-      ],
-      []
-     ],
-     [
-      "place",
-      "ironalluvium",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "sulfurpools",
-      0,
-      [
-       "DLC3"
-      ],
-      []
-     ]
-    ]
+    "spawns": null
    },
    "kill:VoidInfestor": {
     "requires": [

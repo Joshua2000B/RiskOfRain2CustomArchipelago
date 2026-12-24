@@ -155,6 +155,18 @@ spawn_data:
   pool_scene_aliases: {dampcave: dampcavesimple, moon: moon2}
   # Pools named here map to a scene directly (pools stored outside a scene folder).
   pool_name_scenes: {dpSulfurPoolsMonstersDLC2: sulfurpools}
+  # Monster shuffle: the pools of the loop-only variants (the rest are their environment's own, shared by its
+  # layouts), and one no scene uses (from the scenes' SceneInfo, 1.5.1).
+  loop_monster_pools: [dpLakesnightMonsters, dpVillageNightMonsters, dpHabitatfallMonsters, dpIronalluvium2Monsters]
+  unused_monster_pools: [dpSulfurPoolsMonstersDLC2]
+  # Challenges that need a monster on certain environments. With that monster shuffled, they are only in the seed
+  # when it ends up on one of these.
+  monster_challenges:
+    ach:TreebotDunkClayBoss: {monster: kill:ClayBossBody, environments: [goolake]}  # checks for this scene
+    # Maps with a drop that Hermit Crabs can walk off.
+    ach:SuicideHermitCrabs:
+      monster: kill:HermitCrabBody
+      environments: [golemplains, mire, blackbeach, ancientloft, rootjungle, shipgraveyard, skymeadow, wispgraveyard]
   # Pool folders that are not reachable stages (Simulacrum, tests, Hallowed Concepts trials).
   ignored_pool_folders: [_DCCS_Generic, testingscene, sad1, soul1, surv2, InfiniteTowerRun]
   ignored_pool_folder_prefixes: [it]

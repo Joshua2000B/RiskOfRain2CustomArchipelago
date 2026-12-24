@@ -2299,25 +2299,18 @@ spawns: (any one of)
   - Shattered Abodes (after looping)                    # common (~33% of minibosses)
 
 === Defeat Geep ===
-# Also wherever a Gup spawns: a Gup splits into two Geeps.
+# A Gup splits into two.
 requires: -
 spawns: (any one of)
   - Verdant Falls (with Survivors of the Void)          # common (~33% of basic monsters)
-  - Verdant Falls (with Survivors of the Void, with Seekers of the Storm)# common (~33% of basic monsters)
-  - Abyssal Depths (with Survivors of the Void)         # from a Gup (~20% of minibosses)
-  - Wetland Aspect (with Survivors of the Void)         # from a Gup (~20% of minibosses)
-  - Sundered Grove (with Survivors of the Void)         # from a Gup (~20% of minibosses)
-  - Sky Meadow (with Survivors of the Void)             # from a Gup (~25% of minibosses)
+  - Kill: Gup                                           # from a Gup
 
 === Defeat Gip ===
-# Also wherever a Gup or Geep spawns: a Geep splits into two Gips.
+# A Geep splits into two.
 requires: -
 spawns: (any one of)
   - Verdant Falls (with Survivors of the Void)          # uncommon (~13% of basic monsters)
-  - Abyssal Depths (with Survivors of the Void)         # from a Gup (~20% of minibosses)
-  - Wetland Aspect (with Survivors of the Void)         # from a Gup (~20% of minibosses)
-  - Sundered Grove (with Survivors of the Void)         # from a Gup (~20% of minibosses)
-  - Sky Meadow (with Survivors of the Void)             # from a Gup (~25% of minibosses)
+  - Kill: Geep                                          # from a Geep
 
 === Defeat Greater Wisp ===
 requires: -
@@ -2894,16 +2887,8 @@ requires: -
 requires: Solutional Haunt
 
 === Defeat Lynxite Spire ===
-requires: -
-spawns: (any one of)
-  - Aphelian Sanctuary (after 1 stage, with Hallowed Concepts)# common (~50% of bosses)
-  - Wetland Aspect (with Hallowed Concepts)             # common (~20% of bosses)
-  - Damp Caverns                                        # common (~25% of bosses)
-  - Treeborn Colony (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
-  - Verdant Falls (after 1 stage, with Seekers of the Storm, with Hallowed Concepts)# common (~33% of bosses)
-  - Verdant Falls (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
-  - Tenebrous Quagmire                                  # common (~33% of bosses)
-  - Scorched Acres (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
+# Raised by the Lynx Totem.
+requires: Kill: Lynx Totem
 
 === Defeat Malachite Urchin ===
 requires: Loop
@@ -2922,15 +2907,9 @@ requires: Kill: Beetle Queen
 requires: Kill: Grovetender
 
 === Defeat Mushling ===
+# Released by the Shruum.
 # needs Hallowed Concepts
-requires: -
-spawns: (any one of)
-  - Abyssal Depths (with Hallowed Concepts)             # common (~20% of bosses)
-  - Damp Caverns                                        # common (~25% of bosses)
-  - Helminth Hatchery (with Hallowed Concepts)          # common (~25% of bosses)
-  - Tenebrous Quagmire                                  # common (~33% of bosses)
-  - Sundered Grove (with Hallowed Concepts)             # common (~20% of bosses)
-  - Lurid Basilica                                      # common (~33% of bosses)
+requires: Kill: Shruum
 
 === Defeat Poltergeist ===
 # needs Hallowed Concepts
@@ -2938,42 +2917,24 @@ spawns: (any one of)
 requires: Unlock: Hex of Haunting AND Can Get Hexes
 
 === Defeat Severed Breaker ===
+# A part of the Solus Amalgamator.
 # needs Alloyed Collective
-requires: -
-spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
-  - Conduit Canyon (after looping)                      # common (~25% of bosses)
-  - Iron Alluvium (after looping)                       # common (~20% of bosses)
-  - Repurposed Crater (after looping)                   # common (~25% of bosses)
-  - Use Access Node                                     # from the Access Node boss fight
+requires: Kill: Solus Amalgamator
 
 === Defeat Severed Probe ===
+# A part of the Solus Amalgamator.
 # needs Alloyed Collective
-requires: -
-spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
-  - Conduit Canyon (after looping)                      # common (~25% of bosses)
-  - Iron Alluvium (after looping)                       # common (~20% of bosses)
-  - Repurposed Crater (after looping)                   # common (~25% of bosses)
-  - Use Access Node                                     # from the Access Node boss fight
+requires: Kill: Solus Amalgamator
 
 === Defeat Severed Scorcher ===
+# A part of the Solus Amalgamator.
 # needs Alloyed Collective
-requires: -
-spawns: (any one of)
-  - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
-  - Conduit Canyon (after looping)                      # common (~25% of bosses)
-  - Iron Alluvium (after looping)                       # common (~20% of bosses)
-  - Repurposed Crater (after looping)                   # common (~25% of bosses)
-  - Use Access Node                                     # from the Access Node boss fight
+requires: Kill: Solus Amalgamator
 
 === Defeat Solus Mine ===
+# Laid by the Solus Distributor.
 # needs Alloyed Collective
-requires: -
-spawns: (any one of)
-  - Abandoned Aqueduct (with Alloyed Collective)        # common (~25% of basic monsters)
-  - Iron Alluvium                                       # common (~33% of basic monsters)
-  - Sulfur Pools (with Alloyed Collective)              # common (~25% of basic monsters)
+requires: Kill: Solus Distributor
 
 === Defeat Void Infestor ===
 # needs Survivors of the Void

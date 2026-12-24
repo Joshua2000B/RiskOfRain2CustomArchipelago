@@ -33,6 +33,9 @@ namespace ROR2Challenges.Progress
         /// <summary>Stage-tier shuffle: scene -> assigned tier (empty when off).</summary>
         public Dictionary<string, int> StageTiers = new Dictionary<string, int>(StringComparer.Ordinal);
 
+        /// <summary>Monster shuffle: which environment has whose bosses and monsters (empty when off).</summary>
+        public Stages.MonsterShuffleSpec MonsterShuffle = new Stages.MonsterShuffleSpec();
+
         /// <summary>Next-stage choice mode (default / teleporter_seers / bazaar_seers), and scene -> environment.</summary>
         public string NextStageChoice = "default";
         public Dictionary<string, string> EnvironmentScenes = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -201,6 +204,7 @@ namespace ROR2Challenges.Progress
             EnteredCodes.Clear();
             InteractableKinds.Clear();
             StageTiers.Clear();
+            MonsterShuffle = new Stages.MonsterShuffleSpec();
             UnlockedInteractables.Clear();
             UsedInteractables.Clear();
             SurvivorWins.Clear();

@@ -226,6 +226,23 @@ class StageTierShuffle(Toggle):
     display_name = "Stage-Tier Shuffle"
 
 
+class MonsterShuffle(Choice):
+    """
+    Which bosses and monsters appear where.
+    off: as in the game.
+    bosses: each normal-path environment gets the whole list of teleporter bosses of a random other one.
+    all: the bosses and, separately, all other monsters.
+    Every monster can still be found, and logic follows the new places. Hidden realms and final stages keep
+    their own monsters. A boss that costs too much for the teleporter still becomes a Horde of Many, so a
+    strong one shows up once the difficulty is high enough.
+    """
+    display_name = "Monster Shuffle"
+    option_off = 0
+    option_bosses = 1
+    option_all = 2
+    default = 0
+
+
 class NextStageChoice(Choice):
     """
     How the next environment is chosen.
@@ -472,6 +489,7 @@ class RoR2ChallengesOptions(PerGameCommonOptions):
     split_variants: SplitVariants
     interactable_shuffle: InteractableShuffle
     stage_tier_shuffle: StageTierShuffle
+    monster_shuffle: MonsterShuffle
     next_stage_choice: NextStageChoice
     default_skill_lock: DefaultSkillLock
     default_skill_shuffle: DefaultSkillShuffle
@@ -498,7 +516,7 @@ option_groups = [
     OptionGroup("Items", [StartingSurvivors, EnvironmentShuffle, InteractableShuffle, DefaultSkillLock,
                           DefaultSkillShuffle, Skins, ItemRandomization, StartingItemPool, ChallengeLunarCoins,
                           FillerWeights]),
-    OptionGroup("World", [StageTierShuffle, NextStageChoice]),
+    OptionGroup("World", [StageTierShuffle, MonsterShuffle, NextStageChoice]),
     OptionGroup("Difficulty", [DefaultDifficulty, EclipseDifficulties, ForcedDifficulty, LogicDifficulty]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights]),
     OptionGroup("Multiworld", [ChallengesDeathLink]),

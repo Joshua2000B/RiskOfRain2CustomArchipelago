@@ -53,7 +53,7 @@ Each step is its own commit, with its own tests.
 2. **Small checks:** endings, the new Stage Completes, Winnowing visits, Newt Altars. *Done.*
 3. **Traps:** Umbra, Evolution, Lemurian. *Done.*
 4. **Artifact codes.** *Done.*
-5. **Boss and monster shuffle.**
+5. **Boss and monster shuffle.** *Done.*
 6. **Newt Shop**, last, as you asked.
 
 ---
@@ -206,7 +206,7 @@ The result is fixed for the seed, and the TAB tracker's logic follows it.
 
 ### Minions
 
-Today several minions list environments by hand. For the shuffle they'd point at their parent instead:
+Several minions listed environments by hand. They now point at their parent instead:
 
 | Minion | Follows |
 |---|---|
@@ -217,6 +217,14 @@ Today several minions list environments by hand. For the shuffle they'd point at
 | Geep, Gip | Gup, then Geep (plus the places where they spawn on their own) |
 
 Wisp Disciple, Flying Beetle, Solus Probe and Alpha Construct already work this way.
+
+### Two challenges
+
+- **REX: Dunked** only counts on Abandoned Aqueduct, so it needs a Clay Dunestrider there.
+- **The Demons And The Crabs** needs Hermit Crabs on a map that they can fall off. **Assumed:** Titanic Plains,
+  Tenebrous Quagmire, Distant Roost, Aphelian Sanctuary, Sundered Grove, Siren's Call, Sky Meadow and Scorched Acres.
+
+When the shuffle sends the monster somewhere else, that check isn't in the seed.
 
 ### Bosses that cost too much
 

@@ -167,6 +167,39 @@ class Logic:
         self._possible.clear()
         return envs
 
+    # ------------------------------------------------------------------ monster shuffle
+
+    def move_monsters(self, sources: dict[str, dict[str, str]]) -> None:
+        """
+        Rewrites the spawns of the kill locations for the monster shuffle. sources: "bosses" and/or "monsters" ->
+        environment -> the environment whose list it has in this seed. A spawn keeps its conditions (DLCs, stages
+        cleared), and what isn't one of an environment's own spawns stays where it is.
+        """
+        lists = self.catalog["monster_lists"]
+        homes = {kind: {source: scene for scene, source in entries.items()} for kind, entries in sources.items()}
+        locations = self.logic["locations"]
+        moved: dict[str, list[Any]] = {}
+        for key, block in locations.items():
+            if not key.startswith("kill:") or not block["spawns"]:
+                continue
+            spawns = []
+            for spawn in block["spawns"]:
+                entry = lists.get(spawn[1]) if spawn[0] == "place" else None
+                home = homes.get("bosses" if key in entry["bosses"] else "monsters") if entry else None
+                if home is None:
+                    spawns.append(spawn)
+                elif spawn[1] in home:
+                    spawns.append(["place", home[spawn[1]], *spawn[2:]])
+            if spawns != block["spawns"]:
+                moved[key] = spawns
+        # The challenges that need a monster on an environment of their own.
+        needs = {key: {"requires": locations[key]["requires"], "spawns": [
+                     s for s in moved[need["monster"]] if s[0] in ("place", "env") and s[1] in need["environments"]]}
+                 for key, need in self.catalog["monster_challenges"].items() if need["monster"] in moved}
+        self.logic["locations"] = {**locations, **{key: {**locations[key], "spawns": spawns} for key, spawns in moved.items()}, **needs}
+        self._possible.clear()
+        self._rules.clear()
+
     # ------------------------------------------------------------------ access rules
 
     def rule(self, node: list[Any], scene: str | None = None) -> Rule:

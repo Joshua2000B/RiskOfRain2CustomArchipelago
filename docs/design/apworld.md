@@ -176,6 +176,25 @@ in `data/logic.txt`, written in a plain AND/OR notation and compiled by the cata
 - **Logic difficulty:** a block's `requires (hard):` line replaces its `requires:` line at
   `logic_difficulty: hard`.
 
+### Monster shuffle
+
+`monster_shuffle` (user, 2026-12-24) deals whole monster lists out again, one to one, over the seed's environments
+with a stage tier: `bosses` the "Champions" of each list, `all` also, separately, everything else. So every monster
+can still be found.
+
+- `monster_lists` in the catalog holds each environment's pool in the game, the one of its loop-only variant, and
+  which kills are its bosses and monsters. `Logic.move_monsters` rewrites the spawns of the kill locations with
+  it; a spawn keeps its conditions (DLCs, stages cleared).
+- What isn't an environment's own spawn stays: hidden realms, final stages, `(fixed)` lines, and minions, which name
+  their parent (`Kill: Gup`). The catalog build refuses a kill location that lists an environment the game's pool
+  doesn't have it on, because the shuffle couldn't move it.
+- `monster_challenges` in `data/logic_overrides.yaml`: "REX: Dunked" needs a Clay Dunestrider on the Abandoned
+  Aqueduct, "The Demons And The Crabs" Hermit Crabs on a map with a drop. With their monster shuffled, they are only
+  in the seed when it ends up on such an environment.
+- Slot data `monster_shuffle`: `bosses` and `monsters` (environment → whose it has) and `pools`. The client
+  (`Stages/MonsterShuffle.cs`) gives the stage the other list and lets the game draw from it as always. An
+  environment's loop list is used from 5 stages cleared, wherever it ends up.
+
 ### Goal
 
 Since M5 the goal has three parts. Each is switched on by its own option, and the goal is
@@ -269,6 +288,7 @@ Survivor wins in detail:
 | `split_variants` | Toggle (exploration goal, visit, Stage Complete and Newt Altar checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
+| `monster_shuffle` | Choice `off` / `bosses` / `all`: normal-path environments swap their lists of teleporter bosses / also of other monsters | `off` |
 | `next_stage_choice` | Choice `default` / `teleporter_seers` / `bazaar_seers` | `default` |
 | `stage_tier_shuffle` | Toggle: normal-path environments get new tiers (counts kept; Colossus path and Conduit Canyon fixed) | off |
 | `default_skill_lock` | Toggle: start with only the default primary; free skills are items (see [skill challenges](skill-challenges.md)) | off |

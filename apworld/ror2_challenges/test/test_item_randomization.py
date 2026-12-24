@@ -197,12 +197,10 @@ class TestGupSplits(RoR2ChallengesTestBase):
         def places(key: str) -> set:
             return {(s[1], tuple(s[3])) for s in locations[key]["spawns"] if s[0] == "place" and s[2] == 0}
 
-        gup = places("kill:GupBody")
-        self.assertTrue(gup)
-        for key in ("kill:GeepBody", "kill:GipBody"):
-            scenes = {scene for scene, _ in places(key)}
-            for scene, _ in gup:
-                self.assertIn(scene, scenes, key)
+        self.assertTrue(places("kill:GupBody"))
+        for key, parent in (("kill:GeepBody", "kill:GupBody"), ("kill:GipBody", "kill:GeepBody")):
+            self.assertTrue(places(key), key)  # Verdant Falls has them on their own
+            self.assertIn(["loc", parent], locations[key]["spawns"])
 
 
 class TestItemRandomizationOffLogic(ItemRandomizationBase):
