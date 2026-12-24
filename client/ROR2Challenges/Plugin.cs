@@ -65,6 +65,7 @@ namespace ROR2Challenges
             CustomChallenges.Install();
             SkillTrackers.Install();
             Interactables.InteractableGate.Install();
+            Interactables.NewtAltars.Install();
             KillTracker.Install();
             VisitTracker.Install();
             StageCompleteTracker.Install();

@@ -162,11 +162,12 @@ in `fixed_tier_stages`).
 
 `final_bosses` in the overrides lists the special-boss ids that count for the boss-hunt goal; the
 catalog's `final_bosses` table points each at its kill check. Every environment gets a
-`visit:env:<scene>` location, and each variant scene a `visit:scene:<scene>` location (also the
-base scene of an environment whose item name doesn't describe it, i.e. the Winnowings). Their
+`visit:env:<scene>` location, and each variant scene a `visit:scene:<scene>` location (the Winnowings
+only have the per-scene ones, in every seed: `always_split`). Their
 IDs are in their own block. Environments carry `scene_expansions` so a variant from a disabled
 DLC isn't required. `complete:env:<scene>` and
-`complete:scene:<scene>` (Stage Complete checks) follow the same rules, for environments with a tier.
+`complete:scene:<scene>` (Stage Complete checks) and `newt:…` (Newt Altars) follow the same rules, for
+environments with a tier; `environment_checks` in the overrides lists the exceptions.
 
 ### Custom challenges (M4)
 

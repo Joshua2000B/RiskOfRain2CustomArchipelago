@@ -501,7 +501,8 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
 - [x] Corrections (catalog `m15-1`): Halcyon Shrines count for Stone Golems; the Scavenger behind Lurid
       Basilica's Ritual Sconces counts as a Scavenger, before looping too, but drops no sack; no Radio
       Scanner check or item; Use Wandering CHEF counts when something is crafted.
-- [ ] Small checks: endings, more Stage Completes, Winnowing visits, a Newt Altar per environment.
+- [x] Small checks (catalog `m15-2`): one per accepted ending; Stage Complete for the Void Fields, the Void
+      Locus and each Winnowing; three Winnowing visits; the option `newt_altar_checks: per_environment`.
 - [ ] Traps: Umbra, Evolution, Lemurian.
 - [ ] Artifact codes on the stage tablets.
 - [ ] Boss and monster shuffle.

@@ -119,16 +119,18 @@ depending on options. To make them match exactly:
 | **First kills** | Every monster and boss: generated from the stage spawn pools, plus curated special monsters and bosses | 88 | `onCharacterDeathServer` + the seed's `kill_bodies` table |
 | **Elite kills** | One per elite type | 12 | `onCharacterDeathServer` + the seed's `elites` table |
 | **Win as Survivor** | One per survivor available in this seed | 20 | `Run.BeginGameOver` with an accepted ending |
-| **Visits** | with `visit_checks` (one per environment, or per variant) | 53 | stage start |
-| **Stages completed** | with `stage_complete_checks` (one per environment with a teleporter, or per variant) | 31 | teleporter fully charged and its boss defeated |
-| **Interactable uses** | with `interactable_shuffle` | 81 | first use of each kind |
+| **Endings** | One per accepted ending | 7 | `Run.BeginGameOver` with an accepted ending |
+| **Visits** | with `visit_checks` (one per environment, or per variant) | 52 | stage start |
+| **Stages completed** | with `stage_complete_checks` (one per environment with a teleporter, or per variant; also the Void Fields, the Void Locus and each Winnowing) | 36 | teleporter fully charged and its boss defeated |
+| **Newt Altars** | with `newt_altar_checks: per_environment` (one per environment with altars, or per variant) | 30 | `PortalStatueBehavior.GrantPortalEntry` |
+| **Interactable uses** | with `interactable_shuffle` | 80 | first use of each kind |
 
 Names: challenges use their in-game English name, prefixed with the survivor for survivor
 challenges (`"Pause."`, `"Huntress: Finishing Touch"`, `"Commando: Mastery"`).
 Kills: `"Defeat Beetle Queen"`, `"Defeat Mithrix"`, `"Defeat a Blazing Elite"`. Wins:
 `"Win as Commando"`. Location groups: `Challenges`, `Default Skill Challenges`, `Kills`,
 `Monster Kills`, `Boss Kills`, `Elite Kills`, `Survivor Wins`, `Visits`,
-`Stages Completed`, `Interactable Uses`.
+`Stages Completed`, `Endings`, `Newt Altars`, `Interactable Uses`.
 
 A default base-game seed has 162 checks; with all four DLCs, 259 (2026-10-27).
 
@@ -192,15 +194,25 @@ and visits from its own visit record, reports progress in chat, and shows it in 
 
 **Visit checks** (`visit_checks`, default off): "Visit <environment>" for each environment, or,
 with `split_variants`, one per variant scene (duplicate names are numbered: "Visit Titanic Plains
-(2)", "Visit Bulwark's Ambry (2)"…; the Winnowings use each trial's own name). Slot data
-`visit_locations` maps scene → location key.
+(2)", "Visit Bulwark's Ambry (2)"…). The Winnowings are one item, but always a check each, also without
+`split_variants` ("Visit Winnowing of Mortality"…; user, 2026-12-24). Slot data `visit_locations` maps scene
+→ location key.
 
 **Stage Complete checks** (`stage_complete_checks`, default on; user idea, 2026-12-22): "Stage
 Complete: <environment>", for charging the teleporter and defeating its boss the first time on each
 environment that has one (every environment with a stage tier). They add no items, so they make room
 for filler, or with item randomization alone, for more locked items. Variants and names work as for
 the visits; logic only asks for the environment, as with the boss kills. Slot data
-`complete_locations` maps scene → location key.
+`complete_locations` maps scene → location key. Five more have no teleporter (user, 2026-12-24): the Void
+Fields (all nine Cell Vents), the Void Locus (all four Deep Void Signals) and the three Winnowings (a finished
+trial).
+
+**Newt Altars** (`newt_altar_checks`; user, 2026-12-24): `per_environment` replaces "Use Newt Altar" with
+"Newt Altar: <environment>" for every environment with altars (all with a stage tier but Conduit Canyon), also
+without interactable shuffle; the altars cost nothing then. Slot data `newt_altar_locations`, empty when off.
+
+**Endings** (user, 2026-12-24): "Ending: Escape", "Ending: Obliteration"…, one per ending in `accepted_endings`.
+Their logic is the ending's own block in `data/logic.txt`.
 
 Survivor wins in detail:
 
@@ -237,7 +249,8 @@ Survivor wins in detail:
 | `goal_exploration` | Toggle | off |
 | `visit_checks` | Toggle | off |
 | `stage_complete_checks` | Toggle | on |
-| `split_variants` | Toggle (exploration goal, visit and Stage Complete checks count variants separately) | off |
+| `newt_altar_checks` | Choice `single` / `per_environment` | `single` |
+| `split_variants` | Toggle (exploration goal, visit, Stage Complete and Newt Altar checks count variants separately) | off |
 | `starting_survivors` | Choice `vanilla` / `random_single` | `vanilla` |
 | `interactable_shuffle` | Toggle (see the [interactables design](interactables.md)) | off |
 | `next_stage_choice` | Choice `default` / `teleporter_seers` / `bazaar_seers` | `default` |
@@ -418,7 +431,7 @@ that overflows its block simply continues in a new block):
 | Kind | Block |
 |---|---|
 | Items: survivors / skills / skins / unlocks / artifacts / environments / filler / interactables / default skills / traps | 1000 / 1100 / 1500 / 2000 / 2300 / 2400 / 2900 / 3000 / 3200 / 3400 |
-| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills / stages completed | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 / 14400 |
+| Locations: challenges / (retired boss block) / survivor wins / first kills / custom challenges / visits / interactable uses / default skill challenges / elite kills / stages completed / endings / Newt Altars | 10000 / 11000 / 11200 / 12000 / 12500 / 13000 / 13500 / 14000 / 14300 / 14400 / 14500 / 14600 |
 
 ## Tests
 

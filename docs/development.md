@@ -84,6 +84,7 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_elite <elite> [...]` | Dev: record first elite kills by the seed's elite id (`Fire`, `Lunar`, ...; see `elites` in `data/logic_overrides.yaml`) |
 | `ap_dev_visit <scene> [...]` | Dev: record scene visits (e.g. `golemplains moon2`); sends visit checks and counts exploration |
 | `ap_dev_stage_complete <scene> [...]` | Dev: record completed teleporter events (e.g. `golemplains`); sends Stage Complete checks |
+| `ap_dev_newt [use]` | Dev: list this stage's Newt Altars with their price, or use the first one |
 | `ap_skills` | Default skill lock/shuffle: locked and unlocked default skills |
 | `ap_music` | Music randomization: each environment's songs |
 | `ap_traps` | Traps waiting to spring |

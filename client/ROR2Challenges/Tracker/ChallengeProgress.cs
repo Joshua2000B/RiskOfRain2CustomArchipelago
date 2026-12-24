@@ -30,9 +30,15 @@ namespace ROR2Challenges.Tracker
                 var def = AchievementManager.GetAchievementDef(key.Substring(4));
                 return def != null ? Language.GetString(def.descriptionToken) : null;
             }
+            if (key == "complete:env:arena") return "Finish all nine Cell Vents.";
+            if (key == "complete:env:voidstage") return "Finish all four Deep Void Signals.";
+            if (Winnowings.Contains(key)) return "Finish a trial here.";
             var spec = CustomSpec(key);
             return spec?.Description;
         }
+
+        /// <summary>The Stage Complete checks of the Winnowings.</summary>
+        private static readonly string[] Winnowings = { "complete:scene:soul1", "complete:scene:sad1", "complete:scene:surv2" };
 
         /// <summary>"7/20", "3/10 this run", or null when nothing counts up.</summary>
         internal static string Count(string key)

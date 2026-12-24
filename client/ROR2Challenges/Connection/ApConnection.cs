@@ -39,6 +39,7 @@ namespace ROR2Challenges.Connection
         private static List<List<string>> _explorationTargets = new List<List<string>>();
         private static Dictionary<string, string> _visitLocations = new Dictionary<string, string>();
         private static Dictionary<string, string> _completeLocations = new Dictionary<string, string>();
+        private static Dictionary<string, string> _newtLocations = new Dictionary<string, string>();
         private static HashSet<string> _acceptedEndings = new HashSet<string>();
         private static Dictionary<string, string> _killBodies = new Dictionary<string, string>();
         private static bool _goalSent;
@@ -86,11 +87,14 @@ namespace ROR2Challenges.Connection
 
         /// <summary>
         /// Whether a check can be done on this scene rather than on another variant of its environment:
-        /// only Stage Complete checks tell variants apart (with split variants). The rest of a check's
-        /// logic only knows the environment.
+        /// only Stage Complete and Newt Altar checks tell variants apart (with split variants, and the
+        /// Winnowings always). The rest of a check's logic only knows the environment.
         /// </summary>
-        internal static bool OnThisVariant(string key, string scene) =>
-            !key.StartsWith("complete:") || (scene != null && _completeLocations.TryGetValue(scene, out var here) && here == key);
+        internal static bool OnThisVariant(string key, string scene)
+        {
+            var places = key.StartsWith("complete:") ? _completeLocations : key.StartsWith("newt:") ? _newtLocations : null;
+            return places == null || (scene != null && places.TryGetValue(scene, out var here) && here == key);
+        }
 
         /// <summary>The visit location for arriving at a scene ("visit:...", per variant with split variants), or null.</summary>
         internal static string VisitKey(string scene) =>
@@ -122,7 +126,7 @@ namespace ROR2Challenges.Connection
                     Notify.Chat($"The {DisplayNames.Ending(ending)} is not one of this seed's accepted endings, so this win does not count.");
                     return;
                 }
-                SendLocations("win:" + survivor);
+                SendLocations("win:" + survivor, "ending:" + ending);
                 if (_goalSurvivorWins > 0 && (_goalFinalBosses > 0 || _explorationTargets.Count > 0)) ReportGoalProgress();
                 EvaluateGoal();
             };
@@ -140,6 +144,12 @@ namespace ROR2Challenges.Connection
             StageCompleteTracker.SceneCompletedFirstTime += scene =>
             {
                 if (!IsConnected || !_completeLocations.TryGetValue(scene, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
+                if (_session.Locations.AllLocationsChecked.Contains(id)) return; // another variant of the environment
+                SendLocations(key);
+            };
+            Interactables.NewtAltars.UsedFirstTime += scene =>
+            {
+                if (!IsConnected || !_newtLocations.TryGetValue(scene, out var key) || !_locationIds.TryGetValue(key, out var id)) return;
                 if (_session.Locations.AllLocationsChecked.Contains(id)) return; // another variant of the environment
                 SendLocations(key);
             };
@@ -365,6 +375,11 @@ namespace ROR2Challenges.Connection
                 _completeLocations = slotData.TryGetValue("complete_locations", out var completes)
                     ? ((JObject)completes).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
                     : new Dictionary<string, string>();
+                // A Newt Altar check in each environment (M15); empty or missing when off.
+                _newtLocations = slotData.TryGetValue("newt_altar_locations", out var altars)
+                    ? ((JObject)altars).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>())
+                    : new Dictionary<string, string>();
+                Interactables.NewtAltars.Configure(_newtLocations.Count > 0);
                 _acceptedEndings = new HashSet<string>(((JArray)slotData["accepted_endings"]).Values<string>());
                 _killBodies = ((JObject)slotData["kill_bodies"]).Properties().ToDictionary(p => p.Name, p => p.Value.Value<string>());
                 // Elite kills; missing in older seeds.
@@ -438,7 +453,9 @@ namespace ROR2Challenges.Connection
                 .Concat(store.VisitedScenes.Where(_visitLocations.ContainsKey).Select(scene => _visitLocations[scene]))
                 .Concat(store.CompletedScenes.Where(_completeLocations.ContainsKey).Select(scene => _completeLocations[scene]))
                 .Concat(store.UsedInteractables.Select(kind => "use:" + kind))
-                .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending)).Select(win => "win:" + win.Survivor))
+                .Concat(store.UsedNewtAltars.Where(_newtLocations.ContainsKey).Select(scene => _newtLocations[scene]))
+                .Concat(store.SurvivorWins.Where(win => _acceptedEndings.Contains(win.Ending))
+                    .SelectMany(win => new[] { "win:" + win.Survivor, "ending:" + win.Ending }))
                 .Distinct()
                 .ToArray();
             SendLocations(keys);

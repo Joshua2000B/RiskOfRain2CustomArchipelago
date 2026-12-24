@@ -532,6 +532,24 @@ namespace ROR2Challenges.Dev
                 Tracking.VisitTracker.Record(args.GetArgString(i));
         }
 
+        [ConCommand(commandName = "ap_dev_newt", flags = ConVarFlags.None,
+            helpText = "Archipelago Challenges (dev): list this stage's Newt Altars with their price, or use the first one. ap_dev_newt [use]")]
+        private static void CCDevNewt(ConCommandArgs args)
+        {
+            if (!RequireActive()) return;
+            foreach (var statue in Object.FindObjectsOfType<PortalStatueBehavior>())
+            {
+                var purchase = statue.GetComponent<PurchaseInteraction>();
+                Debug.Log($"{statue.name} ({statue.portalType}): {purchase.costType} {purchase.cost}, available {purchase.available}, at {statue.transform.position}");
+                if (args.Count == 0 || args.GetArgString(0) != "use" || statue.portalType != PortalStatueBehavior.PortalType.Shop) continue;
+                var body = LocalUserManager.GetFirstLocalUser()?.cachedBody;
+                if (!body) return;
+                Debug.Log($"Interactability: {purchase.GetInteractability(body.GetComponent<Interactor>())}, text \"{purchase.GetContextString(body.GetComponent<Interactor>())}\"");
+                body.GetComponent<Interactor>().AttemptInteraction(statue.gameObject);
+                return;
+            }
+        }
+
         [ConCommand(commandName = "ap_dev_stage_complete", flags = ConVarFlags.None,
             helpText = "Archipelago Challenges (dev): record completed teleporter events by scene without playing, e.g. ap_dev_stage_complete golemplains")]
         private static void CCStageComplete(ConCommandArgs args)

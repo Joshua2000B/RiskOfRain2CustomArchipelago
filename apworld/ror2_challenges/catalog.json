@@ -1,5 +1,5 @@
 {
- "version": "m15-1",
+ "version": "m15-2",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -883,6 +883,7 @@
   {
    "id": "mithrix",
    "ending": "MainEnding",
+   "name": "Escape",
    "scene": "moon2",
    "expansion": null,
    "tags": []
@@ -890,6 +891,7 @@
   {
    "id": "obliteration",
    "ending": "ObliterationEnding",
+   "name": "Obliteration",
    "scene": "mysteryspace",
    "expansion": null,
    "tags": []
@@ -897,6 +899,7 @@
   {
    "id": "twisted_scavenger",
    "ending": "LimboEnding",
+   "name": "Fealty",
    "scene": "limbo",
    "expansion": null,
    "tags": []
@@ -904,6 +907,7 @@
   {
    "id": "voidling",
    "ending": "VoidEnding",
+   "name": "Void",
    "scene": "voidraid",
    "expansion": "DLC1",
    "tags": []
@@ -911,6 +915,7 @@
   {
    "id": "false_son",
    "ending": "RebirthEndingDef",
+   "name": "Rebirth",
    "scene": "meridian",
    "expansion": "DLC2",
    "tags": []
@@ -918,6 +923,7 @@
   {
    "id": "solus_heart",
    "ending": "DecompileEnding",
+   "name": "Decompile",
    "scene": "solusweb",
    "expansion": "DLC3",
    "tags": []
@@ -925,6 +931,7 @@
   {
    "id": "nkuhana",
    "ending": "CRSacrificeEndingGood",
+   "name": "Sacrifice",
    "scene": "champrush",
    "expansion": "DLC4",
    "tags": []
@@ -17562,23 +17569,6 @@
    ]
   },
   {
-   "key": "visit:env:soul1",
-   "name": "Visit Winnowings",
-   "id": 13042,
-   "kind": "visit",
-   "category": "visits",
-   "expansions": [
-    "DLC4"
-   ],
-   "tags": [],
-   "visit_base": "soul1",
-   "visit_scenes": [
-    "soul1",
-    "sad1",
-    "surv2"
-   ]
-  },
-  {
    "key": "visit:scene:soul1",
    "name": "Visit Winnowing of Mortality",
    "id": 13043,
@@ -17587,9 +17577,7 @@
    "expansions": [
     "DLC4"
    ],
-   "tags": [
-    "split"
-   ],
+   "tags": [],
    "visit_base": "soul1",
    "visit_scenes": [
     "soul1"
@@ -17604,9 +17592,7 @@
    "expansions": [
     "DLC4"
    ],
-   "tags": [
-    "split"
-   ],
+   "tags": [],
    "visit_base": "soul1",
    "visit_scenes": [
     "sad1"
@@ -17621,9 +17607,7 @@
    "expansions": [
     "DLC4"
    ],
-   "tags": [
-    "split"
-   ],
+   "tags": [],
    "visit_base": "soul1",
    "visit_scenes": [
     "surv2"
@@ -19950,6 +19934,599 @@
    "id": 14430,
    "kind": "stage_complete",
    "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "wispgraveyard",
+   "visit_scenes": [
+    "wispgraveyard"
+   ]
+  },
+  {
+   "key": "complete:env:arena",
+   "name": "Stage Complete: Void Fields",
+   "id": 14431,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "arena",
+   "visit_scenes": [
+    "arena"
+   ]
+  },
+  {
+   "key": "complete:scene:soul1",
+   "name": "Stage Complete: Winnowing of Mortality",
+   "id": 14432,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "soul1",
+   "visit_scenes": [
+    "soul1"
+   ]
+  },
+  {
+   "key": "complete:scene:sad1",
+   "name": "Stage Complete: Winnowing of Predation",
+   "id": 14433,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "soul1",
+   "visit_scenes": [
+    "sad1"
+   ]
+  },
+  {
+   "key": "complete:scene:surv2",
+   "name": "Stage Complete: Winnowing of Survival",
+   "id": 14434,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "soul1",
+   "visit_scenes": [
+    "surv2"
+   ]
+  },
+  {
+   "key": "complete:env:voidstage",
+   "name": "Stage Complete: Void Locus",
+   "id": 14435,
+   "kind": "stage_complete",
+   "category": "stages",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": [],
+   "visit_base": "voidstage",
+   "visit_scenes": [
+    "voidstage"
+   ]
+  },
+  {
+   "key": "ending:MainEnding",
+   "name": "Ending: Escape",
+   "id": 14500,
+   "kind": "ending",
+   "category": "endings",
+   "ending": "mithrix",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "ending:ObliterationEnding",
+   "name": "Ending: Obliteration",
+   "id": 14501,
+   "kind": "ending",
+   "category": "endings",
+   "ending": "obliteration",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "ending:LimboEnding",
+   "name": "Ending: Fealty",
+   "id": 14502,
+   "kind": "ending",
+   "category": "endings",
+   "ending": "twisted_scavenger",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "ending:VoidEnding",
+   "name": "Ending: Void",
+   "id": 14503,
+   "kind": "ending",
+   "category": "endings",
+   "ending": "voidling",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": []
+  },
+  {
+   "key": "ending:RebirthEndingDef",
+   "name": "Ending: Rebirth",
+   "id": 14504,
+   "kind": "ending",
+   "category": "endings",
+   "ending": "false_son",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": []
+  },
+  {
+   "key": "ending:DecompileEnding",
+   "name": "Ending: Decompile",
+   "id": 14505,
+   "kind": "ending",
+   "category": "endings",
+   "ending": "solus_heart",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": []
+  },
+  {
+   "key": "ending:CRSacrificeEndingGood",
+   "name": "Ending: Sacrifice",
+   "id": 14506,
+   "kind": "ending",
+   "category": "endings",
+   "ending": "nkuhana",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": []
+  },
+  {
+   "key": "newt:env:ancientloft",
+   "name": "Newt Altar: Aphelian Sanctuary",
+   "id": 14600,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": [],
+   "visit_base": "ancientloft",
+   "visit_scenes": [
+    "ancientloft"
+   ]
+  },
+  {
+   "key": "newt:env:blackbeach",
+   "name": "Newt Altar: Distant Roost",
+   "id": 14601,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "blackbeach",
+   "visit_scenes": [
+    "blackbeach",
+    "blackbeach2"
+   ]
+  },
+  {
+   "key": "newt:scene:blackbeach2",
+   "name": "Newt Altar: Distant Roost (2)",
+   "id": 14602,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "blackbeach",
+   "visit_scenes": [
+    "blackbeach2"
+   ]
+  },
+  {
+   "key": "newt:env:dampcavesimple",
+   "name": "Newt Altar: Abyssal Depths",
+   "id": 14603,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "dampcavesimple",
+   "visit_scenes": [
+    "dampcavesimple"
+   ]
+  },
+  {
+   "key": "newt:env:foggyswamp",
+   "name": "Newt Altar: Wetland Aspect",
+   "id": 14604,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "foggyswamp",
+   "visit_scenes": [
+    "foggyswamp"
+   ]
+  },
+  {
+   "key": "newt:env:frozenwall",
+   "name": "Newt Altar: Rallypoint Delta",
+   "id": 14605,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "frozenwall",
+   "visit_scenes": [
+    "frozenwall"
+   ]
+  },
+  {
+   "key": "newt:env:fungal",
+   "name": "Newt Altar: Damp Caverns",
+   "id": 14606,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "fungal",
+   "visit_scenes": [
+    "fungal"
+   ]
+  },
+  {
+   "key": "newt:env:golemplains",
+   "name": "Newt Altar: Titanic Plains",
+   "id": 14607,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "golemplains",
+   "visit_scenes": [
+    "golemplains",
+    "golemplains2"
+   ]
+  },
+  {
+   "key": "newt:scene:golemplains2",
+   "name": "Newt Altar: Titanic Plains (2)",
+   "id": 14608,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "golemplains",
+   "visit_scenes": [
+    "golemplains2"
+   ]
+  },
+  {
+   "key": "newt:env:goolake",
+   "name": "Newt Altar: Abandoned Aqueduct",
+   "id": 14609,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "goolake",
+   "visit_scenes": [
+    "goolake"
+   ]
+  },
+  {
+   "key": "newt:env:habitat",
+   "name": "Newt Altar: Treeborn Colony",
+   "id": 14610,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "habitat",
+   "visit_scenes": [
+    "habitat",
+    "habitatfall"
+   ]
+  },
+  {
+   "key": "newt:scene:habitatfall",
+   "name": "Newt Altar: Golden Dieback",
+   "id": 14611,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "habitat",
+   "visit_scenes": [
+    "habitatfall"
+   ]
+  },
+  {
+   "key": "newt:env:helminthroost",
+   "name": "Newt Altar: Helminth Hatchery",
+   "id": 14612,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "helminthroost",
+   "visit_scenes": [
+    "helminthroost"
+   ]
+  },
+  {
+   "key": "newt:env:ironalluvium",
+   "name": "Newt Altar: Iron Alluvium",
+   "id": 14613,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [],
+   "visit_base": "ironalluvium",
+   "visit_scenes": [
+    "ironalluvium",
+    "ironalluvium2"
+   ]
+  },
+  {
+   "key": "newt:scene:ironalluvium2",
+   "name": "Newt Altar: Iron Auroras",
+   "id": 14614,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "ironalluvium",
+   "visit_scenes": [
+    "ironalluvium2"
+   ]
+  },
+  {
+   "key": "newt:env:lakes",
+   "name": "Newt Altar: Verdant Falls",
+   "id": 14615,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "lakes",
+   "visit_scenes": [
+    "lakes",
+    "lakesnight"
+   ]
+  },
+  {
+   "key": "newt:scene:lakesnight",
+   "name": "Newt Altar: Viscous Falls",
+   "id": 14616,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "lakes",
+   "visit_scenes": [
+    "lakesnight"
+   ]
+  },
+  {
+   "key": "newt:env:lemuriantemple",
+   "name": "Newt Altar: Reformed Altar",
+   "id": 14617,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "lemuriantemple",
+   "visit_scenes": [
+    "lemuriantemple"
+   ]
+  },
+  {
+   "key": "newt:env:mire",
+   "name": "Newt Altar: Tenebrous Quagmire",
+   "id": 14618,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "mire",
+   "visit_scenes": [
+    "mire"
+   ]
+  },
+  {
+   "key": "newt:env:nest",
+   "name": "Newt Altar: Pretender's Precipice",
+   "id": 14619,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [],
+   "visit_base": "nest",
+   "visit_scenes": [
+    "nest"
+   ]
+  },
+  {
+   "key": "newt:env:repurposedcrater",
+   "name": "Newt Altar: Repurposed Crater",
+   "id": 14620,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC3"
+   ],
+   "tags": [],
+   "visit_base": "repurposedcrater",
+   "visit_scenes": [
+    "repurposedcrater"
+   ]
+  },
+  {
+   "key": "newt:env:rootjungle",
+   "name": "Newt Altar: Sundered Grove",
+   "id": 14621,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "rootjungle",
+   "visit_scenes": [
+    "rootjungle"
+   ]
+  },
+  {
+   "key": "newt:env:sanctum",
+   "name": "Newt Altar: Lurid Basilica",
+   "id": 14622,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": [],
+   "visit_base": "sanctum",
+   "visit_scenes": [
+    "sanctum"
+   ]
+  },
+  {
+   "key": "newt:env:shipgraveyard",
+   "name": "Newt Altar: Siren's Call",
+   "id": 14623,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "shipgraveyard",
+   "visit_scenes": [
+    "shipgraveyard"
+   ]
+  },
+  {
+   "key": "newt:env:skymeadow",
+   "name": "Newt Altar: Sky Meadow",
+   "id": 14624,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [],
+   "tags": [],
+   "visit_base": "skymeadow",
+   "visit_scenes": [
+    "skymeadow"
+   ]
+  },
+  {
+   "key": "newt:env:snowyforest",
+   "name": "Newt Altar: Siphoned Forest",
+   "id": 14625,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": [],
+   "visit_base": "snowyforest",
+   "visit_scenes": [
+    "snowyforest"
+   ]
+  },
+  {
+   "key": "newt:env:sulfurpools",
+   "name": "Newt Altar: Sulfur Pools",
+   "id": 14626,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": [],
+   "visit_base": "sulfurpools",
+   "visit_scenes": [
+    "sulfurpools"
+   ]
+  },
+  {
+   "key": "newt:env:village",
+   "name": "Newt Altar: Shattered Abodes",
+   "id": 14627,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [],
+   "visit_base": "village",
+   "visit_scenes": [
+    "village",
+    "villagenight"
+   ]
+  },
+  {
+   "key": "newt:scene:villagenight",
+   "name": "Newt Altar: Disturbed Impact",
+   "id": 14628,
+   "kind": "newt_altar",
+   "category": "newt_altars",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": [
+    "split"
+   ],
+   "visit_base": "village",
+   "visit_scenes": [
+    "villagenight"
+   ]
+  },
+  {
+   "key": "newt:env:wispgraveyard",
+   "name": "Newt Altar: Scorched Acres",
+   "id": 14629,
+   "kind": "newt_altar",
+   "category": "newt_altars",
    "expansions": [],
    "tags": [],
    "visit_base": "wispgraveyard",
@@ -39545,13 +40122,6 @@
     ],
     "spawns": null
    },
-   "visit:env:soul1": {
-    "requires": [
-     "env",
-     "soul1"
-    ],
-    "spawns": null
-   },
    "complete:env:goolake": {
     "requires": [
      "env",
@@ -39786,10 +40356,477 @@
     ],
     "spawns": null
    },
+   "complete:env:arena": {
+    "requires": [
+     "env",
+     "arena"
+    ],
+    "spawns": null
+   },
+   "complete:env:voidstage": {
+    "requires": [
+     "env",
+     "voidstage"
+    ],
+    "spawns": null
+   },
    "complete:env:foggyswamp": {
     "requires": [
      "env",
      "foggyswamp"
+    ],
+    "spawns": null
+   },
+   "complete:scene:soul1": {
+    "requires": [
+     "env",
+     "soul1"
+    ],
+    "spawns": null
+   },
+   "complete:scene:sad1": {
+    "requires": [
+     "env",
+     "soul1"
+    ],
+    "spawns": null
+   },
+   "complete:scene:surv2": {
+    "requires": [
+     "env",
+     "soul1"
+    ],
+    "spawns": null
+   },
+   "newt:env:goolake": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "goolake"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:dampcavesimple": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "dampcavesimple"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:ancientloft": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "ancientloft"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:fungal": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "fungal"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:blackbeach": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "blackbeach"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:scene:blackbeach2": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "blackbeach"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:scene:villagenight": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "village"
+     ],
+     [
+      "loop"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:scene:habitatfall": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "habitat"
+     ],
+     [
+      "loop"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:helminthroost": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "helminthroost"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:ironalluvium": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "ironalluvium"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:scene:ironalluvium2": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "ironalluvium"
+     ],
+     [
+      "loop"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:sanctum": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "sanctum"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:nest": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "nest"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:frozenwall": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "frozenwall"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:lemuriantemple": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "lemuriantemple"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:repurposedcrater": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "repurposedcrater"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:wispgraveyard": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "wispgraveyard"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:village": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "village"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:snowyforest": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "snowyforest"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:shipgraveyard": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "shipgraveyard"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:skymeadow": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "skymeadow"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:sulfurpools": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "sulfurpools"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:rootjungle": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "rootjungle"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:mire": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "mire"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:golemplains": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "golemplains"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:scene:golemplains2": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "golemplains"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:habitat": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "habitat"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:lakes": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "lakes"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:scene:lakesnight": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "lakes"
+     ],
+     [
+      "loop"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
+    ],
+    "spawns": null
+   },
+   "newt:env:foggyswamp": {
+    "requires": [
+     "and",
+     [
+      "env",
+      "foggyswamp"
+     ],
+     [
+      "item",
+      "Interactable: Newt Altar"
+     ]
     ],
     "spawns": null
    },
@@ -49126,6 +50163,55 @@
       "env",
       "helminthroost"
      ]
+    ],
+    "spawns": null
+   },
+   "ending:MainEnding": {
+    "requires": [
+     "ending",
+     "mithrix"
+    ],
+    "spawns": null
+   },
+   "ending:ObliterationEnding": {
+    "requires": [
+     "ending",
+     "obliteration"
+    ],
+    "spawns": null
+   },
+   "ending:LimboEnding": {
+    "requires": [
+     "ending",
+     "twisted_scavenger"
+    ],
+    "spawns": null
+   },
+   "ending:VoidEnding": {
+    "requires": [
+     "ending",
+     "voidling"
+    ],
+    "spawns": null
+   },
+   "ending:RebirthEndingDef": {
+    "requires": [
+     "ending",
+     "false_son"
+    ],
+    "spawns": null
+   },
+   "ending:DecompileEnding": {
+    "requires": [
+     "ending",
+     "solus_heart"
+    ],
+    "spawns": null
+   },
+   "ending:CRSacrificeEndingGood": {
+    "requires": [
+     "ending",
+     "nkuhana"
     ],
     "spawns": null
    }

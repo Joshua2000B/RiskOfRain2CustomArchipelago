@@ -4,7 +4,8 @@
 
 Risk of Rain 2's challenges (achievements) become the checks. Completing a challenge, killing a
 monster or an elite type for the first time, charging a stage's teleporter and beating its boss for
-the first time, or winning a run as a survivor sends an item out to the multiworld. What a challenge would normally unlock (survivors, skills, items and equipment
+the first time, reaching a winning ending, or winning a run as a survivor sends an item out to the
+multiworld. What a challenge would normally unlock (survivors, skills, items and equipment
 for the drop pool, artifacts, skins) is shuffled into the multiworld instead, and you receive
 those unlocks from other players.
 
@@ -18,7 +19,7 @@ stage-1 environment you have. Optional extras:
 - choosing your next stage with free Lunar Seers, after the teleporter or in the Bazaar Between
   Time;
 - locked or shuffled default skills;
-- a check for the first visit to each environment;
+- a check for the first visit to each environment, and for a Newt Altar in each one;
 - music randomization, traps, and difficulty settings.
 
 Survivors that normally start unlocked (Commando, Huntress and one per DLC) each get a custom

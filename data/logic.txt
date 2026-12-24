@@ -800,6 +800,8 @@ requires: (Abyssal Depths OR Aphelian Sanctuary OR Bazaar Between Time OR Damp C
 ####################################################################################################
 
 # Each ending also needs a run that can win (Can Win, in the Groups section).
+# The checks "Ending: Escape", "Ending: Obliteration", ... need just what their ending needs, so they have no
+# blocks of their own.
 
 === Ending: mithrix ===
 requires: Commencement AND Can Win
@@ -3277,26 +3279,20 @@ requires: Wetland Aspect
 === Visit Winnowing of Mortality ===
 # needs Hallowed Concepts
 requires: Winnowings
-tags: [split]
 
 === Visit Winnowing of Predation ===
 # needs Hallowed Concepts
 requires: Winnowings
-tags: [split]
 
 === Visit Winnowing of Survival ===
-# needs Hallowed Concepts
-requires: Winnowings
-tags: [split]
-
-=== Visit Winnowings ===
 # needs Hallowed Concepts
 requires: Winnowings
 
 
 ####################################################################################################
 # Stages completed (stage_complete_checks): the teleporter charged and its boss defeated, once per environment.
-# Only environments with a teleporter. As with the boss kills, being there is all logic asks for.
+# Environments with a teleporter, and three others: the Void Fields, the Void Locus and the Winnowings (user,
+# 2026-12-24). As with the boss kills, being there is all logic asks for.
 ####################################################################################################
 
 === Stage Complete: Abandoned Aqueduct ===
@@ -3413,8 +3409,147 @@ requires: Verdant Falls
 requires: Verdant Falls AND Loop
 tags: [split]
 
+=== Stage Complete: Void Fields ===
+# all nine Cell Vents
+requires: Void Fields
+
+=== Stage Complete: Void Locus ===
+# needs Survivors of the Void; all four Deep Void Signals
+requires: Void Locus
+
 === Stage Complete: Wetland Aspect ===
 requires: Wetland Aspect
+
+=== Stage Complete: Winnowing of Mortality ===
+# needs Hallowed Concepts; a finished trial
+requires: Winnowings
+
+=== Stage Complete: Winnowing of Predation ===
+# needs Hallowed Concepts; a finished trial
+requires: Winnowings
+
+=== Stage Complete: Winnowing of Survival ===
+# needs Hallowed Concepts; a finished trial
+requires: Winnowings
+
+
+####################################################################################################
+# Newt Altars, once per environment (newt_altar_checks: per_environment, instead of "Use Newt Altar"). Every
+# environment with a stage tier has some, except Conduit Canyon. They cost nothing then.
+####################################################################################################
+
+=== Newt Altar: Abandoned Aqueduct ===
+requires: Abandoned Aqueduct AND Newt Altar
+
+=== Newt Altar: Abyssal Depths ===
+requires: Abyssal Depths AND Newt Altar
+
+=== Newt Altar: Aphelian Sanctuary ===
+# needs Survivors of the Void
+requires: Aphelian Sanctuary AND Newt Altar
+
+=== Newt Altar: Damp Caverns ===
+# needs Hallowed Concepts
+requires: Damp Caverns AND Newt Altar
+
+=== Newt Altar: Distant Roost ===
+requires: Distant Roost AND Newt Altar
+
+=== Newt Altar: Distant Roost (2) ===
+requires: Distant Roost AND Newt Altar
+tags: [split]
+
+=== Newt Altar: Disturbed Impact ===
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Shattered Abodes AND Loop AND Newt Altar
+tags: [split]
+
+=== Newt Altar: Golden Dieback ===
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Treeborn Colony AND Loop AND Newt Altar
+tags: [split]
+
+=== Newt Altar: Helminth Hatchery ===
+# needs Seekers of the Storm
+requires: Helminth Hatchery AND Newt Altar
+
+=== Newt Altar: Iron Alluvium ===
+# needs Alloyed Collective
+requires: Iron Alluvium AND Newt Altar
+
+=== Newt Altar: Iron Auroras ===
+# needs Alloyed Collective; a loop-only variant (the game offers it once the run has looped)
+requires: Iron Alluvium AND Loop AND Newt Altar
+tags: [split]
+
+=== Newt Altar: Lurid Basilica ===
+# needs Hallowed Concepts
+requires: Lurid Basilica AND Newt Altar
+
+=== Newt Altar: Pretender's Precipice ===
+# needs Alloyed Collective
+requires: Pretender's Precipice AND Newt Altar
+
+=== Newt Altar: Rallypoint Delta ===
+requires: Rallypoint Delta AND Newt Altar
+
+=== Newt Altar: Reformed Altar ===
+# needs Seekers of the Storm
+requires: Reformed Altar AND Newt Altar
+
+=== Newt Altar: Repurposed Crater ===
+# needs Alloyed Collective
+requires: Repurposed Crater AND Newt Altar
+
+=== Newt Altar: Scorched Acres ===
+requires: Scorched Acres AND Newt Altar
+
+=== Newt Altar: Shattered Abodes ===
+# needs Seekers of the Storm
+requires: Shattered Abodes AND Newt Altar
+
+=== Newt Altar: Siphoned Forest ===
+# needs Survivors of the Void
+requires: Siphoned Forest AND Newt Altar
+
+=== Newt Altar: Siren's Call ===
+requires: Siren's Call AND Newt Altar
+
+=== Newt Altar: Sky Meadow ===
+requires: Sky Meadow AND Newt Altar
+
+=== Newt Altar: Sulfur Pools ===
+# needs Survivors of the Void
+requires: Sulfur Pools AND Newt Altar
+
+=== Newt Altar: Sundered Grove ===
+requires: Sundered Grove AND Newt Altar
+
+=== Newt Altar: Tenebrous Quagmire ===
+# needs Hallowed Concepts
+requires: Tenebrous Quagmire AND Newt Altar
+
+=== Newt Altar: Titanic Plains ===
+requires: Titanic Plains AND Newt Altar
+
+=== Newt Altar: Titanic Plains (2) ===
+requires: Titanic Plains AND Newt Altar
+tags: [split]
+
+=== Newt Altar: Treeborn Colony ===
+# needs Seekers of the Storm
+requires: Treeborn Colony AND Newt Altar
+
+=== Newt Altar: Verdant Falls ===
+requires: Verdant Falls AND Newt Altar
+
+=== Newt Altar: Viscous Falls ===
+# needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
+requires: Verdant Falls AND Loop AND Newt Altar
+tags: [split]
+
+=== Newt Altar: Wetland Aspect ===
+requires: Wetland Aspect AND Newt Altar
 
 
 ####################################################################################################

@@ -283,10 +283,18 @@ class TestVisitChecks(RoR2ChallengesTestBase):
     def test_one_visit_per_environment(self) -> None:
         names = {location.name for location in self.multiworld.get_locations(self.player)}
         self.assertIn("Visit Titanic Plains", names)
-        self.assertIn("Visit Winnowings", names)
         self.assertNotIn("Visit Titanic Plains (2)", names)
         visits = self.world.fill_slot_data()["visit_locations"]
         self.assertEqual(visits["golemplains2"], "visit:env:golemplains")
+
+    def test_three_winnowings_from_one_item(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        winnowings = {f"Winnowing of {name}" for name in ("Mortality", "Predation", "Survival")}
+        self.assertEqual({name for name in names if "Winnowing" in name and not name.startswith("Reached: ")},
+                         {f"Visit {name}" for name in winnowings} | {f"Stage Complete: {name}" for name in winnowings})
+        visits = self.world.fill_slot_data()["visit_locations"]
+        self.assertEqual({visits[scene] for scene in ("soul1", "sad1", "surv2")},
+                         {"visit:scene:soul1", "visit:scene:sad1", "visit:scene:surv2"})
 
 
 class TestSplitVisitChecks(RoR2ChallengesTestBase):
@@ -1102,7 +1110,8 @@ class TestStageComplete(RoR2ChallengesTestBase):
 
     def test_one_per_environment_with_a_teleporter(self) -> None:
         tiered = {env["item"][len("Environment: "):] for env in self.world.environments.values() if env["tier"]}
-        self.assertEqual(self.names(), {f"Stage Complete: {name}" for name in tiered})
+        others = {"Void Fields", "Void Locus", "Winnowing of Mortality", "Winnowing of Predation", "Winnowing of Survival"}
+        self.assertEqual(self.names(), {f"Stage Complete: {name}" for name in tiered | others})
         self.assertNotIn("Stage Complete: Commencement", self.names())
         self.assertNotIn("Stage Complete: Solutional Haunt", self.names())
         completes = self.world.fill_slot_data()["complete_locations"]
@@ -1141,6 +1150,69 @@ class TestNoStageComplete(RoR2ChallengesTestBase):
     def test_off(self) -> None:
         self.assertFalse([l for l in self.world.included_locations if l["kind"] == "stage_complete"])
         self.assertEqual(self.world.fill_slot_data()["complete_locations"], {})
+
+
+class TestEndingChecks(RoR2ChallengesTestBase):
+    """One check per accepted ending of the enabled DLCs."""
+    options = {**ALL_DLC, "accepted_endings": ["mithrix", "obliteration", "nkuhana"], "interactable_shuffle": True}
+
+    def test_accepted_endings_only(self) -> None:
+        names = {l["name"] for l in self.world.included_locations if l["kind"] == "ending"}
+        self.assertEqual(names, {"Ending: Escape", "Ending: Obliteration", "Ending: Sacrifice"})
+
+    def test_needs_a_run_that_can_win(self) -> None:
+        self.collect_by_name(MITHRIX_ROUTE)
+        self.assertFalse(self.can_reach_location("Ending: Escape"))
+        self.collect_by_name(WIN_INTERACTABLES)
+        self.assertTrue(self.can_reach_location("Ending: Escape"))
+        self.assertFalse(self.can_reach_location("Ending: Sacrifice"))
+
+
+class TestEndingChecksBaseGame(RoR2ChallengesTestBase):
+    def test_base_game_endings(self) -> None:
+        names = {l["name"] for l in self.world.included_locations if l["kind"] == "ending"}
+        self.assertEqual(names, {"Ending: Escape", "Ending: Obliteration", "Ending: Fealty"})
+
+
+class TestNewtAltars(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "newt_altar_checks": "per_environment", "interactable_shuffle": True}
+
+    def test_one_per_environment_instead_of_one(self) -> None:
+        names = {l["name"] for l in self.world.included_locations if l["kind"] == "newt_altar"}
+        tiered = {env["item"][len("Environment: "):] for env in self.world.environments.values() if env["tier"]}
+        self.assertEqual(names, {f"Newt Altar: {name}" for name in tiered - {"Conduit Canyon"}})
+        self.assertNotIn("Use Newt Altar", {l["name"] for l in self.world.included_locations})
+        altars = self.world.fill_slot_data()["newt_altar_locations"]
+        self.assertEqual(altars["golemplains2"], "newt:env:golemplains")
+        self.assertNotIn("conduitcanyon", altars)
+
+    def test_needs_the_environment_and_the_item(self) -> None:
+        self.assertEqual(sum(item.name == "Interactable: Newt Altar" for item in self.multiworld.itempool), 1)
+        self.collect_by_name(["Environment: Distant Roost"])
+        self.assertFalse(self.can_reach_location("Newt Altar: Distant Roost"))
+        self.collect_by_name(["Interactable: Newt Altar"])
+        self.assertTrue(self.can_reach_location("Newt Altar: Distant Roost"))
+        self.assertFalse(self.can_reach_location("Newt Altar: Sky Meadow"))
+
+
+class TestNewtAltarsWithoutInteractableShuffle(RoR2ChallengesTestBase):
+    options = {"newt_altar_checks": "per_environment", "split_variants": True}
+
+    def test_only_the_environment(self) -> None:
+        self.assertEqual(sum(l["kind"] == "newt_altar" for l in self.world.included_locations), 13)
+        self.assertNotIn("Interactable: Newt Altar", {item.name for item in self.multiworld.itempool})
+        self.collect_by_name(["Environment: Distant Roost"])
+        self.assertTrue(self.can_reach_location("Newt Altar: Distant Roost (2)"))
+
+
+class TestNewtAltarSingle(RoR2ChallengesTestBase):
+    options = {"interactable_shuffle": True}
+
+    def test_the_old_check(self) -> None:
+        names = {l["name"] for l in self.world.included_locations}
+        self.assertIn("Use Newt Altar", names)
+        self.assertFalse(any(name.startswith("Newt Altar: ") for name in names))
+        self.assertEqual(self.world.fill_slot_data()["newt_altar_locations"], {})
 
 
 class TestLoopVariantVisits(RoR2ChallengesTestBase):

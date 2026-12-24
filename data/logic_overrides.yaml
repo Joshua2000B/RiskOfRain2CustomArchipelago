@@ -72,14 +72,26 @@ realms:
   - ultima                  # Terminal Lucidity
   - soul1                   # the Winnowings (with sad1 and surv2 as variants)
 
+# name: its check, "Ending: <name>" (for the endings in accepted_endings).
 endings:
-  mithrix: {ending: MainEnding, scene: moon2}
-  obliteration: {ending: ObliterationEnding, scene: mysteryspace}
-  twisted_scavenger: {ending: LimboEnding, scene: limbo}
-  voidling: {ending: VoidEnding, scene: voidraid}
-  false_son: {ending: RebirthEndingDef, scene: meridian}
-  solus_heart: {ending: DecompileEnding, scene: solusweb}
-  nkuhana: {ending: CRSacrificeEndingGood, scene: champrush}
+  mithrix: {ending: MainEnding, scene: moon2, name: Escape}
+  obliteration: {ending: ObliterationEnding, scene: mysteryspace, name: Obliteration}
+  twisted_scavenger: {ending: LimboEnding, scene: limbo, name: Fealty}
+  voidling: {ending: VoidEnding, scene: voidraid, name: Void}
+  false_son: {ending: RebirthEndingDef, scene: meridian, name: Rebirth}
+  solus_heart: {ending: DecompileEnding, scene: solusweb, name: Decompile}
+  nkuhana: {ending: CRSacrificeEndingGood, scene: champrush, name: Sacrifice}
+
+# Checks per environment: visits (visit_checks), stages completed (stage_complete_checks) and Newt Altars
+# (newt_altar_checks: per_environment).
+environment_checks:
+  # Stages completed: every environment with a stage tier (its teleporter), and these: the nine Cell Vents, the
+  # four Deep Void Signals, a finished trial (user, 2026-12-24).
+  complete_without_teleporter: [arena, voidstage, soul1]
+  # Newt Altars: every environment with a stage tier except these (from the game's scenes, 1.5.1).
+  no_newt_altar: [conduitcanyon]
+  # One check per scene even without split variants: the three Winnowings (user, 2026-12-24).
+  always_split: [soul1]
 
 # ---------------------------------------------------------------------------------------------
 # First-kill checks ("Defeat <monster>"). Four categories, each an option:

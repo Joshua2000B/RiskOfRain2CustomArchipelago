@@ -370,6 +370,11 @@ def compile_logic(catalog, text, difficulty=DIFFICULTIES[0]):
                 raise LogicError(f"{context}: no location, environment or ending of that name")
         except LogicError as error:
             problems.append(str(error))
+    # An ending's check ("Ending: Escape") needs what the ending needs, so it has no block of its own.
+    for location in catalog["locations"]:
+        if location["kind"] == "ending":
+            logic["locations"][location["key"]] = {"requires": ["ending", location["ending"]], "spawns": None}
+            tags["locations"][location["key"]] = []
     for kind, names in (("location", {l["key"]: l["name"] for l in catalog["locations"]}),
                         ("environment", {e["scenes"][0]: e["item"] for e in catalog["environments"]}),
                         ("ending", {e["id"]: e["id"] for e in catalog["endings"]})):

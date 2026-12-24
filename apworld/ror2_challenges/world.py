@@ -16,7 +16,6 @@ GAME = "Risk of Rain 2 Challenges"
 CATALOG: dict[str, Any] = json.loads(pkgutil.get_data(__package__, "catalog.json").decode("utf-8"))
 
 ITEMS_BY_NAME = {item["name"]: item for item in CATALOG["items"]}
-LOCATIONS_BY_KEY = {location["key"]: location for location in CATALOG["locations"]}
 SURVIVORS = {survivor["name"]: survivor for survivor in CATALOG["survivors"]}
 SURVIVOR_ITEMS = {item["survivor"]: item["name"] for item in CATALOG["items"] if item["kind"] == "survivor"}
 INTERACTABLES: dict[str, dict[str, Any]] = CATALOG["interactables"]
@@ -24,6 +23,7 @@ FILLER_ITEM = "Lunar Coins"
 VICTORY_EVENT = "Survivor Victory"
 FINAL_BOSS_EVENT = "Final Boss Defeated"
 LOOP_HUB = "After Stage 5"
+NEWT_ALTAR_USE = "use:NewtAltar"
 
 EXPANSION_OPTIONS = {
     "DLC1": "dlc_survivors_of_the_void",
@@ -104,6 +104,8 @@ class RoR2ChallengesWorld(World):
         "Survivor Wins": {l["name"] for l in CATALOG["locations"] if l["kind"] == "win"},
         "Visits": {l["name"] for l in CATALOG["locations"] if l["kind"] == "visit"},
         "Stages Completed": {l["name"] for l in CATALOG["locations"] if l["kind"] == "stage_complete"},
+        "Endings": {l["name"] for l in CATALOG["locations"] if l["kind"] == "ending"},
+        "Newt Altars": {l["name"] for l in CATALOG["locations"] if l["kind"] == "newt_altar"},
         "Interactable Uses": {l["name"] for l in CATALOG["locations"] if l["kind"] == "use"},
         "Default Skill Challenges": {l["name"] for l in CATALOG["locations"] if l["category"] == "default_skills"},
     }
@@ -124,6 +126,7 @@ class RoR2ChallengesWorld(World):
     tiers: dict[str, int | None]  # base scene -> stage tier in this seed (None for hidden realms)
     random_starter: bool
     interactable_shuffle: bool
+    newt_altars_per_environment: bool
     default_skills: bool  # default skill lock or shuffle
     skill_starts: dict[str, int]  # skill family -> starting variant (filled in create_items)
     logic: Logic  # the compiled data/logic.txt
@@ -151,6 +154,8 @@ class RoR2ChallengesWorld(World):
         self.enabled_expansions = {dlc for dlc, option in EXPANSION_OPTIONS.items() if getattr(self.options, option).value}
         self.random_starter = self.options.starting_survivors == self.options.starting_survivors.option_random_single
         self.interactable_shuffle = bool(self.options.interactable_shuffle)
+        self.newt_altars_per_environment = \
+            self.options.newt_altar_checks == self.options.newt_altar_checks.option_per_environment
         self.item_randomization = bool(self.options.item_randomization)
         self.default_skills = bool(self.options.default_skill_lock or self.options.default_skill_shuffle)
         self.survivors = {name: s for name, s in SURVIVORS.items() if self.expansions_enabled([s["expansion"]])}
@@ -234,21 +239,20 @@ class RoR2ChallengesWorld(World):
         elif location["kind"] == "use":
             if not self.interactable_shuffle:
                 return False
+            if location["key"] == NEWT_ALTAR_USE and self.newt_altars_per_environment:
+                return False
+        elif location["kind"] == "ending":
+            if location["ending"] not in self.accepted_endings:
+                return False
         if location["key"].startswith("custom:") and not self.random_starter:
             # Custom challenges stand in for the unlock challenges that default survivors lack, so they
             # only exist when those survivors are items.
             return False
-        elif location["kind"] in ("visit", "stage_complete"):
-            if not (self.options.visit_checks if location["kind"] == "visit" else self.options.stage_complete_checks):
-                return False
-            prefix = location["key"].split(":")[0]
-            split_location = location["key"].startswith(f"{prefix}:scene:")
-            if not self.options.split_variants:
-                return not split_location
-            # Split: every scene has its own location; an environment's base scene may use the
-            # environment's location instead.
-            if not split_location:
-                return f"{prefix}:scene:{location['visit_base']}" not in LOCATIONS_BY_KEY
+        elif location["kind"] in ("visit", "stage_complete", "newt_altar"):
+            enabled = {"visit": self.options.visit_checks, "stage_complete": self.options.stage_complete_checks,
+                       "newt_altar": self.newt_altars_per_environment}[location["kind"]]
+            # "split": a variant's own check, only with split variants (the environment's stands for its base scene).
+            return bool(enabled) and ("split" not in tags or bool(self.options.split_variants))
         return True
 
     # ------------------------------------------------------------------ regions and locations
@@ -405,9 +409,11 @@ class RoR2ChallengesWorld(World):
         starting_skills, default_skills = self.starting_skills()
         precollect += starting_skills
 
-        # Interactables: one per "Use" location in this seed.
+        # Interactables: one per "Use" location in this seed, and the Newt Altar for its per-environment checks.
         interactables = [INTERACTABLES[l["key"][len("use:"):]]["item"] for l in self.included_locations
                          if l["kind"] == "use" and INTERACTABLES[l["key"][len("use:"):]]["item"]]
+        if self.interactable_shuffle and self.newt_altars_per_environment:
+            interactables.append(self.interactable_item("NewtAltar"))
 
         core = survivors + environments + interactables
         optional = {kind: self.available_items(kind) for kind in ("item", "equipment", "skill", "artifact")}
@@ -675,7 +681,7 @@ class RoR2ChallengesWorld(World):
         }
 
     def scene_locations(self, kind: str) -> dict[str, str]:
-        """Scene -> location key, for the checks of that kind (visit, stage_complete) in this seed."""
+        """Scene -> location key, for the checks of that kind (visit, stage_complete, newt_altar) in this seed."""
         result = {}
         for location in self.included_locations:
             if location["kind"] != kind:
@@ -768,6 +774,8 @@ class RoR2ChallengesWorld(World):
             "goal_exploration": self.exploration_targets,
             "visit_locations": self.scene_locations("visit"),
             "complete_locations": self.scene_locations("stage_complete"),
+            # Per-environment Newt Altar checks (the altars are free then); empty when off.
+            "newt_altar_locations": self.scene_locations("newt_altar"),
             "interactable_shuffle": self.interactable_shuffle,
             # Stage-tier shuffle: every scene of a moved environment -> its tier (empty when off).
             "stage_tiers": {scene: self.tiers[base] for base, env in self.environments.items()

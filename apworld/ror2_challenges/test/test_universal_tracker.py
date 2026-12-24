@@ -16,7 +16,7 @@ OPTION_SETS: list[dict[str, Any]] = [
     {},
     {**ALL_DLC, "stage_tier_shuffle": True, "starting_survivors": "random_single", "default_skill_lock": True,
      "default_skill_shuffle": True, "interactable_shuffle": True, "visit_checks": True, "goal_final_bosses": 2,
-     "goal_exploration": True, "kill_checks": ["normal_monsters", "special_monsters", "elites"]},
+     "goal_exploration": True, "newt_altar_checks": "per_environment", "kill_checks": ["normal_monsters", "special_monsters", "elites"]},
     {**ALL_DLC, "default_skill_shuffle": True, "logic_difficulty": "hard", "interactable_shuffle": True,
      "split_variants": True, "visit_checks": True, "accepted_endings": ["mithrix", "voidling"]},
     {**ALL_DLC, "item_randomization": True},

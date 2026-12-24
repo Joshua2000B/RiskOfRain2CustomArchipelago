@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RoR2;
+using RoR2.Quests;
+using RoR2.Quests.TrialQuests;
 using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
 using UnityEngine.Networking;
@@ -126,7 +128,9 @@ namespace ROR2Challenges.Tracking
 
     /// <summary>
     /// Stages completed: the teleporter fully charged and its boss defeated (the game's charged event; a
-    /// major catastrophe's comes after its extra boss), once per scene in any run.
+    /// major catastrophe's comes after its extra boss), once per scene in any run. Stages without a teleporter
+    /// that count (user, 2026-12-24): the Void Fields once all nine Cell Vents are done, the Void Locus once
+    /// all its Deep Void Signals are, and a Winnowing once a trial there succeeds.
     /// </summary>
     internal static class StageCompleteTracker
     {
@@ -134,11 +138,30 @@ namespace ROR2Challenges.Tracking
 
         internal static void Install()
         {
-            TeleporterInteraction.onTeleporterChargedGlobal += _ =>
-            {
-                if (!ProfileGuard.IsActive || !Run.instance || !Stage.instance || !Stage.instance.sceneDef) return;
-                Record(Stage.instance.sceneDef.cachedName);
-            };
+            TeleporterInteraction.onTeleporterChargedGlobal += _ => RecordHere();
+            ArenaMissionController.onBeatArena += RecordHere;
+            On.RoR2.VoidStageMissionController.OnBatteryActivated += VoidStage_OnBatteryActivated;
+            On.RoR2.Quests.QuestRunner.EndQuest += QuestRunner_EndQuest;
+        }
+
+        private static void RecordHere()
+        {
+            if (!ProfileGuard.IsActive || !Run.instance || !Stage.instance || !Stage.instance.sceneDef) return;
+            Record(Stage.instance.sceneDef.cachedName);
+        }
+
+        private static void VoidStage_OnBatteryActivated(On.RoR2.VoidStageMissionController.orig_OnBatteryActivated orig, VoidStageMissionController self)
+        {
+            orig(self);
+            if (self.numBatteriesSpawned > 0 && self.numBatteriesActivated >= self.numBatteriesSpawned) RecordHere();
+        }
+
+        private static void QuestRunner_EndQuest(On.RoR2.Quests.QuestRunner.orig_EndQuest orig, QuestRunner self, bool completedSuccesfully)
+        {
+            // The Shrine of Compulsion's quests use the same runner.
+            var trial = self.quest is BaseTrialQuest;
+            orig(self, completedSuccesfully);
+            if (trial && completedSuccesfully) RecordHere();
         }
 
         /// <summary>Records a completed stage (also used by the ap_dev_stage_complete command).</summary>
@@ -147,7 +170,7 @@ namespace ROR2Challenges.Tracking
             var store = ProgressStore.For(ProfileGuard.ActiveProfile);
             if (!store.CompletedScenes.Add(scene)) return;
             store.Save();
-            Log.Info($"First teleporter event completed on {scene}.");
+            Log.Info($"First stage completion on {scene}.");
             SceneCompletedFirstTime?.Invoke(scene);
         }
     }

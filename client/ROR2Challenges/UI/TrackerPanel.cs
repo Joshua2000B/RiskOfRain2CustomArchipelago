@@ -162,7 +162,7 @@ namespace ROR2Challenges.UI
         {
             if (key.StartsWith("kill:")) return 1;
             if (key.StartsWith("elite:")) return 2;
-            if (key.StartsWith("use:")) return 3;
+            if (key.StartsWith("use:") || key.StartsWith("newt:")) return 3;
             return 0;
         }
 

@@ -50,7 +50,7 @@ the three new check options on as well, they go to 77 and 160.
 Each step is its own commit, with its own tests.
 
 1. **Corrections:** Stone Golem, Scavenger, Radio Scanner, Wandering CHEF. *Done.*
-2. **Small checks:** endings, the new Stage Completes, Winnowing visits, Newt Altars.
+2. **Small checks:** endings, the new Stage Completes, Winnowing visits, Newt Altars. *Done.*
 3. **Traps:** Umbra, Evolution, Lemurian.
 4. **Artifact codes.**
 5. **Boss and monster shuffle.**
@@ -99,8 +99,8 @@ There is nothing to add. REX and Captain stay in, as you confirmed.
 
 ### Endings
 
-One check for each ending in **Accepted Endings** whose DLC is on, for example "Ending: Obliteration". The logic
-for each ending already exists, and the mod already records which one a win had.
+One check for each ending in **Accepted Endings** whose DLC is on, with any survivor. They use the game's own names:
+Escape (Mithrix), Obliteration, Fealty (Twisted Scavenger), Void, Rebirth, Decompile and Sacrifice.
 
 ### Stage Complete
 
