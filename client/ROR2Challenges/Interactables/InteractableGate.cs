@@ -20,7 +20,7 @@ namespace ROR2Challenges.Interactables
         [JsonProperty("spawn_cards")] public List<string> SpawnCards = new List<string>();
         /// <summary>RoR2 component class names that identify it (objects with no name token, e.g. the Ritual Gong).</summary>
         public List<string> Components = new List<string>();
-        /// <summary>Never locked; only its first use is a location (the normal Chest).</summary>
+        /// <summary>Never locked; only its first use is a location (the normal Chest, lockboxes, Lunar Buds, ...).</summary>
         public bool Always;
     }
 #pragma warning restore CS0649
@@ -28,7 +28,8 @@ namespace ROR2Challenges.Interactables
     /// <summary>
     /// Interactable shuffle: every kind in the seed's list stays out of the game until its
     /// "Interactable: X" item arrives, and the first use of each kind is a location ("use:X").
-    /// Kinds not in the list (the normal Chest, portals, the teleporter, ...) are never touched.
+    /// Kinds marked Always (the normal Chest, lockboxes, Lunar Buds, ...) are never locked, and kinds not
+    /// in the list (portals, the teleporter, ...) are never touched.
     ///
     /// Spawns are blocked in two places: DirectorCore.TrySpawnObject, and objects already placed in the
     /// scene, which are swept away after the director runs and every few seconds after that. The scene
@@ -402,7 +403,7 @@ namespace ROR2Challenges.Interactables
             var store = Store;
             if (store == null) return (new List<string>(), new List<string>(), new List<string>());
             var all = store.InteractableKinds.Keys.OrderBy(k => k).ToList();
-            return (all.Where(store.UnlockedInteractables.Contains).ToList(), all.Where(k => !store.UnlockedInteractables.Contains(k)).ToList(),
+            return (all.Where(k => !IsLocked(k)).ToList(), all.Where(IsLocked).ToList(),
                 all.Where(store.UsedInteractables.Contains).ToList());
         }
     }

@@ -819,6 +819,73 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
             self.needs(name, ["Survivor: Acolyte", *stages], ["Skill: Acolyte - Sacrifice"])
 
 
+class TestSpecialInteractables(RoR2ChallengesTestBase):
+    """The special interactables (lockboxes, sacks, the frog, ...): checks without an item of their own."""
+    options = {**ALL_DLC, "interactable_shuffle": True, "item_randomization": True}
+
+    def gains(self, location: str, *names: str) -> None:
+        """Out of logic until the last of these items (the random starting items taken away)."""
+        for item in self.multiworld.precollected_items[self.player]:
+            if item.name in names:
+                self.multiworld.state.remove(item)
+        for name in names[:-1]:
+            self.collect(self.world.create_item(name))
+        self.assertFalse(self.can_reach_location(location), location)
+        self.collect(self.world.create_item(names[-1]))
+        self.assertTrue(self.can_reach_location(location), location)
+
+    def test_never_locked(self) -> None:
+        kinds = self.world.fill_slot_data()["interactables"]
+        special = [kind for kind, data in kinds.items() if data["always"] and kind != "Chest"]
+        self.assertEqual(len(special), 13)
+        locations = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertIn("Pet the Glass Frog", locations)
+        for item in ("Interactable: Rusty Lockbox", "Interactable: Glass Frog", "Interactable: Lunar Bud"):
+            self.assertNotIn(item, self.world.item_name_to_id)
+
+    def test_lockboxes(self) -> None:
+        self.gains("Open Rusty Lockbox", "Environment: Titanic Plains", "Unlock: Rusted Key", "Environment: Abandoned Aqueduct")
+        self.gains("Open Encrusted Lockbox", "Interactable: Void Cradle")
+
+    def test_crashed_multishop(self) -> None:
+        self.gains("Use Crashed Multishop Terminal", "Environment: Titanic Plains", "Environment: Abandoned Aqueduct",
+                   "Unlock: Shipping Request Form")
+
+    def test_vending_machine_from_the_caffeinator(self) -> None:
+        self.gains("Use Vending Machine", "Environment: Titanic Plains", "Unlock: Remote Caffeinator",
+                   "Interactable: Equipment Barrel")
+
+    def test_vending_machine_in_computational_exchange(self) -> None:
+        self.gains("Use Vending Machine", "Environment: Titanic Plains", "Environment: Abandoned Aqueduct",
+                   "Environment: Rallypoint Delta", "Environment: Siren's Call", "Environment: Solutional Haunt",
+                   "Environment: Computational Exchange")
+
+    def test_bazaar(self) -> None:
+        self.gains("Open Lunar Bud", "Environment: Titanic Plains", "Environment: Bazaar Between Time", "Interactable: Newt Altar")
+        self.assertTrue(self.can_reach_location("Use Lunar Shop Refresher"))
+
+    def test_places_match_their_visits(self) -> None:
+        rules = self.world.logic.logic["locations"]
+        for kind, places in {"HalcyonBeacon": {"goldshores"}, "AltarOfNkuhana": {"champrush"}, "AurelioniteGeode": {"meridian"},
+                             "CompoundGenerator": {"skymeadow", "helminthroost"}, "GlassFrog": {"Mithrix"},
+                             "ScavengerSack": {"Scav"}, "TwistedScavengerSack": {"TwistedScavenger"}}.items():
+            node = rules[f"use:{kind}"]["requires"]
+            leaves = node[1:] if node[0] == "or" else [node]
+            self.assertEqual({leaf[1].removeprefix("kill:") for leaf in leaves}, places)
+
+
+class TestSpecialInteractablesBaseGame(RoR2ChallengesTestBase):
+    options = {"interactable_shuffle": True}
+
+    def test_only_what_the_base_game_has(self) -> None:
+        keys = {l["key"] for l in self.world.included_locations}
+        for kind in ("RustyLockbox", "ScavengerSack", "TwistedScavengerSack", "GlassFrog", "LunarBud", "LunarShopRefresher",
+                     "HalcyonBeacon", "CompoundGenerator"):
+            self.assertIn(f"use:{kind}", keys)
+        for kind in ("EncrustedLockbox", "CrashedMultishop", "VendingMachine", "AltarOfNkuhana", "AurelioniteGeode"):
+            self.assertNotIn(f"use:{kind}", keys)
+
+
 class TestCrabsWithoutLooping(RoR2ChallengesTestBase):
     def test_titanic_plains_after_one_stage(self) -> None:
         self.collect_by_name(["Environment: Titanic Plains"])

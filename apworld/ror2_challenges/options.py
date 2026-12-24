@@ -184,6 +184,7 @@ class InteractableShuffle(Toggle):
     legendary chests, barrels, Newt Altars, ...) are items: they don't spawn until you receive them,
     and using each kind for the first time is a check. At the normal Logic Difficulty, a win needs
     some of the bigger chests first (see Logic Difficulty).
+    Special ones (lockboxes, Lunar Buds, the Glass Frog, ...) are checks too, but are never locked.
     """
     display_name = "Interactable Shuffle"
 

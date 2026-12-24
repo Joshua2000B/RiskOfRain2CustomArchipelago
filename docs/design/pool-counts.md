@@ -1,7 +1,7 @@
 # Locations vs items
 
 How many locations and items each option adds, to see how much room the item pool has for new
-ideas. Counted 2026-12-23 with catalog `m14-8` (game 1.5.1). To recount after a catalog or option
+ideas. Counted 2026-12-23 with catalog `m14-10` (game 1.5.1). To recount after a catalog or option
 change:
 
 ```
@@ -22,10 +22,10 @@ has its own table (`pool_counts.py` prints both).
 |---|---:|---:|---:|---:|
 | Default, base game | 171 | 126 | 0 | **45** |
 | Default, all DLCs | 282 | 183 | 0 | **99** |
-| Max, base game | 291 | 200 | 11 | **80** |
-| Max, all DLCs | 554 | 320 | 62 | **172** |
-| Max, all DLCs, `skins: start_with_all` | 554 | 320 | 0 | **234** |
-| Max, all DLCs, Default Skill Shuffle without the Lock | 554 | 256 | 62 | **236** |
+| Max, base game | 299 | 200 | 11 | **88** |
+| Max, all DLCs | 567 | 320 | 62 | **185** |
+| Max, all DLCs, `skins: start_with_all` | 567 | 320 | 0 | **247** |
+| Max, all DLCs, Default Skill Shuffle without the Lock | 567 | 256 | 62 | **249** |
 
 "Max" means every option that adds locations or items is at its largest:
 - Starting Survivors `random_single`, Environment Shuffle, Interactable Shuffle;
@@ -33,7 +33,7 @@ has its own table (`pool_counts.py` prints both).
 - all five kill checks, Visit Checks and Stage Complete Checks with Split Variants;
 - Default Skill Lock and Shuffle, Skins `fill`.
 
-At the default 25% traps, the max all-DLC seed has 43 traps and 129 filler.
+At the default 25% traps, the max all-DLC seed has 46 traps and 139 filler.
 
 Options that change no counts:
 - Goal, stage-tier shuffle, next stage choice, difficulty, logic difficulty, music, DeathLink and
@@ -57,12 +57,12 @@ Options that change no counts:
 | Defeat special monsters | Kill Checks: `special_monsters` | on | 2 | 15 |
 | Defeat special bosses | Kill Checks: `special_bosses` | on | 5 | 13 |
 | Defeat an elite of each type | Kill Checks: `elites` | on | 6 | 12 |
-| Use each interactable kind | Interactable Shuffle | off | 39 | 68 |
+| Use each interactable kind | Interactable Shuffle | off | 47 | 81 |
 | Visit each environment | Visit Checks | off | 18 | 41 |
 | Extra visits for variants | Split Variants (with Visit Checks) | off | +2 | +11 |
 | Complete each stage with a teleporter | Stage Complete Checks | on | 11 | 25 |
 | Extra stages for variants | Split Variants (with Stage Complete Checks) | off | +2 | +6 |
-| **Total with everything on** | | | **291** | **554** |
+| **Total with everything on** | | | **299** | **567** |
 | **Total with the defaults** | | | **171** | **282** |
 
 With all DLCs, Split Variants gives 52 visit checks: the 40 environments other than the Winnowings,
@@ -116,7 +116,7 @@ How each option changes the free slots, from the tables above:
 | Option | Locations | Items | Net free slots |
 |---|---:|---:|---:|
 | Environment Shuffle | 0 | +40 | **−40** |
-| Interactable Shuffle | +68 | +67 | **+1** |
+| Interactable Shuffle | +81 | +67 | **+14** |
 | Visit Checks | +41 | 0 | **+41** |
 | + Split Variants | +11 | 0 | **+11** |
 | Stage Complete Checks | +25 | 0 | **+25** |
@@ -134,6 +134,6 @@ How each option changes the free slots, from the tables above:
   (with skins given at the start) are where the room comes from.
 - **Options that pay for themselves:** Interactable Shuffle, random_single and the Default Skill
   Lock add about as many items as locations.
-- **Largest room:** with every option on there are 172 free slots (234 with skins at the start).
+- **Largest room:** with every option on there are 185 free slots (247 with skins at the start).
   A default all-DLC seed has 99.
 - **Base game only:** about half the room in every setup.

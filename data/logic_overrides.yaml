@@ -235,7 +235,7 @@ custom_challenges:
 #   spawn_cards: director cards (the client blocks them; their pools give the kind's DLC)
 #   expansion:   the DLC, for kinds whose spawn cards don't tell it
 #   components:  component class names that identify it (for objects with no name token)
-#   always:      never locked; only its first use is a location (the normal Chest)
+#   always:      never locked; only its first use is a location (the normal Chest, the special ones)
 # ---------------------------------------------------------------------------------------------
 interactables:
   Chest: {name: Chest, verb: Open, tokens: [CHEST1_NAME], spawn_cards: [iscChest1, iscChest1SadObjective], always: true}
@@ -313,6 +313,23 @@ interactables:
   Cauldron: {name: Cauldron, verb: Use, tokens: [BAZAAR_CAULDRON_NAME, BAZAAR_BETTERCAULDRON_NAME, PAGE_CAULDRON_NAME]}
   WanderingChef: {name: Wandering CHEF, verb: Use, tokens: [MEALPREP_NAME], components: [MealPrepController], expansion: DLC2}
   AncientSepulcher: {name: Ancient Sepulcher, verb: Use, tokens: [INSPECT_WAKEALTAR_NAME], components: [WakeController], spawn_cards: [iscWake, iscWakePage, iscWakeController], expansion: DLC4}  # a Hallowed Concepts stage event
+  # Special ones (user, 2026-12-23): never locked, only checks. They come from an item you carry, a
+  # kill, or a place that has them (found by scanning every scene).
+  RustyLockbox: {name: Rusty Lockbox, verb: Open, tokens: [LOCKBOX_NAME], spawn_cards: [iscLockbox], always: true}
+  EncrustedLockbox: {name: Encrusted Lockbox, verb: Open, prefabs: [LockboxVoid], spawn_cards: [iscLockboxVoid], expansion: DLC1, always: true}
+  CrashedMultishop: {name: Crashed Multishop Terminal, verb: Use, prefabs: [FreeChestMultiShop], spawn_cards: [iscFreeChest], expansion: DLC1, always: true}
+  ScavengerSack: {name: Scavenger's Sack, verb: Open, prefabs: [ScavBackpack], spawn_cards: [iscScavBackpack], always: true}
+  TwistedScavengerSack: {name: Twisted Scavenger's Sack, verb: Open, prefabs: [ScavLunarBackpack], spawn_cards: [iscScavLunarBackpack], always: true}
+  GlassFrog: {name: Glass Frog, verb: Pet the, tokens: [FROG_NAME], always: true}
+  LunarBud: {name: Lunar Bud, verb: Open, tokens: [LUNAR_TERMINAL_NAME], always: true}
+  LunarShopRefresher: {name: Lunar Shop Refresher, verb: Use, tokens: [LUNAR_REROLL_NAME], always: true}
+  HalcyonBeacon: {name: Halcyon Beacon, verb: Rebuild, tokens: [GOLDTOTEM_NAME], spawn_cards: [iscGoldshoresBeacon], always: true}
+  AltarOfNkuhana: {name: Altar of N'kuhana, verb: Use, tokens: [CHAMPRUSH_ALTAR_NAME], expansion: DLC4, always: true}
+  AurelioniteGeode: {name: Aurelionite Geode, verb: Crack, tokens: [GEODE_NAME], spawn_cards: [iscGeode], expansion: DLC2, always: true}
+  # The Remote Caffeinator's, Computational Exchange's and the haunted one share a token. No expansion:
+  # the first two come from different DLCs.
+  VendingMachine: {name: Vending Machine, verb: Use, tokens: [VENDING_MACHINE_NAME], spawn_cards: [iscHauntedVendingMachine], always: true}
+  CompoundGenerator: {name: Compound Generator, verb: Use, tokens: [PORTAL_DIALER_NAME], always: true}
 
 
 # ---------------------------------------------------------------------------------------------

@@ -482,6 +482,8 @@ equipment were challenge unlocks; the rest were always available. Design and num
       - *New check:* Defeat Flying Beetle, the beetles the Beetle Queen summons.
       - *Client:* F6 works while other keys are held; the Potential after a Winnowing, N'kuhana's
         Endowment and other hand-made tables no longer give locked items ([details](design/item-randomization.md#in-the-game-client-unlocksitempoolgatecs)).
+- [x] Special interactables (user, 2026-12-23): 13 checks that are never locked, such as Pet the Glass
+      Frog, lockboxes, Lunar Buds and Halcyon Beacons ([list](design/interactables.md)).
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.

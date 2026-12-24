@@ -145,11 +145,11 @@ The apworld reads `catalog.json` with `pkgutil.get_data`, which works inside a z
 `.apworld`. **The client does not embed the catalog**: it receives the tables it needs in slot
 data (see the apworld design).
 
-Current output (2026-12-23, catalog `m14-8`): items are 20 survivors (6 of them only used in
+Current output (2026-12-23, catalog `m14-10`): items are 20 survivors (6 of them only used in
 random-starter seeds), 65 skills, 87 default skills, 62 skins, 44 item/equipment unlocks, 20
 artifacts, 41 environments, 67 interactables, 9 traps and Lunar Coins; locations are 284
 challenges (vanilla, custom and default-skill ones), 87 kill checks, 12 elite kills, 20 survivor
-wins, 53 visits, 68 interactable uses and 31 Stage Complete checks.
+wins, 53 visits, 81 interactable uses and 31 Stage Complete checks.
 
 ### Spawn stage counts and fixed tiers (M7)
 

@@ -12,7 +12,8 @@ the logic of every "Use/Open/Repair X" check, and of challenges that need intera
 - The **first use** of each kind is a location (`Use Shrine of Chance`, `Open Large Chest`,
   `Repair Gunner Drone`, …). One item and one location per kind keeps the pool balanced, and
   interactables can land in other players' worlds.
-- Some interactables stay out of it (your list, below).
+- Some interactables stay out of it, and some special ones (lockboxes, Lunar Buds, the Glass Frog, ...)
+  are never locked but still a check (your lists, below).
 - **Void Seed** is special: it is an item, it stops spawning until received, and its location is
   *defeating* a Void Seed (clearing its camp), not touching it.
 
@@ -53,14 +54,28 @@ Names are the game's. Variants share an item (Sandy/Snowy shrines, the trial ver
 
 That's about 70 items and 70 locations, before question 3.
 
-**Not shuffled** (your list): Rusty Lockbox, Encrusted Cache, Crashed Multishop Terminal,
-Scavenger Backpack, Aurelionite Fragment, Escape Pod, Pressure Plate, Broken REX, Alloy Vulture
-Nest, Compound Generator, Glass Frog, Artifact Reliquary, Lunar Buds, Lunar Shop Refresher, Lunar
-Seer, Survivor Suspended in Time, Halcyon Beacon, Altar of N'kuhana, Obelisk, Charity Shrine,
-Aurelionite Geode, Shrine of Rebirth, Teleporter (and the Primordial Teleporter), the Pillars, Cell
-Vent, Deep Void Signal, Assessment Focus, every portal, Quantum Tunnel, Vending Machine, Beacon:
-Resupply. The normal Chest is never locked, but its first use is a location ("Open Chest", no
-item).
+**Not shuffled** (your list): Aurelionite Fragment, Escape Pod, Pressure Plate, Broken REX, Alloy
+Vulture Nest, Artifact Reliquary, Lunar Seer, Survivor Suspended in Time, Obelisk, Charity Shrine,
+Shrine of Rebirth, Teleporter (and the Primordial Teleporter), the Pillars, Cell Vent, Deep Void
+Signal, Assessment Focus, every portal, Quantum Tunnel, Beacon: Resupply.
+
+**Never locked, but a check** (`always: true`, no item): the normal Chest, and since 2026-12-23 the
+special ones below (user). They are in the seed with Interactable Shuffle on, like the rest.
+
+| Check | Needs |
+|---|---|
+| Open Rusty Lockbox | Rusted Key, and a second stage for the box to appear on |
+| Open Encrusted Lockbox | Rusted Key (its item also unlocks the Encrusted Cache), a Void Cradle or Void Seed to find one in, a second stage |
+| Use Crashed Multishop Terminal | Shipping Request Form, a second stage |
+| Open Scavenger's Sack | Scavenger |
+| Open Twisted Scavenger's Sack | Twisted Scavenger |
+| Pet the Glass Frog | Mithrix |
+| Open Lunar Bud, Use Lunar Shop Refresher | Bazaar Between Time |
+| Rebuild Halcyon Beacon | Gilded Coast |
+| Use Altar of N'kuhana | Soulbound Threshold |
+| Crack Aurelionite Geode | Prime Meridian |
+| Use Vending Machine | Remote Caffeinator and a place to find equipment, or Computational Exchange |
+| Use Compound Generator | Sky Meadow or Helminth Hatchery |
 
 ## Logic
 

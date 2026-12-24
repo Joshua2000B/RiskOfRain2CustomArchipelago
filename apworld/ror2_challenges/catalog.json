@@ -1,5 +1,5 @@
 {
- "version": "m14-9",
+ "version": "m14-10",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -5777,6 +5777,191 @@
     "iscWakeController"
    ],
    "expansion": "DLC4"
+  },
+  "RustyLockbox": {
+   "name": "Rusty Lockbox",
+   "item": null,
+   "location": "use:RustyLockbox",
+   "always": true,
+   "tokens": [
+    "LOCKBOX_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [
+    "iscLockbox"
+   ],
+   "expansion": null
+  },
+  "EncrustedLockbox": {
+   "name": "Encrusted Lockbox",
+   "item": null,
+   "location": "use:EncrustedLockbox",
+   "always": true,
+   "tokens": [],
+   "prefabs": [
+    "LockboxVoid"
+   ],
+   "components": [],
+   "spawn_cards": [
+    "iscLockboxVoid"
+   ],
+   "expansion": "DLC1"
+  },
+  "CrashedMultishop": {
+   "name": "Crashed Multishop Terminal",
+   "item": null,
+   "location": "use:CrashedMultishop",
+   "always": true,
+   "tokens": [],
+   "prefabs": [
+    "FreeChestMultiShop"
+   ],
+   "components": [],
+   "spawn_cards": [
+    "iscFreeChest"
+   ],
+   "expansion": "DLC1"
+  },
+  "ScavengerSack": {
+   "name": "Scavenger's Sack",
+   "item": null,
+   "location": "use:ScavengerSack",
+   "always": true,
+   "tokens": [],
+   "prefabs": [
+    "ScavBackpack"
+   ],
+   "components": [],
+   "spawn_cards": [
+    "iscScavBackpack"
+   ],
+   "expansion": null
+  },
+  "TwistedScavengerSack": {
+   "name": "Twisted Scavenger's Sack",
+   "item": null,
+   "location": "use:TwistedScavengerSack",
+   "always": true,
+   "tokens": [],
+   "prefabs": [
+    "ScavLunarBackpack"
+   ],
+   "components": [],
+   "spawn_cards": [
+    "iscScavLunarBackpack"
+   ],
+   "expansion": null
+  },
+  "GlassFrog": {
+   "name": "Glass Frog",
+   "item": null,
+   "location": "use:GlassFrog",
+   "always": true,
+   "tokens": [
+    "FROG_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [],
+   "expansion": null
+  },
+  "LunarBud": {
+   "name": "Lunar Bud",
+   "item": null,
+   "location": "use:LunarBud",
+   "always": true,
+   "tokens": [
+    "LUNAR_TERMINAL_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [],
+   "expansion": null
+  },
+  "LunarShopRefresher": {
+   "name": "Lunar Shop Refresher",
+   "item": null,
+   "location": "use:LunarShopRefresher",
+   "always": true,
+   "tokens": [
+    "LUNAR_REROLL_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [],
+   "expansion": null
+  },
+  "HalcyonBeacon": {
+   "name": "Halcyon Beacon",
+   "item": null,
+   "location": "use:HalcyonBeacon",
+   "always": true,
+   "tokens": [
+    "GOLDTOTEM_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [
+    "iscGoldshoresBeacon"
+   ],
+   "expansion": null
+  },
+  "AltarOfNkuhana": {
+   "name": "Altar of N'kuhana",
+   "item": null,
+   "location": "use:AltarOfNkuhana",
+   "always": true,
+   "tokens": [
+    "CHAMPRUSH_ALTAR_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [],
+   "expansion": "DLC4"
+  },
+  "AurelioniteGeode": {
+   "name": "Aurelionite Geode",
+   "item": null,
+   "location": "use:AurelioniteGeode",
+   "always": true,
+   "tokens": [
+    "GEODE_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [
+    "iscGeode"
+   ],
+   "expansion": "DLC2"
+  },
+  "VendingMachine": {
+   "name": "Vending Machine",
+   "item": null,
+   "location": "use:VendingMachine",
+   "always": true,
+   "tokens": [
+    "VENDING_MACHINE_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [
+    "iscHauntedVendingMachine"
+   ],
+   "expansion": null
+  },
+  "CompoundGenerator": {
+   "name": "Compound Generator",
+   "item": null,
+   "location": "use:CompoundGenerator",
+   "always": true,
+   "tokens": [
+    "PORTAL_DIALER_NAME"
+   ],
+   "prefabs": [],
+   "components": [],
+   "spawn_cards": [],
+   "expansion": null
   }
  },
  "items": [
@@ -18214,6 +18399,131 @@
    "key": "use:Chest",
    "name": "Open Chest",
    "id": 13567,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:RustyLockbox",
+   "name": "Open Rusty Lockbox",
+   "id": 13568,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:EncrustedLockbox",
+   "name": "Open Encrusted Lockbox",
+   "id": 13569,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": []
+  },
+  {
+   "key": "use:CrashedMultishop",
+   "name": "Use Crashed Multishop Terminal",
+   "id": 13570,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [
+    "DLC1"
+   ],
+   "tags": []
+  },
+  {
+   "key": "use:ScavengerSack",
+   "name": "Open Scavenger's Sack",
+   "id": 13571,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:TwistedScavengerSack",
+   "name": "Open Twisted Scavenger's Sack",
+   "id": 13572,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:GlassFrog",
+   "name": "Pet the Glass Frog",
+   "id": 13573,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:LunarBud",
+   "name": "Open Lunar Bud",
+   "id": 13574,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:LunarShopRefresher",
+   "name": "Use Lunar Shop Refresher",
+   "id": 13575,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:HalcyonBeacon",
+   "name": "Rebuild Halcyon Beacon",
+   "id": 13576,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:AltarOfNkuhana",
+   "name": "Use Altar of N'kuhana",
+   "id": 13577,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [
+    "DLC4"
+   ],
+   "tags": []
+  },
+  {
+   "key": "use:AurelioniteGeode",
+   "name": "Crack Aurelionite Geode",
+   "id": 13578,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [
+    "DLC2"
+   ],
+   "tags": []
+  },
+  {
+   "key": "use:VendingMachine",
+   "name": "Use Vending Machine",
+   "id": 13579,
+   "kind": "use",
+   "category": "interactables",
+   "expansions": [],
+   "tags": []
+  },
+  {
+   "key": "use:CompoundGenerator",
+   "name": "Use Compound Generator",
+   "id": 13580,
    "kind": "use",
    "category": "interactables",
    "expansions": [],
@@ -48607,6 +48917,163 @@
      [
       "env",
       "computationalexchange"
+     ]
+    ],
+    "spawns": null
+   },
+   "use:RustyLockbox": {
+    "requires": [
+     "and",
+     [
+      "item",
+      "Unlock: Rusted Key"
+     ],
+     [
+      "stage",
+      2
+     ]
+    ],
+    "spawns": null
+   },
+   "use:EncrustedLockbox": {
+    "requires": [
+     "and",
+     [
+      "item",
+      "Unlock: Rusted Key"
+     ],
+     [
+      "run",
+      [
+       "or",
+       [
+        "loc",
+        "use:VoidCradle"
+       ],
+       [
+        "loc",
+        "use:VoidSeed"
+       ]
+      ]
+     ],
+     [
+      "stage",
+      2
+     ]
+    ],
+    "spawns": null
+   },
+   "use:CrashedMultishop": {
+    "requires": [
+     "and",
+     [
+      "item",
+      "Unlock: Shipping Request Form"
+     ],
+     [
+      "stage",
+      2
+     ]
+    ],
+    "spawns": null
+   },
+   "use:ScavengerSack": {
+    "requires": [
+     "loc",
+     "kill:Scav"
+    ],
+    "spawns": null
+   },
+   "use:TwistedScavengerSack": {
+    "requires": [
+     "loc",
+     "kill:TwistedScavenger"
+    ],
+    "spawns": null
+   },
+   "use:GlassFrog": {
+    "requires": [
+     "loc",
+     "kill:Mithrix"
+    ],
+    "spawns": null
+   },
+   "use:LunarBud": {
+    "requires": [
+     "env",
+     "bazaar"
+    ],
+    "spawns": null
+   },
+   "use:LunarShopRefresher": {
+    "requires": [
+     "env",
+     "bazaar"
+    ],
+    "spawns": null
+   },
+   "use:HalcyonBeacon": {
+    "requires": [
+     "env",
+     "goldshores"
+    ],
+    "spawns": null
+   },
+   "use:AltarOfNkuhana": {
+    "requires": [
+     "env",
+     "champrush"
+    ],
+    "spawns": null
+   },
+   "use:AurelioniteGeode": {
+    "requires": [
+     "env",
+     "meridian"
+    ],
+    "spawns": null
+   },
+   "use:VendingMachine": {
+    "requires": [
+     "or",
+     [
+      "and",
+      [
+       "item",
+       "Unlock: Remote Caffeinator"
+      ],
+      [
+       "run",
+       [
+        "or",
+        [
+         "loc",
+         "use:EquipmentBarrel"
+        ],
+        [
+         "loc",
+         "use:MultishopEquipment"
+        ]
+       ]
+      ]
+     ],
+     [
+      "env",
+      "computationalexchange"
+     ]
+    ],
+    "spawns": null
+   },
+   "use:CompoundGenerator": {
+    "requires": [
+     "or",
+     [
+      "env",
+      "skymeadow"
+     ],
+     [
+      "env",
+      "helminthroost"
      ]
     ],
     "spawns": null

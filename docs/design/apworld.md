@@ -121,7 +121,7 @@ depending on options. To make them match exactly:
 | **Win as Survivor** | One per survivor available in this seed | 20 | `Run.BeginGameOver` with an accepted ending |
 | **Visits** | with `visit_checks` (one per environment, or per variant) | 53 | stage start |
 | **Stages completed** | with `stage_complete_checks` (one per environment with a teleporter, or per variant) | 31 | teleporter fully charged and its boss defeated |
-| **Interactable uses** | with `interactable_shuffle` | 68 | first use of each kind |
+| **Interactable uses** | with `interactable_shuffle` | 81 | first use of each kind |
 
 Names: challenges use their in-game English name, prefixed with the survivor for survivor
 challenges (`"Pause."`, `"Huntress: Finishing Touch"`, `"Commando: Mastery"`).

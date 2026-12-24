@@ -78,16 +78,16 @@ the item-randomization items given at the start.
 |---|---:|---:|---:|
 | Default, base game | 45 | 15 | 30 |
 | Default, all DLCs | 99 | 15 | 61 |
-| Max, base game | 80 | 49 | 29 |
-| Max, all DLCs | 172 | **60** | 33 |
-| Max, all DLCs, skins at the start | 234 | **122** | 33 |
+| Max, base game | 88 | 57 | 29 |
+| Max, all DLCs | 185 | **73** | 33 |
+| Max, all DLCs, skins at the start | 247 | **135** | 33 |
 
 The default seeds can't hold every item, so their pool grows: from 29 to 30 in the base game, and
 from 33 to 61 with all DLCs (42 and 87 before the Stage Complete checks). It grows until there is room for one of every filler kind and the
 traps' share (15 slots by default).
 
 The max seeds keep the minimum pool and still have filler. Every option on with all DLCs gives
-60 filler slots, or 122 with skins given at the start. The groups save 17 slots.
+73 filler slots, or 135 with skins given at the start. The groups save 17 slots.
 
 ## In the game (client, `Unlocks/ItemPoolGate.cs`)
 

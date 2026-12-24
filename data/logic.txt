@@ -567,6 +567,16 @@ tags: [run]
 requires: Lunar Equipment Unlocks OR ((Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND Equipment Unlocks)
 tags: [run]
 
+=== Define: Can Get Normal Equipment ===
+# Somewhere to find equipment that isn't lunar, at any point in the run (it's carried along).
+requires: Open Equipment Barrel OR Use Multishop Terminal (Equipment)
+tags: [run]
+
+=== Define: Can Get Void Items ===
+# Somewhere to find void items, at any point in the run: a Void Cradle, or a Void Seed's reward.
+requires: Open Void Cradle OR Defeat a Void Seed
+tags: [run]
+
 === Define: Can Get Pages ===
 # A page of the N'tormat, at any point in the run: a finished Winnowing, the Wake at an Ancient
 # Sepulcher, a Shrine of Compulsion, or the Discarded Pages on the five environments that have them.
@@ -4785,3 +4795,55 @@ spawns: (any one of)
 # placed by hand, not from spawn tables
 # needs Seekers of the Storm
 requires: Wandering CHEF AND Computational Exchange
+
+# Special interactables (user, 2026-12-23): never locked, so they have no Interactable item.
+
+=== Open Rusty Lockbox ===
+# Appears on the next stage once you carry a Rusted Key.
+requires: Unlock: Rusted Key AND Stage 2
+
+=== Open Encrusted Lockbox ===
+# needs Survivors of the Void. Appears on the next stage once you carry an Encrusted Cache (Rusted
+# Key's void pair: one item unlocks both).
+requires: Unlock: Rusted Key AND Can Get Void Items AND Stage 2
+
+=== Use Crashed Multishop Terminal ===
+# needs Survivors of the Void. Appears on the next stage once you carry a Shipping Request Form.
+requires: Unlock: Shipping Request Form AND Stage 2
+
+=== Open Scavenger's Sack ===
+# dropped by a Scavenger
+requires: Kill: Scavenger
+
+=== Open Twisted Scavenger's Sack ===
+# dropped by a Twisted Scavenger
+requires: Kill: Twisted Scavenger
+
+=== Pet the Glass Frog ===
+# on Commencement, after Mithrix
+requires: Kill: Mithrix
+
+=== Open Lunar Bud ===
+requires: Bazaar Between Time
+
+=== Use Lunar Shop Refresher ===
+requires: Bazaar Between Time
+
+=== Rebuild Halcyon Beacon ===
+requires: Gilded Coast
+
+=== Use Altar of N'kuhana ===
+# needs Hallowed Concepts
+requires: Soulbound Threshold
+
+=== Crack Aurelionite Geode ===
+# needs Seekers of the Storm
+requires: Prime Meridian
+
+=== Use Vending Machine ===
+# the Remote Caffeinator's, or the one in Computational Exchange
+requires: (Unlock: Remote Caffeinator AND Can Get Normal Equipment) OR Computational Exchange
+
+=== Use Compound Generator ===
+# the nine buttons that open Bulwark's Ambry; only these two stages have them
+requires: Sky Meadow OR Helminth Hatchery
