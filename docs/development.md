@@ -87,6 +87,9 @@ Open the console with Ctrl+Alt+` (backtick). Every command acts only on the acti
 | `ap_dev_newt [use]` | Dev: list this stage's Newt Altars with their price, or use the first one |
 | `ap_dev_code [see\|enter <location key>]` | Dev: list the seed's artifact codes and this stage's tablets; mark a code as seen, or as entered (e.g. `ap_dev_code enter code:blackbeach`) |
 | `ap_dev_shop [buy <n>]` | Dev: the Newt Shop's stands, what they sell and which are on this stage; buy from the nth stand here, paying its price |
+| `ap_dev_shop mark` | Dev: mark where you stand as a spot for a Newt Shop stand, with a preview stand; its price side faces where you look. Saved to `BepInEx/config/ROR2Challenges/shop_spots.json`, in the numbers of `NewtShop.Places` |
+| `ap_dev_shop unmark [n]` | Dev: remove the last or nth marked spot of this environment |
+| `ap_dev_shop marks` | Dev: show this environment's marked spots again, and list all of them |
 | `ap_dev_monsters` | Dev: the bosses and monsters that can spawn on this stage, whose they are with the monster shuffle, and what is alive |
 | `ap_skills` | Default skill lock/shuffle: locked and unlocked default skills |
 | `ap_music` | Music randomization: each environment's songs |

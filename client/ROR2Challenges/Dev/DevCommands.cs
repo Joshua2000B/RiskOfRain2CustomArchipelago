@@ -572,13 +572,38 @@ namespace ROR2Challenges.Dev
         }
 
         [ConCommand(commandName = "ap_dev_shop", flags = ConVarFlags.None,
-            helpText = "Archipelago Challenges (dev): the Newt Shop's stands, what they sell and which are on this stage; ap_dev_shop buy <n> buys from the nth stand here (you pay its price).")]
+            helpText = "Archipelago Challenges (dev): the Newt Shop's stands, what they sell and which are on this stage; ap_dev_shop buy <n> buys from the nth stand here (you pay its price). "
+                + "To suggest places for stands: ap_dev_shop mark marks where you stand, facing where you look; unmark [n] removes the last or nth spot here; marks shows this stage's spots again and lists all of them.")]
         private static void CCDevShop(ConCommandArgs args)
         {
             if (!RequireActive()) return;
-            if (args.Count == 2 && args.GetArgString(0) == "buy")
-                Debug.Log($"[AP] Buying: {Interactables.NewtShop.DevBuy(args.GetArgInt(1))}.");
+            switch (args.Count > 0 ? args.GetArgString(0) : "")
+            {
+                case "":
+                    break;
+                case "buy" when args.Count == 2:
+                    Debug.Log($"[AP] Buying: {Interactables.NewtShop.DevBuy(args.GetArgInt(1))}.");
+                    break;
+                case "mark":
+                    Tell(Interactables.ShopSpots.Mark());
+                    return;
+                case "unmark":
+                    Tell(Interactables.ShopSpots.Unmark(args.Count > 1 ? args.GetArgInt(1) : (int?)null));
+                    return;
+                case "marks":
+                    Debug.Log($"[AP] Shop spots, in {Interactables.ShopSpots.FilePath}:\n" + string.Join("\n", Interactables.ShopSpots.ShowHere()));
+                    return;
+                default:
+                    Debug.Log("[AP] Use ap_dev_shop with nothing, buy <n>, mark, unmark [n] or marks.");
+                    return;
+            }
             Debug.Log("[AP] Newt Shop:\n" + string.Join("\n", Interactables.NewtShop.Status()));
+        }
+
+        private static void Tell(string message)
+        {
+            Debug.Log($"[AP] {message}");
+            Notify.Chat(message);
         }
 
         [ConCommand(commandName = "ap_dev_monsters", flags = ConVarFlags.None,

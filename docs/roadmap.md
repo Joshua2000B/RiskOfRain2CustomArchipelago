@@ -509,6 +509,8 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
 - [x] Boss and monster shuffle (catalog `m15-5`): the option `monster_shuffle`; minions follow their parent in logic.
 - [x] Newt Shop (catalog `m15-6`): the option `newt_shop`, 9 stands that sell a check each; the first checks that say what
       they hold (`ScoutLocationsAsync`).
+- [ ] Newt Shop stands: some are in odd places. The user marks better spots in game with `ap_dev_shop mark` (preview
+      stands, saved to `shop_spots.json`); then copy them into `NewtShop.Places`.
 
 ## Game update 1.5.1 (2026-12-19)
 

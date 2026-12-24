@@ -23,6 +23,42 @@ namespace ROR2Challenges.Interactables
         public int Cost;
     }
 
+    /// <summary>
+    /// Where a stand is. In the Winnowings it is relative to their final platform, which is the same in all three.
+    /// </summary>
+    internal sealed class ShopPlace
+    {
+        public float X, Y, Z;
+        public float Turn; // degrees around the up axis; the price side faces +x at 0
+
+        public ShopPlace(float x, float y, float z, float turn)
+        {
+            X = x;
+            Y = y;
+            Z = z;
+            Turn = turn;
+        }
+
+        /// <summary>The place of a point in the world; platform is null outside the Winnowings.</summary>
+        internal static ShopPlace At(Vector3 position, float turn, Transform platform)
+        {
+            if (platform)
+            {
+                position = platform.InverseTransformPoint(position);
+                turn -= platform.eulerAngles.y;
+            }
+            return new ShopPlace(Round(position.x), Round(position.y), Round(position.z), Mathf.Round(Mathf.DeltaAngle(0f, turn)));
+        }
+
+        internal Vector3 Position(Transform platform) => platform ? platform.TransformPoint(new Vector3(X, Y, Z)) : new Vector3(X, Y, Z);
+
+        internal Quaternion Rotation(Transform platform) => Quaternion.Euler(0f, Turn + (platform ? platform.eulerAngles.y : 0f), 0f);
+
+        public override string ToString() => $"({X}, {Y}, {Z}) turn {Turn}";
+
+        private static float Round(float value) => Mathf.Round(value * 100f) / 100f;
+    }
+
     /// <summary>What a stand sells, as the server told us.</summary>
     internal sealed class ShopWare
     {
@@ -41,43 +77,28 @@ namespace ROR2Challenges.Interactables
     /// </summary>
     internal static class NewtShop
     {
-        private readonly struct Place
-        {
-            public readonly Vector3 Position;
-            public readonly float Turn; // degrees around the up axis; the price side faces +x at 0
-
-            public Place(float x, float y, float z, float turn)
-            {
-                Position = new Vector3(x, y, z);
-                Turn = turn;
-            }
-        }
-
-        /// <summary>
-        /// Where the stands are, by scene; the Winnowings' are relative to their final platform, which is the same
-        /// in all three. Heights are rough: stands go down to the floor.
-        /// </summary>
-        private static readonly Dictionary<string, Place[]> Places = new Dictionary<string, Place[]>
+        /// <summary>Where the stands are, by scene. Heights are rough: stands go down to the floor.</summary>
+        private static readonly Dictionary<string, ShopPlace[]> Places = new Dictionary<string, ShopPlace[]>
         {
             // On the left as you come in, before the lunar shop.
-            ["bazaar"] = new[] { new Place(-80f, -26.2f, -20f, 180f), new Place(-80f, -26.2f, -24.2f, 180f), new Place(-80f, -26.2f, -28.4f, 180f) },
+            ["bazaar"] = new[] { new ShopPlace(-80f, -26.2f, -20f, 180f), new ShopPlace(-80f, -26.2f, -24.2f, 180f), new ShopPlace(-80f, -26.2f, -28.4f, 180f) },
             // Wandering CHEF's platform, along its edge.
-            ["computationalexchange"] = new[] { new Place(33.3f, 30f, -198.9f, 0f), new Place(33.3f, 30f, -202f, 0f), new Place(33.3f, 30f, -205.1f, 0f) },
+            ["computationalexchange"] = new[] { new ShopPlace(33.3f, 30f, -198.9f, 0f), new ShopPlace(33.3f, 30f, -202f, 0f), new ShopPlace(33.3f, 30f, -205.1f, 0f) },
             // Beside the hand in the middle, facing it.
             ["soul1"] = new[] { FinalPlace },
             ["sad1"] = new[] { FinalPlace },
             ["surv2"] = new[] { FinalPlace },
         };
 
-        private static Place FinalPlace => new Place(2f, -1.8f, -14f, -90f);
+        private static ShopPlace FinalPlace => new ShopPlace(2f, -1.8f, -14f, -90f);
 
         private const string FinalPlatform = "PostTrialIsland";
-        private const string StandAddress = "RoR2/Junk/BlueprintStation.prefab";
+        internal const string StandAddress = "RoR2/Junk/BlueprintStation.prefab";
         private const float RefreshEvery = 0.5f;
-        private const float StandSize = 0.6f;    // of the game's stand, which is six metres high
-        private const float LabelHeight = 4.85f; // metres above the floor: over the glass
+        internal const float StandSize = 0.6f;    // of the game's stand, which is six metres high
+        internal const float LabelHeight = 4.85f; // metres above the floor: over the glass
         private const float LabelWidth = 3.1f;   // longer names wrap; the closest stands are this far apart
-        private const float LabelSize = 0.45f;   // of a price
+        internal const float LabelSize = 0.45f;   // of a price
         private const float IconHeight = 0.9f;
         private const int InFrontQueue = 4100;   // after the shimmer of the Bazaar's ice (4000), which would hide it
 
@@ -196,12 +217,8 @@ namespace ROR2Challenges.Interactables
                 _spawnedFor = Stage.instance.gameObject;
                 return;
             }
-            Transform platform = null;
-            if (scene != "bazaar" && scene != "computationalexchange")
-            {
-                platform = UnityEngine.Object.FindObjectsOfType<RoR2.Networking.NetworkChildActivation>().FirstOrDefault(o => o.name == FinalPlatform)?.transform;
-                if (!platform) return;
-            }
+            var platform = Platform(scene);
+            if (!platform && IsWinnowing(scene)) return;
             _spawnedFor = Stage.instance.gameObject;
             var prefab = Addressables.LoadAssetAsync<GameObject>(StandAddress).WaitForCompletion();
             if (!prefab)
@@ -213,14 +230,29 @@ namespace ROR2Challenges.Interactables
             {
                 if (pair.Value.Stand > places.Length) continue;
                 var place = places[pair.Value.Stand - 1];
-                var position = platform ? platform.TransformPoint(place.Position) : place.Position;
-                var rotation = (platform ? Quaternion.Euler(0f, platform.eulerAngles.y, 0f) : Quaternion.identity) * Quaternion.Euler(0f, place.Turn, 0f);
-                if (Physics.Raycast(position + Vector3.up * 2f, Vector3.down, out var floor, 6f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
-                    position = floor.point;
-                Stands.Add(Build(pair.Key, pair.Value, prefab, position, rotation));
+                var position = place.Position(platform);
+                if (FindFloor(position, out var floor)) position = floor;
+                Stands.Add(Build(pair.Key, pair.Value, prefab, position, place.Rotation(platform)));
                 Log.Info($"Newt Shop: {pair.Key} at {position}{(Done(pair.Key) ? ", bought already" : "")}.");
             }
         }
+
+        internal static bool IsWinnowing(string scene) => scene == "soul1" || scene == "sad1" || scene == "surv2";
+
+        /// <summary>A Winnowing's final platform; null elsewhere, or before it is there.</summary>
+        internal static Transform Platform(string scene) => !IsWinnowing(scene) ? null
+            : UnityEngine.Object.FindObjectsOfType<RoR2.Networking.NetworkChildActivation>().FirstOrDefault(o => o.name == FinalPlatform)?.transform;
+
+        /// <summary>The floor at most four metres below a point.</summary>
+        internal static bool FindFloor(Vector3 position, out Vector3 floor)
+        {
+            var found = Physics.Raycast(position + Vector3.up * 2f, Vector3.down, out var hit, 6f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+            floor = hit.point;
+            return found;
+        }
+
+        /// <summary>How many stands the shop has in an environment.</summary>
+        internal static int StandsOn(string scene) => Places.TryGetValue(scene, out var places) ? places.Length : 0;
 
         private static Stand Build(string key, ShopStand spec, GameObject prefab, Vector3 position, Quaternion rotation)
         {

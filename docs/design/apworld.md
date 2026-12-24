@@ -256,7 +256,8 @@ portal and gives the tablet its original code back.
 
 - Stands, prices and key items are `newt_shop` and `key_items` in `data/logic_overrides.yaml`; slot data has them under
   the same names. The positions (the Bazaar's lunar shop, Wandering CHEF's platform, beside the hand in the middle of the
-  last Winnowing platform) are in the client (`Interactables/NewtShop.cs`).
+  last Winnowing platform) are in the client (`Interactables/NewtShop.cs`). They are first guesses: `ap_dev_shop mark`
+  (`Interactables/ShopSpots.cs`) lets the user mark better ones in game.
 - The stand is the game's own unfinished one (`BlueprintStation`). The client asks the server what the stands sell
   (`ScoutLocationsAsync`, without making hints) and shows it above each one, with the item's icon if it's yours.
 - The key price is a cost type of the mod's own; it takes the first of the six you have, in the order above.
