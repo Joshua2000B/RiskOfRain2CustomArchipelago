@@ -1,5 +1,5 @@
 {
- "version": "m14-12",
+ "version": "m15-1",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -1006,6 +1006,9 @@
   "ScavLunar2Body": "kill:TwistedScavenger",
   "ScavLunar3Body": "kill:TwistedScavenger",
   "ScavLunar4Body": "kill:TwistedScavenger",
+  "ScavSanctum1Body": "kill:Scav",
+  "ScavSanctum2Body": "kill:Scav",
+  "ScavSanctum3Body": "kill:Scav",
   "ScorchlingBody": "kill:ScorchlingBody",
   "SolusAmalgamatorBody": "kill:SolusAmalgamatorBody",
   "SolusAmalgamatorFlamethrowerCannonBody": "kill:SeveredScorcher",
@@ -5613,21 +5616,6 @@
    "components": [],
    "spawn_cards": [
     "iscBarrel1"
-   ],
-   "expansion": null
-  },
-  "RadioScanner": {
-   "name": "Radio Scanner",
-   "item": "Interactable: Radio Scanner",
-   "location": "use:RadioScanner",
-   "always": false,
-   "tokens": [
-    "RADIOTOWER_NAME"
-   ],
-   "prefabs": [],
-   "components": [],
-   "spawn_cards": [
-    "iscRadarTower"
    ],
    "expansion": null
   },
@@ -12684,15 +12672,6 @@
    "expansions": []
   },
   {
-   "key": "interactable:RadioScanner",
-   "name": "Interactable: Radio Scanner",
-   "id": 3056,
-   "kind": "interactable",
-   "payload": "interactable:RadioScanner",
-   "survivor": null,
-   "expansions": []
-  },
-  {
    "key": "interactable:VoidSeed",
    "name": "Interactable: Void Seed",
    "id": 3057,
@@ -18291,15 +18270,6 @@
    "key": "use:Barrel",
    "name": "Open Barrel",
    "id": 13555,
-   "kind": "use",
-   "category": "interactables",
-   "expansions": [],
-   "tags": []
-  },
-  {
-   "key": "use:RadioScanner",
-   "name": "Use Radio Scanner",
-   "id": 13556,
    "kind": "use",
    "category": "interactables",
    "expansions": [],
@@ -31248,6 +31218,10 @@
       0,
       [],
       []
+     ],
+     [
+      "loc",
+      "use:HalcyonShrine"
      ]
     ]
    },
@@ -32059,6 +32033,10 @@
       5,
       [],
       []
+     ],
+     [
+      "env",
+      "sanctum"
      ],
      [
       "place",
@@ -46860,226 +46838,6 @@
      ]
     ]
    },
-   "use:RadioScanner": {
-    "requires": [
-     "item",
-     "Interactable: Radio Scanner"
-    ],
-    "spawns": [
-     [
-      "place",
-      "ancientloft",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "blackbeach",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "conduitcanyon",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "dampcavesimple",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "foggyswamp",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "frozenwall",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "fungal",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "goldshores",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "golemplains",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "goolake",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "habitat",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "helminthroost",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "ironalluvium",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "lakes",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "lakes",
-      0,
-      [
-       "DLC2"
-      ],
-      []
-     ],
-     [
-      "place",
-      "lemuriantemple",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "meridian",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "mire",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "moon2",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "nest",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "repurposedcrater",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "rootjungle",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "sanctum",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "shipgraveyard",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "skymeadow",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "snowyforest",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "solutionalhaunt",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "sulfurpools",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "village",
-      0,
-      [],
-      []
-     ],
-     [
-      "place",
-      "wispgraveyard",
-      0,
-      [],
-      []
-     ]
-    ]
-   },
    "use:RitualGong": {
     "requires": [
      "item",
@@ -49067,10 +48825,215 @@
    },
    "use:ScavengerSack": {
     "requires": [
-     "loc",
-     "kill:Scav"
+     "true"
     ],
-    "spawns": null
+    "spawns": [
+     [
+      "place",
+      "ancientloft",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "blackbeach",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "conduitcanyon",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "dampcavesimple",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "foggyswamp",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "frozenwall",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "fungal",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "golemplains",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "goolake",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "habitat",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "habitat",
+      5,
+      [],
+      [
+       [
+        "DLC1"
+       ],
+       [
+        "DLC4"
+       ]
+      ]
+     ],
+     [
+      "place",
+      "helminthroost",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "ironalluvium",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "lakes",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "lakes",
+      5,
+      [
+       "DLC2"
+      ],
+      []
+     ],
+     [
+      "place",
+      "lemuriantemple",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "meridian",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "mire",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "nest",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "repurposedcrater",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "rootjungle",
+      0,
+      [],
+      []
+     ],
+     [
+      "place",
+      "sanctum",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "shipgraveyard",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "skymeadow",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "snowyforest",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "sulfurpools",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "village",
+      5,
+      [],
+      []
+     ],
+     [
+      "place",
+      "wispgraveyard",
+      5,
+      [],
+      []
+     ]
+    ]
    },
    "use:TwistedScavengerSack": {
     "requires": [

@@ -48,7 +48,7 @@ Names are the game's. Variants share an item (Sandy/Snowy shrines, the trial ver
 | Shrines | Shrine of Blood, Shrine of Combat, Shrine of the Mountain, Shrine of Chance, Shrine of the Woods, Cleansing Pool, Shrine of Order, Shrine of Compulsion, Shrine of Descent, Hallowed Shrine, Altar of Gold, Shrine of Shaping, Halcyon Shrine |
 | Drones | Gunner Drone, Healing Drone, Gunner Turret, Transport Drone, Junk Drone, Missile Drone, Incinerator Drone, Equipment Drone, Emergency Drone, Cleanup Drone, Jailer Drone, Barrier Drone, TC-280 Prototype, Bombardment Drone, Freeze Drone, Triple Drone Shop (see question 2) |
 | Printers | 3D Printer, 3D Printer (Uncommon), Mili-Tech Printer, Overgrown 3D Printer, Scrapper, Drone Scrapper, Drone Combiner Station |
-| Misc | Barrel, Radio Scanner, Void Seed (special), Stalk |
+| Misc | Barrel, Void Seed (special), Stalk (the Radio Scanner was removed on 2026-12-24, user) |
 | Environment-specific | Newt Altar, Access Node, Ritual Gong, Fan, Timed Security Chest, Cauldron, Wandering CHEF |
 | Hallowed Concepts | Ancient Sepulcher |
 
@@ -67,7 +67,7 @@ special ones below (user). They are in the seed with Interactable Shuffle on, li
 | Open Rusty Lockbox | Rusted Key, and a second stage for the box to appear on |
 | Open Encrusted Lockbox | Rusted Key (its item also unlocks the Encrusted Cache), a Void Cradle or Void Seed to find one in, a second stage |
 | Use Crashed Multishop Terminal | Shipping Request Form, a second stage |
-| Open Scavenger's Sack | Scavenger |
+| Open Scavenger's Sack | Scavenger (not the one behind Lurid Basilica's Ritual Sconces, which drops none) |
 | Open Twisted Scavenger's Sack | Twisted Scavenger |
 | Pet the Glass Frog | Mithrix |
 | Open Lunar Bud, Use Lunar Shop Refresher | Bazaar Between Time |

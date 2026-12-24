@@ -210,14 +210,16 @@ class Parser:
 # "(after looping)": a full loop's worth of stages cleared; only a looped run gets there.
 LOOP_STAGES = 5
 
-PLACE = re.compile(r"^(?P<name>.+?)(?: \((?P<conditions>(?:after|with|without)[^)]*)\))?$")
+PLACE = re.compile(r"^(?P<name>.+?)(?: \((?P<conditions>(?:after|with|without|fixed)[^)]*)\))?$")
 
 
 def parse_place(entry, vocabulary, context):
-    """A spawn line: an environment with conditions, or any expression."""
+    """A spawn line: an environment with conditions (or "fixed"), or any expression."""
     m = PLACE.match(entry)
     if m and m.group("name") in vocabulary.env_scene:
         scene = vocabulary.env_scene[m.group("name")]
+        if m.group("conditions") == "fixed":
+            return ["env", scene]  # not one of the stage's spawns, so monster shuffle leaves it alone
         min_stage, requires, unless = 0, [], []
         for part in (m.group("conditions") or "").split(","):
             part = part.strip()

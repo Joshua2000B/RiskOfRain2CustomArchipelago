@@ -1,10 +1,22 @@
 # Design: the proposals you picked
 
-Status: **waiting for your go-ahead**, written 2026-12-24. Nothing here is in the mod yet. It follows your
-answers to the [proposals](proposals.md).
+Status: **approved on 2026-12-24, being built** (progress in the [build order](#build-order)). It follows your
+answers to the [proposals](proposals.md), and has your [notes on this design](#your-notes-on-the-design) worked in.
 
-I checked everything against the decompiled game code (1.5.1) and the game's own files. Nothing was tested
-in game. Assumptions I made for you are marked **Assumed**; tell me if one is wrong.
+I checked everything against the decompiled game code (1.5.1) and the game's own files. Assumptions I made for
+you are marked **Assumed**; tell me if one is wrong.
+
+## Your notes on the design
+
+| Note | Now |
+|---|---|
+| Winnowings: unlocked together, one visit check each | [Step 2](#winnowing-visits) |
+| Every code has its own logic; Abandoned Aqueduct's is the same as Death Do Us Part | [Step 4](#logic). The rest is simple for now, until your test with a character that has nothing |
+| Codes only show in the tracker once you have really seen them | [Step 4](#two-extras) |
+| Boss shuffle: the mod doesn't raise the price | [Step 5](#bosses-that-cost-too-much). You were right about the game: it asks for difficulty, not for the stage |
+| Winnowing stands cost 2 Hexes, 6 in all | [Step 6](#step-6-newt-shop) |
+| REX and Captain stay in Death Do Us Part | [Step 1](#kjaro-and-runald) |
+| Scorched Acres stays out of the codes | [Step 4](#the-tablets) |
 
 ## Your "only if" points
 
@@ -23,6 +35,7 @@ Counts are base game / all DLCs, with Split Variants off.
 |---|---:|---|
 | Endings | 3 / 7 | None: one per ending in Accepted Endings |
 | Stage Complete: Void Fields, Void Locus, Winnowings | 1 / 5 | The existing Stage Complete Checks |
+| Winnowing visits, three instead of one | 0 / 2 | The existing Visit Checks, off by default |
 | Newt Altar per environment | 11 / 24 | New, off by default |
 | Artifact codes | 13 / 15 | New, off by default |
 | Newt Shop | 3 / 9 | New, off by default |
@@ -36,8 +49,8 @@ the three new check options on as well, they go to 77 and 160.
 
 Each step is its own commit, with its own tests.
 
-1. **Corrections:** Stone Golem, Scavenger, Radio Scanner, Wandering CHEF.
-2. **Small checks:** endings, the new Stage Completes, Newt Altars.
+1. **Corrections:** Stone Golem, Scavenger, Radio Scanner, Wandering CHEF. *Done.*
+2. **Small checks:** endings, the new Stage Completes, Winnowing visits, Newt Altars.
 3. **Traps:** Umbra, Evolution, Lemurian.
 4. **Artifact codes.**
 5. **Boss and monster shuffle.**
@@ -50,21 +63,21 @@ Each step is its own commit, with its own tests.
 ### Stone Golem and Halcyonite
 
 - **Halcyonite** already counts the Halcyon Shrine.
-- **Stone Golem** doesn't. The shrine's waves are Stone Golems only, until the Halcyonite at the end. I'd
-  add "Use Halcyon Shrine" to its list. That covers the stages that have one and the shrine's own item.
+- **Stone Golem** didn't. The shrine's waves are Stone Golems only, until the Halcyonite at the end, so "Use Halcyon
+  Shrine" is now in its list. That covers the stages that have one and the shrine's own item.
 
 ### Scavenger on Lurid Basilica
 
 You're right, and there is a bug as well: the Scavenger behind the six Ritual Sconces is a separate version of
-the monster, and **the mod ignores it today**. Beating it gives you nothing.
+the monster, and **the mod ignored it**. Beating it gave you nothing.
 
-- It will count for "Defeat Scavenger", and Lurid Basilica will be in logic before looping.
-- This Scavenger **drops no sack**. "Open Scavenger's Sack" currently follows "Defeat Scavenger", so it needs
-  its own list that leaves this one out.
+- It counts for "Defeat Scavenger", and Lurid Basilica is in logic before looping.
+- This Scavenger **drops no sack**. "Open Scavenger's Sack" followed "Defeat Scavenger", so it now has its own
+  list that leaves this one out.
 
 ### Radio Scanner
 
-The check and the item go away. Radio Scanners then work as in the normal game, never locked. Their IDs stay
+The check and the item are gone. Radio Scanners work as in the normal game, never locked. Their IDs stay
 reserved, so no other check ever reuses them.
 
 ### Wandering CHEF
@@ -80,7 +93,7 @@ I got this wrong in the proposals: it **already is a check**. Beating both gives
 - REX with Proliferation;
 - Captain with Beacon: Resupply.
 
-There is nothing to add. See [question 1](#questions) about the last two.
+There is nothing to add. REX and Captain stay in, as you confirmed.
 
 ## Step 2: Small checks
 
@@ -97,8 +110,13 @@ for each ending already exists, and the mod already records which one a win had.
 | Stage Complete: Void Locus | All 4 Deep Void Signals are done | SotV |
 | Stage Complete: Winnowing of Mortality, Predation, Survival | You finish a trial there | HC |
 
-**Assumed:** you wrote "each Winnowing", so these are always three checks. Visit Checks only split the
-Winnowings when Split Variants is on.
+The Winnowings are always three checks here, whatever Split Variants says.
+
+### Winnowing visits
+
+The same for Visit Checks: "Visit Winnowing of Mortality", "… of Predation" and "… of Survival" are three checks
+even without Split Variants, and "Visit Winnowings" is gone. One item still unlocks all three. The game picks one
+at random each time, but trials are short and can follow each other.
 
 ### Newt Altars
 
@@ -153,13 +171,19 @@ a new code can never match an old one.
 
 ### Logic
 
-The tablet's environment, plus Sky Meadow **or** Helminth Hatchery (both have a generator).
+The tablet's environment, plus Sky Meadow **or** Helminth Hatchery (both have a generator). On top of that:
 
-### Two extras I'd add
+- **Abandoned Aqueduct** needs what Death Do Us Part needs, because its tablet is behind the same gate;
+- **Siren's Call and Void Fields** share one code, which needs both.
+
+Every code has its own entry in `data/logic.txt`, so what you find on each stage can go in there one by one.
+
+### Two extras
 
 - **The old code comes back.** Once a tablet's check is done, it shows its original code again, so artifact
   hunting without the wiki stays possible.
-- **The TAB tracker remembers** the codes you have walked up to, so you don't need to write them down.
+- **The TAB tracker remembers** the codes you have seen, so you don't need to write them down. A code only counts as
+  seen when you stand close, look at the tablet and nothing is in the way. The broken pair shows up half by half.
 
 ## Step 5: Boss and monster shuffle
 
@@ -196,12 +220,20 @@ Wisp Disciple, Flying Beetle, Solus Probe and Alpha Construct already work this 
 
 ### Bosses that cost too much
 
-The game gives the teleporter a budget. When the chosen boss costs more, you get a **Horde of Many** instead, so
-a late-game boss on stage 1 would never appear. Two rules fix that:
+The game gives the teleporter a budget that grows with the difficulty: time, stages and Shrines of the Mountain.
+When the chosen boss costs more, you get a **Horde of Many** instead. The mod leaves that alone, so an Overloading
+Worm can't greet you at the first teleporter; keep going back and it shows up once the difficulty is high enough.
 
-- **Bosses:** once the game has picked a boss, the mod raises the budget to its price.
-- **Grandparent, Overloading Worm and the stronger normal monsters** keep the stage number they have today. A
-  Grandparent moved to Distant Roost only appears there from the fifth stage on, and the logic says so.
+I checked how the game decides:
+
+| Boss | Gated by |
+|---|---|
+| Overloading Worm | Only the price on Abyssal Depths, Helminth Hatchery, Sky Meadow, Bulwark's Ambry and Void Fields. After five stages on Conduit Canyon, Rallypoint Delta, Damp Caverns and Iron Alluvium |
+| Grandparent | Only the price, everywhere (some of its places are loop-only versions of a stage) |
+| Scavenger | After five stages everywhere, except on Sundered Grove. You were right about these |
+
+So the logic for all three stays as it is, and no stage numbers are added. In the shuffle each boss keeps the stage
+number that the game gave it.
 
 ### How I tested it
 
@@ -213,8 +245,7 @@ bosses and monsters both shuffled:
   ending. The shuffle had nothing to do with it.
 - In all 60, exactly as many monsters could be found as before.
 
-That covers the logic only. The quick version didn't have the two price rules yet, and swapping the lists in
-game is still untested.
+That covers the logic only; swapping the lists in game comes with the real version.
 
 ## Step 6: Newt Shop
 
@@ -222,7 +253,7 @@ game is still untested.
 |---|---:|---|---|
 | Bazaar Between Time | 3 | 5 Lunar Coins | |
 | Computational Exchange | 3 | One key item | AC |
-| Each Winnowing, on the final platform | 1 | 3 Hexes | HC |
+| Each Winnowing, on the final platform | 1 | 2 Hexes | HC |
 
 - **Each stand is one check** and is empty once bought: 3 in the base game, 9 with all DLCs.
 - **Each stand says what it sells**, for example "Hookshot for Player2". The mod has to ask the server for this,
@@ -243,16 +274,6 @@ position on the other side of it works everywhere.
 
 ---
 
-## Questions
-
-1. **Death Do Us Part:** should REX and Captain stay in its logic, or only Engineer? I'd keep them, since they were
-   part of the logic review.
-2. **Overloading Worm before looping:** our logic allows it on Abyssal Depths, Helminth Hatchery and Sky Meadow, but
-   it costs 4,000 and a teleporter has roughly 1,400–1,600 on stages 4 and 5 (my estimate for solo Rainstorm). You'd
-   need about two Shrines of the Mountain on one teleporter. Should it only be in logic after looping? I'd say yes.
-3. **Scorched Acres:** leave it out of the artifact codes, or should I try placing a normal tablet there? I'd leave it
-   out.
-
 ## For whoever builds it
 
 | Feature | Where |
@@ -268,6 +289,6 @@ position on the other side of it works everywhere.
 | Evolution Trap | An own item list, given in `SpawnCard.onSpawnedServerGlobal`; tables `dtMonsterTeamTier1Item`–`3Item`. Not the private `GrantMonsterTeamItem`, which shares the artifact's counter |
 | Lemurian Trap | `CompulsionQuestLemurianPolymorph` (`PushBodyHandlingConfig`, `Respawn`) |
 | Artifact codes | Prefix on `ArtifactFormulaDisplay.Start`, swapping `artifactCompoundDisplayInfos`; `PortalDialerController.PerformActionServer` returns false, so the dialer resets itself. Codes come from slot data |
-| Monster shuffle | `ClassicStageInfo.SetMonsterDCCSP` before `Start`; `DCCSBlender.GetBlendedDCCS` for the `Champions` category alone; after `CombatDirector.SetNextSpawnAsBoss`, raise `monsterCredit` to the card's cost |
+| Monster shuffle | `ClassicStageInfo.SetMonsterDCCSP` before `Start`; `DCCSBlender.GetBlendedDCCS` for the `Champions` category alone |
 | Monster shuffle, logic | Move the `place` entries of each kill block; the stage number is the entry's own `min_stage` field |
 | Newt Shop | `BlueprintStation` prefab (`ror2-junk`), `CostTypeCatalog.modHelper` for the key price, `CostTypeIndex.Hex`, `ScoutLocationsAsync`; Winnowing platform: `PostTrialIsland`, `PageDieCauldron` at (−24.7, 2.9, −11.8) |

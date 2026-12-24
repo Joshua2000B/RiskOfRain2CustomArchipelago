@@ -115,6 +115,10 @@ monster_names:
 # LunarWispBodyKarma: the Lunar Chimeras Mithrix summons with Karma (since 1.5.1).
 extra_kill_bodies:
   LunarWispBodyKarma: LunarWisp
+  # The Scavengers behind Lurid Basilica's six Ritual Sconces (they drop no sack).
+  ScavSanctum1Body: Scav
+  ScavSanctum2Body: Scav
+  ScavSanctum3Body: Scav
 
 # Event-spawned monsters (not in the stage spawn pools).
 special_monsters:
@@ -178,8 +182,7 @@ final_bosses: [Mithrix, TwistedScavenger, Voidling, FalseSon, SolusHeart, EchoOf
 ignored_bodies: [BrotherBody, BrotherThroneBody, BrotherPhantomBody, BrotherBodyLogbook, ITBrotherBody,
   MiniVoidRaidCrabBodyBase, MiniVoidRaidCrabBodyPhase1, MiniVoidRaidCrabBodyPhase2,
   FalseSonBossBody, FalseSonBossBodyLunarShard, SolusHeartBody_Logbook, SolusHeartBody_Offering,
-  SolusWingLogbookBody, VoidMegaCrabAllyBody, PlayerSpiritForm, ScavSanctum1Body, ScavSanctum2Body,
-  ScavSanctum3Body, TotemMergedBody, ReaperBody, ReaperBossMalachiteBody, ProvBody, ProvDesperationBody,
+  SolusWingLogbookBody, VoidMegaCrabAllyBody, PlayerSpiritForm, TotemMergedBody, ReaperBody, ReaperBossMalachiteBody, ProvBody, ProvDesperationBody,
   ProvStationaryBody]
 
 # ---------------------------------------------------------------------------------------------
@@ -302,7 +305,6 @@ interactables:
   DroneCombiner: {name: Drone Combiner Station, verb: Use, tokens: [DRONE_COMBINER_NAME], spawn_cards: [iscDroneCombinerStation]}
   # Misc
   Barrel: {name: Barrel, verb: Open, tokens: [BARREL1_NAME], spawn_cards: [iscBarrel1]}
-  RadioScanner: {name: Radio Scanner, verb: Use, tokens: [RADIOTOWER_NAME], spawn_cards: [iscRadarTower]}
   VoidSeed: {name: Void Seed, verb: Defeat, tokens: [VOIDCAMPCENTER_NAME], spawn_cards: [iscVoidCamp]}
   Stalk: {name: Stalk, verb: Open, tokens: [VOIDCOINBARREL_NAME], spawn_cards: [iscVoidCoinBarrel]}
   # Environment-specific (placed in scenes)

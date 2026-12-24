@@ -493,6 +493,20 @@ equipment were challenge unlocks; the rest were always available. Design and num
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.
 
+## M15: The picked proposals
+
+The user's picks from [the proposals](design/proposals.md), built in the order of
+[the design](design/proposal-design.md) (approved 2026-12-24), one commit per step.
+
+- [x] Corrections (catalog `m15-1`): Halcyon Shrines count for Stone Golems; the Scavenger behind Lurid
+      Basilica's Ritual Sconces counts as a Scavenger, before looping too, but drops no sack; no Radio
+      Scanner check or item; Use Wandering CHEF counts when something is crafted.
+- [ ] Small checks: endings, more Stage Completes, Winnowing visits, a Newt Altar per environment.
+- [ ] Traps: Umbra, Evolution, Lemurian.
+- [ ] Artifact codes on the stage tablets.
+- [ ] Boss and monster shuffle.
+- [ ] Newt Shop.
+
 ## Game update 1.5.1 (2026-12-19)
 
 The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
@@ -526,7 +540,7 @@ The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
 
 | Idea | Notes |
 |---|---|
-| New ideas from the wiki and the game code | [Proposals](design/proposals.md) (2026-12-24); the picked ones have a [design](design/proposal-design.md), waiting for the user's go-ahead. |
+| New ideas from the wiki and the game code | [Proposals](design/proposals.md) (2026-12-24); the picked ones are [M15](#m15-the-picked-proposals). |
 | Item randomization | Now [M13](#m13-item-randomization). |
 | More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |

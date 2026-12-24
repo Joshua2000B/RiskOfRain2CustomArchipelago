@@ -91,6 +91,7 @@ namespace ROR2Challenges.Interactables
             GlobalEventManager.OnInteractionsGlobal += OnInteraction;
             On.EntityStates.VoidCamp.Deactivate.OnEnter += VoidCampDeactivate_OnEnter;
             On.EntityStates.Interactables.TrialGong.GongRungState.OnEnter += GongRung_OnEnter;
+            On.RoR2.MealPrepController.BeginCookingServer += MealPrep_BeginCookingServer;
             RoR2Application.onUpdate += Update;
         }
 
@@ -359,7 +360,22 @@ namespace ROR2Challenges.Interactables
             if (!Active || !target) return;
             var local = LocalUserManager.GetFirstLocalUser()?.cachedBody;
             if (!local || !interactor || interactor.gameObject != local.gameObject) return;
-            RecordUse(KindOfTarget(target));
+            var kind = KindOfTarget(target);
+            if (kind == ChefKind) return; // opening the menu isn't enough: crafting counts (MealPrep_BeginCookingServer)
+            RecordUse(kind);
+        }
+
+        private const string ChefKind = "WanderingChef";
+
+        /// <summary>Wandering CHEF counts as used once you craft something, whatever the recipe.</summary>
+        private static void MealPrep_BeginCookingServer(On.RoR2.MealPrepController.orig_BeginCookingServer orig, MealPrepController self,
+            Interactor activator, PickupIndex[] itemsToTake, PickupIndex reward, int count)
+        {
+            var body = activator ? activator.GetComponent<CharacterBody>() : null;
+            // The game does nothing when you no longer hold the ingredients; ask before it takes them.
+            var crafted = Active && body && body == LocalUserManager.GetFirstLocalUser()?.cachedBody && self.IsAffordable(itemsToTake, body);
+            orig(self, activator, itemsToTake, reward, count);
+            if (crafted) RecordUse(ChefKind);
         }
 
         private static void VoidCampDeactivate_OnEnter(On.EntityStates.VoidCamp.Deactivate.orig_OnEnter orig, EntityStates.VoidCamp.Deactivate self)

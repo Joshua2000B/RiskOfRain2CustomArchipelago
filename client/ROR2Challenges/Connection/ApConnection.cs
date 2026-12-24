@@ -26,7 +26,7 @@ namespace ROR2Challenges.Connection
     internal static class ApConnection
     {
         internal const string GameName = "Risk of Rain 2 Challenges";
-        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-", "m9-", "m10-", "m14-" };
+        internal static readonly string[] SupportedCatalogPrefixes = { "m4-", "m5-", "m6-", "m7-", "m8-", "m9-", "m10-", "m14-", "m15-" };
 
         private static ArchipelagoSession _session;
         private static Dictionary<string, long> _locationIds = new Dictionary<string, long>();

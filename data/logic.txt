@@ -46,6 +46,7 @@
 # which replaces its requires: line there. Without one, the block is the same at every level.
 #
 # Spawn conditions: (after N stages) = at least N stages cleared; (with <DLC>) / (without <DLC>).
+# (fixed) = always there, not from the stage's spawn list, so monster shuffle leaves it alone.
 # (after looping) = only once the run has looped: 5 or more stages cleared, or a loop-only variant of
 # the environment (Iron Auroras, Viscous Falls, Disturbed Impact, Golden Dieback).
 # The stage counter only goes up along the normal path (the client holds it on an early loop-back), so
@@ -2617,6 +2618,7 @@ spawns: (any one of)
   - Sundered Grove                                      # common (~33% of minibosses)
   - Siphoned Forest                                     # common (~33% of minibosses)
   - Shattered Abodes                                    # common (~33% of minibosses)
+  - Use Halcyon Shrine                                  # its waves, until the Halcyonite (user, 2026-12-24)
 
 === Defeat Void Barnacle ===
 requires: -
@@ -2773,6 +2775,7 @@ spawns: (any one of)
   - Repurposed Crater (after looping)                   # common (~100% of special)
   - Sundered Grove                                      # common (~100% of special)
   - Lurid Basilica (after looping)                      # common (~100% of special)
+  - Lurid Basilica (fixed)                              # the one behind the six Ritual Sconces (user, 2026-12-24)
   - Siren's Call (after looping)                        # common (~100% of special)
   - Sky Meadow (after looping)                          # common (~100% of special)
   - Siphoned Forest (after looping)                     # common (~100% of special)
@@ -4477,40 +4480,6 @@ spawns: (any one of)
   - Shattered Abodes (after 1 stage)                    # very rare (~5% per visit)
   - Scorched Acres                                      # rare (~6% per visit)
 
-=== Use Radio Scanner ===
-requires: Radio Scanner
-spawns: (any one of)
-  - Aphelian Sanctuary                                  # very rare (~1% per visit)
-  - Distant Roost                                       # very rare (~1% per visit)
-  - Conduit Canyon                                      # very rare (~1% per visit)
-  - Abyssal Depths                                      # very rare (~1% per visit)
-  - Wetland Aspect                                      # very rare (~1% per visit)
-  - Rallypoint Delta                                    # very rare (~1% per visit)
-  - Damp Caverns                                        # very rare (~1% per visit)
-  - Gilded Coast                                        # very rare (~1% per visit)
-  - Titanic Plains                                      # very rare (~1% per visit)
-  - Abandoned Aqueduct                                  # very rare (~1% per visit)
-  - Treeborn Colony                                     # very rare (~1% per visit)
-  - Helminth Hatchery                                   # very rare (~1% per visit)
-  - Iron Alluvium                                       # very rare (~1% per visit)
-  - Verdant Falls                                       # very rare (~2% per visit)
-  - Verdant Falls (with Seekers of the Storm)           # very rare (~2% per visit)
-  - Reformed Altar                                      # very rare (~1% per visit)
-  - Prime Meridian                                      # very rare (~1% per visit)
-  - Tenebrous Quagmire                                  # very rare (~1% per visit)
-  - Commencement                                        # very rare (~1% per visit)
-  - Pretender's Precipice                               # very rare (~1% per visit)
-  - Repurposed Crater                                   # very rare (~1% per visit)
-  - Sundered Grove                                      # very rare (~1% per visit)
-  - Lurid Basilica                                      # very rare (~1% per visit)
-  - Siren's Call                                        # very rare (~1% per visit)
-  - Sky Meadow                                          # very rare (~1% per visit)
-  - Siphoned Forest                                     # very rare (~1% per visit)
-  - Solutional Haunt                                    # very rare (~1% per visit)
-  - Sulfur Pools                                        # very rare (~1% per visit)
-  - Shattered Abodes                                    # very rare (~1% per visit)
-  - Scorched Acres                                      # very rare (~1% per visit)
-
 === Use Ritual Gong ===
 # placed by hand, not from spawn tables
 # needs Hallowed Concepts
@@ -4803,7 +4772,7 @@ spawns: (any one of)
   - Solutional Haunt                                    # uncommon (~46% per visit)
 
 === Use Wandering CHEF ===
-# placed by hand, not from spawn tables
+# placed by hand, not from spawn tables; counts once you craft something (any recipe)
 # needs Seekers of the Storm
 requires: Wandering CHEF AND Computational Exchange
 
@@ -4823,8 +4792,38 @@ requires: Unlock: Rusted Key AND Can Get Void Items AND Stage 2
 requires: Unlock: Shipping Request Form AND Stage 2
 
 === Open Scavenger's Sack ===
-# dropped by a Scavenger
-requires: Kill: Scavenger
+# Dropped by a Scavenger, but not by the one behind Lurid Basilica's Ritual Sconces: these are the
+# places of Defeat Scavenger without that one.
+requires: -
+spawns: (any one of)
+  - Aphelian Sanctuary (after looping)                  # common (~100% of special)
+  - Distant Roost (after looping)                       # common (~100% of special)
+  - Conduit Canyon (after looping)                      # common (~100% of special)
+  - Abyssal Depths (after looping)                      # common (~100% of special)
+  - Wetland Aspect (after looping)                      # common (~100% of special)
+  - Rallypoint Delta (after looping)                    # common (~100% of special)
+  - Damp Caverns (after looping)                        # common (~100% of special)
+  - Titanic Plains (after looping)                      # common (~100% of special)
+  - Abandoned Aqueduct (after looping)                  # common (~100% of special)
+  - Treeborn Colony (after looping)                     # common (~100% of special)
+  - Treeborn Colony (after looping, without Survivors of the Void, without Hallowed Concepts)# common (~100% of special)
+  - Helminth Hatchery (after looping)                   # common (~100% of special)
+  - Iron Alluvium (after looping)                       # common (~100% of special)
+  - Verdant Falls (after looping)                       # common (~100% of special)
+  - Verdant Falls (after looping, with Seekers of the Storm)# common (~100% of special)
+  - Reformed Altar (after looping)                      # common (~100% of special)
+  - Prime Meridian (after looping)                      # common (~100% of special)
+  - Tenebrous Quagmire (after looping)                  # common (~100% of special)
+  - Pretender's Precipice (after looping)               # common (~100% of special)
+  - Repurposed Crater (after looping)                   # common (~100% of special)
+  - Sundered Grove                                      # common (~100% of special)
+  - Lurid Basilica (after looping)                      # common (~100% of special)
+  - Siren's Call (after looping)                        # common (~100% of special)
+  - Sky Meadow (after looping)                          # common (~100% of special)
+  - Siphoned Forest (after looping)                     # common (~100% of special)
+  - Sulfur Pools (after looping)                        # common (~100% of special)
+  - Shattered Abodes (after looping)                    # common (~100% of special)
+  - Scorched Acres (after looping)                      # common (~100% of special)
 
 === Open Twisted Scavenger's Sack ===
 # dropped by a Twisted Scavenger

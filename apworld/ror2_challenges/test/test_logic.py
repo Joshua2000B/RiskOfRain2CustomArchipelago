@@ -917,10 +917,15 @@ class TestSpecialInteractables(RoR2ChallengesTestBase):
         rules = self.world.logic.logic["locations"]
         for kind, places in {"HalcyonBeacon": {"goldshores"}, "AltarOfNkuhana": {"champrush"}, "AurelioniteGeode": {"meridian"},
                              "CompoundGenerator": {"skymeadow", "helminthroost"}, "GlassFrog": {"Mithrix"},
-                             "ScavengerSack": {"Scav"}, "TwistedScavengerSack": {"TwistedScavenger"}}.items():
+                             "TwistedScavengerSack": {"TwistedScavenger"}}.items():
             node = rules[f"use:{kind}"]["requires"]
             leaves = node[1:] if node[0] == "or" else [node]
             self.assertEqual({leaf[1].removeprefix("kill:") for leaf in leaves}, places)
+
+    def test_sack_from_every_scavenger_but_the_sconce_one(self) -> None:
+        rules = self.world.logic.logic["locations"]
+        spawns = [spawn for spawn in rules["kill:Scav"]["spawns"] if spawn[0] == "place"]
+        self.assertEqual(rules["use:ScavengerSack"]["spawns"], spawns)
 
 
 class TestSpecialInteractablesBaseGame(RoR2ChallengesTestBase):
@@ -1017,6 +1022,30 @@ class TestTripleDroneShop(RoR2ChallengesTestBase):
         self.assertFalse(self.can_reach_location("Fleet Commander"))
         self.collect_by_name(["Interactable: Triple Drone Shop"])
         self.assertTrue(self.can_reach_location("Fleet Commander"))
+
+
+class TestDesignCorrections(RoR2ChallengesTestBase):
+    """The user's logic notes of 2026-12-24 (docs/design/proposal-design.md, step 1)."""
+    options = {**ALL_DLC, "interactable_shuffle": True}
+
+    def test_scavenger_behind_the_ritual_sconces(self) -> None:
+        route = ["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Rallypoint Delta"]
+        self.collect_by_name(route + ["Environment: Lurid Basilica"])
+        self.assertFalse(self.multiworld.state.has("Can Loop", self.player))
+        self.assertTrue(self.can_reach_location("Defeat Scavenger"))
+        self.assertFalse(self.can_reach_location("Open Scavenger's Sack"))  # he drops none
+        bodies = self.world.fill_slot_data()["kill_bodies"]
+        self.assertEqual({bodies[f"ScavSanctum{n}Body"] for n in (1, 2, 3)}, {"kill:Scav"})
+
+    def test_stone_golem_from_the_halcyon_shrine(self) -> None:
+        # Scorched Acres has no Stone Golems of its own, but Halcyon Shrines.
+        spawns = CATALOG["logic"]["locations"]["kill:GolemBody"]["spawns"]
+        self.assertIn(["loc", "use:HalcyonShrine"], spawns)
+        self.assertNotIn("wispgraveyard", [spawn[1] for spawn in spawns])
+
+    def test_no_radio_scanner(self) -> None:
+        self.assertNotIn("Interactable: Radio Scanner", self.world.item_name_to_id)
+        self.assertNotIn("Use Radio Scanner", self.world.location_name_to_id)
 
 
 class TestStageCounter(RoR2ChallengesTestBase):
