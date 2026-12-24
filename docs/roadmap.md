@@ -526,7 +526,7 @@ The game's 1.5.1 update (2026-11-30, build 1.5.1.1) was checked against the mod:
 
 | Idea | Notes |
 |---|---|
-| New ideas from the wiki and the game code | [Proposals](design/proposals.md) (2026-12-24), waiting for the user's picks. |
+| New ideas from the wiki and the game code | [Proposals](design/proposals.md) (2026-12-24); the picked ones have a [design](design/proposal-design.md), waiting for the user's go-ahead. |
 | Item randomization | Now [M13](#m13-item-randomization). |
 | More checks | Eclipse-level checks, Simulacrum checks. |
 | Modded survivors | The data pipeline would pick up their achievements. |

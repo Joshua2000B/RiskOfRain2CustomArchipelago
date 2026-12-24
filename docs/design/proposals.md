@@ -1,6 +1,7 @@
 # Proposals: what else could be randomized
 
-Status: **ideas only**, written 2026-12-24. Nothing here is in the mod, and nothing was tested in
+Status: **reviewed**, written 2026-12-24. The ideas the user picked are worked out in
+[the design](proposal-design.md); the others are on hold. Nothing here is in the mod, and nothing was tested in
 game. Every idea comes from the [wiki](https://riskofrain2.wiki.gg/) or the game's own code (1.5.1),
 and I checked in the decompiled code that the mod could detect or change what it needs.
 
@@ -50,12 +51,12 @@ offer them per tier and off by default.
 
 ### Feats
 
-One option for a set of one-off accomplishments. None of them is a check today.
+One option for a set of one-off accomplishments.
 
 | Feat | Needs | Notes |
 |---|---|---|
 | Clear all nine cells of the Void Fields | | |
-| Defeat Kjaro and Runald | | The pressure plate room in Abandoned Aqueduct |
+| Defeat Kjaro and Runald | | **Correction:** already a check, "Death Do Us Part" |
 | Get kicked out of the Bazaar | | Annoy Newt until he throws you out |
 | Buy or find Beads of Fealty | | |
 | Loop | | |
