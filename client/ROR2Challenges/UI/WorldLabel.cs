@@ -54,6 +54,17 @@ namespace ROR2Challenges.UI
             return label;
         }
 
+        /// <summary>
+        /// Puts a label somewhere for good. The hologram's outer object is off to the side and grows when it
+        /// appears, which would push the text away from where it was put, so that object goes there too.
+        /// </summary>
+        internal static void Place(TextMeshPro label, Transform owner, Vector3 position)
+        {
+            var holder = label.transform.parent;
+            if (holder && holder != owner) holder.position = position;
+            label.transform.position = position;
+        }
+
         /// <summary>The camera labels turn to, or null.</summary>
         internal static Transform Camera()
         {

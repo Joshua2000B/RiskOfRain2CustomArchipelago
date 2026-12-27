@@ -1,5 +1,5 @@
 {
- "version": "m15-6",
+ "version": "m15-7",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -41681,6 +41681,59 @@
      [
       "or",
       [
+       "item",
+       "Unlock: Hopoo Feather"
+      ],
+      [
+       "survivor",
+       "Merc"
+      ],
+      [
+       "or",
+       [
+        "and",
+        [
+         "or",
+         [
+          "item",
+          "Unlock: Eccentric Vase"
+         ],
+         [
+          "item",
+          "Unlock: Milky Chrysalis"
+         ]
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:EquipmentBarrel"
+          ],
+          [
+           "loc",
+           "use:MultishopEquipment"
+          ]
+         ]
+        ]
+       ],
+       [
+        "and",
+        [
+         "survivor",
+         "Mage"
+        ],
+        [
+         "item",
+         "Skill: Artificer - Ion Surge"
+        ]
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
        "env",
        "skymeadow"
       ],
@@ -41719,6 +41772,48 @@
      [
       "env",
       "artifactworld"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "or",
+        [
+         "item",
+         "Unlock: Eccentric Vase"
+        ],
+        [
+         "item",
+         "Unlock: Milky Chrysalis"
+        ]
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "survivor",
+        "Mage"
+       ],
+       [
+        "item",
+        "Skill: Artificer - Ion Surge"
+       ]
+      ]
      ],
      [
       "or",
@@ -41807,6 +41902,59 @@
      [
       "or",
       [
+       "item",
+       "Unlock: Hopoo Feather"
+      ],
+      [
+       "survivor",
+       "Merc"
+      ],
+      [
+       "or",
+       [
+        "and",
+        [
+         "or",
+         [
+          "item",
+          "Unlock: Eccentric Vase"
+         ],
+         [
+          "item",
+          "Unlock: Milky Chrysalis"
+         ]
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:EquipmentBarrel"
+          ],
+          [
+           "loc",
+           "use:MultishopEquipment"
+          ]
+         ]
+        ]
+       ],
+       [
+        "and",
+        [
+         "survivor",
+         "Mage"
+        ],
+        [
+         "item",
+         "Skill: Artificer - Ion Surge"
+        ]
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
        "env",
        "skymeadow"
       ],
@@ -41824,6 +41972,48 @@
      [
       "env",
       "frozenwall"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "or",
+        [
+         "item",
+         "Unlock: Eccentric Vase"
+        ],
+        [
+         "item",
+         "Unlock: Milky Chrysalis"
+        ]
+       ],
+       [
+        "run",
+        [
+         "or",
+         [
+          "loc",
+          "use:EquipmentBarrel"
+         ],
+         [
+          "loc",
+          "use:MultishopEquipment"
+         ]
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "survivor",
+        "Mage"
+       ],
+       [
+        "item",
+        "Skill: Artificer - Ion Surge"
+       ]
+      ]
      ],
      [
       "or",

@@ -242,9 +242,13 @@ portal and gives the tablet its original code back.
 - A code is nine of `C`, `T`, `D`, `S` (Circle, Triangle, Diamond, Square), row by row, never one of the game's 19
   (`artifact_original_codes`, read from the game files), and different for each check. Slot data `artifact_codes`
   (location → code, scenes, `halves`) and `code_generators`.
-- Logic: one block per code in `data/logic.txt`, with `Compound Generator` = Sky Meadow or Helminth Hatchery.
+- Logic: one block per code in `data/logic.txt`, with `Compound Generator` = Sky Meadow or Helminth Hatchery. The user
+  went to every tablet as Commando with nothing (2026-12-27): Rallypoint Delta and Bulwark's Ambry need the group
+  `Can Fly` (Eccentric Vase, Milky Chrysalis or Ion Surge), Iron Alluvium and Abyssal Depths `Extra Height` (also a Hopoo
+  Feather or Mercenary's second jump), Abandoned Aqueduct what Death Do Us Part needs.
 - The client remembers the codes you've seen and lists them in the TAB tracker. A tablet counts as seen when all of
-  its symbols are on screen, big enough to read and with nothing in the way; broken tablets count per piece.
+  its symbols are on screen, big enough to read and with nothing in the way; broken tablets count per piece. The
+  glass-like wall in the Bazaar isn't in the way, and Titanic Plains' huge, far tablet counts from along the cliff.
 
 **Newt Shop** (`newt_shop`; user, 2026-12-24): stands that sell a check each, one time ever.
 
@@ -255,9 +259,8 @@ portal and gives the tablet its original code back.
 | the final platform of each Winnowing (HC) | 1 | 2 Hexes | the Winnowings and `Can Get Hexes` |
 
 - Stands, prices and key items are `newt_shop` and `key_items` in `data/logic_overrides.yaml`; slot data has them under
-  the same names. The positions (the Bazaar's lunar shop, Wandering CHEF's platform, beside the hand in the middle of the
-  last Winnowing platform) are in the client (`Interactables/NewtShop.cs`). They are first guesses: `ap_dev_shop mark`
-  (`Interactables/ShopSpots.cs`) lets the user mark better ones in game.
+  the same names. The positions are in the client (`Interactables/NewtShop.cs`); the user marked them in game
+  (2026-12-27) with `ap_dev_shop mark` (`Interactables/ShopSpots.cs`).
 - The stand is the game's own unfinished one (`BlueprintStation`). The client asks the server what the stands sell
   (`ScoutLocationsAsync`, without making hints) and shows it above each one, with the item's icon if it's yours.
 - The key price is a cost type of the mod's own; it takes the first of the six you have, in the order above.

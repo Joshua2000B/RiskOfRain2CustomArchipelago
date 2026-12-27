@@ -1243,7 +1243,7 @@ class TestArtifactCodes(RoR2ChallengesTestBase):
         self.collect_by_name(GENERATOR_ROUTE[:3])
         self.assertFalse(self.can_reach_location("Artifact Code: Titanic Plains"))
         self.collect_by_name(GENERATOR_ROUTE[3:])
-        for name in ("Titanic Plains", "Wetland Aspect", "Rallypoint Delta", "Abyssal Depths", "Sky Meadow", "Bazaar Between Time"):
+        for name in ("Titanic Plains", "Wetland Aspect", "Sky Meadow", "Bazaar Between Time"):
             if name == "Bazaar Between Time":
                 self.collect_by_name(["Environment: Bazaar Between Time"])
             with self.subTest(name):
@@ -1262,6 +1262,25 @@ class TestArtifactCodes(RoR2ChallengesTestBase):
         self.assertEqual(self.can_reach_location("Artifact Code: Abandoned Aqueduct"), self.can_reach_location("Death Do Us Part"))
         self.collect_by_name(["Survivor: Engineer", "Survivor: Captain", "Survivor: REX"])
         self.assertTrue(self.can_reach_location("Artifact Code: Abandoned Aqueduct"))
+
+
+class TestArtifactCodesWithItems(RoR2ChallengesTestBase):
+    """Without item randomization the feather and the flight equipment can always be found."""
+    options = {**TestArtifactCodes.options, "item_randomization": True}
+
+    def test_some_tablets_need_height_or_flight(self) -> None:
+        # User, 2026-12-27: one Hopoo Feather is enough on Abyssal Depths, not on Rallypoint Delta's island.
+        for item in self.multiworld.precollected_items[self.player]:
+            self.multiworld.state.remove(item)  # they are random, and may have one of these
+        self.collect_by_name(GENERATOR_ROUTE)
+        for name in ("Rallypoint Delta", "Abyssal Depths", "Bulwark's Ambry"):
+            self.assertFalse(self.can_reach_location(f"Artifact Code: {name}"), name)
+        self.collect_by_name(["Survivor: Mercenary"])  # two jumps
+        self.assertTrue(self.can_reach_location("Artifact Code: Abyssal Depths"))
+        self.assertFalse(self.can_reach_location("Artifact Code: Rallypoint Delta"))
+        self.collect_by_name(["Survivor: Artificer", "Skill: Artificer - Ion Surge", "Environment: Bulwark's Ambry"])
+        for name in ("Rallypoint Delta", "Abyssal Depths", "Bulwark's Ambry"):
+            self.assertTrue(self.can_reach_location(f"Artifact Code: {name}"), name)
 
 
 class TestArtifactCodesBaseGame(RoR2ChallengesTestBase):

@@ -40,7 +40,11 @@ namespace ROR2Challenges.Challenges
         private const float LookEvery = 0.25f;
 
         /// <summary>Tablet height on screen, as a share of the screen's, from which its symbols are readable.</summary>
-        private const float ReadableHeight = 0.08f;
+        private const float ReadableHeight = 0.06f;
+
+        /// <summary>The same for a huge tablet: Titanic Plains' is 24 metres high, 500 from the closest cliff (0.041 there).</summary>
+        private const float HugeReadableHeight = 0.038f;
+        private const float HugeSpacing = 4f; // between its symbols; the others have 0.8
 
         /// <summary>The generator's sequence byte i is the button at this place (1 to 9, row by row); both generators.</summary>
         private static readonly int[] DialOrder = { 3, 6, 9, 2, 8, 5, 1, 4, 7 };
@@ -156,12 +160,27 @@ namespace ROR2Challenges.Challenges
                 high = Mathf.Max(high, view.y);
                 near = Mathf.Min(near, view.z);
                 // The symbol lies on the tablet's own surface, so stopping just before it is fine.
-                if (Physics.Linecast(eye, symbol, out var hit, LayerIndex.world.mask, QueryTriggerInteraction.Ignore)
-                    && Vector3.Distance(hit.point, symbol) > spacing * 0.6f) return false;
+                if (IsHidden(eye, symbol, spacing * 0.6f)) return false;
             }
             // A whole tablet is about three spacings high.
             var height = spacing * 3f / (2f * near * Mathf.Tan(camera.fieldOfView * 0.5f * Mathf.Deg2Rad));
-            return height >= ReadableHeight;
+            return height >= (spacing > HugeSpacing ? HugeReadableHeight : ReadableHeight);
+        }
+
+        /// <summary>Whether something you can't see through is between the eye and a point, not counting what is close to the point.</summary>
+        private static bool IsHidden(Vector3 eye, Vector3 point, float close)
+        {
+            var way = point - eye;
+            return Physics.RaycastAll(eye, way, way.magnitude, LayerIndex.world.mask, QueryTriggerInteraction.Ignore)
+                .Any(hit => Vector3.Distance(hit.point, point) > close && !IsSeeThrough(hit.collider));
+        }
+
+        /// <summary>Water, which the glass-like wall around the Bazaar's tablet is made of too.</summary>
+        private static bool IsSeeThrough(Collider collider)
+        {
+            var renderer = collider.GetComponent<Renderer>();
+            var material = renderer ? renderer.sharedMaterial : null;
+            return material && material.shader.name.StartsWith("CalmWater");
         }
 
         // ------------------------------------------------------------------ the generator

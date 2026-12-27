@@ -77,27 +77,27 @@ namespace ROR2Challenges.Interactables
     /// </summary>
     internal static class NewtShop
     {
-        /// <summary>Where the stands are, by scene. Heights are rough: stands go down to the floor.</summary>
+        /// <summary>
+        /// Where the stands are, by scene; the user marked the spots in game (ap_dev_shop mark). Stands go down to
+        /// the floor.
+        /// </summary>
         private static readonly Dictionary<string, ShopPlace[]> Places = new Dictionary<string, ShopPlace[]>
         {
-            // On the left as you come in, before the lunar shop.
-            ["bazaar"] = new[] { new ShopPlace(-80f, -26.2f, -20f, 180f), new ShopPlace(-80f, -26.2f, -24.2f, 180f), new ShopPlace(-80f, -26.2f, -28.4f, 180f) },
-            // Wandering CHEF's platform, along its edge.
-            ["computationalexchange"] = new[] { new ShopPlace(33.3f, 30f, -198.9f, 0f), new ShopPlace(33.3f, 30f, -202f, 0f), new ShopPlace(33.3f, 30f, -205.1f, 0f) },
-            // Beside the hand in the middle, facing it.
+            ["bazaar"] = new[] { new ShopPlace(-102.17f, -22.35f, -58.68f, -78f), new ShopPlace(-99.69f, -25.4f, -11.39f, 103f), new ShopPlace(-68.36f, -22.94f, -15.11f, 168f) },
+            ["computationalexchange"] = new[] { new ShopPlace(33.61f, 29.92f, -210.83f, 2f), new ShopPlace(25.01f, 26.87f, -178.12f, -64f), new ShopPlace(42.89f, 25.55f, -133.74f, 135f) },
             ["soul1"] = new[] { FinalPlace },
             ["sad1"] = new[] { FinalPlace },
             ["surv2"] = new[] { FinalPlace },
         };
 
-        private static ShopPlace FinalPlace => new ShopPlace(2f, -1.8f, -14f, -90f);
+        private static ShopPlace FinalPlace => new ShopPlace(-52.47f, 1.32f, 3.87f, -71f);
 
         private const string FinalPlatform = "PostTrialIsland";
         internal const string StandAddress = "RoR2/Junk/BlueprintStation.prefab";
         private const float RefreshEvery = 0.5f;
         internal const float StandSize = 0.6f;    // of the game's stand, which is six metres high
-        internal const float LabelHeight = 4.85f; // metres above the floor: over the glass
-        private const float LabelWidth = 3.1f;   // longer names wrap; the closest stands are this far apart
+        internal const float LabelHeight = 5.1f; // metres above the floor: over the glass (4.7)
+        private const float LabelWidth = 3.1f;   // longer names wrap
         internal const float LabelSize = 0.45f;   // of a price
         private const float IconHeight = 0.9f;
         private const int InFrontQueue = 4100;   // after the shimmer of the Bazaar's ice (4000), which would hide it
@@ -288,7 +288,7 @@ namespace ROR2Challenges.Interactables
                 rect.sizeDelta = new Vector2(LabelWidth, 1f) / LabelSize;
                 rect.pivot = new Vector2(0.5f, 0f);
                 stand.Label.enableWordWrapping = true;
-                stand.Label.transform.position = position + Vector3.up * LabelHeight;
+                WorldLabel.Place(stand.Label, go.transform, position + Vector3.up * LabelHeight);
                 stand.Label.fontMaterial.renderQueue = InFrontQueue;
             }
             var icon = new GameObject("NewtShopIcon");

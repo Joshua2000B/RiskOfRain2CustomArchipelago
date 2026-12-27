@@ -130,7 +130,7 @@ namespace ROR2Challenges.Interactables
         {
             var label = WorldLabel.Create("NewtShopPreviewLabel", stand, size);
             if (!label) return;
-            label.transform.position = position;
+            WorldLabel.Place(label, stand, position);
             label.text = text;
             Labels.Add(label);
         }

@@ -509,8 +509,9 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
 - [x] Boss and monster shuffle (catalog `m15-5`): the option `monster_shuffle`; minions follow their parent in logic.
 - [x] Newt Shop (catalog `m15-6`): the option `newt_shop`, 9 stands that sell a check each; the first checks that say what
       they hold (`ScoutLocationsAsync`).
-- [ ] Newt Shop stands: some are in odd places. The user marks better spots in game with `ap_dev_shop mark` (preview
-      stands, saved to `shop_spots.json`); then copy them into `NewtShop.Places`.
+- [x] Playtest of all of M15 (user, 2026-12-27): everything works. Changes from it (catalog `m15-7`): four codes need
+      height or flight; the codes of Titanic Plains (from the cliff) and the Bazaar (through the glass) count as seen;
+      the Newt Shop's stands are where the user marked them, with their text centered above the glass.
 
 ## Game update 1.5.1 (2026-12-19)
 

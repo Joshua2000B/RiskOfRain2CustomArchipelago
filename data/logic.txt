@@ -577,6 +577,16 @@ tags: [run]
 requires: Open Equipment Barrel OR Use Multishop Terminal (Equipment)
 tags: [run]
 
+=== Define: Can Fly ===
+# Reach places far away or high up, again and again. Only what is simple to get (user, 2026-12-27): many jumps
+# with a lot of speed may work too, but don't count.
+requires: ((Unlock: Eccentric Vase OR Unlock: Milky Chrysalis) AND Can Get Normal Equipment)
+  OR (Survivor: Artificer AND Skill: Artificer - Ion Surge)
+
+=== Define: Extra Height ===
+# A bit higher than a plain jump: one Hopoo Feather is enough (user, 2026-12-27). Mercenary always has a second jump.
+requires: Unlock: Hopoo Feather OR Survivor: Mercenary OR Can Fly
+
 === Define: Can Get Void Items ===
 # Somewhere to find void items, at any point in the run: a Void Cradle, or a Void Seed's reward.
 requires: Open Void Cradle OR Defeat a Void Seed
@@ -3526,18 +3536,19 @@ requires: Wetland Aspect AND Newt Altar
 requires: A Moment, Fractured AND Compound Generator
 
 === Artifact Code: Abandoned Aqueduct ===
-# behind the gate of Death Do Us Part (user, 2026-12-24)
+# the second half is behind the gate of Death Do Us Part (user, 2026-12-24)
 requires: Abandoned Aqueduct AND ((Survivor: Engineer AND Skill: Engineer - TR12 Gauss Auto-Turret) OR (Survivor: REX AND Skill: REX - Proliferation) OR (Survivor: Captain AND Skill: Captain - Beacon: Resupply)) AND Compound Generator
 
 === Artifact Code: Abyssal Depths ===
-requires: Abyssal Depths AND Compound Generator
+# above a plain jump
+requires: Abyssal Depths AND Extra Height AND Compound Generator
 
 === Artifact Code: Bazaar Between Time ===
 requires: Bazaar Between Time AND Compound Generator
 
 === Artifact Code: Bulwark's Ambry ===
-# every layout has the tablet
-requires: Bulwark's Ambry AND Compound Generator
+# every layout has the tablet, out of reach without flight
+requires: Bulwark's Ambry AND Can Fly AND Compound Generator
 
 === Artifact Code: Distant Roost ===
 # only in the first layout
@@ -3551,11 +3562,12 @@ requires: Gilded Coast AND Compound Generator
 requires: Helminth Hatchery AND Compound Generator
 
 === Artifact Code: Iron Alluvium ===
-# needs Alloyed Collective
-requires: Iron Alluvium AND Compound Generator
+# needs Alloyed Collective; above a plain jump
+requires: Iron Alluvium AND Extra Height AND Compound Generator
 
 === Artifact Code: Rallypoint Delta ===
-requires: Rallypoint Delta AND Compound Generator
+# on an island
+requires: Rallypoint Delta AND Can Fly AND Compound Generator
 
 === Artifact Code: Siren's Call and Void Fields ===
 # a broken tablet, half in each
@@ -3565,7 +3577,7 @@ requires: Siren's Call AND Void Fields AND Compound Generator
 requires: Sky Meadow AND Compound Generator
 
 === Artifact Code: Titanic Plains ===
-# only in the second layout
+# only in the second layout; huge, far off the cliff, readable from its edge
 requires: Titanic Plains AND Compound Generator
 
 === Artifact Code: Verdant Falls ===
