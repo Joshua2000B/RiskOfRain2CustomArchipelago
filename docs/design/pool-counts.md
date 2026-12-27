@@ -1,7 +1,7 @@
 # Locations vs items
 
 How many locations and items each option adds, to see how much room the item pool has for new
-ideas. Counted 2026-12-24 with catalog `m15-6` (game 1.5.1; `m15-7` and `m15-8` only change logic). To recount after a catalog or option
+ideas. Counted 2026-12-24 with catalog `m15-6` (game 1.5.1; `m15-7` to `m15-9` only change logic). To recount after a catalog or option
 change:
 
 ```

@@ -378,11 +378,11 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
   is written in the blocks that need it: teleporter bosses, Stage Complete, teleporter challenges. It is implied for
   every environment off tier 1. A block with `Survivor: X` needs X's own secondary, unless it can be done on a tier-1
   environment without completing it: `Logic.location_rule` tries the block in a first-stage form (`first=True`) and
-  otherwise asks for the survivor's secondary. One secondary of a starting survivor goes to a check on your own first
-  stage (`local_early_items`).
+  otherwise asks for the survivor's secondary. One secondary of a starting survivor is placed early (`early_items`):
+  on a check that can be reached from the start, in anyone's world (user, 2026-12-27).
 - **Slow challenges** (user, 2026-12-27): `Strong Build` (Stage 4 and `Complete a Stage`) for Macho, Keyed Up, Clean
   Shot, Multikill!, Fleet Commander and the like; `Long Game` (a loop) for lifetime totals, Bookworm and Railgunner:
-  Annihilator. Both are free at the hard level. Mechanic also needs 3 kinds of drones or turrets to repair.
+  Annihilator. Funded! only needs stage 2, since its gold adds up over all runs. All are free at the hard level. Mechanic also needs 3 kinds of drones or turrets to repair.
 - **Logic difficulty:** the build compiles `data/logic.txt` once per level; `catalog["logic"]` is
   the normal level and `catalog["logic_difficulty"][level]` holds only the entries that differ.
 - **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are

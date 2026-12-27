@@ -941,8 +941,9 @@ class TestSecondaryPlacedEarly(RoR2ChallengesTestBase):
     options = {**ALL_DLC, "default_skill_lock": True, "starting_survivors": "random_single", "item_randomization": True}
 
     def test_one_of_the_starters(self) -> None:
-        early = self.multiworld.local_early_items[self.player]
+        early = self.multiworld.early_items[self.player]
         self.assertEqual(len(early), 1)
+        self.assertFalse(self.multiworld.local_early_items[self.player])  # it can be in anyone's world
         starter = next(name for name, survivor in self.world.survivors.items()
                        if f"Survivor: {survivor['display']}" == self.world.starting_survivor)
         self.assertIn(next(iter(early)), self.world.logic.secondaries[starter])
@@ -955,7 +956,7 @@ class TestNoSecondaryRuleOnHard(RoR2ChallengesTestBase):
         self.collect_by_name(LOOP_ROUTE)
         for name in ("Advancement", "Defeat Beetle Queen", "Commando: Godspeed", "The Long Road", "Slaughter"):
             self.assertTrue(self.can_reach_location(name), name)
-        self.assertFalse(self.multiworld.local_early_items[self.player])
+        self.assertFalse(self.multiworld.early_items[self.player])
 
 
 class TestNoSecondaryRuleWithoutTheLock(RoR2ChallengesTestBase):
@@ -965,7 +966,7 @@ class TestNoSecondaryRuleWithoutTheLock(RoR2ChallengesTestBase):
         self.collect_by_name(LOOP_ROUTE)
         self.assertTrue(self.can_reach_location("Advancement"))
         self.assertTrue(self.can_reach_location("Commando: Godspeed"))
-        self.assertFalse(self.multiworld.local_early_items[self.player])
+        self.assertFalse(self.multiworld.early_items[self.player])
 
 
 class TestSlowChallengesComeLater(RoR2ChallengesTestBase):
@@ -974,8 +975,10 @@ class TestSlowChallengesComeLater(RoR2ChallengesTestBase):
 
     def test_strong_build_and_long_game(self) -> None:
         strong = ("Macho", "Keyed Up", "Multikill!")
-        totals = ("Slaughter", "Cut Down", "Funded!", "Engineering Perfection", "Bookworm")
+        totals = ("Slaughter", "Cut Down", "Engineering Perfection", "Bookworm")
+        self.assertFalse(self.can_reach_location("Funded!"))
         self.collect_by_name(LOOP_ROUTE[:3])
+        self.assertTrue(self.can_reach_location("Funded!"))  # stage 2 is enough (user, 2026-12-27)
         for name in strong + totals:
             self.assertFalse(self.can_reach_location(name), name)
         self.collect_by_name(LOOP_ROUTE[3:4])

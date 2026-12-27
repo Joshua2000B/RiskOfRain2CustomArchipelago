@@ -99,6 +99,7 @@ namespace ROR2Challenges.Unlocks
                 _granting = false;
             }
 
+            SkillGate.OnUnlockableGranted(def);
             RefreshAfterUnlock();
             if (announce) Notify.Chat($"Unlocked: <color=#7cf0ff>{Language.GetString(def.nameToken)}</color> ({def.cachedName})");
             return true;

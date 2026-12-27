@@ -526,7 +526,7 @@ class RoR2ChallengesWorld(World):
     def place_secondary_early(self, pool: list[str], precollect: list[str]) -> None:
         """
         When logic expects a secondary skill before a stage is completed (default skill lock), one for a survivor
-        you start with goes to a check of your own on the first stage, so nobody waits for it in a multiworld.
+        you start with is placed early: on a check that can be reached from the start, in anyone's world.
         """
         if not self.logic.stage_needs_secondary or self.ut:
             return
@@ -536,7 +536,7 @@ class RoR2ChallengesWorld(World):
         secondaries = [skill for name in starters for skill in self.logic.secondaries[name]]
         candidates = [skill for skill in secondaries if skill in pool]
         if candidates and not owned & set(secondaries):
-            self.multiworld.local_early_items[self.player][self.random.choice(candidates)] = 1
+            self.multiworld.early_items[self.player][self.random.choice(candidates)] = 1
 
     def starting_item_pool(self, candidates: list[str]) -> list[str]:
         """

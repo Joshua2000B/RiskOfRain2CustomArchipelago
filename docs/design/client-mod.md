@@ -139,6 +139,9 @@ return true when the prerequisite's *reward* is unlocked.
   join the drop tables (checked in M1).
 - **Default survivors and default skills** have no unlockable, so their gates answer the game's
   "is this unlocked?" questions from the progress file (see [skill challenges](skill-challenges.md)).
+- **Empty skill slots** (default skill lock; user, 2026-12-27): the first skill for a slot equips itself, a default
+  skill or a challenge reward, in the profile's loadout and, mid-run, on your body and in the run's loadout. A slot
+  that already has a skill is left alone.
 - **Environments, interactables:** recorded in the progress file and read by their gates.
 - **Lunar Coin bundles and traps** are not idempotent, so only items past the progress file's
   `ItemsApplied` count are applied.

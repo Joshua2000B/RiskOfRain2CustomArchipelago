@@ -1,5 +1,5 @@
 {
- "version": "m15-8",
+ "version": "m15-9",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -22061,10 +22061,8 @@
    },
    "ach:TotalMoneyCollected": {
     "requires": [
-     "or",
-     [
-      "loop"
-     ]
+     "stage",
+     2
     ],
     "spawns": null
    },
@@ -59779,10 +59777,7 @@
     },
     "ach:TotalMoneyCollected": {
      "requires": [
-      "or",
-      [
-       "true"
-      ]
+      "true"
      ],
      "spawns": null
     },

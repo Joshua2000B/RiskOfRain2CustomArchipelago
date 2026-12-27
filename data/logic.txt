@@ -938,7 +938,9 @@ requires: (Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND 5 OF
 requires: Complete a Stage
 
 === Funded! ===
-requires: Long Game
+# The gold adds up over all runs, so it comes sooner than the other lifetime totals (user, 2026-12-27).
+requires: Stage 2
+requires (hard): -
 tags: [grind]
 
 === Glorious Battle ===

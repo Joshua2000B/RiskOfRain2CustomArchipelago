@@ -276,7 +276,8 @@ class DefaultSkillLock(Toggle):
     special are items, each with its own challenge (a check). Captain also starts without any Supply
     Beacon; Acrid starts with Poison or Blight, Operator with one random drone, Acolyte with a random
     passive. At the normal Logic Difficulty, a survivor isn't expected to complete a stage before you
-    have one of their secondary skills, and one for a survivor you start with is among your first checks.
+    have one of their secondary skills, and one for a survivor you start with is placed early (in anyone's
+    world).
     """
     display_name = "Default Skill Lock"
 

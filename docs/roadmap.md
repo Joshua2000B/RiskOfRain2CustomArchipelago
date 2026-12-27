@@ -514,7 +514,8 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
       the Newt Shop's stands are where the user marked them, with their text centered above the glass.
 - [x] Notes from the user's first real playthrough (2026-12-27, catalog `m15-8`): a secondary skill before a stage is
       completed (default skill lock), slow challenges later in logic, Mechanic needs drones, Hold the Line a shield
-      ([apworld.md](design/apworld.md#logic-as-built)).
+      ([apworld.md](design/apworld.md#logic-as-built)). After a second short playtest (`m15-9`): the early secondary can
+      be in anyone's world, Funded! from stage 2, and the first skill for an empty slot equips itself, also mid-run.
 
 ## Game update 1.5.1 (2026-12-19)
 

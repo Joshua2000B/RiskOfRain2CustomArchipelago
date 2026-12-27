@@ -6,6 +6,7 @@ using RoR2.Skills;
 using ROR2Challenges.Progress;
 using ROR2Challenges.Safety;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace ROR2Challenges.Unlocks
 {
@@ -34,6 +35,9 @@ namespace ROR2Challenges.Unlocks
     /// connection" skill (primary to special slots) so it can't be used. Captain's Orbital Supply
     /// Beacon is disabled the same way while no Supply Beacon is unlocked, and Operator's drones of
     /// locked drone slots aren't spawned (they arrive as soon as the skill is received).
+    ///
+    /// The first skill received for an empty slot equips itself, also in the middle of a run: a run keeps
+    /// the loadout it started with, so <see cref="EquipUnlocked"/> swaps the locked skill on the body.
     /// </summary>
     internal static class SkillGate
     {
@@ -83,6 +87,17 @@ namespace ROR2Challenges.Unlocks
             FixProfileLoadout();
             RefreshLocalBodies();
             return true;
+        }
+
+        /// <summary>
+        /// A skill that is a challenge reward was unlocked: it has a real unlockable (<see cref="UnlockGate"/>),
+        /// but can be the first one for a slot whose default skills are still locked.
+        /// </summary>
+        internal static void OnUnlockableGranted(UnlockableDef def)
+        {
+            if (!ManagedFamilies.Any(family => family && family.variants.Any(v => v.unlockableDef == def))) return;
+            FixProfileLoadout();
+            RefreshLocalBodies();
         }
 
         /// <summary>The icon of a default skill item's (first) skill, for its popup.</summary>
@@ -342,13 +357,47 @@ namespace ROR2Challenges.Unlocks
             }
         }
 
-        /// <summary>In a run, locked skills the player still has equipped (nothing else unlocked in the slot) can't be used.</summary>
+        /// <summary>
+        /// Swaps locked skills on the body for the ones the profile's loadout has moved to (unlocked since the
+        /// run started), and in the run's own loadout, which the next stage's body comes from.
+        /// </summary>
+        private static void EquipUnlocked(CharacterBody body, UserProfile profile)
+        {
+            var slots = body.skillLocator ? body.skillLocator.AllSkills : null;
+            if (slots == null) return;
+            var chosen = new Loadout();
+            profile.CopyLoadout(chosen);
+            var run = new Loadout();
+            body.master.loadout.Copy(run);
+            var equipped = new List<string>();
+            for (var slot = 0; slot < slots.Length; slot++)
+            {
+                var skill = slots[slot];
+                var family = skill ? skill.skillFamily : null;
+                if (!family || !ManagedFamilies.Contains(family)) continue;
+                if (!IsLocked(profile, family, Array.FindIndex(family.variants, v => v.skillDef == skill.baseSkill))) continue;
+                var variant = (int)chosen.bodyLoadoutManager.GetSkillVariant(body.bodyIndex, slot);
+                if (variant < 0 || variant >= family.variants.Length || IsLocked(profile, family, variant)) continue;
+                skill.SetBaseSkill(family.variants[variant].skillDef);
+                run.bodyLoadoutManager.SetSkillVariant(body.bodyIndex, slot, (uint)variant);
+                equipped.Add($"{((ScriptableObject)family.variants[variant].skillDef).name} ({((ScriptableObject)family).name})");
+            }
+            if (equipped.Count == 0) return;
+            if (NetworkServer.active) body.master.SetLoadoutServer(run);
+            Log.Info($"Default skills: equipped {string.Join(", ", equipped)} on {body.name} (the slot was empty).");
+        }
+
+        /// <summary>
+        /// In a run, empty slots take a skill that is unlocked by now, and locked skills the player still has
+        /// equipped (nothing else unlocked in the slot) can't be used.
+        /// </summary>
         private static void RefreshBody(CharacterBody body)
         {
             var profile = ProfileGuard.ActiveProfile;
             if (profile == null || ManagedFamilies.Count == 0 || !body.hasEffectiveAuthority || !DisabledSkill) return;
             var networkUser = body.master && body.master.playerCharacterMasterController ? body.master.playerCharacterMasterController.networkUser : null;
             if (!networkUser || !networkUser.isLocalPlayer) return;
+            EquipUnlocked(body, profile);
 
             bool Locked(GenericSkill skill)
             {
