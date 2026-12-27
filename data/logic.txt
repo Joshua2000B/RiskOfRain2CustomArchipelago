@@ -24,6 +24,8 @@
 #   Survivor: <name>           play as that survivor (needs it unlocked)
 #   Stage N                    some tier-N environment is reachable (follows stage-tier shuffle)
 #   Loop                       you can loop (reach stage 6)
+#   Complete a Stage           you can charge a teleporter and defeat its boss: a playable survivor with a
+#                              secondary skill (see "The first stage" below)
 #   Ending: <id>               that ending is reachable (see Endings); Any Ending; Any Accepted Ending
 #   Kill: <monster>            that monster can be met (uses its kill block's spawn list)
 #   start                      (environments only) a stage-1 environment
@@ -44,6 +46,14 @@
 # Logic difficulty (the logic_difficulty option): a block may add a line for the hard level,
 #     requires (hard): <expression>
 # which replaces its requires: line there. Without one, the block is the same at every level.
+#
+# The first stage: with the default skill lock, survivors start with only their primary. At the normal level
+# logic then expects a secondary skill before a stage is completed (user, 2026-12-27). So these need it:
+# - Complete a Stage: any survivor you have, with one of their secondaries;
+# - every environment that isn't on tier 1 in the seed (implied, not written);
+# - everything a survivor does past the first stage: a block with "Survivor: X" needs X's own secondary, unless
+#   all of it can be done on a tier-1 environment without completing it (implied, not written).
+# Without the default skill lock, and at the hard level, Complete a Stage is always true.
 #
 # Spawn conditions: (after N stages) = at least N stages cleared; (with <DLC>) / (without <DLC>).
 # (fixed) = always there, not from the stage's spawn list, so monster shuffle leaves it alone.
@@ -607,6 +617,22 @@ tags: [run]
 # The Triple Drone Shop sells common and uncommon drones (not the Equipment Drone).
 requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone OR Use Triple Drone Shop
 
+=== Define: Repairable Drone ===
+# Any Drone without the Triple Drone Shop: drones bought there may not count as repaired.
+requires: Repair Barrier Drone OR Repair Bombardment Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Freeze Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Repair Transport Drone
+
+=== Define: Strong Build ===
+# A run long enough to build something strong. For challenges that are possible on the first stages, but a slog
+# there (user, 2026-12-27).
+requires: Stage 4 AND Complete a Stage
+requires (hard): -
+
+=== Define: Long Game ===
+# Lifetime totals and the like (3000 kills, 30 stages, ...): they come along with normal play, so logic only
+# expects them once runs can go on for long (user, 2026-12-27).
+requires: Loop
+requires (hard): -
+
 === Define: Any Shrine ===
 requires: Use Shrine of Blood OR Use Shrine of Combat OR Use Shrine of the Mountain OR Use Shrine of Chance OR Use Shrine of the Woods OR Use Shrine of Order OR Use Shrine of Compulsion OR Use Shrine of Descent OR Use Hallowed Shrine OR Use Altar of Gold OR Use Shrine of Shaping OR Use Halcyon Shrine OR Use Newt Altar OR Use Cleansing Pool
 
@@ -853,11 +879,11 @@ tags: [luck]
 requires: Use 3D Printer
 
 === Advancement ===
-requires: -
+requires: Complete a Stage
 
 === Ascendant ===
 # hand-written logic
-requires: Use Shrine of the Mountain
+requires: Use Shrine of the Mountain AND Complete a Stage
 tags: [luck]
 
 === Automation Activation ===
@@ -874,7 +900,7 @@ requires: Loop
 tags: [long_run]
 
 === Bookworm ===
-requires: -
+requires: Long Game
 tags: [luck]
 
 === Cleanup Duty ===
@@ -886,7 +912,7 @@ requires: Sky Meadow
 requires: 3 OF (Bazaar Between Time, A Moment, Fractured, Gilded Coast, Void Fields, Bulwark's Ambry, Conduit Canyon, Computational Exchange, Neural Sanctum)
 
 === Cut Down ===
-requires: -
+requires: Long Game
 tags: [grind]
 
 === Death Do Us Part ===
@@ -895,7 +921,7 @@ requires: Abandoned Aqueduct AND ((Survivor: Engineer AND Skill: Engineer - TR12
 
 === Deicide ===
 # hand-written logic
-requires: Artifact: Honor OR (Use Shrine of the Mountain AND Loop)
+requires: (Artifact: Honor OR (Use Shrine of the Mountain AND Loop)) AND Complete a Stage
 tags: [monsoon]
 
 === Deja Vu? ===
@@ -909,17 +935,17 @@ requires: -
 requires: (Open Equipment Barrel OR Use Multishop Terminal (Equipment)) AND 5 OF Equipment Unlocks
 
 === Flawless ===
-requires: -
+requires: Complete a Stage
 
 === Funded! ===
-requires: -
+requires: Long Game
 tags: [grind]
 
 === Glorious Battle ===
-requires: -
+requires: Complete a Stage
 
 === Going Fast Recommended ===
-requires: Movement Speed Items
+requires: Movement Speed Items AND Strong Build
 tags: [long_run]
 
 === Her Concepts ===
@@ -931,7 +957,7 @@ requires: -
 tags: [grind, dying]
 
 === Keyed Up ===
-requires: Big Hit Items
+requires: Big Hit Items AND Strong Build
 requires (hard): -
 
 === King of the Hill ===
@@ -944,11 +970,11 @@ requires: -
 tags: [grind, dying]
 
 === Macho ===
-requires: Big Hit Items
+requires: Big Hit Items AND Strong Build
 requires (hard): -
 
 === Mechanic ===
-requires: -
+requires: 3 OF Repairable Drone AND Long Game
 tags: [grind]
 
 === Moon Worshipper ===
@@ -956,20 +982,20 @@ tags: [grind]
 requires: Lunar Unlocks
 
 === Multikill! ===
-requires: Area Damage Items
+requires: Area Damage Items AND Strong Build
 requires (hard): -
 
 === Naturopath ===
 # hand-written logic
-requires: -
+requires: Complete a Stage
 
 === Never Back Down ===
 # hand-written logic
-requires: -
+requires: Complete a Stage
 
 === Newtist ===
 # hand-written logic
-requires: Use Newt Altar
+requires: Use Newt Altar AND Long Game
 tags: [grind]
 
 === One with the Woods ===
@@ -982,10 +1008,10 @@ requires: -
 tags: [online]
 
 === Rapidfire ===
-requires: Attack Speed Items
+requires: Attack Speed Items AND Strong Build
 
 === Slaughter ===
-requires: -
+requires: Long Game
 tags: [grind]
 
 === The Basics ===
@@ -1006,6 +1032,7 @@ spawns: (any one of)
 
 === The Lone Survivor ===
 # hand-written logic
+requires: Complete a Stage
 tags: [long_run]
 
 === The Long Road ===
@@ -1042,7 +1069,7 @@ requires: Soulbound Threshold
 
 === Clean Shot ===
 # needs Survivors of the Void
-requires: Big Hit Items
+requires: Big Hit Items AND Strong Build
 requires (hard): -
 tags: [custom]
 
@@ -1052,12 +1079,12 @@ tags: [custom]
 requires: Kill: Voidling
 
 === Engineering Perfection ===
-requires: -
+requires: Long Game
 tags: [grind]
 
 === Fleet Commander ===
 # needs Alloyed Collective
-requires: Any Drone
+requires: Any Drone AND Strong Build
 tags: [custom]
 
 === Guidance Offline ===
@@ -1112,7 +1139,7 @@ tags: [custom]
 requires: A Moment, Fractured
 
 === Verified ===
-requires: -
+requires: Complete a Stage
 
 === Warrior ===
 # hand-written logic
@@ -1159,11 +1186,11 @@ requires: Survivor: Acrid AND Skill: Acrid - Poison AND Any Acrid Poison Skill
 tags: [grind]
 
 === Artificer: Chunked! ===
-requires: Survivor: Artificer AND Big Hit Items
+requires: Survivor: Artificer AND Big Hit Items AND Strong Build
 requires (hard): Survivor: Artificer
 
 === Artificer: Massacre ===
-requires: Survivor: Artificer AND Area Damage Items
+requires: Survivor: Artificer AND Area Damage Items AND Strong Build
 requires (hard): Survivor: Artificer
 
 === Artificer: One Giant Leap ===
@@ -1211,7 +1238,7 @@ tags: [long_run]
 requires: Survivor: Captain AND Repair TC-280 Prototype
 
 === Commando: Godspeed ===
-requires: Survivor: Commando
+requires: Survivor: Commando AND Complete a Stage
 
 === Commando: Incorruptible ===
 # hand-written logic
@@ -1229,7 +1256,7 @@ requires: Survivor: Commando AND Kill: Overloading Worm
 === Drifter: In The Bag ===
 # hand-written logic
 # needs Alloyed Collective
-requires: Survivor: Drifter AND Use Shrine of the Mountain AND Skill: Drifter - Repossess
+requires: Survivor: Drifter AND Use Shrine of the Mountain AND Skill: Drifter - Repossess AND Complete a Stage
 
 === Drifter: Leave No Trace ===
 # hand-written logic
@@ -1257,21 +1284,21 @@ requires: Survivor: Enforcer AND Kill: Stone Titan
 
 === Enforcer: Safe and Sound ===
 # needs Hallowed Concepts
-requires: Survivor: Enforcer AND (Skill: Enforcer - Steel Protection OR Skill: Enforcer - Surge Protection)
+requires: Survivor: Enforcer AND (Skill: Enforcer - Steel Protection OR Skill: Enforcer - Surge Protection) AND Complete a Stage
 
 === Engineer: 100% Calculated ===
-requires: Survivor: Engineer AND Big Hit Items
+requires: Survivor: Engineer AND Big Hit Items AND Strong Build
 requires (hard): Survivor: Engineer
 
 === Engineer: Better With Friends ===
-requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone OR Use Triple Drone Shop)
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone OR Use Triple Drone Shop) AND Strong Build
 
 === Engineer: Mad Scientist ===
 # hand-written logic
 requires: Survivor: Engineer AND Repair Equipment Drone
 
 === Engineer: Zero Sum ===
-requires: Survivor: Engineer
+requires: Survivor: Engineer AND Complete a Stage
 
 === False Son: Family Bonding ===
 # hand-written logic
@@ -1359,7 +1386,7 @@ requires: Survivor: Operator
 requires: Survivor: Operator AND Kill: Elder Lemurian AND Skill: Operator - Ejection Core
 
 === REX: Bushwhacked ===
-requires: Survivor: REX
+requires: Survivor: REX AND Complete a Stage
 
 === REX: Dunked ===
 # hand-written logic
@@ -1376,7 +1403,7 @@ requires: Survivor: REX AND Any Ending AND 5 OF Lunar Unlocks
 
 === Railgunner: Annihilator ===
 # needs Survivors of the Void
-requires: Survivor: Railgunner AND (Skill: Railgunner - M99 Sniper OR Skill: Railgunner - HH44 Marksman) AND Big Hit Items
+requires: Survivor: Railgunner AND (Skill: Railgunner - M99 Sniper OR Skill: Railgunner - HH44 Marksman) AND Big Hit Items AND Long Game
 tags: [long_run]
 
 === Railgunner: Marksman ===
@@ -1397,7 +1424,7 @@ requires: Survivor: Seeker AND Skill: Seeker - Meditate
 
 === Seeker: Scorched Earth ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker AND Skill: Seeker - Sojourn AND Big Hit Items
+requires: Survivor: Seeker AND Skill: Seeker - Sojourn AND Big Hit Items AND Strong Build
 requires (hard): Survivor: Seeker AND Skill: Seeker - Sojourn
 
 
@@ -1747,7 +1774,7 @@ tags: [custom]
 
 === Acolyte: Hallowed ===
 # needs Hallowed Concepts
-requires: Survivor: Acolyte AND Winnowings
+requires: Survivor: Acolyte AND Winnowings AND Complete a Stage
 tags: [custom]
 
 === Acolyte: Soul Collector ===
@@ -1765,11 +1792,11 @@ requires: Survivor: Acrid AND Skill: Acrid - Blight
 tags: [custom]
 
 === Acrid: Patient Zero ===
-requires: Survivor: Acrid AND (((Skill: Acrid - Poison OR Skill: Acrid - Blight) AND Any Acrid Poison Skill) OR Damage Over Time Items)
+requires: Survivor: Acrid AND (((Skill: Acrid - Poison OR Skill: Acrid - Blight) AND Any Acrid Poison Skill) OR Damage Over Time Items) AND Complete a Stage
 tags: [custom]
 
 === Acrid: Plague Bearer ===
-requires: Survivor: Acrid AND Skill: Acrid - Poison AND Any Acrid Poison Skill
+requires: Survivor: Acrid AND Skill: Acrid - Poison AND Any Acrid Poison Skill AND Complete a Stage
 tags: [custom]
 
 === Acrid: Toxic Waste ===
@@ -1777,7 +1804,7 @@ requires: Survivor: Acrid AND Loop
 tags: [custom]
 
 === Artificer: Cold Snap ===
-requires: Survivor: Artificer
+requires: Survivor: Artificer AND Complete a Stage
 tags: [custom]
 
 === Artificer: Firestorm ===
@@ -1810,21 +1837,21 @@ tags: [custom, luck]
 
 === CHEF: Dinner Rush ===
 # needs Seekers of the Storm
-requires: Survivor: CHEF
+requires: Survivor: CHEF AND Complete a Stage
 tags: [custom]
 
 === CHEF: Full Course ===
 # needs Seekers of the Storm
-requires: Survivor: CHEF AND (Loop OR Use Shrine of the Mountain)
+requires: Survivor: CHEF AND (Loop OR Use Shrine of the Mountain) AND Complete a Stage
 tags: [custom]
 
 === CHEF: Well Done ===
 # needs Seekers of the Storm
-requires: Survivor: CHEF
+requires: Survivor: CHEF AND Complete a Stage
 tags: [custom]
 
 === Captain: Hold the Fort ===
-requires: Survivor: Captain
+requires: Survivor: Captain AND Complete a Stage
 tags: [custom]
 
 === Captain: Medic! ===
@@ -1837,7 +1864,7 @@ requires: Survivor: Captain
 tags: [custom]
 
 === Captain: Strategic Strike ===
-requires: Survivor: Captain
+requires: Survivor: Captain AND Complete a Stage
 tags: [custom]
 
 === Commando: Hit the Deck ===
@@ -1870,12 +1897,12 @@ tags: [custom]
 
 === Enforcer: Hold the Line ===
 # needs Hallowed Concepts
-requires: Survivor: Enforcer
+requires: Survivor: Enforcer AND (Skill: Enforcer - Steel Protection OR Skill: Enforcer - Surge Protection) AND Complete a Stage
 tags: [custom]
 
 === Enforcer: Last Stand ===
 # needs Hallowed Concepts
-requires: Survivor: Enforcer
+requires: Survivor: Enforcer AND Complete a Stage
 tags: [custom]
 
 === Enforcer: Point Blank ===
@@ -1885,20 +1912,20 @@ tags: [custom]
 
 === Enforcer: Tank ===
 # needs Hallowed Concepts
-requires: Survivor: Enforcer AND (Max Health Items OR Armor Items)
+requires: Survivor: Enforcer AND (Max Health Items OR Armor Items) AND Complete a Stage
 requires (hard): Survivor: Enforcer
 tags: [custom]
 
 === Engineer: Fortress ===
-requires: Survivor: Engineer
+requires: Survivor: Engineer AND Complete a Stage
 tags: [custom]
 
 === Engineer: If You Want Something Done... ===
-requires: Survivor: Engineer
+requires: Survivor: Engineer AND Complete a Stage
 tags: [custom]
 
 === Engineer: Minefield ===
-requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone OR Use Triple Drone Shop)
+requires: Survivor: Engineer AND (Skill: Engineer - TR12 Gauss Auto-Turret OR Skill: Engineer - TR58 Carbonizer Turret) AND (Unlock: Squid Polyp OR (Unlock: Fuel Cell AND Unlock: The Back-up) OR Repair Barrier Drone OR Repair Cleanup Drone OR Repair Emergency Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Healing Drone OR Repair Incinerator Drone OR Repair Jailer Drone OR Repair Junk Drone OR Repair Missile Drone OR Repair Transport Drone OR Use Triple Drone Shop) AND Complete a Stage
 tags: [custom]
 
 === Engineer: Overwatch ===
@@ -1951,7 +1978,7 @@ requires: Survivor: Loader
 tags: [custom]
 
 === MUL-T: Demolition ===
-requires: Survivor: MUL-T AND Can Get Equipment
+requires: Survivor: MUL-T AND Can Get Equipment AND Complete a Stage
 tags: [custom]
 
 === MUL-T: Freight Train ===
@@ -1959,7 +1986,7 @@ requires: Survivor: MUL-T AND Unlock: Rose Buckler
 tags: [custom, luck]
 
 === MUL-T: Nail Storm ===
-requires: Survivor: MUL-T AND Attack Speed Items
+requires: Survivor: MUL-T AND Attack Speed Items AND Strong Build
 tags: [custom]
 
 === MUL-T: Pinned ===
@@ -1994,7 +2021,7 @@ tags: [custom]
 
 === Operator: Firing Line ===
 # needs Alloyed Collective
-requires: Survivor: Operator AND (Skill: Operator - Gunner Drone Mk 2 OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Use Triple Drone Shop)
+requires: Survivor: Operator AND (Skill: Operator - Gunner Drone Mk 2 OR Repair Bombardment Drone OR Repair Equipment Drone OR Repair Gunner Drone OR Repair Gunner Turret OR Repair Incinerator Drone OR Repair Missile Drone OR Repair TC-280 Prototype OR Use Triple Drone Shop) AND Complete a Stage
 tags: [custom]
 
 === Operator: Need a Lift? ===
@@ -2037,7 +2064,7 @@ tags: [custom]
 
 === Seeker: Detachment ===
 # needs Seekers of the Storm
-requires: Survivor: Seeker
+requires: Survivor: Seeker AND Complete a Stage
 tags: [custom]
 
 === Seeker: Enlightenment ===
@@ -2663,7 +2690,7 @@ spawns: (any one of)
 # counting how often its monster set is picked. Remove places you don't want logic to rely on.
 
 === Defeat Beetle Queen ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~33% of bosses)
   - Distant Roost                                       # common (~33% of bosses)
@@ -2681,7 +2708,7 @@ spawns: (any one of)
   - Shattered Abodes                                    # common (~33% of bosses)
 
 === Defeat Clay Dunestrider ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~33% of bosses)
   - Rallypoint Delta                                    # common (~25% of bosses)
@@ -2694,7 +2721,7 @@ spawns: (any one of)
   - Scorched Acres                                      # common (~33% of bosses)
 
 === Defeat Grandparent ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Iron Alluvium (after looping)                       # common (~20% of bosses)
   - Verdant Falls (after looping, with Seekers of the Storm)# common (~17% of bosses)
@@ -2702,7 +2729,7 @@ spawns: (any one of)
   - Shattered Abodes (after looping)                    # common (~25% of bosses)
 
 === Defeat Grovetender ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Treeborn Colony                                     # common (~25% of bosses)
   - Verdant Falls (after looping, with Seekers of the Storm)# common (~17% of bosses)
@@ -2712,7 +2739,7 @@ spawns: (any one of)
   - Scorched Acres                                      # common (~33% of bosses)
 
 === Defeat Imp Overlord ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Conduit Canyon                                      # common (~25% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
@@ -2725,7 +2752,7 @@ spawns: (any one of)
   - Scorched Acres                                      # common (~33% of bosses)
 
 === Defeat Lynx Totem ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Aphelian Sanctuary (after 1 stage, with Hallowed Concepts)# common (~50% of bosses)
   - Wetland Aspect (with Hallowed Concepts)             # common (~20% of bosses)
@@ -2737,7 +2764,7 @@ spawns: (any one of)
   - Scorched Acres (after 1 stage, with Hallowed Concepts)# common (~33% of bosses)
 
 === Defeat Magma Worm ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Abyssal Depths                                      # common (~25% of bosses)
   - Rallypoint Delta                                    # common (~25% of bosses)
@@ -2749,7 +2776,7 @@ spawns: (any one of)
   - Sky Meadow                                          # common (~20% of bosses)
 
 === Defeat Overloading Worm ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Conduit Canyon (after looping)                      # common (~25% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
@@ -2760,7 +2787,7 @@ spawns: (any one of)
   - Sky Meadow                                          # common (~20% of bosses)
 
 === Defeat Scavenger ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Aphelian Sanctuary (after looping)                  # common (~100% of special)
   - Distant Roost (after looping)                       # common (~100% of special)
@@ -2793,7 +2820,7 @@ spawns: (any one of)
   - Scorched Acres (after looping)                      # common (~100% of special)
 
 === Defeat Shruum ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Abyssal Depths (with Hallowed Concepts)             # common (~20% of bosses)
   - Damp Caverns                                        # common (~25% of bosses)
@@ -2803,7 +2830,7 @@ spawns: (any one of)
   - Lurid Basilica                                      # common (~33% of bosses)
 
 === Defeat Solus Amalgamator ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Void Fields (with Alloyed Collective)               # common (~25% of bosses)
   - Conduit Canyon (after looping)                      # common (~25% of bosses)
@@ -2812,7 +2839,7 @@ spawns: (any one of)
   - Use Access Node                                     # from the Access Node boss fight
 
 === Defeat Solus Control Unit ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Treeborn Colony (after looping, with Survivors of the Void)# uncommon (~12% of bosses)
   - Treeborn Colony (after looping, without Survivors of the Void, without Hallowed Concepts)# uncommon (~12% of bosses)
@@ -2823,7 +2850,7 @@ spawns: (any one of)
   - Sky Meadow                                          # common (~20% of bosses)
 
 === Defeat Stone Titan ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Distant Roost                                       # common (~33% of bosses)
   - Abyssal Depths                                      # common (~25% of bosses)
@@ -2841,13 +2868,13 @@ spawns: (any one of)
   - Shattered Abodes                                    # common (~33% of bosses)
 
 === Defeat Void Devastator ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Void Locus                                          # common (~100% of bosses)
   - Void Seed camp                                      # with the Void Seed (interactable shuffle)
 
 === Defeat Wandering Vagrant ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Aphelian Sanctuary                                  # common (~33% of bosses)
   - Distant Roost                                       # common (~33% of bosses)
@@ -2866,7 +2893,7 @@ spawns: (any one of)
   - Shattered Abodes                                    # common (~33% of bosses)
 
 === Defeat Xi Construct ===
-requires: -
+requires: Complete a Stage
 spawns: (any one of)
   - Titanic Plains (after 3 stages, with Survivors of the Void)# common (~25% of bosses)
   - Treeborn Colony (with Survivors of the Void)        # common (~33% of bosses)
@@ -3267,145 +3294,145 @@ requires: Winnowings
 ####################################################################################################
 # Stages completed (stage_complete_checks): the teleporter charged and its boss defeated, once per environment.
 # Environments with a teleporter, and three others: the Void Fields, the Void Locus and the Winnowings (user,
-# 2026-12-24). As with the boss kills, being there is all logic asks for.
+# 2026-12-24). As with the boss kills, logic asks for being there and Complete a Stage.
 ####################################################################################################
 
 === Stage Complete: Abandoned Aqueduct ===
-requires: Abandoned Aqueduct
+requires: Abandoned Aqueduct AND Complete a Stage
 
 === Stage Complete: Abyssal Depths ===
-requires: Abyssal Depths
+requires: Abyssal Depths AND Complete a Stage
 
 === Stage Complete: Aphelian Sanctuary ===
 # needs Survivors of the Void
-requires: Aphelian Sanctuary
+requires: Aphelian Sanctuary AND Complete a Stage
 
 === Stage Complete: Conduit Canyon ===
 # needs Alloyed Collective
-requires: Conduit Canyon
+requires: Conduit Canyon AND Complete a Stage
 
 === Stage Complete: Damp Caverns ===
 # needs Hallowed Concepts
-requires: Damp Caverns
+requires: Damp Caverns AND Complete a Stage
 
 === Stage Complete: Distant Roost ===
-requires: Distant Roost
+requires: Distant Roost AND Complete a Stage
 
 === Stage Complete: Distant Roost (2) ===
-requires: Distant Roost
+requires: Distant Roost AND Complete a Stage
 tags: [split]
 
 === Stage Complete: Disturbed Impact ===
 # needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
-requires: Shattered Abodes AND Loop
+requires: Shattered Abodes AND Loop AND Complete a Stage
 tags: [split]
 
 === Stage Complete: Golden Dieback ===
 # needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
-requires: Treeborn Colony AND Loop
+requires: Treeborn Colony AND Loop AND Complete a Stage
 tags: [split]
 
 === Stage Complete: Helminth Hatchery ===
 # needs Seekers of the Storm
-requires: Helminth Hatchery
+requires: Helminth Hatchery AND Complete a Stage
 
 === Stage Complete: Iron Alluvium ===
 # needs Alloyed Collective
-requires: Iron Alluvium
+requires: Iron Alluvium AND Complete a Stage
 
 === Stage Complete: Iron Auroras ===
 # needs Alloyed Collective; a loop-only variant (the game offers it once the run has looped)
-requires: Iron Alluvium AND Loop
+requires: Iron Alluvium AND Loop AND Complete a Stage
 tags: [split]
 
 === Stage Complete: Lurid Basilica ===
 # needs Hallowed Concepts
-requires: Lurid Basilica
+requires: Lurid Basilica AND Complete a Stage
 
 === Stage Complete: Pretender's Precipice ===
 # needs Alloyed Collective
-requires: Pretender's Precipice
+requires: Pretender's Precipice AND Complete a Stage
 
 === Stage Complete: Rallypoint Delta ===
-requires: Rallypoint Delta
+requires: Rallypoint Delta AND Complete a Stage
 
 === Stage Complete: Reformed Altar ===
 # needs Seekers of the Storm
-requires: Reformed Altar
+requires: Reformed Altar AND Complete a Stage
 
 === Stage Complete: Repurposed Crater ===
 # needs Alloyed Collective
-requires: Repurposed Crater
+requires: Repurposed Crater AND Complete a Stage
 
 === Stage Complete: Scorched Acres ===
-requires: Scorched Acres
+requires: Scorched Acres AND Complete a Stage
 
 === Stage Complete: Shattered Abodes ===
 # needs Seekers of the Storm
-requires: Shattered Abodes
+requires: Shattered Abodes AND Complete a Stage
 
 === Stage Complete: Siphoned Forest ===
 # needs Survivors of the Void
-requires: Siphoned Forest
+requires: Siphoned Forest AND Complete a Stage
 
 === Stage Complete: Siren's Call ===
-requires: Siren's Call
+requires: Siren's Call AND Complete a Stage
 
 === Stage Complete: Sky Meadow ===
-requires: Sky Meadow
+requires: Sky Meadow AND Complete a Stage
 
 === Stage Complete: Sulfur Pools ===
 # needs Survivors of the Void
-requires: Sulfur Pools
+requires: Sulfur Pools AND Complete a Stage
 
 === Stage Complete: Sundered Grove ===
-requires: Sundered Grove
+requires: Sundered Grove AND Complete a Stage
 
 === Stage Complete: Tenebrous Quagmire ===
 # needs Hallowed Concepts
-requires: Tenebrous Quagmire
+requires: Tenebrous Quagmire AND Complete a Stage
 
 === Stage Complete: Titanic Plains ===
-requires: Titanic Plains
+requires: Titanic Plains AND Complete a Stage
 
 === Stage Complete: Titanic Plains (2) ===
-requires: Titanic Plains
+requires: Titanic Plains AND Complete a Stage
 tags: [split]
 
 === Stage Complete: Treeborn Colony ===
 # needs Seekers of the Storm
-requires: Treeborn Colony
+requires: Treeborn Colony AND Complete a Stage
 
 === Stage Complete: Verdant Falls ===
-requires: Verdant Falls
+requires: Verdant Falls AND Complete a Stage
 
 === Stage Complete: Viscous Falls ===
 # needs Seekers of the Storm; a loop-only variant (the game offers it once the run has looped)
-requires: Verdant Falls AND Loop
+requires: Verdant Falls AND Loop AND Complete a Stage
 tags: [split]
 
 === Stage Complete: Void Fields ===
 # all nine Cell Vents
-requires: Void Fields
+requires: Void Fields AND Complete a Stage
 
 === Stage Complete: Void Locus ===
 # needs Survivors of the Void; all four Deep Void Signals
-requires: Void Locus
+requires: Void Locus AND Complete a Stage
 
 === Stage Complete: Wetland Aspect ===
-requires: Wetland Aspect
+requires: Wetland Aspect AND Complete a Stage
 
 === Stage Complete: Winnowing of Mortality ===
 # needs Hallowed Concepts; a finished trial
-requires: Winnowings
+requires: Winnowings AND Complete a Stage
 
 === Stage Complete: Winnowing of Predation ===
 # needs Hallowed Concepts; a finished trial
-requires: Winnowings
+requires: Winnowings AND Complete a Stage
 
 === Stage Complete: Winnowing of Survival ===
 # needs Hallowed Concepts; a finished trial
-requires: Winnowings
+requires: Winnowings AND Complete a Stage
 
 
 ####################################################################################################

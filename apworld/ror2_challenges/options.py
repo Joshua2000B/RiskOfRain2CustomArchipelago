@@ -275,7 +275,8 @@ class DefaultSkillLock(Toggle):
     Survivors start with only their default primary skill. Their default secondary, utility and
     special are items, each with its own challenge (a check). Captain also starts without any Supply
     Beacon; Acrid starts with Poison or Blight, Operator with one random drone, Acolyte with a random
-    passive.
+    passive. At the normal Logic Difficulty, a survivor isn't expected to complete a stage before you
+    have one of their secondary skills, and one for a survivor you start with is among your first checks.
     """
     display_name = "Default Skill Lock"
 
@@ -331,7 +332,9 @@ class ForcedDifficulty(Choice):
 class LogicDifficulty(Choice):
     """
     How much logic expects of your runs before it counts a win (or a final boss kill) as possible.
-    normal: a skill in every slot, and with interactable shuffle a Large Chest (or the common and
+    normal: a secondary skill before a survivor completes a stage (with Default Skill Lock), and later
+    stages for challenges that are slow at the start (Macho, Keyed Up, Slaughter, ...). A win needs a
+    skill in every slot, and with interactable shuffle a Large Chest (or the common and
     uncommon Multishop Terminals), a Legendary Chest, and an Equipment Barrel (or the equipment
     Multishop Terminal).
     hard: only the survivor's starting skills, and with interactable shuffle only normal chests.

@@ -317,7 +317,7 @@ Survivor wins in detail:
 | `default_difficulty` | Choice `drizzle` / `rainstorm` / `monsoon`: the lobby's starting difficulty (see [difficulty](difficulty.md)) | `rainstorm` |
 | `eclipse_difficulties` | Toggle: the lobby also offers Eclipse 1–8 | off |
 | `forced_difficulty` | Choice `off` / `drizzle` / `rainstorm` / `monsoon` / `eclipse_1`–`eclipse_8`; below Monsoon removes the `monsoon` challenges | `off` |
-| `logic_difficulty` | Choice `normal` / `hard`: which `requires (hard):` lines of `data/logic.txt` apply. Hard: wins with starting skills, and `Can Win` with normal chests only | `normal` |
+| `logic_difficulty` | Choice `normal` / `hard`: which `requires (hard):` lines of `data/logic.txt` apply. Hard: wins and completed stages with starting skills, no wait for slow challenges, and `Can Win` with normal chests only | `normal` |
 | `music_randomization` | Choice `off` / `per_seed` / `every_stage` (cosmetic; see [music](music-randomizer.md)) | `off` |
 | `accepted_endings` | OptionSet of the 7 win types | all (within enabled DLCs) |
 | `environment_shuffle` | DefaultOnToggle | on |
@@ -373,6 +373,16 @@ rule. Items the seed doesn't randomize are free; items of disabled DLCs make a t
   logic; that is on purpose. A later version may also accept the stage-4 combat puzzles as a red
   item source. (Until 2026-10-27 this was the `interactables_to_win` list in
   `logic_overrides.yaml`.) Hard: nothing beyond normal chests.
+- **The first stage** (user, 2026-12-27, catalog `m15-8`): with the default skill lock and normal logic, a stage is
+  only completed with a secondary skill. `Complete a Stage` (any survivor you have, with one of their secondaries)
+  is written in the blocks that need it: teleporter bosses, Stage Complete, teleporter challenges. It is implied for
+  every environment off tier 1. A block with `Survivor: X` needs X's own secondary, unless it can be done on a tier-1
+  environment without completing it: `Logic.location_rule` tries the block in a first-stage form (`first=True`) and
+  otherwise asks for the survivor's secondary. One secondary of a starting survivor goes to a check on your own first
+  stage (`local_early_items`).
+- **Slow challenges** (user, 2026-12-27): `Strong Build` (Stage 4 and `Complete a Stage`) for Macho, Keyed Up, Clean
+  Shot, Multikill!, Fleet Commander and the like; `Long Game` (a loop) for lifetime totals, Bookworm and Railgunner:
+  Annihilator. Both are free at the hard level. Mechanic also needs 3 kinds of drones or turrets to repair.
 - **Logic difficulty:** the build compiles `data/logic.txt` once per level; `catalog["logic"]` is
   the normal level and `catalog["logic_difficulty"][level]` holds only the entries that differ.
 - **Pool:** survivors, environments, unlocks, skills and artifacts first. The least important are

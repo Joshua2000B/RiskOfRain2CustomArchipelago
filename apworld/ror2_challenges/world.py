@@ -214,6 +214,7 @@ class RoR2ChallengesWorld(World):
         logic = self.logic.logic
         for location in self.included_locations:
             self.progression_items |= self.logic.referenced_items(["loc", location["key"]])
+        self.progression_items |= self.logic.referenced_items(["complete"])
         for scene in self.environments:
             self.progression_items |= self.logic.referenced_items(logic["environments"][scene])
         for ending in self.endings:
@@ -339,9 +340,9 @@ class RoR2ChallengesWorld(World):
         return INTERACTABLES[kind]["item"]
 
     def environment_entry_rule(self, scene: str) -> Callable[[CollectionState], bool]:
-        """Its way in from data/logic.txt, plus its Environment item with environment shuffle."""
+        """Its way in (Logic.way_in), plus its Environment item with environment shuffle."""
         env = self.environments[scene]
-        way_in = self.logic.rule(self.logic.logic["environments"][scene], scene)
+        way_in = self.logic.rule(self.logic.way_in(scene), scene)
         if not self.options.environment_shuffle:
             return way_in
         item = env["item"]
@@ -520,6 +521,22 @@ class RoR2ChallengesWorld(World):
         self.multiworld.itempool += [self.create_item(name) for name in pool]
         for name in precollect:
             self.multiworld.push_precollected(self.create_item(name))
+        self.place_secondary_early(pool, precollect)
+
+    def place_secondary_early(self, pool: list[str], precollect: list[str]) -> None:
+        """
+        When logic expects a secondary skill before a stage is completed (default skill lock), one for a survivor
+        you start with goes to a check of your own on the first stage, so nobody waits for it in a multiworld.
+        """
+        if not self.logic.stage_needs_secondary or self.ut:
+            return
+        starters = [name for name, survivor in sorted(self.survivors.items())
+                    if (SURVIVOR_ITEMS[name] == self.starting_survivor if self.random_starter else survivor["unlockable"] is None)]
+        owned = {*precollect, *self.options.start_inventory.value}
+        secondaries = [skill for name in starters for skill in self.logic.secondaries[name]]
+        candidates = [skill for skill in secondaries if skill in pool]
+        if candidates and not owned & set(secondaries):
+            self.multiworld.local_early_items[self.player][self.random.choice(candidates)] = 1
 
     def starting_item_pool(self, candidates: list[str]) -> list[str]:
         """

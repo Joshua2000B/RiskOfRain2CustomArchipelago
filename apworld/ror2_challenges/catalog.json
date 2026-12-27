@@ -1,5 +1,5 @@
 {
- "version": "m15-7",
+ "version": "m15-8",
  "game_build": "1.5.1.1",
  "expansions": {
   "DLC1": "Survivors of the Void",
@@ -21634,14 +21634,20 @@
    },
    "ach:CompleteTeleporter": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": null
    },
    "ach:CompleteMultiBossShrine": {
     "requires": [
-     "loc",
-     "use:ShrineMountain"
+     "and",
+     [
+      "loc",
+      "use:ShrineMountain"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -21667,7 +21673,10 @@
    },
    "ach:LogCollector": {
     "requires": [
-     "true"
+     "or",
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
@@ -21719,7 +21728,10 @@
    },
    "ach:KillElitesMilestone": {
     "requires": [
-     "true"
+     "or",
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
@@ -21771,20 +21783,26 @@
    },
    "ach:HardEliteBossKill": {
     "requires": [
-     "or",
+     "and",
      [
-      "item",
-      "Artifact: Honor"
-     ],
-     [
-      "and",
+      "or",
       [
-       "loc",
-       "use:ShrineMountain"
+       "item",
+       "Artifact: Honor"
       ],
       [
-       "loop"
+       "and",
+       [
+        "loc",
+        "use:ShrineMountain"
+       ],
+       [
+        "loop"
+       ]
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -22037,60 +22055,79 @@
    },
    "ach:CompleteTeleporterWithoutInjury": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": null
    },
    "ach:TotalMoneyCollected": {
     "requires": [
-     "true"
+     "or",
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
    "ach:ChargeTeleporterWhileNearDeath": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": null
    },
    "ach:MoveSpeed": {
     "requires": [
-     "or",
+     "and",
      [
-      "item",
-      "Unlock: Elusive Antlers"
+      "or",
+      [
+       "item",
+       "Unlock: Elusive Antlers"
+      ],
+      [
+       "item",
+       "Unlock: Energy Drink"
+      ],
+      [
+       "item",
+       "Unlock: Hunter's Harpoon"
+      ],
+      [
+       "item",
+       "Unlock: Milky Chrysalis"
+      ],
+      [
+       "item",
+       "Unlock: Mocha"
+      ],
+      [
+       "item",
+       "Unlock: Old War Stealthkit"
+      ],
+      [
+       "item",
+       "Unlock: Paul's Goat Hoof"
+      ],
+      [
+       "item",
+       "Unlock: Red Whip"
+      ],
+      [
+       "item",
+       "Unlock: Wax Quail"
+      ]
      ],
      [
-      "item",
-      "Unlock: Energy Drink"
-     ],
-     [
-      "item",
-      "Unlock: Hunter's Harpoon"
-     ],
-     [
-      "item",
-      "Unlock: Milky Chrysalis"
-     ],
-     [
-      "item",
-      "Unlock: Mocha"
-     ],
-     [
-      "item",
-      "Unlock: Old War Stealthkit"
-     ],
-     [
-      "item",
-      "Unlock: Paul's Goat Hoof"
-     ],
-     [
-      "item",
-      "Unlock: Red Whip"
-     ],
-     [
-      "item",
-      "Unlock: Wax Quail"
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -22110,61 +22147,77 @@
    },
    "ach:KillBossQuick": {
     "requires": [
-     "or",
+     "and",
      [
-      "item",
-      "Unlock: Armor-Piercing Rounds"
-     ],
-     [
-      "item",
-      "Unlock: Chronic Expansion"
-     ],
-     [
-      "item",
-      "Unlock: Crowbar"
-     ],
-     [
-      "item",
-      "Unlock: Delicate Watch"
-     ],
-     [
-      "item",
-      "Unlock: Focus Crystal"
-     ],
-     [
-      "item",
-      "Unlock: Laser Scope"
-     ],
-     [
-      "item",
-      "Unlock: Lens-Maker's Glasses"
-     ],
-     [
-      "item",
-      "Unlock: Luminous Shot"
-     ],
-     [
-      "item",
-      "Unlock: Runic Lens"
-     ],
-     [
-      "and",
+      "or",
       [
        "item",
-       "Unlock: Shaped Glass"
+       "Unlock: Armor-Piercing Rounds"
       ],
       [
-       "run",
+       "item",
+       "Unlock: Chronic Expansion"
+      ],
+      [
+       "item",
+       "Unlock: Crowbar"
+      ],
+      [
+       "item",
+       "Unlock: Delicate Watch"
+      ],
+      [
+       "item",
+       "Unlock: Focus Crystal"
+      ],
+      [
+       "item",
+       "Unlock: Laser Scope"
+      ],
+      [
+       "item",
+       "Unlock: Lens-Maker's Glasses"
+      ],
+      [
+       "item",
+       "Unlock: Luminous Shot"
+      ],
+      [
+       "item",
+       "Unlock: Runic Lens"
+      ],
+      [
+       "and",
        [
-        "or",
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
         [
-         "loc",
-         "use:LunarPod"
-        ],
-        [
-         "env",
-         "bazaar"
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
         ]
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
        ]
       ]
      ]
@@ -22186,61 +22239,77 @@
    },
    "ach:HardHitter": {
     "requires": [
-     "or",
+     "and",
      [
-      "item",
-      "Unlock: Armor-Piercing Rounds"
-     ],
-     [
-      "item",
-      "Unlock: Chronic Expansion"
-     ],
-     [
-      "item",
-      "Unlock: Crowbar"
-     ],
-     [
-      "item",
-      "Unlock: Delicate Watch"
-     ],
-     [
-      "item",
-      "Unlock: Focus Crystal"
-     ],
-     [
-      "item",
-      "Unlock: Laser Scope"
-     ],
-     [
-      "item",
-      "Unlock: Lens-Maker's Glasses"
-     ],
-     [
-      "item",
-      "Unlock: Luminous Shot"
-     ],
-     [
-      "item",
-      "Unlock: Runic Lens"
-     ],
-     [
-      "and",
+      "or",
       [
        "item",
-       "Unlock: Shaped Glass"
+       "Unlock: Armor-Piercing Rounds"
       ],
       [
-       "run",
+       "item",
+       "Unlock: Chronic Expansion"
+      ],
+      [
+       "item",
+       "Unlock: Crowbar"
+      ],
+      [
+       "item",
+       "Unlock: Delicate Watch"
+      ],
+      [
+       "item",
+       "Unlock: Focus Crystal"
+      ],
+      [
+       "item",
+       "Unlock: Laser Scope"
+      ],
+      [
+       "item",
+       "Unlock: Lens-Maker's Glasses"
+      ],
+      [
+       "item",
+       "Unlock: Luminous Shot"
+      ],
+      [
+       "item",
+       "Unlock: Runic Lens"
+      ],
+      [
+       "and",
        [
-        "or",
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
         [
-         "loc",
-         "use:LunarPod"
-        ],
-        [
-         "env",
-         "bazaar"
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
         ]
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
        ]
       ]
      ]
@@ -22249,7 +22318,77 @@
    },
    "ach:TotalDronesRepaired": {
     "requires": [
-     "true"
+     "and",
+     [
+      "count",
+      3,
+      [
+       "loc",
+       "use:BarrierDrone"
+      ],
+      [
+       "loc",
+       "use:BombardmentDrone"
+      ],
+      [
+       "loc",
+       "use:CleanupDrone"
+      ],
+      [
+       "loc",
+       "use:EmergencyDrone"
+      ],
+      [
+       "loc",
+       "use:EquipmentDrone"
+      ],
+      [
+       "loc",
+       "use:FreezeDrone"
+      ],
+      [
+       "loc",
+       "use:GunnerDrone"
+      ],
+      [
+       "loc",
+       "use:GunnerTurret"
+      ],
+      [
+       "loc",
+       "use:HealingDrone"
+      ],
+      [
+       "loc",
+       "use:IncineratorDrone"
+      ],
+      [
+       "loc",
+       "use:JailerDrone"
+      ],
+      [
+       "loc",
+       "use:JunkDrone"
+      ],
+      [
+       "loc",
+       "use:MissileDrone"
+      ],
+      [
+       "loc",
+       "use:TC280"
+      ],
+      [
+       "loc",
+       "use:TransportDrone"
+      ]
+     ],
+     [
+      "or",
+      [
+       "loop"
+      ]
+     ]
     ],
     "spawns": null
    },
@@ -22618,62 +22757,87 @@
    },
    "ach:MajorMultikill": {
     "requires": [
-     "or",
+     "and",
      [
-      "item",
-      "Unlock: Brilliant Behemoth"
+      "or",
+      [
+       "item",
+       "Unlock: Brilliant Behemoth"
+      ],
+      [
+       "item",
+       "Unlock: Ceremonial Dagger"
+      ],
+      [
+       "item",
+       "Unlock: Frost Relic"
+      ],
+      [
+       "item",
+       "Unlock: Gasoline"
+      ],
+      [
+       "item",
+       "Unlock: Kjaro's Band & Runald's Band"
+      ],
+      [
+       "item",
+       "Unlock: Resonance Disc"
+      ],
+      [
+       "item",
+       "Unlock: Ukulele"
+      ],
+      [
+       "item",
+       "Unlock: Unstable Tesla Coil"
+      ],
+      [
+       "item",
+       "Unlock: Will-o'-the-wisp"
+      ]
      ],
      [
-      "item",
-      "Unlock: Ceremonial Dagger"
-     ],
-     [
-      "item",
-      "Unlock: Frost Relic"
-     ],
-     [
-      "item",
-      "Unlock: Gasoline"
-     ],
-     [
-      "item",
-      "Unlock: Kjaro's Band & Runald's Band"
-     ],
-     [
-      "item",
-      "Unlock: Resonance Disc"
-     ],
-     [
-      "item",
-      "Unlock: Ukulele"
-     ],
-     [
-      "item",
-      "Unlock: Unstable Tesla Coil"
-     ],
-     [
-      "item",
-      "Unlock: Will-o'-the-wisp"
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
+      ]
      ]
     ],
     "spawns": null
    },
    "ach:CompleteThreeStagesWithoutHealing": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": null
    },
    "ach:NeverBackDown": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": null
    },
    "ach:FindUniqueNewtStatues": {
     "requires": [
-     "loc",
-     "use:NewtAltar"
+     "and",
+     [
+      "loc",
+      "use:NewtAltar"
+     ],
+     [
+      "or",
+      [
+       "loop"
+      ]
+     ]
     ],
     "spawns": null
    },
@@ -22692,45 +22856,64 @@
    },
    "ach:AttackSpeed": {
     "requires": [
-     "or",
+     "and",
      [
-      "item",
-      "Unlock: Berzerker's Pauldron"
+      "or",
+      [
+       "item",
+       "Unlock: Berzerker's Pauldron"
+      ],
+      [
+       "item",
+       "Unlock: Bolstering Lantern"
+      ],
+      [
+       "item",
+       "Unlock: Gorag's Opus"
+      ],
+      [
+       "item",
+       "Unlock: Mocha"
+      ],
+      [
+       "item",
+       "Unlock: Predatory Instincts"
+      ],
+      [
+       "item",
+       "Unlock: Soldier's Syringe"
+      ],
+      [
+       "item",
+       "Unlock: War Horn"
+      ],
+      [
+       "item",
+       "Unlock: Warbanner"
+      ]
      ],
      [
-      "item",
-      "Unlock: Bolstering Lantern"
-     ],
-     [
-      "item",
-      "Unlock: Gorag's Opus"
-     ],
-     [
-      "item",
-      "Unlock: Mocha"
-     ],
-     [
-      "item",
-      "Unlock: Predatory Instincts"
-     ],
-     [
-      "item",
-      "Unlock: Soldier's Syringe"
-     ],
-     [
-      "item",
-      "Unlock: War Horn"
-     ],
-     [
-      "item",
-      "Unlock: Warbanner"
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
+      ]
      ]
     ],
     "spawns": null
    },
    "ach:KillTotalEnemies": {
     "requires": [
-     "true"
+     "or",
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
@@ -22911,7 +23094,7 @@
    },
    "ach:StayAlive1": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": null
    },
@@ -22957,61 +23140,77 @@
    },
    "custom:RailgunnerCleanShot": {
     "requires": [
-     "or",
+     "and",
      [
-      "item",
-      "Unlock: Armor-Piercing Rounds"
-     ],
-     [
-      "item",
-      "Unlock: Chronic Expansion"
-     ],
-     [
-      "item",
-      "Unlock: Crowbar"
-     ],
-     [
-      "item",
-      "Unlock: Delicate Watch"
-     ],
-     [
-      "item",
-      "Unlock: Focus Crystal"
-     ],
-     [
-      "item",
-      "Unlock: Laser Scope"
-     ],
-     [
-      "item",
-      "Unlock: Lens-Maker's Glasses"
-     ],
-     [
-      "item",
-      "Unlock: Luminous Shot"
-     ],
-     [
-      "item",
-      "Unlock: Runic Lens"
-     ],
-     [
-      "and",
+      "or",
       [
        "item",
-       "Unlock: Shaped Glass"
+       "Unlock: Armor-Piercing Rounds"
       ],
       [
-       "run",
+       "item",
+       "Unlock: Chronic Expansion"
+      ],
+      [
+       "item",
+       "Unlock: Crowbar"
+      ],
+      [
+       "item",
+       "Unlock: Delicate Watch"
+      ],
+      [
+       "item",
+       "Unlock: Focus Crystal"
+      ],
+      [
+       "item",
+       "Unlock: Laser Scope"
+      ],
+      [
+       "item",
+       "Unlock: Lens-Maker's Glasses"
+      ],
+      [
+       "item",
+       "Unlock: Luminous Shot"
+      ],
+      [
+       "item",
+       "Unlock: Runic Lens"
+      ],
+      [
+       "and",
        [
-        "or",
+        "item",
+        "Unlock: Shaped Glass"
+       ],
+       [
+        "run",
         [
-         "loc",
-         "use:LunarPod"
-        ],
-        [
-         "env",
-         "bazaar"
+         "or",
+         [
+          "loc",
+          "use:LunarPod"
+         ],
+         [
+          "env",
+          "bazaar"
+         ]
         ]
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
        ]
       ]
      ]
@@ -23027,76 +23226,95 @@
    },
    "ach:Complete30StagesCareer": {
     "requires": [
-     "true"
+     "or",
+     [
+      "loop"
+     ]
     ],
     "spawns": null
    },
    "custom:DroneTechFleetCommander": {
     "requires": [
-     "or",
+     "and",
      [
-      "loc",
-      "use:BarrierDrone"
+      "or",
+      [
+       "loc",
+       "use:BarrierDrone"
+      ],
+      [
+       "loc",
+       "use:BombardmentDrone"
+      ],
+      [
+       "loc",
+       "use:CleanupDrone"
+      ],
+      [
+       "loc",
+       "use:EmergencyDrone"
+      ],
+      [
+       "loc",
+       "use:EquipmentDrone"
+      ],
+      [
+       "loc",
+       "use:FreezeDrone"
+      ],
+      [
+       "loc",
+       "use:GunnerDrone"
+      ],
+      [
+       "loc",
+       "use:GunnerTurret"
+      ],
+      [
+       "loc",
+       "use:HealingDrone"
+      ],
+      [
+       "loc",
+       "use:IncineratorDrone"
+      ],
+      [
+       "loc",
+       "use:JailerDrone"
+      ],
+      [
+       "loc",
+       "use:JunkDrone"
+      ],
+      [
+       "loc",
+       "use:MissileDrone"
+      ],
+      [
+       "loc",
+       "use:TC280"
+      ],
+      [
+       "loc",
+       "use:TransportDrone"
+      ],
+      [
+       "loc",
+       "use:TripleDroneShop"
+      ]
      ],
      [
-      "loc",
-      "use:BombardmentDrone"
-     ],
-     [
-      "loc",
-      "use:CleanupDrone"
-     ],
-     [
-      "loc",
-      "use:EmergencyDrone"
-     ],
-     [
-      "loc",
-      "use:EquipmentDrone"
-     ],
-     [
-      "loc",
-      "use:FreezeDrone"
-     ],
-     [
-      "loc",
-      "use:GunnerDrone"
-     ],
-     [
-      "loc",
-      "use:GunnerTurret"
-     ],
-     [
-      "loc",
-      "use:HealingDrone"
-     ],
-     [
-      "loc",
-      "use:IncineratorDrone"
-     ],
-     [
-      "loc",
-      "use:JailerDrone"
-     ],
-     [
-      "loc",
-      "use:JunkDrone"
-     ],
-     [
-      "loc",
-      "use:MissileDrone"
-     ],
-     [
-      "loc",
-      "use:TC280"
-     ],
-     [
-      "loc",
-      "use:TransportDrone"
-     ],
-     [
-      "loc",
-      "use:TripleDroneShop"
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -23268,7 +23486,7 @@
    },
    "ach:RepeatFirstTeleporter": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": null
    },
@@ -23503,6 +23721,19 @@
         ]
        ]
       ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -23551,6 +23782,19 @@
       [
        "item",
        "Unlock: Will-o'-the-wisp"
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
       ]
      ]
     ],
@@ -23858,8 +24102,14 @@
    },
    "ach:CommandoFastFirstStageClear": {
     "requires": [
-     "survivor",
-     "Commando"
+     "and",
+     [
+      "survivor",
+      "Commando"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -23918,6 +24168,9 @@
      [
       "item",
       "Skill: Drifter - Repossess"
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -24017,6 +24270,9 @@
        "item",
        "Skill: Enforcer - Surge Protection"
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -24085,6 +24341,19 @@
           "bazaar"
          ]
         ]
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
        ]
       ]
      ]
@@ -24178,6 +24447,19 @@
        "loc",
        "use:TripleDroneShop"
       ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
+      ]
      ]
     ],
     "spawns": null
@@ -24198,8 +24480,14 @@
    },
    "ach:EngiClearTeleporterWithZeroMonsters": {
     "requires": [
-     "survivor",
-     "Engi"
+     "and",
+     [
+      "survivor",
+      "Engi"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -24951,8 +25239,14 @@
    },
    "ach:TreebotLowHealthTeleporter": {
     "requires": [
-     "survivor",
-     "Treebot"
+     "and",
+     [
+      "survivor",
+      "Treebot"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -25482,6 +25776,12 @@
         ]
        ]
       ]
+     ],
+     [
+      "or",
+      [
+       "loop"
+      ]
      ]
     ],
     "spawns": null
@@ -25610,6 +25910,19 @@
           "bazaar"
          ]
         ]
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
        ]
       ]
      ]
@@ -26713,6 +27026,9 @@
      [
       "env",
       "soul1"
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -26866,6 +27182,9 @@
         ]
        ]
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -26903,6 +27222,9 @@
        "item",
        "Skill: Acrid - Cloying Breath"
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -26922,8 +27244,14 @@
    },
    "skillch:Mage:Snapfreeze": {
     "requires": [
-     "survivor",
-     "Mage"
+     "and",
+     [
+      "survivor",
+      "Mage"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -27152,8 +27480,14 @@
    },
    "skillch:Chef:Roll": {
     "requires": [
-     "survivor",
-     "Chef"
+     "and",
+     [
+      "survivor",
+      "Chef"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -27173,21 +27507,36 @@
        "loc",
        "use:ShrineMountain"
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
    },
    "skillch:Chef:Sear": {
     "requires": [
-     "survivor",
-     "Chef"
+     "and",
+     [
+      "survivor",
+      "Chef"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "skillch:Captain:Beacon: Shocking": {
     "requires": [
-     "survivor",
-     "Captain"
+     "and",
+     [
+      "survivor",
+      "Captain"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -27240,8 +27589,14 @@
    },
    "skillch:Captain:Orbital Probe": {
     "requires": [
-     "survivor",
-     "Captain"
+     "and",
+     [
+      "survivor",
+      "Captain"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -27415,15 +27770,38 @@
    },
    "skillch:Enforcer2:Steel Protection": {
     "requires": [
-     "survivor",
-     "Enforcer2"
+     "and",
+     [
+      "survivor",
+      "Enforcer2"
+     ],
+     [
+      "or",
+      [
+       "item",
+       "Skill: Enforcer - Steel Protection"
+      ],
+      [
+       "item",
+       "Skill: Enforcer - Surge Protection"
+      ]
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "skillch:Enforcer2:Rally Point": {
     "requires": [
-     "survivor",
-     "Enforcer2"
+     "and",
+     [
+      "survivor",
+      "Enforcer2"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -27506,21 +27884,36 @@
         "Unlock: Tougher Times"
        ]
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
    },
    "skillch:Engi:Bubble Shield": {
     "requires": [
-     "survivor",
-     "Engi"
+     "and",
+     [
+      "survivor",
+      "Engi"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "skillch:Engi:Bouncing Grenades": {
     "requires": [
-     "survivor",
-     "Engi"
+     "and",
+     [
+      "survivor",
+      "Engi"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -27611,6 +28004,9 @@
        "loc",
        "use:TripleDroneShop"
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -28594,6 +28990,9 @@
         ]
        ]
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -28652,6 +29051,19 @@
       [
        "item",
        "Unlock: Warbanner"
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "stage",
+        4
+       ],
+       [
+        "complete"
+       ]
       ]
      ]
     ],
@@ -29081,6 +29493,9 @@
        "loc",
        "use:TripleDroneShop"
       ]
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -29294,8 +29709,14 @@
    },
    "skillch:Seeker:Unseen Hand": {
     "requires": [
-     "survivor",
-     "Seeker"
+     "and",
+     [
+      "survivor",
+      "Seeker"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -32906,7 +33327,7 @@
    },
    "kill:BeetleQueenBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33011,7 +33432,7 @@
    },
    "kill:ClayBossBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33088,7 +33509,7 @@
    },
    "kill:GrandparentBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33125,7 +33546,7 @@
    },
    "kill:GravekeeperBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33176,7 +33597,7 @@
    },
    "kill:ImpBossBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33257,7 +33678,7 @@
    },
    "kill:TotemBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33333,7 +33754,7 @@
    },
    "kill:MagmaWormBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33396,7 +33817,7 @@
    },
    "kill:ElectricWormBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33452,7 +33873,7 @@
    },
    "kill:Scav": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33668,7 +34089,7 @@
    },
    "kill:BigMush": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33723,7 +34144,7 @@
    },
    "kill:SolusAmalgamatorBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33764,7 +34185,7 @@
    },
    "kill:RoboBallBossBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33829,7 +34250,7 @@
    },
    "kill:TitanBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33936,7 +34357,7 @@
    },
    "kill:VoidMegaCrab": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -33953,7 +34374,7 @@
    },
    "kill:VagrantBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -34067,7 +34488,7 @@
    },
    "kill:MegaConstructBody": {
     "requires": [
-     "true"
+     "complete"
     ],
     "spawns": [
      [
@@ -40887,50 +41308,92 @@
    },
    "complete:env:goolake": {
     "requires": [
-     "env",
-     "goolake"
+     "and",
+     [
+      "env",
+      "goolake"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:dampcavesimple": {
     "requires": [
-     "env",
-     "dampcavesimple"
+     "and",
+     [
+      "env",
+      "dampcavesimple"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:ancientloft": {
     "requires": [
-     "env",
-     "ancientloft"
+     "and",
+     [
+      "env",
+      "ancientloft"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:conduitcanyon": {
     "requires": [
-     "env",
-     "conduitcanyon"
+     "and",
+     [
+      "env",
+      "conduitcanyon"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:fungal": {
     "requires": [
-     "env",
-     "fungal"
+     "and",
+     [
+      "env",
+      "fungal"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:blackbeach": {
     "requires": [
-     "env",
-     "blackbeach"
+     "and",
+     [
+      "env",
+      "blackbeach"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:scene:blackbeach2": {
     "requires": [
-     "env",
-     "blackbeach"
+     "and",
+     [
+      "env",
+      "blackbeach"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -40943,6 +41406,9 @@
      ],
      [
       "loop"
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
@@ -40956,21 +41422,36 @@
      ],
      [
       "loop"
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
    },
    "complete:env:helminthroost": {
     "requires": [
-     "env",
-     "helminthroost"
+     "and",
+     [
+      "env",
+      "helminthroost"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:ironalluvium": {
     "requires": [
-     "env",
-     "ironalluvium"
+     "and",
+     [
+      "env",
+      "ironalluvium"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -40983,126 +41464,231 @@
      ],
      [
       "loop"
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
    },
    "complete:env:sanctum": {
     "requires": [
-     "env",
-     "sanctum"
+     "and",
+     [
+      "env",
+      "sanctum"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:nest": {
     "requires": [
-     "env",
-     "nest"
+     "and",
+     [
+      "env",
+      "nest"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:frozenwall": {
     "requires": [
-     "env",
-     "frozenwall"
+     "and",
+     [
+      "env",
+      "frozenwall"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:lemuriantemple": {
     "requires": [
-     "env",
-     "lemuriantemple"
+     "and",
+     [
+      "env",
+      "lemuriantemple"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:repurposedcrater": {
     "requires": [
-     "env",
-     "repurposedcrater"
+     "and",
+     [
+      "env",
+      "repurposedcrater"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:wispgraveyard": {
     "requires": [
-     "env",
-     "wispgraveyard"
+     "and",
+     [
+      "env",
+      "wispgraveyard"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:village": {
     "requires": [
-     "env",
-     "village"
+     "and",
+     [
+      "env",
+      "village"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:snowyforest": {
     "requires": [
-     "env",
-     "snowyforest"
+     "and",
+     [
+      "env",
+      "snowyforest"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:shipgraveyard": {
     "requires": [
-     "env",
-     "shipgraveyard"
+     "and",
+     [
+      "env",
+      "shipgraveyard"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:skymeadow": {
     "requires": [
-     "env",
-     "skymeadow"
+     "and",
+     [
+      "env",
+      "skymeadow"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:sulfurpools": {
     "requires": [
-     "env",
-     "sulfurpools"
+     "and",
+     [
+      "env",
+      "sulfurpools"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:rootjungle": {
     "requires": [
-     "env",
-     "rootjungle"
+     "and",
+     [
+      "env",
+      "rootjungle"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:mire": {
     "requires": [
-     "env",
-     "mire"
+     "and",
+     [
+      "env",
+      "mire"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:golemplains": {
     "requires": [
-     "env",
-     "golemplains"
+     "and",
+     [
+      "env",
+      "golemplains"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:scene:golemplains2": {
     "requires": [
-     "env",
-     "golemplains"
+     "and",
+     [
+      "env",
+      "golemplains"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:habitat": {
     "requires": [
-     "env",
-     "habitat"
+     "and",
+     [
+      "env",
+      "habitat"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:lakes": {
     "requires": [
-     "env",
-     "lakes"
+     "and",
+     [
+      "env",
+      "lakes"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -41115,49 +41701,88 @@
      ],
      [
       "loop"
+     ],
+     [
+      "complete"
      ]
     ],
     "spawns": null
    },
    "complete:env:arena": {
     "requires": [
-     "env",
-     "arena"
+     "and",
+     [
+      "env",
+      "arena"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:voidstage": {
     "requires": [
-     "env",
-     "voidstage"
+     "and",
+     [
+      "env",
+      "voidstage"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:env:foggyswamp": {
     "requires": [
-     "env",
-     "foggyswamp"
+     "and",
+     [
+      "env",
+      "foggyswamp"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:scene:soul1": {
     "requires": [
-     "env",
-     "soul1"
+     "and",
+     [
+      "env",
+      "soul1"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:scene:sad1": {
     "requires": [
-     "env",
-     "soul1"
+     "and",
+     [
+      "env",
+      "soul1"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
    "complete:scene:surv2": {
     "requires": [
-     "env",
-     "soul1"
+     "and",
+     [
+      "env",
+      "soul1"
+     ],
+     [
+      "complete"
+     ]
     ],
     "spawns": null
    },
@@ -59134,6 +59759,84 @@
  "logic_difficulty": {
   "hard": {
    "locations": {
+    "ach:LogCollector": {
+     "requires": [
+      "or",
+      [
+       "true"
+      ]
+     ],
+     "spawns": null
+    },
+    "ach:KillElitesMilestone": {
+     "requires": [
+      "or",
+      [
+       "true"
+      ]
+     ],
+     "spawns": null
+    },
+    "ach:TotalMoneyCollected": {
+     "requires": [
+      "or",
+      [
+       "true"
+      ]
+     ],
+     "spawns": null
+    },
+    "ach:MoveSpeed": {
+     "requires": [
+      "and",
+      [
+       "or",
+       [
+        "item",
+        "Unlock: Elusive Antlers"
+       ],
+       [
+        "item",
+        "Unlock: Energy Drink"
+       ],
+       [
+        "item",
+        "Unlock: Hunter's Harpoon"
+       ],
+       [
+        "item",
+        "Unlock: Milky Chrysalis"
+       ],
+       [
+        "item",
+        "Unlock: Mocha"
+       ],
+       [
+        "item",
+        "Unlock: Old War Stealthkit"
+       ],
+       [
+        "item",
+        "Unlock: Paul's Goat Hoof"
+       ],
+       [
+        "item",
+        "Unlock: Red Whip"
+       ],
+       [
+        "item",
+        "Unlock: Wax Quail"
+       ]
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
     "ach:KillBossQuick": {
      "requires": [
       "true"
@@ -59146,15 +59849,251 @@
      ],
      "spawns": null
     },
+    "ach:TotalDronesRepaired": {
+     "requires": [
+      "and",
+      [
+       "count",
+       3,
+       [
+        "loc",
+        "use:BarrierDrone"
+       ],
+       [
+        "loc",
+        "use:BombardmentDrone"
+       ],
+       [
+        "loc",
+        "use:CleanupDrone"
+       ],
+       [
+        "loc",
+        "use:EmergencyDrone"
+       ],
+       [
+        "loc",
+        "use:EquipmentDrone"
+       ],
+       [
+        "loc",
+        "use:FreezeDrone"
+       ],
+       [
+        "loc",
+        "use:GunnerDrone"
+       ],
+       [
+        "loc",
+        "use:GunnerTurret"
+       ],
+       [
+        "loc",
+        "use:HealingDrone"
+       ],
+       [
+        "loc",
+        "use:IncineratorDrone"
+       ],
+       [
+        "loc",
+        "use:JailerDrone"
+       ],
+       [
+        "loc",
+        "use:JunkDrone"
+       ],
+       [
+        "loc",
+        "use:MissileDrone"
+       ],
+       [
+        "loc",
+        "use:TC280"
+       ],
+       [
+        "loc",
+        "use:TransportDrone"
+       ]
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
     "ach:MajorMultikill": {
      "requires": [
       "true"
      ],
      "spawns": null
     },
+    "ach:FindUniqueNewtStatues": {
+     "requires": [
+      "and",
+      [
+       "loc",
+       "use:NewtAltar"
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
+    "ach:AttackSpeed": {
+     "requires": [
+      "and",
+      [
+       "or",
+       [
+        "item",
+        "Unlock: Berzerker's Pauldron"
+       ],
+       [
+        "item",
+        "Unlock: Bolstering Lantern"
+       ],
+       [
+        "item",
+        "Unlock: Gorag's Opus"
+       ],
+       [
+        "item",
+        "Unlock: Mocha"
+       ],
+       [
+        "item",
+        "Unlock: Predatory Instincts"
+       ],
+       [
+        "item",
+        "Unlock: Soldier's Syringe"
+       ],
+       [
+        "item",
+        "Unlock: War Horn"
+       ],
+       [
+        "item",
+        "Unlock: Warbanner"
+       ]
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
+    "ach:KillTotalEnemies": {
+     "requires": [
+      "or",
+      [
+       "true"
+      ]
+     ],
+     "spawns": null
+    },
     "custom:RailgunnerCleanShot": {
      "requires": [
       "true"
+     ],
+     "spawns": null
+    },
+    "ach:Complete30StagesCareer": {
+     "requires": [
+      "or",
+      [
+       "true"
+      ]
+     ],
+     "spawns": null
+    },
+    "custom:DroneTechFleetCommander": {
+     "requires": [
+      "and",
+      [
+       "or",
+       [
+        "loc",
+        "use:BarrierDrone"
+       ],
+       [
+        "loc",
+        "use:BombardmentDrone"
+       ],
+       [
+        "loc",
+        "use:CleanupDrone"
+       ],
+       [
+        "loc",
+        "use:EmergencyDrone"
+       ],
+       [
+        "loc",
+        "use:EquipmentDrone"
+       ],
+       [
+        "loc",
+        "use:FreezeDrone"
+       ],
+       [
+        "loc",
+        "use:GunnerDrone"
+       ],
+       [
+        "loc",
+        "use:GunnerTurret"
+       ],
+       [
+        "loc",
+        "use:HealingDrone"
+       ],
+       [
+        "loc",
+        "use:IncineratorDrone"
+       ],
+       [
+        "loc",
+        "use:JailerDrone"
+       ],
+       [
+        "loc",
+        "use:JunkDrone"
+       ],
+       [
+        "loc",
+        "use:MissileDrone"
+       ],
+       [
+        "loc",
+        "use:TC280"
+       ],
+       [
+        "loc",
+        "use:TransportDrone"
+       ],
+       [
+        "loc",
+        "use:TripleDroneShop"
+       ]
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
      ],
      "spawns": null
     },
@@ -59207,6 +60146,103 @@
      "requires": [
       "survivor",
       "Engi"
+     ],
+     "spawns": null
+    },
+    "ach:EngiArmy": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Engi"
+      ],
+      [
+       "or",
+       [
+        "item",
+        "Skill: Engineer - TR12 Gauss Auto-Turret"
+       ],
+       [
+        "item",
+        "Skill: Engineer - TR58 Carbonizer Turret"
+       ]
+      ],
+      [
+       "or",
+       [
+        "item",
+        "Unlock: Squid Polyp"
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Fuel Cell"
+        ],
+        [
+         "item",
+         "Unlock: The Back-up"
+        ]
+       ],
+       [
+        "loc",
+        "use:BarrierDrone"
+       ],
+       [
+        "loc",
+        "use:CleanupDrone"
+       ],
+       [
+        "loc",
+        "use:EmergencyDrone"
+       ],
+       [
+        "loc",
+        "use:EquipmentDrone"
+       ],
+       [
+        "loc",
+        "use:GunnerDrone"
+       ],
+       [
+        "loc",
+        "use:GunnerTurret"
+       ],
+       [
+        "loc",
+        "use:HealingDrone"
+       ],
+       [
+        "loc",
+        "use:IncineratorDrone"
+       ],
+       [
+        "loc",
+        "use:JailerDrone"
+       ],
+       [
+        "loc",
+        "use:JunkDrone"
+       ],
+       [
+        "loc",
+        "use:MissileDrone"
+       ],
+       [
+        "loc",
+        "use:TransportDrone"
+       ],
+       [
+        "loc",
+        "use:TripleDroneShop"
+       ]
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
      ],
      "spawns": null
     },
@@ -59281,6 +60317,93 @@
      ],
      "spawns": null
     },
+    "ach:RailgunnerDealMassiveDamage": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Railgunner"
+      ],
+      [
+       "or",
+       [
+        "item",
+        "Skill: Railgunner - M99 Sniper"
+       ],
+       [
+        "item",
+        "Skill: Railgunner - HH44 Marksman"
+       ]
+      ],
+      [
+       "or",
+       [
+        "item",
+        "Unlock: Armor-Piercing Rounds"
+       ],
+       [
+        "item",
+        "Unlock: Chronic Expansion"
+       ],
+       [
+        "item",
+        "Unlock: Crowbar"
+       ],
+       [
+        "item",
+        "Unlock: Delicate Watch"
+       ],
+       [
+        "item",
+        "Unlock: Focus Crystal"
+       ],
+       [
+        "item",
+        "Unlock: Laser Scope"
+       ],
+       [
+        "item",
+        "Unlock: Lens-Maker's Glasses"
+       ],
+       [
+        "item",
+        "Unlock: Luminous Shot"
+       ],
+       [
+        "item",
+        "Unlock: Runic Lens"
+       ],
+       [
+        "and",
+        [
+         "item",
+         "Unlock: Shaped Glass"
+        ],
+        [
+         "run",
+         [
+          "or",
+          [
+           "loc",
+           "use:LunarPod"
+          ],
+          [
+           "env",
+           "bazaar"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
+     ],
+     "spawns": null
+    },
     "ach:NukeSojourn": {
      "requires": [
       "and",
@@ -59327,6 +60450,57 @@
      "requires": [
       "survivor",
       "Loader"
+     ],
+     "spawns": null
+    },
+    "skillch:Toolbot:Auto-Nailgun": {
+     "requires": [
+      "and",
+      [
+       "survivor",
+       "Toolbot"
+      ],
+      [
+       "or",
+       [
+        "item",
+        "Unlock: Berzerker's Pauldron"
+       ],
+       [
+        "item",
+        "Unlock: Bolstering Lantern"
+       ],
+       [
+        "item",
+        "Unlock: Gorag's Opus"
+       ],
+       [
+        "item",
+        "Unlock: Mocha"
+       ],
+       [
+        "item",
+        "Unlock: Predatory Instincts"
+       ],
+       [
+        "item",
+        "Unlock: Soldier's Syringe"
+       ],
+       [
+        "item",
+        "Unlock: War Horn"
+       ],
+       [
+        "item",
+        "Unlock: Warbanner"
+       ]
+      ],
+      [
+       "or",
+       [
+        "true"
+       ]
+      ]
      ],
      "spawns": null
     },

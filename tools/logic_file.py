@@ -15,6 +15,7 @@ logic difficulty (compile_difficulties). Nodes are JSON lists:
     ["env", scene]                   that environment (base scene) is reachable
     ["loc", key]                     that location's block is possible (its requires and spawns)
     ["stage", n] / ["loop"]          some tier-n environment reachable / the loop
+    ["complete"]                     a stage can be completed (a survivor with a secondary skill)
     ["prev_tier"]                    (environment entries) the tier before this environment's tier in the seed
     ["ending", id] / ["any_ending"] / ["accepted_ending"]
     ["tier", a, b, n]                n, counting only spawn places / environments of seed tier a..b
@@ -29,7 +30,7 @@ import re
 # Logic difficulties (the apworld's logic_difficulty option); the first is the plain "requires:" line.
 DIFFICULTIES = ["normal", "hard"]
 
-SPECIAL_REQUIREMENTS = {"-": ["true"], "Loop": ["loop"], "Any Ending": ["any_ending"],
+SPECIAL_REQUIREMENTS = {"-": ["true"], "Loop": ["loop"], "Complete a Stage": ["complete"], "Any Ending": ["any_ending"],
                         "Any Accepted Ending": ["accepted_ending"], "Void Seed camp": ["void_camp"],
                         "Without Item Randomization": ["option", "item_randomization", False]}
 

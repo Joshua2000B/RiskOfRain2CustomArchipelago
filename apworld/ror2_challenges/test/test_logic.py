@@ -784,12 +784,13 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
     options = {**ALL_DLC, "interactable_shuffle": True, "default_skill_lock": True, "item_randomization": True}
 
     def test_summoned_monsters(self) -> None:
-        self.collect_by_name(["Environment: Distant Roost"])  # Beetle Queen, but no Beetle Guards of its own
+        # Beetle Queen, but no Beetle Guards of its own. The boss takes a secondary skill.
+        self.collect_by_name(["Environment: Distant Roost", "Skill: Commando - Phase Round"])
         for name in ("Defeat Beetle Queen", "Defeat Beetle Guard", "Defeat Flying Beetle"):
             self.assertTrue(self.can_reach_location(name), name)
 
     def test_wisp_disciple_where_the_grovetender_is(self) -> None:
-        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct"])
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Skill: Commando - Phase Round"])
         self.assertFalse(self.can_reach_location("Defeat Wisp Disciple"))
         self.collect_by_name(["Environment: Scorched Acres"])
         self.assertTrue(self.can_reach_location("Defeat Grovetender"))
@@ -799,7 +800,7 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
         for item in self.multiworld.precollected_items[self.player]:
             if item.name.startswith("Unlock: "):
                 self.multiworld.state.remove(item)
-        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct"])
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Skill: Commando - Phase Round"])
 
     def test_hex_monsters_need_their_hex(self) -> None:
         for location, hex_item in (("Defeat Mimic", "Unlock: Hex of Mimicry"), ("Defeat Poltergeist", "Unlock: Hex of Haunting")):
@@ -821,7 +822,8 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
         self.assertTrue(self.can_reach_location("Defeat Poltergeist"))
 
     def test_hallowed_shrine_from_any_page(self) -> None:
-        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Interactable: Hallowed Shrine"])
+        self.collect_by_name(["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Interactable: Hallowed Shrine",
+                              "Skill: Commando - Phase Round"])
         self.assertFalse(self.can_reach_location("Use Hallowed Shrine"))
         self.collect_by_name(["Environment: Wetland Aspect"])  # Discarded Pages
         self.assertTrue(self.can_reach_location("Use Hallowed Shrine"))
@@ -864,20 +866,134 @@ class TestPlaytestThree(RoR2ChallengesTestBase):
 
     def test_patient_zero_needs_damage_over_time(self) -> None:
         self.needs("Acrid: Patient Zero", ["Survivor: Acrid", "Skill: Acrid - Vicious Wounds"],
-                   ["Skill: Acrid - Poison", "Skill: Acrid - Neurotoxin"], ["Unlock: Tri-Tip Dagger"])
+                   ["Skill: Acrid - Poison", "Skill: Acrid - Neurotoxin"],
+                   ["Unlock: Tri-Tip Dagger", "Skill: Acrid - Neurotoxin"])
 
     def test_firestorm_needs_fire(self) -> None:
         self.needs("Artificer: Firestorm", ["Survivor: Artificer", "Skill: Artificer - Snapfreeze"],
                    ["Skill: Artificer - Flame Bolt"], ["Skill: Artificer - Flamethrower"], ["Unlock: Gasoline"])
 
     def test_annihilator_needs_a_rifle(self) -> None:
-        self.needs("Railgunner: Annihilator", ["Survivor: Railgunner", "Unlock: Crowbar"],
+        self.needs("Railgunner: Annihilator", ["Survivor: Railgunner", "Unlock: Crowbar", "Skill: Commando - Phase Round",
+                                               *LOOP_ROUTE],
                    ["Skill: Railgunner - M99 Sniper"], ["Skill: Railgunner - HH44 Marksman"])
 
     def test_acolyte_needs_sacrifice(self) -> None:
         stages = ["Environment: Titanic Plains", "Environment: Wetland Aspect", "Environment: Rallypoint Delta"]
         for name in ("Acolyte: Bloodbath", "Acolyte: Hit List"):
-            self.needs(name, ["Survivor: Acolyte", *stages], ["Skill: Acolyte - Sacrifice"])
+            self.needs(name, ["Survivor: Acolyte", "Skill: Acolyte - Bola Throw", *stages], ["Skill: Acolyte - Sacrifice"])
+
+
+LOOP_ROUTE = ["Environment: Titanic Plains", "Environment: Abandoned Aqueduct", "Environment: Rallypoint Delta",
+              "Environment: Abyssal Depths", "Environment: Sky Meadow"]
+
+
+class TestSecondaryBeforeAStage(RoR2ChallengesTestBase):
+    """Default skill lock: logic expects a secondary skill before a stage is completed (user, 2026-12-27)."""
+    options = {**ALL_DLC, "default_skill_lock": True, "interactable_shuffle": True}
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.collect_by_name(LOOP_ROUTE)
+
+    def reaches(self, *names: str) -> list[str]:
+        return [name for name in names if self.can_reach_location(name)]
+
+    def test_nothing_past_the_first_stage_without_one(self) -> None:
+        self.assertEqual(self.reaches("Advancement", "Stage Complete: Titanic Plains", "Defeat Beetle Queen",
+                                      "Stage Complete: Abandoned Aqueduct", "Defeat Clay Templar", "The Long Road"), [])
+        self.assertFalse(self.can_reach_region("Abandoned Aqueduct"))
+        self.assertEqual(len(self.reaches("Defeat Lemurian", "Elite Slayer", "Open Chest", "Commando: Line Them Up")), 4)
+        self.collect_by_name(["Skill: Huntress - Laser Glaive"])
+        self.assertEqual(len(self.reaches("Advancement", "Stage Complete: Titanic Plains", "Defeat Beetle Queen",
+                                          "Stage Complete: Abandoned Aqueduct", "Defeat Clay Templar", "The Long Road")), 6)
+
+    def test_a_survivor_needs_their_own(self) -> None:
+        """Huntress can get on, Commando can't yet: his teleporter and loop challenges wait for his secondary."""
+        self.collect_by_name(["Skill: Huntress - Laser Glaive"])
+        his = ("Commando: Godspeed", "Commando: Incorruptible")
+        self.assertEqual(self.reaches(*his, "Huntress: Can't Touch This"), ["Huntress: Can't Touch This"])
+        self.collect_by_name(["Skill: Commando - Phase Blast"])
+        self.assertEqual(self.reaches(*his), list(his))
+
+    def test_a_survivor_you_dont_have_doesnt_count(self) -> None:
+        self.collect_by_name(["Skill: Mercenary - Whirlwind"])
+        self.assertFalse(self.can_reach_location("Advancement"))
+        self.collect_by_name(["Survivor: Mercenary"])
+        self.assertTrue(self.can_reach_location("Advancement"))
+
+    def test_every_way_past_the_first_stage(self) -> None:
+        """No environment but the tier-1 ones without a secondary, whatever else you have."""
+        state = self.multiworld.get_all_state(False)
+        for skills in self.world.logic.secondaries.values():
+            for name in skills:
+                while state.has(name, self.player):
+                    state.remove(self.world.create_item(name))
+        reached = {scene for scene, env in self.world.environments.items()
+                   if state.can_reach_region(env["item"][len("Environment: "):], self.player)}
+        self.assertEqual(reached, {scene for scene, tier in self.world.tiers.items() if tier == 1})
+
+    def test_hold_the_line_needs_a_shield(self) -> None:
+        self.collect_by_name(["Skill: Huntress - Laser Glaive", "Survivor: Enforcer"])
+        self.assertFalse(self.can_reach_location("Enforcer: Hold the Line"))
+        self.collect_by_name(["Skill: Enforcer - Surge Protection"])
+        self.assertTrue(self.can_reach_location("Enforcer: Hold the Line"))
+
+
+class TestSecondaryPlacedEarly(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "default_skill_lock": True, "starting_survivors": "random_single", "item_randomization": True}
+
+    def test_one_of_the_starters(self) -> None:
+        early = self.multiworld.local_early_items[self.player]
+        self.assertEqual(len(early), 1)
+        starter = next(name for name, survivor in self.world.survivors.items()
+                       if f"Survivor: {survivor['display']}" == self.world.starting_survivor)
+        self.assertIn(next(iter(early)), self.world.logic.secondaries[starter])
+
+
+class TestNoSecondaryRuleOnHard(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "default_skill_lock": True, "logic_difficulty": "hard"}
+
+    def test_only_the_primary(self) -> None:
+        self.collect_by_name(LOOP_ROUTE)
+        for name in ("Advancement", "Defeat Beetle Queen", "Commando: Godspeed", "The Long Road", "Slaughter"):
+            self.assertTrue(self.can_reach_location(name), name)
+        self.assertFalse(self.multiworld.local_early_items[self.player])
+
+
+class TestNoSecondaryRuleWithoutTheLock(RoR2ChallengesTestBase):
+    options = {**ALL_DLC, "default_skill_shuffle": True}
+
+    def test_nothing_to_wait_for(self) -> None:
+        self.collect_by_name(LOOP_ROUTE)
+        self.assertTrue(self.can_reach_location("Advancement"))
+        self.assertTrue(self.can_reach_location("Commando: Godspeed"))
+        self.assertFalse(self.multiworld.local_early_items[self.player])
+
+
+class TestSlowChallengesComeLater(RoR2ChallengesTestBase):
+    """Challenges that are a slog at the start wait for stage 4, lifetime totals for a loop (user, 2026-12-27)."""
+    options = {**ALL_DLC, "interactable_shuffle": True}
+
+    def test_strong_build_and_long_game(self) -> None:
+        strong = ("Macho", "Keyed Up", "Multikill!")
+        totals = ("Slaughter", "Cut Down", "Funded!", "Engineering Perfection", "Bookworm")
+        self.collect_by_name(LOOP_ROUTE[:3])
+        for name in strong + totals:
+            self.assertFalse(self.can_reach_location(name), name)
+        self.collect_by_name(LOOP_ROUTE[3:4])
+        for name in strong + totals:
+            self.assertEqual(self.can_reach_location(name), name in strong, name)
+        self.collect_by_name(LOOP_ROUTE[4:])
+        for name in totals:
+            self.assertTrue(self.can_reach_location(name), name)
+
+    def test_mechanic_needs_drones_to_repair(self) -> None:
+        self.collect_by_name(LOOP_ROUTE + ["Interactable: Triple Drone Shop", "Interactable: Gunner Drone",
+                                           "Interactable: Healing Drone"])
+        self.assertFalse(self.can_reach_location("Mechanic"))
+        self.collect_by_name(["Interactable: Missile Drone"])
+        self.assertTrue(self.can_reach_location("Mechanic"))
 
 
 class TestSpecialInteractables(RoR2ChallengesTestBase):

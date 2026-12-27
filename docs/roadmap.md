@@ -512,6 +512,9 @@ The user's picks from [the proposals](design/proposals.md), built in the order o
 - [x] Playtest of all of M15 (user, 2026-12-27): everything works. Changes from it (catalog `m15-7`): four codes need
       height or flight; the codes of Titanic Plains (from the cliff) and the Bazaar (through the glass) count as seen;
       the Newt Shop's stands are where the user marked them, with their text centered above the glass.
+- [x] Notes from the user's first real playthrough (2026-12-27, catalog `m15-8`): a secondary skill before a stage is
+      completed (default skill lock), slow challenges later in logic, Mechanic needs drones, Hold the Line a shield
+      ([apworld.md](design/apworld.md#logic-as-built)).
 
 ## Game update 1.5.1 (2026-12-19)
 

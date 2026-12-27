@@ -1,5 +1,7 @@
 from typing import Any
 
+from BaseClasses import CollectionState
+
 from .bases import RoR2ChallengesTestBase
 from ..world import CATALOG
 
@@ -157,6 +159,42 @@ class TestTrackerMoments(TrackerBase):
         data = self.tracker()
         self.assertTrue(Moment(data, ALL_ITEMS, "CommandoBody", "golemplains").achievable("win:Commando"))
         self.assertFalse(Moment(data, ALL_ITEMS, "HuntressBody", "golemplains").achievable("win:Commando"))
+
+
+class TestTrackerSecondary(TrackerBase):
+    """Default skill lock: the survivor you play needs their own secondary for what is past the first stage."""
+    options = {"default_skill_lock": True}
+
+    def test_your_own_secondary(self) -> None:
+        data = self.tracker()
+        plains, glaive, blast = (ITEM_IDS[name] for name in (
+            "Environment: Titanic Plains", "Skill: Huntress - Laser Glaive", "Skill: Commando - Phase Blast"))
+        for items, body, advancement, godspeed in (({plains}, "CommandoBody", False, False),
+                                                   ({plains, glaive}, "HuntressBody", True, False),
+                                                   ({plains, glaive}, "CommandoBody", False, False),
+                                                   ({plains, blast}, "CommandoBody", True, True)):
+            with self.subTest(body=body, items=len(items)):
+                moment = Moment(data, items, body, "golemplains")
+                self.assertEqual(moment.achievable("ach:CompleteTeleporter"), advancement)
+                self.assertEqual(moment.achievable("ach:CommandoFastFirstStageClear"), godspeed)
+                self.assertTrue(moment.achievable("kill:LemurianBody"))
+
+    def test_same_as_the_access_rules(self) -> None:
+        """What the tracker's data can reach is what the seed's logic can, with more and more of the items."""
+        data = self.tracker()
+        items = [item for item in self.multiworld.itempool if item.advancement]
+        self.world.random.shuffle(items)
+        for count in range(0, len(items) + 1, max(1, len(items) // 12)):
+            state = CollectionState(self.multiworld)
+            for item in items[:count]:
+                state.collect(item, True)
+            state.sweep_for_advancements([l for l in self.multiworld.get_locations() if l.address is None])
+            owned = {item.code for item in items[:count] + self.multiworld.precollected_items[self.player]}
+            moment = Moment(data, owned)
+            for location in self.world.included_locations:
+                if location["kind"] != "visit":
+                    self.assertEqual(moment.reach(data["locations"][location["key"]]),
+                                     self.world.get_location(location["name"]).can_reach(state), (count, location["name"]))
 
 
 GUNNER, HEALING = "iscBrokenDrone1", "iscBrokenDrone2"
