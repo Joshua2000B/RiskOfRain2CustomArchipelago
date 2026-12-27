@@ -74,7 +74,9 @@ try {
     Write-Host ""
     if ($NoHost) { return }
     Write-Host "Hosting on port $Port. Leave this window open while playing; Ctrl+C stops the server."
-    Write-Host "To host this seed again later: tools\host_test_seed.ps1 -Seed `"$($zip.FullName)`""
+    $portArgument = if ($Port -ne 38281) { " -Port $Port" }
+    Write-Host "To host this seed again later (your progress is kept):"
+    Write-Host "    powershell -ExecutionPolicy Bypass -File tools\host_test_seed.ps1 -Seed `"$($zip.FullName)`"$portArgument"
     & $Python MultiServer.py $zip.FullName --port $Port
 }
 finally {
