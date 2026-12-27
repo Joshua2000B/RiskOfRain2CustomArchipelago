@@ -892,14 +892,11 @@ class TestSecondaryBeforeAStage(RoR2ChallengesTestBase):
     """Default skill lock: logic expects a secondary skill before a stage is completed (user, 2026-12-27)."""
     options = {**ALL_DLC, "default_skill_lock": True, "interactable_shuffle": True}
 
-    def setUp(self) -> None:
-        super().setUp()
-        self.collect_by_name(LOOP_ROUTE)
-
     def reaches(self, *names: str) -> list[str]:
         return [name for name in names if self.can_reach_location(name)]
 
     def test_nothing_past_the_first_stage_without_one(self) -> None:
+        self.collect_by_name(LOOP_ROUTE)
         self.assertEqual(self.reaches("Advancement", "Stage Complete: Titanic Plains", "Defeat Beetle Queen",
                                       "Stage Complete: Abandoned Aqueduct", "Defeat Clay Templar", "The Long Road"), [])
         self.assertFalse(self.can_reach_region("Abandoned Aqueduct"))
@@ -910,14 +907,14 @@ class TestSecondaryBeforeAStage(RoR2ChallengesTestBase):
 
     def test_a_survivor_needs_their_own(self) -> None:
         """Huntress can get on, Commando can't yet: his teleporter and loop challenges wait for his secondary."""
-        self.collect_by_name(["Skill: Huntress - Laser Glaive"])
+        self.collect_by_name(LOOP_ROUTE + ["Skill: Huntress - Laser Glaive"])
         his = ("Commando: Godspeed", "Commando: Incorruptible")
         self.assertEqual(self.reaches(*his, "Huntress: Can't Touch This"), ["Huntress: Can't Touch This"])
         self.collect_by_name(["Skill: Commando - Phase Blast"])
         self.assertEqual(self.reaches(*his), list(his))
 
     def test_a_survivor_you_dont_have_doesnt_count(self) -> None:
-        self.collect_by_name(["Skill: Mercenary - Whirlwind"])
+        self.collect_by_name(LOOP_ROUTE + ["Skill: Mercenary - Whirlwind"])
         self.assertFalse(self.can_reach_location("Advancement"))
         self.collect_by_name(["Survivor: Mercenary"])
         self.assertTrue(self.can_reach_location("Advancement"))
@@ -934,7 +931,7 @@ class TestSecondaryBeforeAStage(RoR2ChallengesTestBase):
         self.assertEqual(reached, {scene for scene, tier in self.world.tiers.items() if tier == 1})
 
     def test_hold_the_line_needs_a_shield(self) -> None:
-        self.collect_by_name(["Skill: Huntress - Laser Glaive", "Survivor: Enforcer"])
+        self.collect_by_name(LOOP_ROUTE + ["Skill: Huntress - Laser Glaive", "Survivor: Enforcer"])
         self.assertFalse(self.can_reach_location("Enforcer: Hold the Line"))
         self.collect_by_name(["Skill: Enforcer - Surge Protection"])
         self.assertTrue(self.can_reach_location("Enforcer: Hold the Line"))
