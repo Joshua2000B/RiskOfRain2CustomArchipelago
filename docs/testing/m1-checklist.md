@@ -16,7 +16,7 @@ unlockables are refused by `ap_grant`.
 
 - [ ] Launch, then run `ap_status` in the console. It should print the active `Archipelago`
       profile and a backup folder.
-- [ ] Switch to your main profile (**Joshua2000B**) from the title screen and run `ap_status`.
+- [ ] Switch to your main profile from the title screen and run `ap_status`.
       It should say the mod is inactive. Switch back to **Archipelago**.
 - [ ] Throughout testing, no Steam achievement popups should appear.
 

@@ -7,7 +7,7 @@ testing, so replace it:
 
 1. Launch the game through r2modman with the **ROR2Challenges-Dev** profile.
 2. On the title screen open **Profile**, select the old `Archipelago` profile and **delete** it.
-   If the game won't delete the profile you're signed into, sign into Joshua2000B first. Every
+   If the game won't delete the profile you're signed into, sign into another one first. Every
    launch backs up all profiles, so the old one is in
    `...\ROR2Challenges-Dev\BepInEx\config\ROR2Challenges\profile_backups\`.
 3. Create a new profile named exactly `Archipelago` and select it.
@@ -89,4 +89,4 @@ the server releases all remaining items to you.
 
 Anything odd, plus (optionally) "read the log". The game log is
 `...\ROR2Challenges-Dev\BepInEx\LogOutput.log` and the server log is in
-`C:\Users\Joshu\Desktop\Mods\Archipelago\logs\`.
+the Archipelago checkout's `logs` folder.

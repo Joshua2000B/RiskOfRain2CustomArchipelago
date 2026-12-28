@@ -27,8 +27,13 @@
 
   <!-- Game assemblies that RiskOfRain2.GameLibs does not provide; compile-only, the game ships them. -->
   <PropertyGroup>
+    <!-- Steam's default folder, or a library on D:. Anywhere else: -p:RoR2ManagedDir=... -->
+    <RoR2ManagedDir Condition="'$(RoR2ManagedDir)' == '' and Exists('$(MSBuildProgramFiles32)\Steam\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed')">$(MSBuildProgramFiles32)\Steam\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed</RoR2ManagedDir>
     <RoR2ManagedDir Condition="'$(RoR2ManagedDir)' == ''">D:\SteamLibrary\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed</RoR2ManagedDir>
   </PropertyGroup>
+  <Target Name="CheckGameFolder" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(RoR2ManagedDir)\Zio.dll')">
+    <Error Text="Risk of Rain 2 wasn't found in '$(RoR2ManagedDir)'. Add &quot;-p:RoR2ManagedDir=&lt;game folder&gt;\Risk of Rain 2_Data\Managed&quot; to the build command." />
+  </Target>
   <ItemGroup>
     <Reference Include="Zio">
       <HintPath>$(RoR2ManagedDir)\Zio.dll</HintPath>
@@ -46,5 +51,8 @@
     </ItemGroup>
     <Copy SourceFiles="@(PluginIcons)" DestinationFolder="$(PluginDeployDir)\icons" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="Deployed $(TargetName) to $(PluginDeployDir)" />
+  </Target>
+  <Target Name="WarnNoProfile" AfterTargets="Build" Condition="!Exists('$(R2ProfileDir)')">
+    <Warning Text="Built, but not installed: there is no r2modman profile at '$(R2ProfileDir)'. Create it, or add &quot;-p:R2ProfileDir=&lt;profile folder&gt;&quot;." />
   </Target>
 </Project>

@@ -1,13 +1,15 @@
 # Development guide
 
-## Prerequisites (already set up on the main dev machine)
+## Prerequisites
 
-| Tool | Where |
+The commands in this guide assume Archipelago is checked out next to this repository, as `../Archipelago`.
+
+| Tool | Notes |
 |---|---|
 | .NET SDK (any version that can build `netstandard2.1`, e.g. 9 or 10) | `dotnet` on PATH |
-| Python 3.11.9–3.13 | `C:\Users\Joshu\AppData\Local\Programs\Python\Python313` |
-| Archipelago from source, with a venv | `C:\Users\Joshu\Desktop\Mods\Archipelago` (`.venv\Scripts\python.exe`) |
-| Risk of Rain 2 (all DLC) | `D:\SteamLibrary\steamapps\common\Risk of Rain 2` |
+| Python 3.11.9–3.13 | The versions Archipelago supports |
+| Archipelago from source, with a venv | `../Archipelago` (`.venv\Scripts\python.exe`) |
+| Risk of Rain 2 (all DLC) | Found in Steam's default folder or `D:\SteamLibrary`; anywhere else, see below |
 | r2modman dev profile `ROR2Challenges-Dev` | BepInExPack, RoR2BepInExPack, HookGenPatcher, R2API (Core, Networking, CommandHelper, ContentManagement, Language), BepInEx_GUI |
 
 The r2modman dev profile must **not** contain Kindasneaki's Archipelago mod, because the two
@@ -29,7 +31,7 @@ Override the target with `-p:R2ProfileDir=<profile folder>`, and the game locati
 Click **Start modded** in r2modman, or from a shell:
 
 ```bash
-"/c/Program Files (x86)/Steam/steam.exe" -applaunch 632360 --doorstop-enabled true --doorstop-target-assembly "C:\Users\Joshu\AppData\Roaming\r2modmanPlus-local\RiskOfRain2\profiles\ROR2Challenges-Dev\BepInEx\core\BepInEx.Preloader.dll"
+"/c/Program Files (x86)/Steam/steam.exe" -applaunch 632360 --doorstop-enabled true --doorstop-target-assembly "C:\Users\<you>\AppData\Roaming\r2modmanPlus-local\RiskOfRain2\profiles\ROR2Challenges-Dev\BepInEx\core\BepInEx.Preloader.dll"
 ```
 
 The log is at `<profile>\BepInEx\LogOutput.log`. Our lines are tagged `[... :Archipelago Challenges]`.
@@ -127,7 +129,7 @@ Either run `ap_dump` in the in-game console (Ctrl+Alt+`), or set these in
 [Dev]
 DumpOnStartup = true
 QuitAfterDump = true
-DumpPath = C:/Users/Joshu/Desktop/Mods/RiskOfRainCustomArchipelago/data/dump/game_dump.json
+DumpPath = C:/<this repository>/data/dump/game_dump.json
 ```
 
 Then launch the game. It waits for the game catalogs, writes the dump, waits until the main menu
@@ -164,7 +166,10 @@ After changing `data/logic.txt`, `data/logic_overrides.yaml` or regenerating the
 
 ```bash
 ../Archipelago/.venv/Scripts/python.exe tools/build_catalog.py
+../Archipelago/.venv/Scripts/python.exe tools/build_lists.py
 ```
+
+The second one rewrites [every check and item](checks-and-items.md) from the new catalog.
 
 ## Logic (`data/logic.txt`)
 
@@ -182,7 +187,7 @@ The apworld lives in `apworld/ror2_challenges` and is linked into the source che
 directory junction, so edits apply immediately:
 
 ```powershell
-New-Item -ItemType Junction -Path C:\Users\Joshu\Desktop\Mods\Archipelago\worlds\ror2_challenges -Target C:\Users\Joshu\Desktop\Mods\RiskOfRainCustomArchipelago\apworld\ror2_challenges
+New-Item -ItemType Junction -Path ..\Archipelago\worlds\ror2_challenges -Target (Resolve-Path apworld\ror2_challenges)
 ```
 
 For an installed Archipelago (the launcher, Universal Tracker, other players), build the
@@ -194,7 +199,7 @@ launcher. Rebuild it after every change to the world or the catalog.
 ../Archipelago/.venv/Scripts/python.exe tools/build_apworld.py
 ```
 
-From `C:\Users\Joshu\Desktop\Mods\Archipelago` (the dev requirements came from
+From the Archipelago checkout (the dev requirements came from
 `pip install -r ci-requirements.txt`):
 
 ```bash

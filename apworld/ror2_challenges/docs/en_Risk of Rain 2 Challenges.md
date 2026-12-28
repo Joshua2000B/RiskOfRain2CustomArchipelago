@@ -35,6 +35,9 @@ equipment is locked: each run starts with a small random pool, and the rest arri
 void item comes with the item it corrupts. An item you receive mid-run can drop from the next
 chest, shrine or boss on.
 
+For every option in detail, and every check and item by name, see
+[What gets randomized](https://github.com/Joshua2000B/RiskOfRain2CustomArchipelago/blob/main/docs/randomization.md).
+
 ## What is the goal?
 
 Up to three parts, each optional, and all enabled parts must be done:

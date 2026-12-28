@@ -27,7 +27,7 @@ namespace ROR2Challenges.Safety
         {
             if (args.Count != 2 || args.GetArgString(1) != "confirm")
             {
-                Debug.Log("[AP] Usage: ap_restore_profile <profile file name> confirm   e.g. ap_restore_profile eb6afdfc-c07a-4556-a3bc-9ced187d4cd9 confirm\n" +
+                Debug.Log("[AP] Usage: ap_restore_profile <profile file name> confirm   e.g. ap_restore_profile 01234567-89ab-cdef-0123-456789abcdef confirm\n" +
                           "      (takes the newest backup of that file; a full path also works, in double quotes)");
                 return;
             }

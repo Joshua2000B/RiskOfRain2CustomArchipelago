@@ -489,6 +489,9 @@ equipment were challenge unlocks; the rest were always available. Design and num
       Winnowings no longer count. New check: Defeat Wisp Disciple, the Grovetender's homing wisps.
       Catalog `m14-12`: Against All Odds uses the same two hex sources, and the Hallowed Shrine counts
       every page source.
+- [x] Ready to show (user, 2026-12-28): a README for players with the from-source install,
+      [what gets randomized](randomization.md) in detail, [every check and item](checks-and-items.md)
+      (`tools/build_lists.py`), credits, and no machine-specific paths.
 - [ ] Playtest balance: defaults, presets, logic difficulty levels (the user's real playthroughs).
 - [ ] Thunderstore package: after the user's real playthroughs. `.apworld` release on GitHub (the
       user): `tools/build_apworld.py` writes `build/ror2_challenges.apworld`.

@@ -1,75 +1,126 @@
-# Risk of Rain 2 — Challenge Randomizer for Archipelago
+# Risk of Rain 2 Challenges
 
-> apworld: `ror2_challenges`. See the [decisions log](docs/roadmap.md#decisions-log).
->
-> **Safety:** the mod only ever acts on an in-game profile named `Archipelago`. It never grants
-> Steam achievements, and it backs up all profiles at startup.
+A randomizer for Risk of Rain 2, built for [Archipelago](https://archipelago.gg), which lets people playing
+different games share one randomized world.
 
-A custom [Archipelago](https://archipelago.gg) integration for Risk of Rain 2. It
-focuses on the game's **challenges** (achievements) instead of chest drops:
+It's built around the game's **challenges**. Completing one no longer gives you its usual unlock: it sends an
+item to someone in the multiworld, and your survivors, skills, items and environments come back to you from
+everyone's games. You start with a couple of survivors and one place to go, and open up the rest run by run.
 
-- **Locations (checks)** are the in-game challenges ("Pause.", "Warrior", "Huntress: Finishing
-  Touch", …), the first kill of each monster and elite type, winning a run with each survivor,
-  completing each stage's teleporter event,
-  and optionally first visits and first interactable uses.
-- **Items** are what those challenges normally unlock (survivors, skills, skins, item and
-  equipment unlocks, artifacts), plus the **environments** you're allowed to travel to, and
-  optionally interactables, default skills and traps.
-- **Goal:** any combination of winning runs with *N* different survivors, killing *X* final
-  bosses, and visiting every environment.
-- Normal in-run item drops are **not** randomized. Chests, shrines and printers work as usual, but
-  only items you've unlocked through Archipelago can drop. With **item randomization** (optional),
-  that covers almost every item: each run starts with a small random pool, and the rest arrive as
-  Archipelago items ([details](docs/design/item-randomization.md)).
+> **Early version.** It's playable from start to finish, but balance and logic are still being tuned. There is
+> no download yet, so you [build it from source](#installing-from-source). Single player only: in a multiworld,
+> everyone plays their own game.
 
-Kindasneaki's [Archipelago.RiskOfRain2](https://github.com/kindasneaki/Archipelago.RiskOfRain2)
-already has "Classic" and "Explore" modes. This project is a separate game in Archipelago with its
-own apworld and its own BepInEx client mod.
+## What gets randomized
 
-## Status
+**[What gets randomized](docs/randomization.md)** explains every part and its option.
+**[Every check and item](docs/checks-and-items.md)** lists all 633 checks and 573 items by name.
 
-Milestones M1–M13 are done and playtested: the full catalog generated from the game, environment
-gating, all four DLCs, random starting survivors, three goal parts with visit checks,
-interactable shuffle, stage-tier shuffle, next-stage choice, default skill lock and shuffle, music
-randomization, traps and difficulty options. All logic comes from the hand-reviewed
-[`data/logic.txt`](data/logic.txt) (M11). M12 added the Archipelago side (notifications, an
-in-game tracker and check counts, a connect panel, DeathLink, chat) and M13 item randomization.
-Next: M14, polish and release. The [roadmap](docs/roadmap.md) has the details.
+**Checks**, the things you do to send items:
 
-To play, see the [setup guide](apworld/ror2_challenges/docs/setup_en.md) and the
-[game page](<apworld/ror2_challenges/docs/en_Risk of Rain 2 Challenges.md>).
-
-## Documentation
-
-| Doc | What it covers |
+| On by default | Optional |
 |---|---|
-| [Research: Archipelago](docs/research/archipelago.md) | How Archipelago worlds, clients, the protocol, and `.apworld` packaging work |
-| [Research: RoR2 modding](docs/research/ror2-modding.md) | BepInEx, R2API, hooking, the toolchain, and how RoR2's achievement and unlock system works internally |
-| [Research: existing RoR2 AP](docs/research/existing-ror2-archipelago.md) | How the current RoR2 apworld and client mod work, and what we can learn from them |
-| [Design: overview](docs/design/overview.md) | The mode, the player experience, the architecture, and the key decisions |
-| [Design: apworld](docs/design/apworld.md) | Items, locations, logic, options, goal, slot data, IDs |
-| [Design: client mod](docs/design/client-mod.md) | The BepInEx plugin: profile strategy, hooks, checks, unlocks, stage gating, sync |
-| [Design: data pipeline](docs/design/data-pipeline.md) | Generating item and location tables from the game itself |
-| [Design: default skills](docs/design/skill-challenges.md) | M9: default skill lock and shuffle, one custom challenge per default skill |
-| [Design: interactable shuffle](docs/design/interactables.md) | M6: which interactables become items, how spawns are blocked, logic |
-| [Design: music](docs/design/music-randomizer.md), [traps](docs/design/traps.md), [difficulty](docs/design/difficulty.md) | M10a–c |
-| [Design: locations vs items](docs/design/pool-counts.md) | Location and item counts per option, and the room left for filler |
-| [Design: item randomization](docs/design/item-randomization.md) | Locked items, the starting pool, and its room for filler (M13) |
-| [Design: which checks need items](docs/design/item-logic-review.md) | Logic review for item randomization: every challenge sorted by the items it needs |
-| [Logic](data/logic.txt) | Every location's, environment's and ending's requirements (source of truth since M11) |
-| [Roadmap](docs/roadmap.md) | Milestones, unscheduled ideas, known issues, risks, decisions log |
-| [Development guide](docs/development.md) | Building, deploying, launching, dumping game data, and running Archipelago locally |
+| The game's challenges, by what they unlock: items, survivors, skills and artifacts | Skin challenges |
+| The first kill of every monster, boss and elite type | Custom challenges for default skills and starting survivors |
+| Winning a run as each survivor | The first visit to each environment |
+| Reaching each ending | The first use of each shrine, drone, chest and other interactable |
+| Finishing each stage's teleporter event | Newt Altars, a shop run by the Newt, and new artifact codes |
 
-[`data/achievements_snapshot.csv`](data/achievements_snapshot.csv) was the first look at the
-challenges, extracted from the installed game (`RoR2.dll`, 2026-10-15): 205 challenges with their
-unlock rewards and tracker metadata. The build now works from the full game dump instead.
+**Items**, the things you receive:
 
-## Repository layout
+| On by default | Optional |
+|---|---|
+| Survivors | Your starting survivors, down to one random one |
+| Environments: you can only travel to the ones you have | Default skills, locked or shuffled |
+| Alternate skills | Interactables: shrines, drones, printers, large chests, ... |
+| The items and equipment that challenges unlock | Almost every other item and equipment |
+| Artifacts | Skins |
+| Gifts that make every later run stronger, and traps | |
 
+**The world**, all optional: which stage each environment is on, which bosses and monsters live where, how you
+choose your next stage, and the music.
+
+**The goal** is up to you: win with a number of different survivors (3 by default), kill different final bosses,
+visit every environment, or any mix of them.
+
+All four DLCs are supported, each with its own option. What drops from a chest is still rolled by the game, but
+only things you have unlocked can drop.
+
+## Installing from source
+
+You need Windows and:
+
+- Risk of Rain 2 on Steam, with the DLCs you want to play
+- [r2modman](https://thunderstore.io/package/ebkr/r2modman/)
+- [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6.7 or later
+- [Git](https://git-scm.com/downloads), the [.NET SDK](https://dotnet.microsoft.com/download) 9 or later, and
+  [Python](https://www.python.org/downloads/) 3.11 or later
+
+**1. Set up the mod profile.** In r2modman, create a Risk of Rain 2 profile named `ROR2Challenges-Dev`. Install
+**BepInExPack**, **RoR2BepInExPack** and **HookGenPatcher** in it. Don't add the other Archipelago mod for Risk of
+Rain 2: the two don't work together.
+
+**2. Get the code.** In PowerShell:
+
+```powershell
+git clone https://github.com/Joshua2000B/RiskOfRain2CustomArchipelago.git
+cd RiskOfRain2CustomArchipelago
 ```
-apworld/ror2_challenges/   Python world package (zipped into .apworld)
-client/                    C# BepInEx plugin (netstandard2.1)
-tools/                     Data-pipeline scripts (game dump → apworld tables)
-data/                      Generated and hand-curated data (game dump, logic.txt, logic overrides, ID registry)
-docs/                      Research and design docs
+
+**3. Build the mod.** This also copies it into the r2modman profile:
+
+```powershell
+dotnet build client/ROR2Challenges -c Release --configfile client/nuget.config
 ```
+
+If your game isn't in Steam's default folder, say where it is:
+
+```powershell
+dotnet build client/ROR2Challenges -c Release --configfile client/nuget.config "-p:RoR2ManagedDir=D:\SteamLibrary\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed"
+```
+
+For a profile with another name, or r2modman data in another place, add `"-p:R2ProfileDir=<profile folder>"`.
+In r2modman, Settings → Browse profile folder opens it.
+
+**4. Build and install the Archipelago world:**
+
+```powershell
+python tools/build_apworld.py
+```
+
+Double-click the file it makes, `build\ror2_challenges.apworld`, and Archipelago installs it. Restart the
+Archipelago Launcher if it was open.
+
+**5. Play.** Start the game with **Start modded** in r2modman. The
+[setup guide](apworld/ror2_challenges/docs/setup_en.md#your-options-file) goes on from here: making your options
+file, creating the in-game profile, connecting, and finding your next checks.
+
+To update later, run `git pull` and do steps 3 and 4 again. A seed keeps the world version it was made with, so
+finish it before you update.
+
+## Your saves are safe
+
+The mod only does anything on an in-game profile named exactly `Archipelago`. It never grants Steam
+achievements, and it backs up all your profiles every time the game starts.
+
+## Links
+
+- [Game page](<apworld/ror2_challenges/docs/en_Risk of Rain 2 Challenges.md>): a short overview, as shown in Archipelago
+- [Setup guide](apworld/ror2_challenges/docs/setup_en.md): options, connecting, playing, console commands
+- [Logic](data/logic.txt): what every check requires
+- [Developer docs](docs/README.md): how it works, design notes and the roadmap
+
+Looking for something else? [Archipelago.RiskOfRain2](https://github.com/kindasneaki/Archipelago.RiskOfRain2) by
+Kindasneaki is the original Risk of Rain 2 integration, where picking up items sends the checks. This is a separate
+game in Archipelago, with its own world and mod.
+
+## Credits
+
+- Risk of Rain 2 is by Hopoo Games and Gearbox. This is an unofficial fan project, not affiliated with them. The
+  game's names, texts and logo belong to their owners.
+- [Archipelago](https://github.com/ArchipelagoMW/Archipelago) and
+  [Archipelago.MultiClient.Net](https://github.com/ArchipelagoMW/Archipelago.MultiClient.Net) by the Archipelago
+  community.
+- The Archipelago logo is © 2022 by Krista Corkos and Christopher Wilson, licensed under
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- Built with [BepInEx](https://github.com/BepInEx/BepInEx) and the tools of the Risk of Rain 2 modding community.

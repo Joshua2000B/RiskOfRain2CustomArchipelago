@@ -5,8 +5,10 @@
 - Risk of Rain 2 (Steam), with the DLCs you turn on in your options
 - [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6.7 or later
 - [r2modman](https://thunderstore.io/package/ebkr/r2modman/)
-- The Risk of Rain 2 Challenges mod. It isn't on Thunderstore yet; build it from source (see
-  `docs/development.md` in the repository).
+- The Risk of Rain 2 Challenges mod. It isn't on Thunderstore yet; the
+  [repository](https://github.com/Joshua2000B/RiskOfRain2CustomArchipelago#installing-from-source) says
+  how to build it from source. That installs the mod and makes the `.apworld`, so you can skip to
+  [Your options file](#your-options-file).
 
 ## Installing
 
@@ -36,7 +38,7 @@ Turn on only the DLCs you own.
    a blank profile of its own; the game lets several profiles share the name.
 2. On the title screen, the connect panel at the bottom right takes the server (`host:port`),
    your slot name and the password, if there is one. You can also open the console
-   (`Ctrl+Alt+`) and type `ap_connect <host:port> <slot name> [password]`.
+   (`` Ctrl+Alt+` ``) and type `ap_connect <host:port> <slot name> [password]`.
 3. The first connection binds the profile to that seed and slot. After that, **Reconnect** (or
    `ap_reconnect`) connects to the same server again.
 
@@ -44,8 +46,9 @@ Turn on only the DLCs you own.
 
 - Completed challenges, first kills, wins and the other checks are sent automatically, also when
   you play offline (they are sent on the next connect).
-- Received unlocks apply immediately. New survivors appear in character select; new skills
-  appear after you reselect the survivor. Received items pop up at the top of the screen.
+- Received unlocks apply immediately. New survivors appear in character select. The first skill
+  for an empty slot equips itself, also mid-run; to pick between skills, use the character select
+  screen (reselect the survivor if a new one isn't listed yet). Received items pop up at the top of the screen.
 - To find your next checks:
   - Hold TAB in a run for the checks you can do right now.
   - On the character select screen, each survivor's icon shows its count, and the
