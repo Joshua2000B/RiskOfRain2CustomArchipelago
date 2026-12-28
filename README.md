@@ -1,5 +1,12 @@
 # Risk of Rain 2 Challenges
 
+> **Made mostly by AI.** Most of this project, code and docs alike, was written by an AI. Beyond play testing and
+> feedback, there has been little human examination of the source code.
+>
+> **Still under development.** It's playable from start to finish, but balance and logic are still being tuned, and
+> things may change or break. It is not on Thunderstore yet, so for now you
+> [build it from source](#installing-from-source).
+
 A randomizer for Risk of Rain 2, built for [Archipelago](https://archipelago.gg), which lets people playing
 different games share one randomized world.
 
@@ -7,9 +14,7 @@ It's built around the game's **challenges**. Completing one no longer gives you 
 item to someone in the multiworld, and your survivors, skills, items and environments come back to you from
 everyone's games. You start with a couple of survivors and one place to go, and open up the rest run by run.
 
-> **Early version.** It's playable from start to finish, but balance and logic are still being tuned. There is
-> no download yet, so you [build it from source](#installing-from-source). Single player only: in a multiworld,
-> everyone plays their own game.
+It's single player only: in a multiworld, everyone plays their own game.
 
 ## What gets randomized
 
@@ -103,6 +108,13 @@ finish it before you update.
 The mod only does anything on an in-game profile named exactly `Archipelago`. It never grants Steam
 achievements, and it backs up all your profiles every time the game starts.
 
+## Contributing
+
+Contributions are welcome! If you run into a problem or have an idea, please
+[open an issue](https://github.com/Joshua2000B/RiskOfRain2CustomArchipelago/issues), or send a pull request. For a
+problem, it helps to add your options file and the log, `BepInEx\LogOutput.log` in your r2modman profile folder.
+The [developer docs](docs/README.md) are the place to start with the code.
+
 ## Links
 
 - [Game page](<apworld/ror2_challenges/docs/en_Risk of Rain 2 Challenges.md>): a short overview, as shown in Archipelago
@@ -113,6 +125,11 @@ achievements, and it backs up all your profiles every time the game starts.
 Looking for something else? [Archipelago.RiskOfRain2](https://github.com/kindasneaki/Archipelago.RiskOfRain2) by
 Kindasneaki is the original Risk of Rain 2 integration, where picking up items sends the checks. This is a separate
 game in Archipelago, with its own world and mod.
+
+## License
+
+The project's own code and docs are under the [MIT license](LICENSE). It doesn't cover the logos or Risk of Rain 2's
+names and texts, which belong to their owners (see the credits).
 
 ## Credits
 
